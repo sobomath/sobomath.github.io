@@ -1,7 +1,8 @@
 /**
  * common-denom-builder.js — 通分烘焙坊：對齊烤盤（5N2）。
  *
- * 以烤盤格數、分數條與碗中份數建立異分母加減的通分流程。
+ * 三步直覺通分：① 保留原切線對齊格數（含倍數提示與逐條錯因診斷）
+ * ② 雙色合併長條親手拼合／拿走 ③ 必要時約到最簡。
  */
 window.MathCommonDenomBuilder = (function () {
   'use strict';
@@ -39,36 +40,55 @@ window.MathCommonDenomBuilder = (function () {
     var css = document.createElement('style');
     css.id = 'mathCommonDenomBuilderCSS';
     css.textContent =
-      '.cdb-mount{--brand:#0f766e;--copper:#c45c26;--ok:#2e7d32;--ink:#123b38;margin:12px 0;padding:13px;border-radius:16px;background:linear-gradient(155deg,rgba(15,118,110,.13),rgba(255,248,225,.86));border:1.5px solid rgba(15,118,110,.30);box-shadow:0 6px 18px rgba(15,118,110,.08)}' +
-      '.cdb-title{font-weight:900;color:var(--ink);font-size:1rem;margin-bottom:5px}' +
-      '.cdb-ctx{font-size:.88rem;font-weight:800;color:#6a4327;line-height:1.45;margin-bottom:8px}' +
+      '.cdb-mount{--brand:#0f766e;--a:#ef6c57;--b:#f4a236;--copper:#c45c26;--ok:#2e7d32;--ink:#123b38;margin:12px 0;padding:13px;border-radius:16px;background:linear-gradient(155deg,rgba(15,118,110,.12),rgba(255,248,225,.88));border:1.5px solid rgba(15,118,110,.28);box-shadow:0 6px 18px rgba(15,118,110,.08)}' +
+      '.cdb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}' +
+      '.cdb-title{font-weight:900;color:var(--ink);font-size:.98rem}' +
+      '.cdb-ctx{font-size:.86rem;font-weight:900;color:#6a4327;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid #e2c79d}' +
+      '.cdb-steps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0 10px}' +
+      '.cdb-step{font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.72);color:#5c7471;border:1.5px solid #cde2df}' +
+      '.cdb-step.now{background:#0f766e;color:#fff;border-color:#0f766e}' +
+      '.cdb-step.past{background:#e8f5e9;color:#1b5e20;border-color:#81c784}' +
       '.cdb-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}' +
-      '.cdb-card{background:rgba(255,255,255,.78);border:1.5px solid #a7d8d2;border-radius:14px;padding:9px}' +
-      '.cdb-label{font-weight:900;color:var(--ink);font-size:.86rem;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;align-items:center}' +
-      '.cdb-bonus{font-size:.72rem;color:#fff;background:var(--copper);border-radius:999px;padding:2px 8px;white-space:nowrap}' +
+      '.cdb-card{background:rgba(255,255,255,.86);border:1.5px solid #a7d8d2;border-radius:14px;padding:9px}' +
+      '.cdb-label{font-weight:900;color:var(--ink);font-size:.86rem;margin-bottom:6px;display:flex;justify-content:space-between;gap:6px;align-items:center}' +
+      '.cdb-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}' +
+      '.cdb-dot.a{background:var(--a)}.cdb-dot.b{background:var(--b)}' +
+      '.cdb-bonus{font-size:.7rem;color:#fff;background:var(--copper);border-radius:999px;padding:2px 7px;white-space:nowrap}' +
       '.cdb-bar{display:grid;grid-template-columns:repeat(var(--den),1fr);gap:2px;height:34px;background:#e0f2f1;border:2px solid var(--brand);border-radius:11px;padding:3px;overflow:hidden}' +
-      '.cdb-seg{border-radius:6px;background:#fffdf2;border:1px solid rgba(15,118,110,.20)}' +
-      '.cdb-seg.fill{background:linear-gradient(180deg,#f6c177,#f2a65a);border-color:rgba(196,92,38,.35)}' +
-      '.cdb-eq{font-size:.8rem;font-weight:800;color:#546e64;margin-top:5px;text-align:center}' +
-      '.cdb-phase{font-weight:900;color:var(--brand);text-align:center;min-height:1.4em;margin:8px 0}' +
+      '.cdb-seg{border-radius:5px;background:#fffdf5;border:1px solid rgba(15,118,110,.20);transition:background .2s,opacity .2s}' +
+      '.cdb-seg.fill-a{background:linear-gradient(180deg,#ff8a75,#ef6c57);border-color:#d14f3b}' +
+      '.cdb-seg.fill-b{background:linear-gradient(180deg,#ffc56e,#f4a236);border-color:#c97c14}' +
+      '.cdb-seg.taken{background:repeating-linear-gradient(45deg,rgba(239,108,87,.16),rgba(239,108,87,.16) 4px,rgba(255,255,255,.7) 4px,rgba(255,255,255,.7) 8px);border:1.5px dashed #d32f2f;opacity:.75}' +
+      '.cdb-seg.orig-cut{border-left:2.5px solid #123b38;border-top-left-radius:1px;border-bottom-left-radius:1px}' +
+      '.cdb-eq{font-size:.8rem;font-weight:850;color:#2c524d;margin-top:6px;text-align:center}' +
+      '.cdb-phase{font-weight:900;color:var(--ink);text-align:center;font-size:.9rem;line-height:1.45;margin:9px 0 6px}' +
       '.cdb-picks,.cdb-controls,.cdb-packs,.cdb-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}' +
-      '.cdb-btn{min-height:44px;min-width:44px;padding:10px 13px;border-radius:12px;border:2px solid #8fcac4;background:#fff;font-weight:900;color:var(--ink);cursor:pointer}' +
+      '.cdb-btn{min-height:44px;min-width:56px;padding:10px 13px;border-radius:12px;border:2px solid #8fcac4;background:#fff;font-weight:900;color:var(--ink);cursor:pointer;font-family:inherit;font-size:.88rem}' +
       '.cdb-btn:hover:not(:disabled){border-color:var(--brand);background:#e0f7f5}' +
       '.cdb-btn.sel{border-color:var(--brand);background:#ccfbf1;box-shadow:0 0 0 3px rgba(15,118,110,.15)}' +
-      '.cdb-btn.ok{border-color:#66bb6a;background:#e8f5e9;color:#1b5e20}' +
+      '.cdb-btn.btn-a{border-color:#ef6c57;background:#fff4f2;color:#b83824}' +
+      '.cdb-btn.btn-b{border-color:#f4a236;background:#fff9ec;color:#9a5b07}' +
+      '.cdb-btn.ok{border-color:#2e7d32;background:linear-gradient(135deg,#43a047,#2e7d32);color:#fff}' +
       '.cdb-btn.bad{animation:cdb-shake .36s;border-color:#ef9a9a;background:#ffebee;color:#b71c1c}' +
-      '.cdb-btn:disabled{opacity:.5;cursor:default}' +
-      '.cdb-bowl{display:none;background:rgba(255,255,255,.72);border:1.5px dashed #7bbfb8;border-radius:14px;padding:10px;margin:8px auto;max-width:430px;text-align:center}' +
+      '.cdb-btn:disabled{opacity:.48;cursor:default}' +
+      '.cdb-hint-row{text-align:center;margin:4px 0 6px}' +
+      '.cdb-hint-btn{min-height:36px;padding:5px 12px;border-radius:999px;border:1.5px dashed #d99b26;background:#fffdf2;color:#7a4f00;font-weight:800;font-size:.8rem;cursor:pointer;font-family:inherit}' +
+      '.cdb-hint-box{display:none;margin:6px auto 4px;max-width:440px;padding:9px 12px;border-radius:12px;background:#fffbe6;border:1.5px solid #f5cf6b;color:#5d4037;font-size:.82rem;font-weight:800;line-height:1.6;text-align:left}' +
+      '.cdb-hint-box.show{display:block}' +
+      '.cdb-bowl{display:none;background:rgba(255,255,255,.9);border:2px solid #7bbfb8;border-radius:14px;padding:12px 11px;margin:10px auto;max-width:460px;text-align:center}' +
       '.cdb-bowl.show{display:block}' +
-      '.cdb-counter{font-size:1.25rem;font-weight:900;color:var(--copper);margin:4px 0;font-variant-numeric:tabular-nums}' +
-      '.cdb-mini{font-size:.82rem;font-weight:800;color:#546e64;line-height:1.45}' +
-      '.cdb-msg{text-align:center;font-weight:850;color:var(--ink);line-height:1.45;min-height:1.5em;margin:8px 0}' +
-      '.cdb-msg.ok{color:var(--ok)}.cdb-msg.bad{color:#c62828}' +
-      '.cdb-done{display:none;text-align:center;font-weight:900;color:#0f766e;background:#dff7ed;border:1.5px solid #66bb6a;border-radius:14px;padding:11px;margin:8px 0}' +
+      '.cdb-merge-wrap{display:flex;flex-direction:column;gap:6px;margin:8px 0}' +
+      '.cdb-merge-bar{height:38px}' +
+      '.cdb-live-eq{margin:8px 0 4px;padding:7px 10px;border-radius:10px;background:#eefaf7;border:1.5px solid #a7d8d2;font-size:1rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}' +
+      '.cdb-live-eq .ca{color:#c83e2b}.cdb-live-eq .cb{color:#b86b04}.cdb-live-eq .cr{color:#0f766e}' +
+      '.cdb-mini{font-size:.84rem;font-weight:800;color:#3d5c57;line-height:1.45}' +
+      '.cdb-msg{text-align:center;font-weight:850;color:var(--ink);font-size:.86rem;line-height:1.5;min-height:1.4em;margin:8px 0 4px}' +
+      '.cdb-msg.ok{color:var(--ok)}.cdb-msg.bad{color:#c62828;background:#fff5f5;border:1px solid #ffcdd2;border-radius:10px;padding:7px 10px}' +
+      '.cdb-done{display:none;text-align:center;font-weight:900;color:#0f766e;background:#dff7ed;border:1.5px solid #66bb6a;border-radius:14px;padding:11px;margin:8px 0;line-height:1.55}' +
       '.cdb-done.show{display:block;animation:cdb-pop .36s ease}' +
       '@keyframes cdb-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}' +
       '@keyframes cdb-pop{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}' +
-      '@media (max-width:520px){.cdb-bars{grid-template-columns:1fr}.cdb-bar{height:31px}.cdb-btn{min-height:44px;min-width:44px;padding:9px 11px}}' +
+      '@media (max-width:520px){.cdb-bars{grid-template-columns:1fr}.cdb-bar{height:32px}.cdb-btn{min-height:44px;min-width:52px;padding:9px 11px}}' +
       '@media (prefers-reduced-motion:reduce){.cdb-btn.bad,.cdb-done.show{animation:none}}';
     document.head.appendChild(css);
   }
@@ -99,8 +119,8 @@ window.MathCommonDenomBuilder = (function () {
     function t(zh, sc2, en) {
       if (window.HKCi18n && HKCi18n.t) return HKCi18n.t(zh, sc2, en);
       if (window.UnitCommon && UnitCommon.t) return UnitCommon.t(zh, sc2, en);
-      try { if (isEN()) return (en != null && en !== '') ? en : zh; } catch (e) {}
-      try { if (isSC()) return (sc2 != null && sc2 !== '') ? sc2 : zh; } catch (e2) {}
+      if (isEN()) return (en != null && en !== '') ? en : zh;
+      if (isSC()) return (sc2 != null && sc2 !== '') ? sc2 : zh;
       return zh;
     }
     function currentCtx() {
@@ -113,6 +133,7 @@ window.MathCommonDenomBuilder = (function () {
       return isFinite(v) ? v : def;
     }
     function frac(n, d) { return n + '/' + d; }
+    function opSym() { return op === '-' ? '−' : '+'; }
 
     var aN = Math.max(0, num(opts.aNum, 1));
     var aD = Math.max(1, num(opts.aDen, 2));
@@ -123,7 +144,7 @@ window.MathCommonDenomBuilder = (function () {
     if (!base) return null;
     var eventKey = opts.eventKey || 'common-denom-builder';
     var ctx = currentCtx();
-    if (!ctx) ctx = frac(aN, aD) + ' ' + op + ' ' + frac(bN, bD);
+    if (!ctx) ctx = frac(aN, aD) + ' ' + opSym() + ' ' + frac(bN, bD);
     var choices = C.suggestChoices(aD, bD);
     var phase = 'pick';
     var chosen = null;
@@ -132,29 +153,43 @@ window.MathCommonDenomBuilder = (function () {
     var addB = 0;
     var bowl = 0;
     var removed = 0;
+    var showHint = false;
     var done = false;
+
     root.classList.add('cdb-mount');
     root.setAttribute('data-ad-interactive', 'common-denom-builder');
     root.setAttribute('data-cpa-skill', '5N2');
     root.innerHTML =
-      '<div class="cdb-title">' + t('通分烘焙坊：對齊烤盤', '通分烘焙坊：对齐烤盘', 'Common-denominator bakery: align the trays') + '</div>' +
-      '<div class="cdb-ctx">' + esc(ctx) + '</div>' +
+      '<div class="cdb-head">' +
+        '<div class="cdb-title">' + t('通分烘焙坊：對齊烤盤', '通分烘焙坊：对齐烤盘', 'Common-denominator bakery: align the trays') + '</div>' +
+        '<div class="cdb-ctx">' + esc(ctx) + '</div>' +
+      '</div>' +
+      '<div class="cdb-steps" data-cdb="steps"></div>' +
       '<div class="cdb-bars" data-cdb="bars"></div>' +
       '<div class="cdb-phase" data-cdb="phase"></div>' +
       '<div class="cdb-picks" data-cdb="picks" role="group"></div>' +
+      '<div class="cdb-msg" data-cdb="msg"></div>' +
+      '<div class="cdb-hint-row" data-cdb="hintRow">' +
+        '<button type="button" class="cdb-hint-btn" data-cdb="hintBtn"></button>' +
+        '<div class="cdb-hint-box" data-cdb="hintBox"></div>' +
+      '</div>' +
       '<div class="cdb-bowl" data-cdb="bowl"></div>' +
       '<div class="cdb-done" data-cdb="done"></div>' +
-      '<div class="cdb-msg" data-cdb="msg"></div>' +
       '<div class="cdb-actions"><button type="button" class="btn-secondary" data-cdb="reset">' +
         t('重新開始', '重新开始', 'Start again') + '</button></div>';
 
+    var stepsEl = root.querySelector('[data-cdb="steps"]');
     var barsEl = root.querySelector('[data-cdb="bars"]');
     var phaseEl = root.querySelector('[data-cdb="phase"]');
     var picksEl = root.querySelector('[data-cdb="picks"]');
+    var hintRowEl = root.querySelector('[data-cdb="hintRow"]');
+    var hintBtnEl = root.querySelector('[data-cdb="hintBtn"]');
+    var hintBoxEl = root.querySelector('[data-cdb="hintBox"]');
     var bowlEl = root.querySelector('[data-cdb="bowl"]');
     var doneEl = root.querySelector('[data-cdb="done"]');
     var msgEl = root.querySelector('[data-cdb="msg"]');
     var resetBtn = root.querySelector('[data-cdb="reset"]');
+
     function setMsg(text, cls) {
       msgEl.className = 'cdb-msg' + (cls ? ' ' + cls : '');
       msgEl.textContent = text || '';
@@ -174,33 +209,81 @@ window.MathCommonDenomBuilder = (function () {
         simplified: C.simplify(resultN, common)
       };
     }
-    function barCard(name, n, d, eq) {
+    function needsSimplify() {
+      if (!calc) return false;
+      return calc.simplified.n !== calc.resultN || calc.simplified.d !== calc.resultD;
+    }
+    function renderSteps() {
+      var s1 = phase === 'pick' ? 'now' : 'past';
+      var s2 = phase === 'pieces' ? 'now' : (phase === 'simplify' || phase === 'done' ? 'past' : '');
+      var s3 = phase === 'simplify' ? 'now' : (phase === 'done' ? 'past' : '');
+      var html =
+        '<span class="cdb-step ' + s1 + '">' + t('① 切成一樣大', '① 切成一样大', '1. Same-size cuts') + '</span>' +
+        '<span class="cdb-step ' + s2 + '">' + (op === '+'
+          ? t('② 拼在一起數', '② 拼在一起数', '2. Put together')
+          : t('② 拿走再數', '② 拿走再数', '2. Take away')) + '</span>';
+      if (needsSimplify() || phase === 'simplify') {
+        html += '<span class="cdb-step ' + s3 + '">' + t('③ 約到最簡', '③ 约到最简', '3. Simplify') + '</span>';
+      }
+      stepsEl.innerHTML = html;
+    }
+    function barCard(name, colorKey, n, d, eq) {
       var den = eq ? eq.d : d;
       var fill = Math.max(0, Math.min(eq ? eq.n : n, den));
+      var factor = eq ? Math.round(eq.d / d) : 1;
       var segs = '';
       for (var i = 0; i < den; i++) {
-        segs += '<div class="cdb-seg' + (i < fill ? ' fill' : '') + '"></div>';
+        var cls = 'cdb-seg';
+        if (i < fill) cls += ' fill-' + colorKey;
+        if (eq && factor > 1 && i > 0 && i % factor === 0) cls += ' orig-cut';
+        segs += '<div class="' + cls + '"></div>';
       }
-      var label = name + ' ' + frac(n, d);
-      var eqText = eq ? frac(n, d) + ' = ' + frac(eq.n, eq.d) : t('目前切成 ', '目前切成 ', 'Now cut into ' ) + d + t(' 格', ' 格', ' parts');
-      var bonus = chosen === base.common && eq ? '<span class="cdb-bonus">' + t('刀數最少', '刀数最少', 'Fewest cuts') + '</span>' : '';
+      var label = '<span class="cdb-dot ' + colorKey + '"></span>' + name + ' ' + frac(n, d);
+      var eqText;
+      if (eq) {
+        eqText = factor > 1
+          ? frac(n, d) + ' ＝ ' + frac(eq.n, eq.d) + t('（每格再切 ' + factor + ' 份）', '（每格再切 ' + factor + ' 份）', ' (each cut ×' + factor + ')')
+          : frac(n, d) + ' ＝ ' + frac(eq.n, eq.d) + t('（不用重切）', '（不用重切）', ' (already aligned)');
+      } else {
+        eqText = t('共 ' + d + ' 格 · 塗了 ' + n + ' 格', '共 ' + d + ' 格 · 涂了 ' + n + ' 格', d + ' parts · ' + n + ' shaded');
+      }
+      var bonus = chosen === base.common && eq ? '<span class="cdb-bonus">' + t('最少刀數', '最少刀数', 'Fewest cuts') + '</span>' : '';
       return '<div class="cdb-card"><div class="cdb-label"><span>' + label + '</span>' + bonus +
         '</div><div class="cdb-bar" style="--den:' + den + '">' + segs +
         '</div><div class="cdb-eq">' + eqText + '</div></div>';
     }
     function renderBars() {
-      barsEl.innerHTML = barCard('A', aN, aD, calc && calc.aEq) + barCard('B', bN, bD, calc && calc.bEq);
+      barsEl.innerHTML = barCard('A', 'a', aN, aD, calc && calc.aEq) + barCard('B', 'b', bN, bD, calc && calc.bEq);
     }
     function renderPicks() {
       var html = '';
       for (var i = 0; i < choices.length; i++) {
         var v = choices[i];
         var cls = 'cdb-btn' + (chosen === v ? ' sel' : '');
-        var bonus = chosen === v && v === base.common ? ' <span class="cdb-bonus">' + t('刀數最少', '刀数最少', 'Fewest cuts') + '</span>' : '';
         html += '<button type="button" class="' + cls + '" data-cdb-den="' + v + '"' +
-          (phase !== 'pick' ? ' disabled' : '') + '>' + v + t(' 格', ' 格', ' parts') + bonus + '</button>';
+          (phase !== 'pick' ? ' disabled' : '') + '>' + v + t(' 格', ' 格', ' parts') + '</button>';
       }
       picksEl.innerHTML = html;
+      if (hintRowEl) {
+        hintRowEl.style.display = phase === 'pick' ? 'block' : 'none';
+        if (hintBtnEl) {
+          hintBtnEl.textContent = showHint
+            ? t('▲ 收起倍數提示', '▲ 收起倍数提示', '▲ Hide multiples hint')
+            : t('💡 不知道選哪個？看倍數提示', '💡 不知道选哪个？看倍数提示', '💡 Need a hint? See multiples');
+        }
+        if (hintBoxEl) {
+          hintBoxEl.className = 'cdb-hint-box' + (showHint ? ' show' : '');
+          if (showHint) {
+            var lim = Math.max(base.common * 2, 12);
+            var ma = C.multiplesUpTo(aD, lim).slice(0, 6).join('、');
+            var mb = C.multiplesUpTo(bD, lim).slice(0, 6).join('、');
+            hintBoxEl.innerHTML =
+              '<div><span class="cdb-dot a"></span>' + t('A（' + aD + ' 格）可切出的格數：', 'A（' + aD + ' 格）可切出的格数：', 'A (' + aD + ' parts) can split into: ') + ma + '</div>' +
+              '<div><span class="cdb-dot b"></span>' + t('B（' + bD + ' 格）可切出的格數：', 'B（' + bD + ' 格）可切出的格数：', 'B (' + bD + ' parts) can split into: ') + mb + '</div>' +
+              '<div style="margin-top:4px;color:#0f766e">' + t('👉 找兩行都出現的數字，兩條就能切成一樣大的格！', '👉 找两行都出现的数字，两条就能切成一样大的格！', '👉 Pick a number that appears in BOTH rows!') + '</div>';
+          }
+        }
+      }
     }
     function packChoices() {
       var simp = calc.simplified;
@@ -218,27 +301,61 @@ window.MathCommonDenomBuilder = (function () {
       add(simp.n, calc.resultD);
       return out.slice(0, 3);
     }
+    function renderMergedVisual(aCount, bCount, takenCount) {
+      var totalSlots = Math.max(chosen, op === '+' ? (aCount + bCount) : calc.aEq.n);
+      var rows = Math.max(1, Math.ceil(totalSlots / chosen));
+      var html = '<div class="cdb-merge-wrap">';
+      var slotIdx = 0;
+      for (var r = 0; r < rows; r++) {
+        html += '<div class="cdb-bar cdb-merge-bar" style="--den:' + chosen + '">';
+        for (var c = 0; c < chosen; c++) {
+          var cls = 'cdb-seg';
+          if (op === '+') {
+            if (slotIdx < aCount) cls += ' fill-a';
+            else if (slotIdx < aCount + bCount) cls += ' fill-b';
+          } else {
+            var remain = calc.aEq.n - takenCount;
+            if (slotIdx < remain) cls += ' fill-a';
+            else if (slotIdx < calc.aEq.n) cls += ' taken';
+          }
+          html += '<div class="' + cls + '"></div>';
+          slotIdx++;
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+      return html;
+    }
     function finishDone() {
       phase = 'done';
       done = true;
-      doneEl.textContent = t('出爐完成！答案是 ', '出炉完成！答案是 ', 'Done! The answer is ') +
-        frac(calc.simplified.n, calc.simplified.d) + (isEN() ? '.' : '。');
+      var chain = frac(aN, aD) + ' ' + opSym() + ' ' + frac(bN, bD) +
+        ' ＝ ' + frac(calc.aEq.n, calc.aEq.d) + ' ' + opSym() + ' ' + frac(calc.bEq.n, calc.bEq.d) +
+        ' ＝ ' + frac(calc.resultN, calc.resultD);
+      if (needsSimplify()) chain += ' ＝ ' + frac(calc.simplified.n, calc.simplified.d);
+      doneEl.innerHTML =
+        '<div>' + t('完成了！完整通分步驟：', '完成了！完整通分步骤：', 'Well done! Full common-denominator steps:') + '</div>' +
+        '<div style="font-size:1.08rem;margin-top:4px;color:#123b38">' + esc(chain) + '</div>';
       doneEl.classList.add('show');
-      setMsg(t('已完成通分、運算與最簡整理。', '已完成通分、运算与最简整理。', 'Common denominator, calculation and simplest form — all done.'), 'ok');
+      setMsg(t('看懂了嗎？先把格切一樣大，再只把分子相加減！', '看懂了吗？先把格切一样大，再只把分子相加减！', 'See how it works? Make the pieces equal first, then add or subtract only the numerators!'), 'ok');
       fire(root, eventKey, 'done', {
         denominator: chosen,
         result: { n: calc.resultN, d: calc.resultD },
         simplified: calc.simplified
       });
+      if (typeof opts.onDone === 'function') {
+        try { opts.onDone({ denominator: chosen, simplified: calc.simplified }); } catch (eCb) {}
+      }
       render();
     }
     function afterPieces() {
-      var s = calc.simplified;
-      if (s.n === calc.resultN && s.d === calc.resultD) {
+      if (!needsSimplify()) {
         finishDone();
       } else {
         phase = 'simplify';
-        setMsg(t('還可以收進最簡盒，請選正確包裝。', '还可以收进最简盒，请选正确包装。', 'Simplify further — pick the correct box.'));
+        setMsg(t(frac(calc.resultN, calc.resultD) + ' 還可以約分！把每組小格合併，選出最簡分數。',
+          frac(calc.resultN, calc.resultD) + ' 还可以约分！把每组小格合并，选出最简分数。',
+          frac(calc.resultN, calc.resultD) + ' can be simplified! Pick its simplest form.'));
         render();
       }
     }
@@ -253,40 +370,83 @@ window.MathCommonDenomBuilder = (function () {
       if (phase === 'pieces') {
         if (op === '+') {
           bowl = addA + addB;
-          html += '<div class="cdb-mini">' + t('拼進碗：把 A 和 B 的份數逐塊放入。', '拼进碗：把 A 和 B 的份数逐块放入。', 'Into the bowl: add A and B piece by piece.') + '</div>' +
-            '<div class="cdb-counter">' + t('碗中：', '碗中：', 'In bowl: ') + frac(bowl, chosen) + ' / ' + frac(calc.resultN, chosen) + '</div>' +
-            '<div class="cdb-mini">A ' + addA + '/' + calc.aEq.n + ' · B ' + addB + '/' + calc.bEq.n + '</div>' +
-            '<div class="cdb-controls"><button type="button" class="cdb-btn" data-cdb-piece="A"' + (addA >= calc.aEq.n ? ' disabled' : '') + '>' + t('+一塊A', '+一块A', '+1 piece A') + '</button>' +
-            '<button type="button" class="cdb-btn" data-cdb-piece="B"' + (addB >= calc.bEq.n ? ' disabled' : '') + '>' + t('+一塊B', '+一块B', '+1 piece B') + '</button>' +
-            '<button type="button" class="cdb-btn ok" data-cdb-confirm' + (bowl === calc.resultN ? '' : ' disabled') + '>' + t('確認', '确认', 'Confirm') + '</button></div>';
+          var readyAdd = addA >= calc.aEq.n && addB >= calc.bEq.n;
+          html += '<div class="cdb-mini">' + t('現在兩條每格都是 1/' + chosen + '！把 A 和 B 拼進同一條長條數數看：',
+            '现在两条每格都是 1/' + chosen + '！把 A 和 B 拼进同一条长条数数看：',
+            'Now every piece is 1/' + chosen + '! Put A and B into one bar and count:') + '</div>';
+          html += renderMergedVisual(addA, addB, 0);
+          if (readyAdd) {
+            html += '<div class="cdb-live-eq"><span class="ca">' + frac(addA, chosen) + '</span> + <span class="cb">' +
+              frac(addB, chosen) + '</span> ＝ <span class="cr">' + frac(bowl, chosen) + '</span></div>';
+          } else if (bowl > 0) {
+            html += '<div class="cdb-live-eq">' + t('已放入：', '已放入：', 'Placed: ') + '<span class="cr">' + frac(bowl, chosen) + '</span>' +
+              t('（再把另一條拼進來！）', '（再把另一条拼进来！）', ' (now add the other bar!)') + '</div>';
+          } else {
+            html += '<div class="cdb-mini">' + t('點下面兩個按鈕，看看一共佔了幾格？', '点下面两个按钮，看看一共占了几格？', 'Tap the two buttons below to combine them:') + '</div>';
+          }
+          html += '<div class="cdb-controls">' +
+            '<button type="button" class="cdb-btn btn-a" data-cdb-piece="A"' + (addA >= calc.aEq.n ? ' disabled' : '') + '>' +
+              (addA >= calc.aEq.n ? t('✓ 已放入 A', '✓ 已放入 A', '✓ Added A') : t('放入 A（' + calc.aEq.n + ' 格）', '放入 A（' + calc.aEq.n + ' 格）', 'Add A (' + calc.aEq.n + ')')) + '</button>' +
+            '<button type="button" class="cdb-btn btn-b" data-cdb-piece="B"' + (addB >= calc.bEq.n ? ' disabled' : '') + '>' +
+              (addB >= calc.bEq.n ? t('✓ 已放入 B', '✓ 已放入 B', '✓ Added B') : t('放入 B（' + calc.bEq.n + ' 格）', '放入 B（' + calc.bEq.n + ' 格）', 'Add B (' + calc.bEq.n + ')')) + '</button>' +
+            '<button type="button" class="cdb-btn ok" data-cdb-confirm' + (readyAdd ? '' : ' disabled') + '>' +
+              t('確認答案', '确认答案', 'Confirm') + '</button></div>';
         } else {
           bowl = calc.aEq.n - removed;
-          html += '<div class="cdb-mini">' + t('拼進碗：先放 A，再拿走 B 的份數。', '拼进碗：先放 A，再拿走 B 的份数。', 'Into the bowl: place A, then remove B\'s pieces.') + '</div>' +
-            '<div class="cdb-counter">' + t('剩下：', '剩下：', 'Left: ') + frac(bowl, chosen) + ' / ' + frac(calc.resultN, chosen) + '</div>' +
-            '<div class="cdb-mini">' + t('已拿走 ', '已拿走 ', 'Removed ' ) + removed + '/' + calc.bEq.n + '</div>' +
-            '<div class="cdb-controls"><button type="button" class="cdb-btn" data-cdb-piece="take"' + (removed >= calc.bEq.n ? ' disabled' : '') + '>' + t('拿走一塊', '拿走一块', 'Remove one piece') + '</button>' +
-            '<button type="button" class="cdb-btn ok" data-cdb-confirm' + (bowl === calc.resultN ? '' : ' disabled') + '>' + t('確認', '确认', 'Confirm') + '</button></div>';
+          var readySub = removed >= calc.bEq.n;
+          html += '<div class="cdb-mini">' + t('現在每格都是 1/' + chosen + '！先放好 A（' + calc.aEq.n + ' 格），再從中拿走 B（' + calc.bEq.n + ' 格）：',
+            '现在每格都是 1/' + chosen + '！先放好 A（' + calc.aEq.n + ' 格），再从中拿走 B（' + calc.bEq.n + ' 格）：',
+            'Every piece is 1/' + chosen + '! Start with A (' + calc.aEq.n + '), then take away B (' + calc.bEq.n + '):') + '</div>';
+          html += renderMergedVisual(calc.aEq.n, 0, removed);
+          if (readySub) {
+            html += '<div class="cdb-live-eq"><span class="ca">' + frac(calc.aEq.n, chosen) + '</span> − <span class="cb">' +
+              frac(calc.bEq.n, chosen) + '</span> ＝ <span class="cr">' + frac(bowl, chosen) + '</span></div>';
+          } else {
+            html += '<div class="cdb-live-eq">' + t('目前有 A：', '目前有 A：', 'Starting with A: ') + '<span class="ca">' + frac(calc.aEq.n, chosen) + '</span></div>';
+          }
+          html += '<div class="cdb-controls">' +
+            '<button type="button" class="cdb-btn btn-b" data-cdb-piece="take"' + (readySub ? ' disabled' : '') + '>' +
+              (readySub ? t('✓ 已拿走 B', '✓ 已拿走 B', '✓ Took away B') : t('從 A 拿走 B（' + calc.bEq.n + ' 格）', '从 A 拿走 B（' + calc.bEq.n + ' 格）', 'Take away B (' + calc.bEq.n + ')')) + '</button>' +
+            '<button type="button" class="cdb-btn ok" data-cdb-confirm' + (readySub ? '' : ' disabled') + '>' +
+              t('確認答案', '确认答案', 'Confirm') + '</button></div>';
         }
       } else if (phase === 'simplify') {
         var packs = packChoices();
-        html += '<div class="cdb-mini">' + t('收進最簡盒：', '收进最简盒：', 'Simplest form box: ') + frac(calc.resultN, calc.resultD) + '</div><div class="cdb-packs">';
+        var g = C.gcd(calc.resultN, calc.resultD);
+        html += '<div class="cdb-mini">' + t('約到最簡：' + frac(calc.resultN, calc.resultD) + ' 的分子分母都能同時 ÷ ' + g + '，選出最簡答案：',
+          '约到最简：' + frac(calc.resultN, calc.resultD) + ' 的分子分母都能同时 ÷ ' + g + '，选出最简答案：',
+          'Simplify: divide top and bottom of ' + frac(calc.resultN, calc.resultD) + ' by ' + g + ' — pick simplest form:') + '</div>';
+        html += renderMergedVisual(op === '+' ? calc.aEq.n : calc.aEq.n, op === '+' ? calc.bEq.n : 0, op === '-' ? calc.bEq.n : 0);
+        html += '<div class="cdb-packs">';
         for (var i = 0; i < packs.length; i++) {
           html += '<button type="button" class="cdb-btn" data-cdb-pack="' + packs[i].key + '">' + packs[i].key + '</button>';
         }
         html += '</div>';
       } else {
-        html += '<div class="cdb-counter">' + frac(calc.simplified.n, calc.simplified.d) + '</div>';
+        html += renderMergedVisual(op === '+' ? calc.aEq.n : calc.aEq.n, op === '+' ? calc.bEq.n : 0, op === '-' ? calc.bEq.n : 0);
       }
       bowlEl.innerHTML = html;
     }
     function render() {
+      renderSteps();
       renderBars();
       renderPicks();
       renderBowl();
-      if (phase === 'pick') phaseEl.textContent = t('先選兩邊都切得齊的烤盤格數。', '先选两边都切得齐的烤盘格数。', 'Pick a tray size that divides both sides evenly.');
-      if (phase === 'pieces') phaseEl.textContent = t('烤盤已對齊，現在把份數拼進碗。', '烤盘已对齐，现在把份数拼进碗。', 'Trays aligned — now combine the pieces in the bowl.');
-      if (phase === 'simplify') phaseEl.textContent = t('最後收進最簡盒。', '最后收进最简盒。', 'Finally, pack into the simplest-form box.');
-      if (phase === 'done') phaseEl.textContent = t('完成', '完成', 'Done');
+      if (phase === 'pick') {
+        phaseEl.textContent = aD === bD
+          ? t('兩條格數已經相同，選擇 ' + aD + ' 格即可開始！', '两条格数已经相同，选择 ' + aD + ' 格即可开始！', 'Both bars already match — pick ' + aD + ' parts!')
+          : t('看上面兩條：每格大小不同，不能直接算！選一個「兩條都能剛好平分」的新格數：',
+              '看上面两条：每格大小不同，不能直接算！选一个「两条都能刚好平分」的新格数：',
+              'Look above: the pieces are different sizes! Pick a new total that divides BOTH bars evenly:');
+      } else if (phase === 'pieces') {
+        phaseEl.textContent = op === '+'
+          ? t('太棒了！現在每格一樣大，點下方按鈕把兩條拼在一起：', '太棒了！现在每格一样大，点下方按钮把两条拼在一起：', 'Awesome! Now all pieces are equal — combine both bars below:')
+          : t('太棒了！現在每格一樣大，點下方按鈕從 A 拿走 B：', '太棒了！现在每格一样大，点下方按钮从 A 拿走 B：', 'Awesome! Now all pieces are equal — take B away from A below:');
+      } else if (phase === 'simplify') {
+        phaseEl.textContent = t('最後一步：把結果約到最簡分數！', '最后一步：把结果约到最简分数！', 'Last step: write the answer in simplest form!');
+      } else {
+        phaseEl.textContent = t('全部完成！', '全部完成！', 'All done!');
+      }
     }
     function pickDen(btn, den) {
       if (phase !== 'pick') return;
@@ -295,7 +455,35 @@ window.MathCommonDenomBuilder = (function () {
         btn.classList.remove('bad');
         void btn.offsetWidth;
         btn.classList.add('bad');
-        setMsg(t('這個格數切不齊兩邊', '这个格数切不齐两边', 'This size does not divide both sides evenly'), 'bad');
+        var okA = den % aD === 0;
+        var okB = den % bD === 0;
+        var diag;
+        if (den === aD + bD && !okA && !okB) {
+          diag = t(
+            den + ' 格不行：A（' + aD + ' 格）和 B（' + bD + ' 格）都切不出 ' + den + ' 格 ❌！通分不是把分母相加，要找公倍數。',
+            den + ' 格不行：A（' + aD + ' 格）和 B（' + bD + ' 格）都切不出 ' + den + ' 格 ❌！通分不是把分母相加，要找公倍数。',
+            den + ' does not work: neither ' + aD + ' nor ' + bD + ' divides ' + den + ' evenly! Find a common multiple, not ' + aD + ' + ' + bD + '.'
+          );
+        } else if (okA && !okB) {
+          diag = t(
+            den + ' 格切不齊：A（' + aD + ' 格）可切出 ' + den + ' 格 ✅，但 B（' + bD + ' 格）切不出 ' + den + ' 格 ❌（' + den + ' ÷ ' + bD + ' 除不盡）。',
+            den + ' 格切不齐：A（' + aD + ' 格）可切出 ' + den + ' 格 ✅，但 B（' + bD + ' 格）切不出 ' + den + ' 格 ❌（' + den + ' ÷ ' + bD + ' 除不尽）。',
+            den + ' fails on B: A (' + aD + ') splits into ' + den + ' ✅, but B (' + bD + ') cannot split evenly into ' + den + ' ❌.'
+          );
+        } else if (!okA && okB) {
+          diag = t(
+            den + ' 格切不齊：B（' + bD + ' 格）可切出 ' + den + ' 格 ✅，但 A（' + aD + ' 格）切不出 ' + den + ' 格 ❌（' + den + ' ÷ ' + aD + ' 除不盡）。',
+            den + ' 格切不齐：B（' + bD + ' 格）可切出 ' + den + ' 格 ✅，但 A（' + aD + ' 格）切不出 ' + den + ' 格 ❌（' + den + ' ÷ ' + aD + ' 除不尽）。',
+            den + ' fails on A: B (' + bD + ') splits into ' + den + ' ✅, but A (' + aD + ') cannot split evenly into ' + den + ' ❌.'
+          );
+        } else {
+          diag = t(
+            den + ' 格切不齊：A（' + aD + ' 格）和 B（' + bD + ' 格）都切不出 ' + den + ' 格 ❌。試按「看倍數提示」！',
+            den + ' 格切不齐：A（' + aD + ' 格）和 B（' + bD + ' 格）都切不出 ' + den + ' 格 ❌。试按「看倍数提示」！',
+            den + ' does not divide ' + aD + ' or ' + bD + ' evenly ❌. Try the multiples hint!'
+          );
+        }
+        setMsg(diag, 'bad');
         fire(root, eventKey, 'den-wrong', { denominator: den });
         return;
       }
@@ -307,8 +495,12 @@ window.MathCommonDenomBuilder = (function () {
       removed = 0;
       bowl = op === '+' ? 0 : calc.aEq.n;
       setMsg(den === base.common
-        ? t('選到最少刀數！兩邊都已重切。', '选到最少刀数！两边都已重切。', 'Fewest cuts! Both sides re-sliced.')
-        : t('可以切齊！雖然不是最少刀數，也能先通分。', '可以切齐！虽然不是最少刀数，也能先通分。', 'It works — not the fewest cuts, but you can find a common denominator.'), 'ok');
+        ? t('切齊了！' + den + ' 是最小公倍數（刀數最少），注意上面深色原切線沒變位！',
+            '切齐了！' + den + ' 是最小公倍数（刀数最少），注意上面深色原切线没变位！',
+            'Aligned! ' + den + ' is the LCM (fewest cuts) — notice the dark original cut lines stayed in place!')
+        : t('切齊了！' + den + ' 也是公倍數（雖然比 ' + base.common + ' 多切幾刀，一樣可以算！）。',
+            '切齐了！' + den + ' 也是公倍数（虽然比 ' + base.common + ' 多切几刀，一样可以算！）。',
+            'Aligned! ' + den + ' is also a common multiple (more cuts than ' + base.common + ', still works!).'), 'ok');
       fire(root, eventKey, 'den-ok', { denominator: den, lcm: base.common, aEq: calc.aEq, bEq: calc.bEq });
       render();
     }
@@ -317,13 +509,19 @@ window.MathCommonDenomBuilder = (function () {
       if (!btn) return;
       pickDen(btn, Number(btn.getAttribute('data-cdb-den')));
     });
+    if (hintBtnEl) {
+      hintBtnEl.addEventListener('click', function () {
+        showHint = !showHint;
+        renderPicks();
+      });
+    }
     bowlEl.addEventListener('click', function (ev) {
       var piece = ev.target.closest ? ev.target.closest('[data-cdb-piece]') : null;
       if (piece && phase === 'pieces') {
         var src = piece.getAttribute('data-cdb-piece');
-        if (src === 'A' && addA < calc.aEq.n) addA++;
-        if (src === 'B' && addB < calc.bEq.n) addB++;
-        if (src === 'take' && removed < calc.bEq.n) removed++;
+        if (src === 'A' && addA < calc.aEq.n) addA = calc.aEq.n;
+        if (src === 'B' && addB < calc.bEq.n) addB = calc.bEq.n;
+        if (src === 'take' && removed < calc.bEq.n) removed = calc.bEq.n;
         bowl = op === '+' ? addA + addB : calc.aEq.n - removed;
         fire(root, eventKey, 'piece', { source: src, bowl: bowl, denominator: chosen });
         render();
@@ -342,7 +540,7 @@ window.MathCommonDenomBuilder = (function () {
           pack.classList.remove('bad');
           void pack.offsetWidth;
           pack.classList.add('bad');
-          setMsg(t('這個盒子不是最簡答案。', '这个盒子不是最简答案。', 'That box is not in simplest form.'), 'bad');
+          setMsg(t('這個還不是最簡分數，再看看分子分母能否再同除。', '这个还不是最简分数，再看看分子分母能否再同除。', 'Not simplest form yet — check if top and bottom share a common factor.'), 'bad');
         }
       }
     });
@@ -354,24 +552,30 @@ window.MathCommonDenomBuilder = (function () {
       addB = 0;
       bowl = 0;
       removed = 0;
+      showHint = false;
       done = false;
       doneEl.classList.remove('show');
       doneEl.textContent = '';
-      setMsg(t('請挑選共同烤盤格數。', '请挑选共同烤盘格数。', 'Pick a common tray size.'));
+      setMsg('');
       render();
       if (!silent) fire(root, eventKey, 'reset', {});
     }
     resetBtn.addEventListener('click', function () { reset(false); });
     function relocalizeChrome() {
-      ctx = currentCtx() || (frac(aN, aD) + ' ' + op + ' ' + frac(bN, bD));
+      ctx = currentCtx() || (frac(aN, aD) + ' ' + opSym() + ' ' + frac(bN, bD));
       var title = root.querySelector('.cdb-title');
       if (title) title.textContent = t('通分烘焙坊：對齊烤盤', '通分烘焙坊：对齐烤盘', 'Common-denominator bakery: align the trays');
       var ctxEl = root.querySelector('.cdb-ctx');
       if (ctxEl) ctxEl.textContent = ctx;
       if (resetBtn) resetBtn.textContent = t('重新開始', '重新开始', 'Start again');
       if (done && calc) {
-        doneEl.textContent = t('出爐完成！答案是 ', '出炉完成！答案是 ', 'Done! The answer is ') +
-          frac(calc.simplified.n, calc.simplified.d) + (isEN() ? '.' : '。');
+        var chain = frac(aN, aD) + ' ' + opSym() + ' ' + frac(bN, bD) +
+          ' ＝ ' + frac(calc.aEq.n, calc.aEq.d) + ' ' + opSym() + ' ' + frac(calc.bEq.n, calc.bEq.d) +
+          ' ＝ ' + frac(calc.resultN, calc.resultD);
+        if (needsSimplify()) chain += ' ＝ ' + frac(calc.simplified.n, calc.simplified.d);
+        doneEl.innerHTML =
+          '<div>' + t('完成了！完整通分步驟：', '完成了！完整通分步骤：', 'Well done! Full common-denominator steps:') + '</div>' +
+          '<div style="font-size:1.08rem;margin-top:4px;color:#123b38">' + esc(chain) + '</div>';
       }
       render();
     }

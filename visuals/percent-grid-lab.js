@@ -41,9 +41,9 @@ window.MathPercentGridLab = (function () {
     {
       kind: 'shade_pct',
       target: 75,
-      promptZh: '塗出 75 格。這是百分之幾？等於哪個小數？',
-      promptSc: '涂出 75 格。这是百分之几？等于哪个小数？',
-      promptEn: 'Shade 75 cells. What percent is that? Which decimal is it equal to?',
+      promptZh: '塗出 75 格（試按 7 次「+10 格」再按「+5 格」），看下面 %、小數和分數怎樣同步變化！',
+      promptSc: '涂出 75 格（试按 7 次「+10 格」再按「+5 格」），看下面 %、小数和分数怎样同步变化！',
+      promptEn: 'Shade 75 cells (try "+10" seven times then "+5") and watch %, decimal, and fraction update together!',
       answerZh: '75 格 = 75% = 0.75 = 3/4',
       answerSc: '75 格 = 75% = 0.75 = 3/4',
       answerEn: '75 cells = 75% = 0.75 = 3/4'
@@ -51,9 +51,9 @@ window.MathPercentGridLab = (function () {
     {
       kind: 'shade_pct',
       target: 25,
-      promptZh: '塗出 25%。等於哪一個分數（最簡）？',
-      promptSc: '涂出 25%。等于哪一个分数（最简）？',
-      promptEn: 'Shade 25%. Which fraction in simplest form is it equal to?',
+      promptZh: '塗出 25%（每整行 10%），看看它等於哪一個最簡分數！',
+      promptSc: '涂出 25%（每整行 10%），看看它等于哪一个最简分数！',
+      promptEn: 'Shade 25% (each full row is 10%) and see which simplest fraction it matches!',
       answerZh: '25 格 = 25% = 0.25 = 1/4',
       answerSc: '25 格 = 25% = 0.25 = 1/4',
       answerEn: '25 cells = 25% = 0.25 = 1/4'
@@ -61,9 +61,9 @@ window.MathPercentGridLab = (function () {
     {
       kind: 'shade_pct',
       target: 50,
-      promptZh: '小數 0.5 等於百分之幾？請塗出對應格數。',
-      promptSc: '小数 0.5 等于百分之几？请涂出对应格数。',
-      promptEn: 'Decimal 0.5 equals what percent? Shade the matching number of cells.',
+      promptZh: '小數 0.5 等於百分之幾？按「+10 格」塗出一半看看！',
+      promptSc: '小数 0.5 等于百分之几？按「+10 格」涂出一半看看！',
+      promptEn: 'What percent is decimal 0.5? Tap "+10" to shade half the grid!',
       answerZh: '0.5 = 50% = 50 格 = 1/2',
       answerSc: '0.5 = 50% = 50 格 = 1/2',
       answerEn: '0.5 = 50% = 50 cells = 1/2'
@@ -71,9 +71,9 @@ window.MathPercentGridLab = (function () {
     {
       kind: 'shade_pct',
       target: 40,
-      promptZh: '塗出 2/5。方格圖上等於百分之幾？',
-      promptSc: '涂出 2/5。方格图上等于百分之几？',
-      promptEn: 'Shade 2/5. What percent is that on the grid?',
+      promptZh: '塗出 2/5（10 整行平分成 5 份取 2 份＝4 整行），看等於百分之幾！',
+      promptSc: '涂出 2/5（10 整行平分成 5 份取 2 份＝4 整行），看等于百分之几！',
+      promptEn: 'Shade 2/5 (2 out of 5 equal pairs of rows = 4 full rows) and see the percent!',
       answerZh: '2/5 = 40/100 = 40%',
       answerSc: '2/5 = 40/100 = 40%',
       answerEn: '2/5 = 40/100 = 40%'
@@ -233,8 +233,13 @@ window.MathPercentGridLab = (function () {
       '.pgl-actions .btn-primary,.pgl-actions .btn-secondary{min-height:44px;padding:10px 16px;touch-action:manipulation}' +
       '.pgl-of{margin-top:8px;text-align:center}' +
       '.pgl-of input{width:88px;font-size:1.1rem;font-weight:900;text-align:center;padding:8px;border:2px solid #a5d6a7;border-radius:10px}' +
-      '.pgl-story{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 8px}' +
+      '.pgl-story{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 6px}' +
       '.pgl-chip{padding:6px 12px;border-radius:999px;background:#fff8e1;border:1.5px solid #ffcc80;font-weight:900;font-size:.88rem;color:#e65100}' +
+      '.pgl-bridge{margin:4px auto 8px;padding:7px 11px;border-radius:11px;background:#fffde7;border:1.5px dashed #f5c04f;color:#5d4037;font-size:.82rem;font-weight:800;text-align:center;line-height:1.45}' +
+      '.pgl-quick{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0 8px}' +
+      '.pgl-qbtn{min-height:40px;padding:6px 11px;border-radius:10px;border:1.5px solid #81c784;background:#fff;color:#1b5e20;font-weight:900;font-size:.82rem;cursor:pointer;font-family:inherit;touch-action:manipulation}' +
+      '.pgl-qbtn:hover{background:#e8f5e9;border-color:#2e7d32}' +
+      '.pgl-qbtn.sub{border-color:#cfd8dc;color:#455a64}' +
       '@media (prefers-reduced-motion:reduce){.pgl-grid-wrap{animation:none!important}}';
     document.head.appendChild(css);
   }
@@ -304,6 +309,13 @@ window.MathPercentGridLab = (function () {
       '</div>' +
       '<div class="pgl-prompt" data-pgl="prompt"></div>' +
       '<div class="pgl-story" data-pgl="story" hidden></div>' +
+      '<div class="pgl-bridge" data-pgl="bridge" hidden></div>' +
+      '<div class="pgl-quick" data-pgl="quick">' +
+        '<button type="button" class="pgl-qbtn" data-pgl-step="10">' + t('+10 格（一整行）', '+10 格（一整行）', '+10 (1 full row)') + '</button>' +
+        '<button type="button" class="pgl-qbtn" data-pgl-step="5">' + t('+5 格', '+5 格', '+5 cells') + '</button>' +
+        '<button type="button" class="pgl-qbtn" data-pgl-step="1">' + t('+1 格', '+1 格', '+1 cell') + '</button>' +
+        '<button type="button" class="pgl-qbtn sub" data-pgl-step="-10">' + t('−10 格', '−10 格', '−10') + '</button>' +
+      '</div>' +
       '<div class="pgl-grid-wrap" data-pgl="wrap">' +
         '<div class="pgl-grid" data-pgl="grid" role="grid" aria-label="' + t(
           opts.gridAriaZh || '百分數方格',
@@ -339,6 +351,8 @@ window.MathPercentGridLab = (function () {
     var ofInput = root.querySelector('[data-pgl="ofInput"]');
     var ofLabel = root.querySelector('[data-pgl="ofLabel"]');
     var storyEl = root.querySelector('[data-pgl="story"]');
+    var bridgeEl = root.querySelector('[data-pgl="bridge"]');
+    var quickEl = root.querySelector('[data-pgl="quick"]');
     var nextBtn = root.querySelector('[data-pgl="next"]');
     var checkBtn = root.querySelector('[data-pgl="check"]');
 
@@ -456,7 +470,7 @@ window.MathPercentGridLab = (function () {
         if (announce) {
           if (!shadeOk) {
             if (ch.kind === 'pct_what') {
-              setFeedback(t('格數未啱。部分÷全部，再看成 100 格。', '格数未对。部分÷全部，再看成 100 格。', 'Cell count is not right yet. Part ÷ whole, then see it on 100 cells.'), '#ef6c00');
+              setFeedback(t('格數還不對。部分÷全部，再看成 100 格。', '格数还不对。部分÷全部，再看成 100 格。', 'Cell count is not right yet. Part ÷ whole, then see it on 100 cells.'), '#ef6c00');
             } else {
               setFeedback(t('先塗出 ', '先涂出 ', 'Shade ') + need + t(' 格。', ' 格。', ' cells.'), '#ef6c00');
             }
@@ -516,7 +530,7 @@ window.MathPercentGridLab = (function () {
       if (ofLabel) {
         if (ch.kind === 'pct_what') ofLabel.textContent = t('佔了幾多％：', '占了几多％：', 'What percent: ');
         else if (ch.kind === 'pct_change') ofLabel.textContent = t('加完／減完之後：', '加完／减完之后：', 'After the change: ');
-        else ofLabel.textContent = t('拿出幾多：', '拿出几多：', 'How many: ');
+        else ofLabel.textContent = t('答案是多少：', '答案是多少：', 'How many: ');
       }
       if (storyEl) {
         var chips = '';
@@ -534,9 +548,55 @@ window.MathPercentGridLab = (function () {
         storyEl.innerHTML = chips;
         storyEl.hidden = !chips;
       }
+      if (bridgeEl) {
+        var bText = '';
+        if (ch.kind === 'pct_of' && ch.base) {
+          var tenPart = Math.round((ch.base / 10) * 100) / 100;
+          bText = t(
+            '💡 整張 100 格代表 ' + ch.base + ' → 每 1 整行（10%）＝ ' + tenPart + ' → 先塗出 ' + ch.pct + ' 格，再算佔多少！',
+            '💡 整张 100 格代表 ' + ch.base + ' → 每 1 整行（10%）＝ ' + tenPart + ' → 先涂出 ' + ch.pct + ' 格，再算占多少！',
+            '💡 All 100 cells represent ' + ch.base + ' → 1 full row (10%) = ' + tenPart + ' → shade ' + ch.pct + ' cells, then find the amount!'
+          );
+        } else if (ch.kind === 'pct_change' && ch.base) {
+          var tenChg = Math.round((ch.base / 10) * 100) / 100;
+          bText = t(
+            '💡 整張 100 格 ＝ ' + ch.base + '（每行 10% ＝ ' + tenChg + '）→ 先塗變化量 ' + ch.pct + ' 格，算出後再' + (ch.dir === 'down' ? '從原數減去' : '加回原數') + '！',
+            '💡 整张 100 格 ＝ ' + ch.base + '（每行 10% ＝ ' + tenChg + '）→ 先涂变化量 ' + ch.pct + ' 格，算出后再' + (ch.dir === 'down' ? '从原数减去' : '加回原数') + '！',
+            '💡 100 cells = ' + ch.base + ' (10% row = ' + tenChg + ') → shade the ' + ch.pct + '% change, then ' + (ch.dir === 'down' ? 'subtract from ' : 'add to ') + ch.base + '!'
+          );
+        }
+        bridgeEl.textContent = bText;
+        bridgeEl.hidden = !bText;
+      }
       renderCells();
       updateResult();
       fire(root, eventKey, { action: 'mount', mode: packMode, index: idx });
+    }
+
+    function stepCells(delta) {
+      if (solved || showingAnswer || !delta) return;
+      var i, rem;
+      if (delta > 0) {
+        rem = delta;
+        for (i = 0; i < 100 && rem > 0; i++) {
+          if (!cells[keyOf(i)]) { cells[keyOf(i)] = 1; rem--; }
+        }
+      } else {
+        rem = -delta;
+        for (i = 99; i >= 0 && rem > 0; i--) {
+          if (cells[keyOf(i)]) { delete cells[keyOf(i)]; rem--; }
+        }
+      }
+      dismissCoach();
+      renderCells();
+      updateResult();
+    }
+    if (quickEl && quickEl.addEventListener) {
+      quickEl.addEventListener('click', function (ev) {
+        var btn = ev && ev.target && ev.target.closest ? ev.target.closest('[data-pgl-step]') : null;
+        if (!btn) return;
+        stepCells(parseInt(btn.getAttribute('data-pgl-step'), 10));
+      });
     }
 
     // Pointer paint

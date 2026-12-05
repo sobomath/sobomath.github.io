@@ -76,32 +76,48 @@ window.MathBakeryCore = (function () {
     d2 = Math.abs(int(d2));
     if (!d1 || !d2) return [];
     var base = lcm(d1, d2);
-    var limit = Math.max(24, Math.min(36, base * 3));
+    var limit = Math.max(24, Math.min(36, base * 2));
     if (base > limit) limit = base;
-    var pool = {};
+    var chosen = [];
+    var seen = {};
+    var maxOrig = Math.max(d1, d2);
 
     function add(v) {
       v = int(v);
-      if (v > 0 && v <= limit) pool[v] = true;
+      if (v <= 1 || v > limit || seen[v] || chosen.length >= 6) return;
+      seen[v] = true;
+      chosen.push(v);
     }
 
+    // 1. Always include the LCM and one larger common multiple so kids see any common multiple works.
     add(base);
     add(base * 2);
-    add(base * 3);
-    add(d1);
-    add(d2);
-    add(d1 + d2);
-    add(Math.max(d1, d2));
-    add(base - 1);
-    add(base + 1);
 
+    // 2. Include the classic naive-sum misconception (d1 + d2) when distinct.
+    if (d1 + d2 > maxOrig) add(d1 + d2);
+
+    // 3. Include single-side multiples so kids can test & see why only one bar divides evenly.
     var a = multiplesUpTo(d1, limit);
     var b = multiplesUpTo(d2, limit);
-    for (var i = 1; i < Math.min(a.length, 4); i++) add(a[i]);
-    for (var j = 1; j < Math.min(b.length, 4); j++) add(b[j]);
-    for (var k = 2; k <= 6 && Object.keys(pool).length < 6; k++) add(k);
+    var i;
+    for (i = 1; i < a.length && chosen.length < 5; i++) {
+      if (a[i] > maxOrig && a[i] !== base && a[i] !== base * 2) { add(a[i]); break; }
+    }
+    for (i = 1; i < b.length && chosen.length < 6; i++) {
+      if (b[i] > maxOrig && b[i] !== base && b[i] !== base * 2) { add(b[i]); break; }
+    }
+    for (i = 1; i < a.length && chosen.length < 6; i++) {
+      if (a[i] > maxOrig) add(a[i]);
+    }
+    for (i = 1; i < b.length && chosen.length < 6; i++) {
+      if (b[i] > maxOrig) add(b[i]);
+    }
+    add(base - 1);
+    add(base + 1);
+    add(base * 3);
+    for (i = 2; i <= limit && chosen.length < 6; i++) add(i);
 
-    return Object.keys(pool).map(Number).sort(function (x, y) { return x - y; });
+    return chosen.sort(function (x, y) { return x - y; });
   }
 
   function compute(aN, aD, bN, bD, op) {

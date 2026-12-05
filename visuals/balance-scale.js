@@ -33,10 +33,19 @@ var MathBalanceScale = (function(){
     css.id = 'mathBalanceCSS';
     css.textContent =
       '.mbs-wrap{text-align:center;padding:8px 0;}' +
-      '.mbs-svg{max-width:320px;width:100%;height:auto;display:block;margin:0 auto;}' +
-      '.mbs-eq{font-size:1.08rem;font-weight:800;color:#143a57;margin-top:8px;}' +
-      '.mbs-combine-hint,.mbs-cap{font-size:0.86rem;color:#5a4634;margin:6px 0 4px;font-weight:700;line-height:1.45;}' +
-      '.mbs-log{font-size:0.88rem;color:#1565C0;min-height:22px;margin:6px 0;font-weight:800;line-height:1.4;}' +
+      '.mbs-goal{display:inline-block;margin:0 auto 6px;padding:5px 12px;border-radius:999px;background:#e8f3fd;border:1.5px solid #90caf9;color:#0d3b66;font-size:0.82rem;font-weight:900;line-height:1.4;}' +
+      '.mbs-svg{max-width:320px;width:100%;height:auto;display:block;margin:0 auto;transform-origin:50% 24%;}' +
+      '.mbs-svg.mbs-tilt{animation:mbs-tilt .45s ease;}' +
+      '@keyframes mbs-tilt{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-4deg)}65%{transform:rotate(3.5deg)}}' +
+      '.mbs-eq{font-size:1.12rem;font-weight:900;color:#143a57;margin-top:6px;font-variant-numeric:tabular-nums;}' +
+      '.mbs-hole-tip{display:none;margin:6px auto;max-width:340px;padding:6px 10px;border-radius:10px;background:#fff8e1;border:1.5px dashed #ffb74d;color:#6d4c00;font-size:0.8rem;font-weight:800;line-height:1.4;}' +
+      '.mbs-hole-tip.show{display:block;}' +
+      '.mbs-tape{margin:8px auto 6px;max-width:340px;padding:8px 11px;border-radius:12px;background:#fff;border:1.5px solid #d2e4f4;text-align:left;font-size:0.82rem;font-weight:800;color:#1b4365;line-height:1.6;}' +
+      '.mbs-tape-row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #e3eff9;padding:2px 0;}' +
+      '.mbs-tape-row:last-child{border-bottom:none;color:#0d47a1;font-weight:900;}' +
+      '.mbs-tape-op{color:#546e7a;}' +
+      '.mbs-combine-hint,.mbs-cap{font-size:0.84rem;color:#5a4634;margin:4px 0 4px;font-weight:700;line-height:1.45;}' +
+      '.mbs-log{font-size:0.86rem;color:#1565C0;min-height:20px;margin:6px 0;font-weight:800;line-height:1.45;}' +
       '.mbs-btns{display:flex;flex-direction:column;gap:8px;max-width:300px;margin:0 auto;}' +
       '.mbs-btns .btn-primary,.mbs-btns .btn-secondary{min-height:44px;}' +
       '.mbs-btns .btn-primary:disabled{opacity:.42;cursor:default;}' +
@@ -46,7 +55,7 @@ var MathBalanceScale = (function(){
       '.mbs-one{cursor:pointer;pointer-events:all;}' +
       '.mbs-one circle,.mbs-one text{pointer-events:none;}' +
       '.mbs-hint-bad{color:#c62828;font-weight:800;font-size:0.84rem;margin:4px 0;}' +
-      '@media (prefers-reduced-motion: reduce){.mbs-one.is-lift,.mbs-x.is-lift{opacity:.4;}}';
+      '@media (prefers-reduced-motion: reduce){.mbs-one.is-lift,.mbs-x.is-lift{opacity:.4;}.mbs-svg.mbs-tilt{animation:none;}}';
     document.head.appendChild(css);
   }
 
@@ -340,6 +349,37 @@ var MathBalanceScale = (function(){
     }
 
     var st = freshState();
+    var history = [];
+    function resetHistory() {
+      history = [{
+        op: t('題目', '题目', 'Start'),
+        eq: eqStr(st.lx, st.lc, 0, st.rc, st.groups, st.op, st.expandN, st.expandC)
+      }];
+    }
+    resetHistory();
+    function pushHistory(opLabel) {
+      history.push({
+        op: opLabel,
+        eq: eqStr(st.lx, st.lc, 0, st.rc, st.groups, st.op, st.expandN, st.expandC)
+      });
+    }
+    function renderTape() {
+      var tape = q('[data-mbs-tape]');
+      if (!tape) return;
+      var html = '';
+      for (var i = 0; i < history.length; i++) {
+        var prefix = i === 0 ? history[i].op : ('①②③④⑤'.charAt(Math.min(i - 1, 4)) + ' ' + history[i].op);
+        html += '<div class="mbs-tape-row"><span class="mbs-tape-op">' + prefix + '</span><span>' + history[i].eq + '</span></div>';
+      }
+      tape.innerHTML = html;
+    }
+    function triggerTilt() {
+      var svg = wrap.querySelector('.mbs-svg');
+      if (!svg) return;
+      svg.classList.remove('mbs-tilt');
+      void svg.offsetWidth;
+      svg.classList.add('mbs-tilt');
+    }
     var foundAnnounced = false;
     function announceSolverFound() {
       if (foundAnnounced || !eventKey) return;
@@ -366,9 +406,12 @@ var MathBalanceScale = (function(){
     wrap.setAttribute('role', 'group');
     wrap.setAttribute('aria-label', t('天平等式：兩邊同時做一樣的事', '天平等式：两边同时做一样的事', 'Balance equation: do the same to both sides'));
     wrap.innerHTML =
+      '<div class="mbs-goal">' + t('目標：讓左邊只剩下 1 個 x（兩邊必須做一樣的事！）', '目标：让左边只剩下 1 个 x（两边必须做一样的事！）', 'Goal: leave just 1 blue x on the left (do the same to both sides!)') + '</div>' +
       '<p class="mbs-cap" data-mbs-cap></p>' +
       '<div data-mbs-scale></div>' +
+      '<div class="mbs-hole-tip" data-mbs-hole-tip></div>' +
       '<div class="mbs-eq" data-mbs-eq></div>' +
+      '<div class="mbs-tape" data-mbs-tape></div>' +
       '<div class="mbs-log" data-mbs-log></div>' +
       '<div class="mbs-btns" data-mbs-btns></div>';
     container.innerHTML = '';
@@ -399,6 +442,22 @@ var MathBalanceScale = (function(){
         expandC: st.expandC
       });
       eq.textContent = eqStr(st.lx, st.lc, 0, st.rc, st.groups, st.op, st.expandN, st.expandC);
+      var holeTip = q('[data-mbs-hole-tip]');
+      if (holeTip) {
+        if (st.lc < 0 && !st.expandN) {
+          var miss = -st.lc;
+          holeTip.textContent = t(
+            '左盤虛線空位＝少了 ' + miss + ' 個 1（− ' + miss + '），兩邊同時放上 ' + miss + ' 個 1 剛好補平！',
+            '左盘虚线空位＝少了 ' + miss + ' 个 1（− ' + miss + '），两边同时放上 ' + miss + ' 个 1 刚好补平！',
+            'Dashed circles on the left mean ' + miss + ' missing ones (− ' + miss + '). Put ' + miss + ' ones on both pans to fill them!'
+          );
+          holeTip.className = 'mbs-hole-tip show';
+        } else {
+          holeTip.textContent = '';
+          holeTip.className = 'mbs-hole-tip';
+        }
+      }
+      renderTape();
       btns.innerHTML = '';
       bindTokenTaps();
 
@@ -409,6 +468,7 @@ var MathBalanceScale = (function(){
           st.expandN = 0;
           st.lx = n;
           st.lc = n * c;
+          pushHistory(t('展開括號', '展开括号', 'Expand brackets'));
           setLog(t('展開後：', '展开后：', 'After expanding: ') + n + 'x + ' + (n * c) + ' = ' + st.rc);
           draw();
         });
@@ -418,6 +478,7 @@ var MathBalanceScale = (function(){
       if (st.groups && st.groups.length >= 2) {
         addBtn(btns, t('合併同類項', '合并同类项', 'Combine like terms'), function(){
           st.groups = null;
+          pushHistory(t('合併同類項', '合并同类项', 'Combine like terms'));
           setLog(t('合併後：', '合并后：', 'After combining: ') + st.lx + 'x = ' + st.rc);
           draw();
         });
@@ -427,6 +488,7 @@ var MathBalanceScale = (function(){
       if (st.splitN >= 2) {
         var shareX = Math.round(st.lx / st.splitN);
         var shareC = Math.round(st.rc / st.splitN);
+        var divBy = st.splitN;
         setLog(t(
           '每份一樣：' + (shareX === 1 ? 'x' : shareX + 'x') + ' 對 ' + shareC + ' 個 1',
           '每份一样：' + (shareX === 1 ? 'x' : shareX + 'x') + ' 对 ' + shareC + ' 个 1',
@@ -436,6 +498,8 @@ var MathBalanceScale = (function(){
           st.rc = shareC;
           st.lx = 1;
           st.splitN = 0;
+          pushHistory(t('兩邊同時 ÷ ' + divBy, '两边同时 ÷ ' + divBy, 'Both sides ÷ ' + divBy));
+          setLog(t('兩邊同時 ÷ ' + divBy + '，左邊只剩 1 個 x！', '两边同时 ÷ ' + divBy + '，左边只剩 1 个 x！', 'Both sides ÷ ' + divBy + ' — just 1 x left!'));
           draw();
         });
         addReset(btns);
@@ -471,6 +535,7 @@ var MathBalanceScale = (function(){
         });
         addBtn(btns, t('兩邊平分成 ' + Math.max(2, st.lx) + ' 份', '两边平分成 ' + Math.max(2, st.lx) + ' 份',
           'Share both sides into ' + Math.max(2, st.lx) + ' parts'), function(){
+          triggerTilt();
           setLog(t('還有黃色砝碼，不能先平分。先兩邊同時拿走。',
             '还有黄色砝码，不能先平分。先两边同时拿走。',
             'Unit weights are still on the pans — do not share yet. Take the same weights off both sides first.'));
@@ -483,6 +548,7 @@ var MathBalanceScale = (function(){
         });
         addBtn(btns, t('兩邊平分成 ' + Math.max(2, st.lx) + ' 份', '两边平分成 ' + Math.max(2, st.lx) + ' 份',
           'Share both sides into ' + Math.max(2, st.lx) + ' parts'), function(){
+          triggerTilt();
           setLog(t('左邊還欠砝碼，不能先平分。先兩邊同時放上。',
             '左边还欠砝码，不能先平分。先两边同时放上。',
             'The left pan still owes unit weights — do not share yet. Put the same weights on both sides first.'));
@@ -501,6 +567,7 @@ var MathBalanceScale = (function(){
       st.rc -= n;
       st.lc = 0;
       st.lifted = 0;
+      pushHistory(t('兩邊同時 − ' + n, '两边同时 − ' + n, 'Both sides − ' + n));
       setLog(t('兩邊同時拿走 ' + n + ' 個 1，天平仍然平衡。',
         '两边同时拿走 ' + n + ' 个 1，天平仍然平衡。',
         'Took ' + n + ' ones off both pans together — the scale stays balanced.'));
@@ -512,6 +579,7 @@ var MathBalanceScale = (function(){
       st.rc += n;
       st.lc = 0;
       st.lifted = 0;
+      pushHistory(t('兩邊同時 + ' + n, '两边同时 + ' + n, 'Both sides + ' + n));
       setLog(t('兩邊同時放上 ' + n + ' 個 1，天平仍然平衡。',
         '两边同时放上 ' + n + ' 个 1，天平仍然平衡。',
         'Put ' + n + ' ones on both pans together — the scale stays balanced.'));
@@ -524,6 +592,7 @@ var MathBalanceScale = (function(){
       if (st.rc % n !== 0) {
         st.rc = Math.round(st.rc / n);
         st.lx = 1;
+        pushHistory(t('兩邊同時 ÷ ' + n, '两边同时 ÷ ' + n, 'Both sides ÷ ' + n));
         setLog(t('兩邊 ÷ ' + n, '两边 ÷ ' + n, 'Both sides ÷ ' + n));
         draw();
         return;
@@ -585,6 +654,7 @@ var MathBalanceScale = (function(){
     function addReset(parent){
       addBtn(parent, t('重新開始', '重新开始', 'Start again'), function(){
         st = freshState();
+        resetHistory();
         foundAnnounced = false;
         setLog('');
         draw();

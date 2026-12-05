@@ -275,8 +275,9 @@ window.MathCommonDenomBuilder = (function () {
           hintBoxEl.className = 'cdb-hint-box' + (showHint ? ' show' : '');
           if (showHint) {
             var lim = Math.max(base.common * 2, 12);
-            var ma = C.multiplesUpTo(aD, lim).slice(0, 6).join('、');
-            var mb = C.multiplesUpTo(bD, lim).slice(0, 6).join('、');
+            var sep = isEN() ? ', ' : '、';
+            var ma = C.multiplesUpTo(aD, lim).slice(0, 6).join(sep);
+            var mb = C.multiplesUpTo(bD, lim).slice(0, 6).join(sep);
             hintBoxEl.innerHTML =
               '<div><span class="cdb-dot a"></span>' + t('A（' + aD + ' 格）可切出的格數：', 'A（' + aD + ' 格）可切出的格数：', 'A (' + aD + ' parts) can split into: ') + ma + '</div>' +
               '<div><span class="cdb-dot b"></span>' + t('B（' + bD + ' 格）可切出的格數：', 'B（' + bD + ' 格）可切出的格数：', 'B (' + bD + ' parts) can split into: ') + mb + '</div>' +
@@ -329,13 +330,15 @@ window.MathCommonDenomBuilder = (function () {
     function finishDone() {
       phase = 'done';
       done = true;
+      var eqS = isEN() ? ' = ' : ' ＝ ';
       var chain = frac(aN, aD) + ' ' + opSym() + ' ' + frac(bN, bD) +
-        ' ＝ ' + frac(calc.aEq.n, calc.aEq.d) + ' ' + opSym() + ' ' + frac(calc.bEq.n, calc.bEq.d) +
-        ' ＝ ' + frac(calc.resultN, calc.resultD);
-      if (needsSimplify()) chain += ' ＝ ' + frac(calc.simplified.n, calc.simplified.d);
+        eqS + frac(calc.aEq.n, calc.aEq.d) + ' ' + opSym() + ' ' + frac(calc.bEq.n, calc.bEq.d) +
+        eqS + frac(calc.resultN, calc.resultD);
+      if (needsSimplify()) chain += eqS + frac(calc.simplified.n, calc.simplified.d);
       doneEl.innerHTML =
-        '<div>' + t('完成了！完整通分步驟：', '完成了！完整通分步骤：', 'Well done! Full common-denominator steps:') + '</div>' +
-        '<div style="font-size:1.08rem;margin-top:4px;color:#123b38">' + esc(chain) + '</div>';
+        '<div>' + t('完成了！答案是 ', '完成了！答案是 ', 'Done! The answer is ') +
+        frac(calc.simplified.n, calc.simplified.d) + (isEN() ? '.' : '。') + '</div>' +
+        '<div style="font-size:1.05rem;margin-top:4px;color:#123b38">' + esc(chain) + '</div>';
       doneEl.classList.add('show');
       setMsg(t('看懂了嗎？先把格切一樣大，再只把分子相加減！', '看懂了吗？先把格切一样大，再只把分子相加减！', 'See how it works? Make the pieces equal first, then add or subtract only the numerators!'), 'ok');
       fire(root, eventKey, 'done', {
@@ -569,13 +572,15 @@ window.MathCommonDenomBuilder = (function () {
       if (ctxEl) ctxEl.textContent = ctx;
       if (resetBtn) resetBtn.textContent = t('重新開始', '重新开始', 'Start again');
       if (done && calc) {
+        var eqS2 = isEN() ? ' = ' : ' ＝ ';
         var chain = frac(aN, aD) + ' ' + opSym() + ' ' + frac(bN, bD) +
-          ' ＝ ' + frac(calc.aEq.n, calc.aEq.d) + ' ' + opSym() + ' ' + frac(calc.bEq.n, calc.bEq.d) +
-          ' ＝ ' + frac(calc.resultN, calc.resultD);
-        if (needsSimplify()) chain += ' ＝ ' + frac(calc.simplified.n, calc.simplified.d);
+          eqS2 + frac(calc.aEq.n, calc.aEq.d) + ' ' + opSym() + ' ' + frac(calc.bEq.n, calc.bEq.d) +
+          eqS2 + frac(calc.resultN, calc.resultD);
+        if (needsSimplify()) chain += eqS2 + frac(calc.simplified.n, calc.simplified.d);
         doneEl.innerHTML =
-          '<div>' + t('完成了！完整通分步驟：', '完成了！完整通分步骤：', 'Well done! Full common-denominator steps:') + '</div>' +
-          '<div style="font-size:1.08rem;margin-top:4px;color:#123b38">' + esc(chain) + '</div>';
+          '<div>' + t('完成了！答案是 ', '完成了！答案是 ', 'Done! The answer is ') +
+          frac(calc.simplified.n, calc.simplified.d) + (isEN() ? '.' : '。') + '</div>' +
+          '<div style="font-size:1.05rem;margin-top:4px;color:#123b38">' + esc(chain) + '</div>';
       }
       render();
     }

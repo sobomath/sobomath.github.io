@@ -327,7 +327,7 @@ var MathBalanceScale = (function(){
     var eventKey = config && config.eventKey;
     var u21Solver = !!(eventKey && String(eventKey).indexOf('u21') === 0);
     var eventUnitId = (config && config.unitId != null) ? config.unitId : (u21Solver ? 21 : 31);
-    var eventLabel = (config && config.eventLabel) || (eventUnitId === 21 ? '兩邊天平' : '天平工坊');
+    var eventLabel = (config && config.eventLabel) || '天平解方程';
     var cfg = normalizeSolverConfig(config);
     var groups0 = cfg.leftXGroups && cfg.leftXGroups.length >= 2 ? cfg.leftXGroups.slice() : null;
     var op0 = cfg.combineOp || '+';

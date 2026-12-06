@@ -161,7 +161,7 @@ window.MathCommonDenomBuilder = (function () {
     root.setAttribute('data-cpa-skill', '5N2');
     root.innerHTML =
       '<div class="cdb-head">' +
-        '<div class="cdb-title">' + t('通分烘焙坊：對齊烤盤', '通分烘焙坊：对齐烤盘', 'Common-denominator bakery: align the trays') + '</div>' +
+        '<div class="cdb-title">' + t('通分互動圖解：化為同分母', '通分互动图解：化为同分母', 'Common denominator: equal parts') + '</div>' +
         '<div class="cdb-ctx">' + esc(ctx) + '</div>' +
       '</div>' +
       '<div class="cdb-steps" data-cdb="steps"></div>' +
@@ -218,12 +218,12 @@ window.MathCommonDenomBuilder = (function () {
       var s2 = phase === 'pieces' ? 'now' : (phase === 'simplify' || phase === 'done' ? 'past' : '');
       var s3 = phase === 'simplify' ? 'now' : (phase === 'done' ? 'past' : '');
       var html =
-        '<span class="cdb-step ' + s1 + '">' + t('① 切成一樣大', '① 切成一样大', '1. Same-size cuts') + '</span>' +
+        '<span class="cdb-step ' + s1 + '">' + t('① 切出同分母（通分）', '① 切出同分母（通分）', '1. Common denominator') + '</span>' +
         '<span class="cdb-step ' + s2 + '">' + (op === '+'
-          ? t('② 拼在一起數', '② 拼在一起数', '2. Put together')
-          : t('② 拿走再數', '② 拿走再数', '2. Take away')) + '</span>';
+          ? t('② 分子相加', '② 分子相加', '2. Add numerators')
+          : t('② 分子相減', '② 分子相减', '2. Subtract numerators')) + '</span>';
       if (needsSimplify() || phase === 'simplify') {
-        html += '<span class="cdb-step ' + s3 + '">' + t('③ 約到最簡', '③ 约到最简', '3. Simplify') + '</span>';
+        html += '<span class="cdb-step ' + s3 + '">' + t('③ 約至最簡', '③ 约至最简', '3. Simplify') + '</span>';
       }
       stepsEl.innerHTML = html;
     }
@@ -567,7 +567,7 @@ window.MathCommonDenomBuilder = (function () {
     function relocalizeChrome() {
       ctx = currentCtx() || (frac(aN, aD) + ' ' + opSym() + ' ' + frac(bN, bD));
       var title = root.querySelector('.cdb-title');
-      if (title) title.textContent = t('通分烘焙坊：對齊烤盤', '通分烘焙坊：对齐烤盘', 'Common-denominator bakery: align the trays');
+      if (title) title.textContent = t('通分互動圖解：化為同分母', '通分互动图解：化为同分母', 'Common denominator: equal parts');
       var ctxEl = root.querySelector('.cdb-ctx');
       if (ctxEl) ctxEl.textContent = ctx;
       if (resetBtn) resetBtn.textContent = t('重新開始', '重新开始', 'Start again');

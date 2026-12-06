@@ -72,7 +72,7 @@ window.MathCommonDenomBuilder = (function () {
       '.cdb-btn.bad{animation:cdb-shake .36s;border-color:#ef9a9a;background:#ffebee;color:#b71c1c}' +
       '.cdb-btn:disabled{opacity:.48;cursor:default}' +
       '.cdb-hint-row{text-align:center;margin:4px 0 6px}' +
-      '.cdb-hint-btn{min-height:36px;padding:5px 12px;border-radius:999px;border:1.5px dashed #d99b26;background:#fffdf2;color:#7a4f00;font-weight:800;font-size:.8rem;cursor:pointer;font-family:inherit}' +
+      '.cdb-hint-btn{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px dashed #d99b26;background:#fffdf2;color:#7a4f00;font-weight:800;font-size:.82rem;cursor:pointer;font-family:inherit}' +
       '.cdb-hint-box{display:none;margin:6px auto 4px;max-width:440px;padding:9px 12px;border-radius:12px;background:#fffbe6;border:1.5px solid #f5cf6b;color:#5d4037;font-size:.82rem;font-weight:800;line-height:1.6;text-align:left}' +
       '.cdb-hint-box.show{display:block}' +
       '.cdb-bowl{display:none;background:rgba(255,255,255,.9);border:2px solid #7bbfb8;border-radius:14px;padding:12px 11px;margin:10px auto;max-width:460px;text-align:center}' +

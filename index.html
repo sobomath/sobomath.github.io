@@ -29,10 +29,10 @@ html{-webkit-font-smoothing:antialiased}
 body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sans-serif;background:#f4f8fc;color:var(--ink);line-height:1.65}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(13,33,55,.96);backdrop-filter:blur(8px);color:#fff;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
 .topbar-in{max-width:1020px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.brand{display:inline-flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-weight:900;font-size:1.08rem}
+.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#fff;text-decoration:none;font-weight:900;font-size:1.08rem}
 .brand img{width:32px;height:32px;border-radius:50%;background:rgba(255,213,79,.2);padding:2px}
 .nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.nav a{color:#e7f3fc;text-decoration:none;font-size:0.84rem;font-weight:700;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.1)}
+.nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#e7f3fc;text-decoration:none;font-size:0.84rem;font-weight:700;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.1)}
 .nav a.nav-cta{background:linear-gradient(135deg,#ffd54f,#ff9800);color:#0d2137;font-weight:900}
 .hero{background:linear-gradient(155deg,#0d2137 0%,#154166 58%,#226395 100%);color:#fff;padding:42px 16px 46px}
 .hero-in{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:1.25fr 0.85fr;gap:28px;align-items:center}
@@ -84,8 +84,8 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
 .link-card:hover{border-color:var(--blue)}
 .link-card b{display:block;font-size:0.94rem;font-weight:900;margin-bottom:4px;color:var(--navy)}
 .link-card span{font-size:0.8rem;color:var(--muted);line-height:1.45;display:block}
-.footer{text-align:center;font-size:0.78rem;color:var(--muted);padding-top:12px;border-top:1px solid var(--border)}
-.footer a{color:var(--blue);text-decoration:none;margin:0 8px;font-weight:700}
+.footer{text-align:center;font-size:0.82rem;color:var(--muted);padding-top:12px;border-top:1px solid var(--border)}
+.footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--blue);text-decoration:none;margin:0 2px;font-weight:700}
 @media(max-width:780px){
   .hero-in,.shots,.grid4,.tier-cols,.links-grid{grid-template-columns:1fr}
   .hero h1{font-size:1.68rem}

@@ -16,7 +16,7 @@ var ParentGate = (function(){
   var TTL_MS = 12 * 60 * 1000;
   var MAX_ATTEMPTS = 3;
   var LOCK_MS = 30 * 1000;
-  var HOLD_MS = 2000;
+  var HOLD_MS = 1500;
   var inerted = [];
   var returnFocus = null;
 
@@ -135,7 +135,7 @@ var ParentGate = (function(){
       '#parentGateAnswer{-moz-appearance:textfield;appearance:textfield;box-sizing:border-box}' +
       '#parentGateConfirm{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}' +
       '#parentGateConfirm .pg-hold-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:#1b7a3d;transition:none;pointer-events:none}' +
-      '#parentGateConfirm.is-holding .pg-hold-fill{width:100%;transition:width 2s linear}' +
+      '#parentGateConfirm.is-holding .pg-hold-fill{width:100%;transition:width 1.5s linear}' +
       '#parentGateConfirm .pg-hold-label{position:relative;z-index:1}';
     document.head.appendChild(st);
   }
@@ -148,9 +148,9 @@ var ParentGate = (function(){
     // or times out: multi-step adult arithmetic (not a simple sum) plus hold.
     // Callers that then open an external URL set parentGatePassed so native
     // openURL still leaves the app. Denial never reaches this task.
-    var factorA = 17 + Math.floor(Math.random() * 13);
-    var factorB = 14 + Math.floor(Math.random() * 12);
-    var offset = 37 + Math.floor(Math.random() * 53);
+    var factorA = 11 + Math.floor(Math.random() * 5);
+    var factorB = 4 + Math.floor(Math.random() * 4);
+    var offset = 10 + Math.floor(Math.random() * 5) * 5;
     var answer = factorA * factorB + offset;
     var attempts = 0;
     var lockedUntil = 0;
@@ -196,7 +196,7 @@ var ParentGate = (function(){
             t('取消', '取消', 'Cancel') + '</button>' +
           '<button type="button" id="parentGateConfirm" style="min-height:48px;border:0;border-radius:14px;background:#2f7fbf;color:#fff;font-weight:900;cursor:pointer">' +
             '<span class="pg-hold-fill" aria-hidden="true"></span>' +
-            '<span class="pg-hold-label" id="parentGateConfirmLabel">' + t('按住 2 秒確認', '按住 2 秒确认', 'Hold 2 seconds to confirm') + '</span>' +
+            '<span class="pg-hold-label" id="parentGateConfirmLabel">' + t('按住 1.5 秒確認', '按住 1.5 秒确认', 'Hold 1.5s to confirm') + '</span>' +
           '</button>' +
         '</div>' +
       '</div>';
@@ -291,7 +291,7 @@ var ParentGate = (function(){
       if (holdTimer) clearTimeout(holdTimer);
       holdTimer = null;
       if (confirmBtn.classList) confirmBtn.classList.remove('is-holding');
-      if (!confirmBtn.disabled) setConfirmText(t('按住 2 秒確認', '按住 2 秒确认', 'Hold 2 seconds to confirm'));
+      if (!confirmBtn.disabled) setConfirmText(t('按住 1.5 秒確認', '按住 1.5 秒确认', 'Hold 1.5s to confirm'));
     }
     confirmBtn.onclick = function(e){ if (e) e.preventDefault(); };
     confirmBtn.onpointerdown = beginHold;

@@ -40,51 +40,51 @@ window.MathCommonDenomBuilder = (function () {
     var css = document.createElement('style');
     css.id = 'mathCommonDenomBuilderCSS';
     css.textContent =
-      '.cdb-mount{--brand:#0f766e;--a:#ef6c57;--b:#f4a236;--copper:#c45c26;--ok:#2e7d32;--ink:#123b38;margin:12px 0;padding:13px;border-radius:16px;background:linear-gradient(155deg,rgba(15,118,110,.12),rgba(255,248,225,.88));border:1.5px solid rgba(15,118,110,.28);box-shadow:0 6px 18px rgba(15,118,110,.08)}' +
+      '.cdb-mount{--brand:#1565c0;--a:#1976d2;--b:#00897b;--copper:#0d47a1;--ok:#2e7d32;--ink:#143a57;margin:12px 0;padding:13px;border-radius:16px;background:linear-gradient(155deg,#eef7fd,#f7fbff);border:1.5px solid #bbdefb;box-shadow:0 6px 18px rgba(21,101,192,.08)}' +
       '.cdb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}' +
       '.cdb-title{font-weight:900;color:var(--ink);font-size:.98rem}' +
-      '.cdb-ctx{font-size:.86rem;font-weight:900;color:#6a4327;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid #e2c79d}' +
+      '.cdb-ctx{font-size:.86rem;font-weight:900;color:#0d47a1;padding:3px 10px;border-radius:999px;background:#e3f2fd;border:1px solid #90caf9}' +
       '.cdb-steps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0 10px}' +
-      '.cdb-step{font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.72);color:#5c7471;border:1.5px solid #cde2df}' +
-      '.cdb-step.now{background:#0f766e;color:#fff;border-color:#0f766e}' +
+      '.cdb-step{font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px;background:#fff;color:#486581;border:1.5px solid #cfe3f5}' +
+      '.cdb-step.now{background:#1565c0;color:#fff;border-color:#1565c0}' +
       '.cdb-step.past{background:#e8f5e9;color:#1b5e20;border-color:#81c784}' +
       '.cdb-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}' +
-      '.cdb-card{background:rgba(255,255,255,.86);border:1.5px solid #a7d8d2;border-radius:14px;padding:9px}' +
+      '.cdb-card{background:#fff;border:1.5px solid #cfe3f5;border-radius:14px;padding:9px}' +
       '.cdb-label{font-weight:900;color:var(--ink);font-size:.86rem;margin-bottom:6px;display:flex;justify-content:space-between;gap:6px;align-items:center}' +
       '.cdb-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}' +
       '.cdb-dot.a{background:var(--a)}.cdb-dot.b{background:var(--b)}' +
-      '.cdb-bonus{font-size:.7rem;color:#fff;background:var(--copper);border-radius:999px;padding:2px 7px;white-space:nowrap}' +
-      '.cdb-bar{display:grid;grid-template-columns:repeat(var(--den),1fr);gap:2px;height:34px;background:#e0f2f1;border:2px solid var(--brand);border-radius:11px;padding:3px;overflow:hidden}' +
-      '.cdb-seg{border-radius:5px;background:#fffdf5;border:1px solid rgba(15,118,110,.20);transition:background .2s,opacity .2s}' +
-      '.cdb-seg.fill-a{background:linear-gradient(180deg,#ff8a75,#ef6c57);border-color:#d14f3b}' +
-      '.cdb-seg.fill-b{background:linear-gradient(180deg,#ffc56e,#f4a236);border-color:#c97c14}' +
-      '.cdb-seg.taken{background:repeating-linear-gradient(45deg,rgba(239,108,87,.16),rgba(239,108,87,.16) 4px,rgba(255,255,255,.7) 4px,rgba(255,255,255,.7) 8px);border:1.5px dashed #d32f2f;opacity:.75}' +
-      '.cdb-seg.orig-cut{border-left:2.5px solid #123b38;border-top-left-radius:1px;border-bottom-left-radius:1px}' +
-      '.cdb-eq{font-size:.8rem;font-weight:850;color:#2c524d;margin-top:6px;text-align:center}' +
+      '.cdb-bonus{font-size:.76rem;color:#fff;background:var(--copper);border-radius:999px;padding:2px 8px;white-space:nowrap}' +
+      '.cdb-bar{display:grid;grid-template-columns:repeat(var(--den),1fr);gap:2px;height:34px;background:#e3f2fd;border:2px solid var(--brand);border-radius:11px;padding:3px;overflow:hidden}' +
+      '.cdb-seg{border-radius:5px;background:#f8fbff;border:1px solid rgba(21,101,192,.18);transition:background .2s,opacity .2s}' +
+      '.cdb-seg.fill-a{background:linear-gradient(180deg,#42a5f5,#1565c0);border-color:#0d47a1}' +
+      '.cdb-seg.fill-b{background:linear-gradient(180deg,#26a69a,#00897b);border-color:#00695c}' +
+      '.cdb-seg.taken{background:repeating-linear-gradient(45deg,rgba(25,118,210,.16),rgba(25,118,210,.16) 4px,rgba(255,255,255,.75) 4px,rgba(255,255,255,.75) 8px);border:1.5px dashed #d32f2f;opacity:.78}' +
+      '.cdb-seg.orig-cut{border-left:2.5px solid #0d2137;border-top-left-radius:1px;border-bottom-left-radius:1px}' +
+      '.cdb-eq{font-size:.82rem;font-weight:850;color:#2c4a6b;margin-top:6px;text-align:center}' +
       '.cdb-phase{font-weight:900;color:var(--ink);text-align:center;font-size:.9rem;line-height:1.45;margin:9px 0 6px}' +
       '.cdb-picks,.cdb-controls,.cdb-packs,.cdb-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}' +
-      '.cdb-btn{min-height:44px;min-width:56px;padding:10px 13px;border-radius:12px;border:2px solid #8fcac4;background:#fff;font-weight:900;color:var(--ink);cursor:pointer;font-family:inherit;font-size:.88rem}' +
-      '.cdb-btn:hover:not(:disabled){border-color:var(--brand);background:#e0f7f5}' +
-      '.cdb-btn.sel{border-color:var(--brand);background:#ccfbf1;box-shadow:0 0 0 3px rgba(15,118,110,.15)}' +
-      '.cdb-btn.btn-a{border-color:#ef6c57;background:#fff4f2;color:#b83824}' +
-      '.cdb-btn.btn-b{border-color:#f4a236;background:#fff9ec;color:#9a5b07}' +
+      '.cdb-btn{min-height:44px;min-width:56px;padding:10px 13px;border-radius:12px;border:2px solid #90caf9;background:#fff;font-weight:900;color:var(--ink);cursor:pointer;font-family:inherit;font-size:.88rem}' +
+      '.cdb-btn:hover:not(:disabled){border-color:var(--brand);background:#e3f2fd}' +
+      '.cdb-btn.sel{border-color:var(--brand);background:#bbdefb;box-shadow:0 0 0 3px rgba(21,101,192,.16)}' +
+      '.cdb-btn.btn-a{border-color:#1976d2;background:#e3f2fd;color:#0d47a1}' +
+      '.cdb-btn.btn-b{border-color:#00897b;background:#e0f2f1;color:#004d40}' +
       '.cdb-btn.ok{border-color:#2e7d32;background:linear-gradient(135deg,#43a047,#2e7d32);color:#fff}' +
       '.cdb-btn.bad{animation:cdb-shake .36s;border-color:#ef9a9a;background:#ffebee;color:#b71c1c}' +
       '.cdb-btn:disabled{opacity:.48;cursor:default}' +
       '.cdb-hint-row{text-align:center;margin:4px 0 6px}' +
-      '.cdb-hint-btn{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px dashed #d99b26;background:#fffdf2;color:#7a4f00;font-weight:800;font-size:.82rem;cursor:pointer;font-family:inherit}' +
-      '.cdb-hint-box{display:none;margin:6px auto 4px;max-width:440px;padding:9px 12px;border-radius:12px;background:#fffbe6;border:1.5px solid #f5cf6b;color:#5d4037;font-size:.82rem;font-weight:800;line-height:1.6;text-align:left}' +
+      '.cdb-hint-btn{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px dashed #64b5f6;background:#f5faff;color:#0d47a1;font-weight:800;font-size:.82rem;cursor:pointer;font-family:inherit}' +
+      '.cdb-hint-box{display:none;margin:6px auto 4px;max-width:440px;padding:9px 12px;border-radius:12px;background:#eef6ff;border:1.5px solid #90caf9;color:#143a57;font-size:.82rem;font-weight:800;line-height:1.6;text-align:left}' +
       '.cdb-hint-box.show{display:block}' +
-      '.cdb-bowl{display:none;background:rgba(255,255,255,.9);border:2px solid #7bbfb8;border-radius:14px;padding:12px 11px;margin:10px auto;max-width:460px;text-align:center}' +
+      '.cdb-bowl{display:none;background:#fff;border:2px solid #90caf9;border-radius:14px;padding:12px 11px;margin:10px auto;max-width:460px;text-align:center}' +
       '.cdb-bowl.show{display:block}' +
       '.cdb-merge-wrap{display:flex;flex-direction:column;gap:6px;margin:8px 0}' +
       '.cdb-merge-bar{height:38px}' +
-      '.cdb-live-eq{margin:8px 0 4px;padding:7px 10px;border-radius:10px;background:#eefaf7;border:1.5px solid #a7d8d2;font-size:1rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}' +
-      '.cdb-live-eq .ca{color:#c83e2b}.cdb-live-eq .cb{color:#b86b04}.cdb-live-eq .cr{color:#0f766e}' +
-      '.cdb-mini{font-size:.84rem;font-weight:800;color:#3d5c57;line-height:1.45}' +
+      '.cdb-live-eq{margin:8px 0 4px;padding:7px 10px;border-radius:10px;background:#eef6ff;border:1.5px solid #bbdefb;font-size:1rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}' +
+      '.cdb-live-eq .ca{color:#1565c0}.cdb-live-eq .cb{color:#00796b}.cdb-live-eq .cr{color:#0d47a1}' +
+      '.cdb-mini{font-size:.84rem;font-weight:800;color:#2c4a6b;line-height:1.45}' +
       '.cdb-msg{text-align:center;font-weight:850;color:var(--ink);font-size:.86rem;line-height:1.5;min-height:1.4em;margin:8px 0 4px}' +
       '.cdb-msg.ok{color:var(--ok)}.cdb-msg.bad{color:#c62828;background:#fff5f5;border:1px solid #ffcdd2;border-radius:10px;padding:7px 10px}' +
-      '.cdb-done{display:none;text-align:center;font-weight:900;color:#0f766e;background:#dff7ed;border:1.5px solid #66bb6a;border-radius:14px;padding:11px;margin:8px 0;line-height:1.55}' +
+      '.cdb-done{display:none;text-align:center;font-weight:900;color:#1b5e20;background:#e8f5e9;border:1.5px solid #66bb6a;border-radius:14px;padding:11px;margin:8px 0;line-height:1.55}' +
       '.cdb-done.show{display:block;animation:cdb-pop .36s ease}' +
       '@keyframes cdb-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}' +
       '@keyframes cdb-pop{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}' +
@@ -155,6 +155,7 @@ window.MathCommonDenomBuilder = (function () {
     var removed = 0;
     var showHint = false;
     var done = false;
+    var msgState = { kind: '', den: 0 };
 
     root.classList.add('cdb-mount');
     root.setAttribute('data-ad-interactive', 'common-denom-builder');
@@ -193,6 +194,47 @@ window.MathCommonDenomBuilder = (function () {
     function setMsg(text, cls) {
       msgEl.className = 'cdb-msg' + (cls ? ' ' + cls : '');
       msgEl.textContent = text || '';
+    }
+    function paintMsgState() {
+      var k = msgState.kind, den = msgState.den;
+      if (!k) { setMsg(''); return; }
+      if (k === 'done') {
+        setMsg(t('看懂了嗎？先把格切一樣大，再只把分子相加減！', '看懂了吗？先把格切一样大，再只把分子相加减！', 'See how it works? Make the pieces equal first, then add or subtract only the numerators!'), 'ok');
+      } else if (k === 'simplify' && calc) {
+        setMsg(t(frac(calc.resultN, calc.resultD) + ' 還可以約分！把每組小格合併，選出最簡分數。',
+          frac(calc.resultN, calc.resultD) + ' 还可以约分！把每组小格合并，选出最简分数。',
+          frac(calc.resultN, calc.resultD) + ' can be simplified! Pick its simplest form.'));
+      } else if (k === 'simp_bad') {
+        setMsg(t('這個還不是最簡分數，再看看分子分母能否再同除。', '这个还不是最简分数，再看看分子分母能否再同除。', 'Not simplest form yet — check if top and bottom share a common factor.'), 'bad');
+      } else if (k === 'den_ok') {
+        setMsg(den === base.common
+          ? t('切齊了！' + den + ' 是最小公倍數（刀數最少），注意上面深色原切線沒變位！',
+              '切齐了！' + den + ' 是最小公倍数（刀数最少），注意上面深色原切线没变位！',
+              'Aligned! ' + den + ' is the LCM (fewest cuts) — notice the dark original cut lines stayed in place!')
+          : t('切齊了！' + den + ' 也是公倍數（雖然比 ' + base.common + ' 多切幾刀，一樣可以算！）。',
+              '切齐了！' + den + ' 也是公倍数（虽然比 ' + base.common + ' 多切几刀，一样可以算！）。',
+              'Aligned! ' + den + ' is also a common multiple (more cuts than ' + base.common + ', still works!).'), 'ok');
+      } else if (k === 'den_wrong') {
+        var okA = den % aD === 0, okB = den % bD === 0, diag;
+        if (den === aD + bD && !okA && !okB) {
+          diag = t(den + ' 格不行：A（' + aD + ' 格）和 B（' + bD + ' 格）都切不出 ' + den + ' 格 ❌！通分不是把分母相加，要找公倍數。',
+            den + ' 格不行：A（' + aD + ' 格）和 B（' + bD + ' 格）都切不出 ' + den + ' 格 ❌！通分不是把分母相加，要找公倍数。',
+            den + ' does not work: neither ' + aD + ' nor ' + bD + ' divides ' + den + ' evenly! Find a common multiple, not ' + aD + ' + ' + bD + '.');
+        } else if (okA && !okB) {
+          diag = t(den + ' 格切不齊：A（' + aD + ' 格）可切出 ' + den + ' 格 ✅，但 B（' + bD + ' 格）切不出 ' + den + ' 格 ❌（' + den + ' ÷ ' + bD + ' 除不盡）。',
+            den + ' 格切不齐：A（' + aD + ' 格）可切出 ' + den + ' 格 ✅，但 B（' + bD + ' 格）切不出 ' + den + ' 格 ❌（' + den + ' ÷ ' + bD + ' 除不尽）。',
+            den + ' fails on B: A (' + aD + ') splits into ' + den + ' ✅, but B (' + bD + ') cannot split evenly into ' + den + ' ❌.');
+        } else if (!okA && okB) {
+          diag = t(den + ' 格切不齊：B（' + bD + ' 格）可切出 ' + den + ' 格 ✅，但 A（' + aD + ' 格）切不出 ' + den + ' 格 ❌（' + den + ' ÷ ' + aD + ' 除不盡）。',
+            den + ' 格切不齐：B（' + bD + ' 格）可切出 ' + den + ' 格 ✅，但 A（' + aD + ' 格）切不出 ' + den + ' 格 ❌（' + den + ' ÷ ' + aD + ' 除不尽）。',
+            den + ' fails on A: B (' + bD + ') splits into ' + den + ' ✅, but A (' + aD + ') cannot split evenly into ' + den + ' ❌.');
+        } else {
+          diag = t(den + ' 格切不齊：A（' + aD + ' 格）和 B（' + bD + ' 格）都切不出 ' + den + ' 格 ❌。試按「看倍數提示」！',
+            den + ' 格切不齐：A（' + aD + ' 格）和 B（' + bD + ' 格）都切不出 ' + den + ' 格 ❌。试按「看倍数提示」！',
+            den + ' does not divide ' + aD + ' or ' + bD + ' evenly ❌. Try the multiples hint!');
+        }
+        setMsg(diag, 'bad');
+      }
     }
     function makeCalc(common) {
       var aEq = C.toEquiv(aN, aD, common);
@@ -340,7 +382,8 @@ window.MathCommonDenomBuilder = (function () {
         frac(calc.simplified.n, calc.simplified.d) + (isEN() ? '.' : '。') + '</div>' +
         '<div style="font-size:1.05rem;margin-top:4px;color:#123b38">' + esc(chain) + '</div>';
       doneEl.classList.add('show');
-      setMsg(t('看懂了嗎？先把格切一樣大，再只把分子相加減！', '看懂了吗？先把格切一样大，再只把分子相加减！', 'See how it works? Make the pieces equal first, then add or subtract only the numerators!'), 'ok');
+      msgState = { kind: 'done', den: chosen };
+      paintMsgState();
       fire(root, eventKey, 'done', {
         denominator: chosen,
         result: { n: calc.resultN, d: calc.resultD },
@@ -356,9 +399,8 @@ window.MathCommonDenomBuilder = (function () {
         finishDone();
       } else {
         phase = 'simplify';
-        setMsg(t(frac(calc.resultN, calc.resultD) + ' 還可以約分！把每組小格合併，選出最簡分數。',
-          frac(calc.resultN, calc.resultD) + ' 还可以约分！把每组小格合并，选出最简分数。',
-          frac(calc.resultN, calc.resultD) + ' can be simplified! Pick its simplest form.'));
+        msgState = { kind: 'simplify', den: chosen };
+        paintMsgState();
         render();
       }
     }
@@ -458,35 +500,8 @@ window.MathCommonDenomBuilder = (function () {
         btn.classList.remove('bad');
         void btn.offsetWidth;
         btn.classList.add('bad');
-        var okA = den % aD === 0;
-        var okB = den % bD === 0;
-        var diag;
-        if (den === aD + bD && !okA && !okB) {
-          diag = t(
-            den + ' 格不行：A（' + aD + ' 格）和 B（' + bD + ' 格）都切不出 ' + den + ' 格 ❌！通分不是把分母相加，要找公倍數。',
-            den + ' 格不行：A（' + aD + ' 格）和 B（' + bD + ' 格）都切不出 ' + den + ' 格 ❌！通分不是把分母相加，要找公倍数。',
-            den + ' does not work: neither ' + aD + ' nor ' + bD + ' divides ' + den + ' evenly! Find a common multiple, not ' + aD + ' + ' + bD + '.'
-          );
-        } else if (okA && !okB) {
-          diag = t(
-            den + ' 格切不齊：A（' + aD + ' 格）可切出 ' + den + ' 格 ✅，但 B（' + bD + ' 格）切不出 ' + den + ' 格 ❌（' + den + ' ÷ ' + bD + ' 除不盡）。',
-            den + ' 格切不齐：A（' + aD + ' 格）可切出 ' + den + ' 格 ✅，但 B（' + bD + ' 格）切不出 ' + den + ' 格 ❌（' + den + ' ÷ ' + bD + ' 除不尽）。',
-            den + ' fails on B: A (' + aD + ') splits into ' + den + ' ✅, but B (' + bD + ') cannot split evenly into ' + den + ' ❌.'
-          );
-        } else if (!okA && okB) {
-          diag = t(
-            den + ' 格切不齊：B（' + bD + ' 格）可切出 ' + den + ' 格 ✅，但 A（' + aD + ' 格）切不出 ' + den + ' 格 ❌（' + den + ' ÷ ' + aD + ' 除不盡）。',
-            den + ' 格切不齐：B（' + bD + ' 格）可切出 ' + den + ' 格 ✅，但 A（' + aD + ' 格）切不出 ' + den + ' 格 ❌（' + den + ' ÷ ' + aD + ' 除不尽）。',
-            den + ' fails on A: B (' + bD + ') splits into ' + den + ' ✅, but A (' + aD + ') cannot split evenly into ' + den + ' ❌.'
-          );
-        } else {
-          diag = t(
-            den + ' 格切不齊：A（' + aD + ' 格）和 B（' + bD + ' 格）都切不出 ' + den + ' 格 ❌。試按「看倍數提示」！',
-            den + ' 格切不齐：A（' + aD + ' 格）和 B（' + bD + ' 格）都切不出 ' + den + ' 格 ❌。试按「看倍数提示」！',
-            den + ' does not divide ' + aD + ' or ' + bD + ' evenly ❌. Try the multiples hint!'
-          );
-        }
-        setMsg(diag, 'bad');
+        msgState = { kind: 'den_wrong', den: den };
+        paintMsgState();
         fire(root, eventKey, 'den-wrong', { denominator: den });
         return;
       }
@@ -497,13 +512,8 @@ window.MathCommonDenomBuilder = (function () {
       addB = 0;
       removed = 0;
       bowl = op === '+' ? 0 : calc.aEq.n;
-      setMsg(den === base.common
-        ? t('切齊了！' + den + ' 是最小公倍數（刀數最少），注意上面深色原切線沒變位！',
-            '切齐了！' + den + ' 是最小公倍数（刀数最少），注意上面深色原切线没变位！',
-            'Aligned! ' + den + ' is the LCM (fewest cuts) — notice the dark original cut lines stayed in place!')
-        : t('切齊了！' + den + ' 也是公倍數（雖然比 ' + base.common + ' 多切幾刀，一樣可以算！）。',
-            '切齐了！' + den + ' 也是公倍数（虽然比 ' + base.common + ' 多切几刀，一样可以算！）。',
-            'Aligned! ' + den + ' is also a common multiple (more cuts than ' + base.common + ', still works!).'), 'ok');
+      msgState = { kind: 'den_ok', den: den };
+      paintMsgState();
       fire(root, eventKey, 'den-ok', { denominator: den, lcm: base.common, aEq: calc.aEq, bEq: calc.bEq });
       render();
     }
@@ -543,7 +553,8 @@ window.MathCommonDenomBuilder = (function () {
           pack.classList.remove('bad');
           void pack.offsetWidth;
           pack.classList.add('bad');
-          setMsg(t('這個還不是最簡分數，再看看分子分母能否再同除。', '这个还不是最简分数，再看看分子分母能否再同除。', 'Not simplest form yet — check if top and bottom share a common factor.'), 'bad');
+          msgState = { kind: 'simp_bad', den: chosen };
+          paintMsgState();
         }
       }
     });
@@ -559,6 +570,7 @@ window.MathCommonDenomBuilder = (function () {
       done = false;
       doneEl.classList.remove('show');
       doneEl.textContent = '';
+      msgState = { kind: '', den: 0 };
       setMsg('');
       render();
       if (!silent) fire(root, eventKey, 'reset', {});
@@ -580,8 +592,9 @@ window.MathCommonDenomBuilder = (function () {
         doneEl.innerHTML =
           '<div>' + t('完成了！答案是 ', '完成了！答案是 ', 'Done! The answer is ') +
           frac(calc.simplified.n, calc.simplified.d) + (isEN() ? '.' : '。') + '</div>' +
-          '<div style="font-size:1.05rem;margin-top:4px;color:#123b38">' + esc(chain) + '</div>';
+          '<div style="font-size:1.05rem;margin-top:4px;color:#143a57">' + esc(chain) + '</div>';
       }
+      paintMsgState();
       render();
     }
     reset(true);

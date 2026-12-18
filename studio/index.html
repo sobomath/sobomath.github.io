@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan Yeung Studio｜香港三孩爸爸開發・免費小學數學工作紙＆4 款無廣告教育 App</title>
+<meta name="description" content="香港三孩爸爸親自開發的 4 款無廣告、零追蹤家庭教育 App（Sobo Math、小學中文大冒險、學學中文樂園、Tiny Tram），及免費小四至小六 41 單元香港數學 A4 工作紙大全。">
+<link rel="canonical" href="https://sobomath.github.io/studio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sobomath.github.io/studio/">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:site_name" content="Ryan Yeung Studio">
+<meta property="og:title" content="Ryan Yeung Studio｜香港三孩爸爸開發・免費 41 單元數學工作紙＆無廣告教育 App">
+<meta property="og:description" content="對齊香港教育局課綱，支援中／英文版（英小適用）。免費列印小四至小六 41 單元數學 A4 工作紙，更有呈分試中文 AI 紅筆批改與幼兒啟蒙 App。">
+<meta property="og:image" content="https://sobomath.github.io/studio/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --navy:#0f2840;--navy-2:#194369;--sky:#2673b0;--gold:#ffb300;--gold-soft:#fff8e1;
+  --emerald:#16804a;--wa:#25D366;--wa-dark:#128C7E;
+  --bg:#f3f7fc;--card:#ffffff;--ink:#132a40;--muted:#53687e;--border:#d9e5f0;
+  --radius:20px;--shadow:0 8px 28px rgba(15,40,64,.07);
+  --font:-apple-system,BlinkMacSystemFont,'PingFang HK','Noto Sans HK','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.62;font-size:15px}
+a{color:var(--sky)}
+
+/* Topbar */
+.topbar{background:rgba(15,40,64,.96);backdrop-filter:blur(10px);color:#fff;padding:10px 16px;position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(255,255,255,.1)}
+.topbar-in{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:1rem}
+.brand img{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);object-fit:cover}
+.top-actions{display:flex;align-items:center;gap:8px}
+.lang-toggle{display:inline-flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:2px}
+.lang-toggle button{border:none;background:transparent;color:#cde2f5;font-family:inherit;font-size:0.78rem;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer}
+.lang-toggle button.active{background:#fff;color:var(--navy)}
+.top-pill{color:#0f2840;background:linear-gradient(135deg,#ffd54f,#ffb300);text-decoration:none;font-size:0.8rem;font-weight:900;padding:7px 12px;border-radius:999px;white-space:nowrap}
+
+/* Hero */
+.hero{background:radial-gradient(circle at 82% 18%,#1f5787 0%,#0f2840 62%);color:#fff;padding:34px 16px 38px}
+.hero-in{max-width:980px;margin:0 auto}
+.hero-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+.studio-avatar{width:84px;height:84px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.3);flex-shrink:0}
+.hero-kicker{display:inline-flex;align-items:center;gap:6px;background:rgba(255,213,79,.16);border:1px solid rgba(255,213,79,.45);color:#ffd54f;font-size:0.78rem;font-weight:800;padding:4px 11px;border-radius:999px;margin-bottom:8px}
+.hero h1{font-size:1.68rem;font-weight:900;line-height:1.3;letter-spacing:-.01em;margin-bottom:6px}
+.hero-sub{font-size:0.95rem;color:#d6e8f8;max-width:680px}
+
+/* Verified Social Proof Strip */
+.proof-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 22px}
+.proof-item{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px}
+.proof-item strong{display:block;font-size:1.08rem;color:#ffd54f;font-weight:900}
+.proof-item span{font-size:0.79rem;color:#d6e8f8}
+
+/* Hero Lead Magnet Card */
+.magnet-card{background:linear-gradient(135deg,#fffbeb 0%,#eef7ff 100%);color:var(--ink);border:2px solid #ffd54f;border-radius:20px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.magnet-tag{display:inline-block;background:#e65100;color:#fff;font-size:0.73rem;font-weight:900;padding:3px 9px;border-radius:999px;margin-bottom:6px;letter-spacing:.02em}
+.magnet-card h2{font-size:1.18rem;font-weight:900;color:var(--navy);margin-bottom:5px;line-height:1.35}
+.magnet-card p{font-size:0.88rem;color:#35506b;max-width:560px}
+.magnet-btns{display:flex;flex-direction:column;gap:8px;min-width:230px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:10px 16px;border-radius:13px;font-weight:800;font-size:0.9rem;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:transform .12s,box-shadow .15s;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(135deg,#ffd54f,#ffaa00);color:#0f2840;box-shadow:0 5px 16px rgba(255,170,0,.35);font-weight:900}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:0 5px 16px rgba(15,40,64,.22)}
+.btn-navy:hover{background:var(--navy-2)}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid #c3d6e8}
+.btn-outline:hover{border-color:var(--sky);background:#f7fbff}
+.btn-wa{background:#1faa59;color:#fff;box-shadow:0 4px 12px rgba(31,170,89,.28)}
+.btn-wa:hover{background:#18904b}
+.btn-play{background:#edf7f1;color:#145c36;border:1.5px solid #a7d9bc}
+.btn-pending{background:#f1f5f9;color:#64748b;border:1.5px dashed #cbd5e1;cursor:not-allowed;pointer-events:none}
+
+/* Main Wrap */
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 56px}
+
+/* Age Filter Bar */
+.filter-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.filter-head h2{font-size:1.25rem;font-weight:900;color:var(--navy)}
+.filter-pills{display:flex;flex-wrap:wrap;gap:8px}
+.fpill{border:1.5px solid var(--border);background:#fff;color:#385068;font-family:inherit;font-size:0.84rem;font-weight:800;padding:8px 14px;border-radius:999px;cursor:pointer;transition:all .15s}
+.fpill.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fpill.hot:not(.active){border-color:#ffb300;background:#fffbf0;color:#8a5200}
+
+/* Section Labels */
+.group-label{display:flex;align-items:center;gap:10px;margin:22px 0 12px;font-size:0.94rem;font-weight:900;color:var(--navy)}
+.group-label .chip{font-size:0.74rem;padding:3px 9px;border-radius:999px;font-weight:900}
+.chip-hot{background:#fff0cc;color:#995600;border:1px solid #ffd166}
+.chip-calm{background:#e4f1fc;color:#195484;border:1px solid #bdd9f2}
+
+/* App Cards */
+.cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.app-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:14px;position:relative;transition:transform .16s,border-color .16s}
+.app-card:hover{transform:translateY(-2px);border-color:#9bc4e6}
+.app-card.flagship{border:2px solid #96c5ec;background:linear-gradient(180deg,#ffffff 0%,#f9fcff 100%)}
+.app-card.is-hidden{display:none}
+.card-top{display:flex;align-items:flex-start;gap:14px}
+.app-icon{width:72px;height:72px;border-radius:17px;border:1px solid #e1ebf4;box-shadow:0 4px 12px rgba(15,40,64,.1);flex-shrink:0;object-fit:cover}
+.app-meta{flex:1;min-width:0}
+.tag-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}
+.tag{font-size:0.72rem;font-weight:800;padding:2px 8px;border-radius:999px}
+.tag-age{background:#e6f2fc;color:#144d7a}
+.tag-star{background:#fff5d6;color:#8c5400}
+.tag-os{background:#eef2f7;color:#475c72}
+.tag-android{background:#e6f7ee;color:#126138}
+.app-title{font-size:1.12rem;font-weight:900;color:var(--navy);line-height:1.3}
+.app-tagline{font-size:0.84rem;color:var(--muted);margin-top:2px}
+.feat-list{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:0.86rem;color:#2b4258}
+.feat-list li{padding-left:20px;position:relative}
+.feat-list li::before{content:"✓";position:absolute;left:0;color:var(--emerald);font-weight:900}
+
+.card-foot{display:flex;flex-direction:column;gap:10px;padding-top:10px;border-top:1px solid #ebf2f8}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row .btn{flex:1;min-width:140px;min-height:44px;font-size:0.86rem;padding:9px 12px}
+.qr-desktop{display:flex;align-items:center;gap:10px;background:#f5f9fd;border:1px solid #dde9f5;border-radius:12px;padding:8px 10px}
+.qr-desktop .qr-mini{width:54px;height:54px;background:#fff;border:1px solid #cfddec;border-radius:6px;padding:2px;flex-shrink:0}
+.qr-desktop .qr-mini svg{width:100%;height:100%;display:block}
+.qr-desktop span{font-size:0.76rem;color:#486077;line-height:1.4}
+.qr-desktop b{color:var(--navy);display:block;font-size:0.79rem}
+
+/* Trust Pledge */
+.trust-box{margin-top:34px;background:#fff;border:1.5px solid var(--border);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.trust-box h2{font-size:1.16rem;font-weight:900;color:var(--navy);margin-bottom:4px}
+.trust-box .sub{font-size:0.88rem;color:var(--muted);margin-bottom:16px}
+.trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.t-item{background:#f7fafd;border:1px solid #e3edf7;border-radius:14px;padding:14px}
+.t-ico{font-size:1.35rem;margin-bottom:6px;display:block}
+.t-item b{display:block;font-size:0.88rem;color:var(--navy);margin-bottom:3px}
+.t-item p{font-size:0.79rem;color:var(--muted);line-height:1.5}
+
+/* Footer */
+.footer{margin-top:30px;text-align:center;font-size:0.82rem;color:var(--muted);padding-top:18px;border-top:1px solid var(--border)}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:8px}
+.footer-links a{color:var(--navy);text-decoration:none;font-weight:700}
+.footer-links a:hover{color:var(--sky);text-decoration:underline}
+
+@media(max-width:760px){
+  .proof-strip{grid-template-columns:1fr}
+  .cards-grid{grid-template-columns:1fr}
+  .trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qr-desktop{display:none}
+  .hero h1{font-size:1.38rem}
+  .magnet-btns{width:100%}
+}
+@media(max-width:460px){
+  .trust-grid{grid-template-columns:1fr}
+  .studio-avatar{width:68px;height:68px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">
+      <img src="assets/studio-badge.jpg" alt="Ryan Yeung Studio 吉祥物徽章">
+      <span>Ryan Yeung Studio</span>
+    </a>
+    <div class="top-actions">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" class="active">繁中</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="top-pill" href="https://sobomath.github.io/worksheets/?utm_source=studio_hub&utm_medium=nav" target="_blank" rel="noopener" data-zh="🎁 免費工作紙" data-en="🎁 Free Worksheets">🎁 免費工作紙</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div class="hero-head">
+      <img class="studio-avatar" src="assets/studio-badge.jpg" alt="Ryan Yeung Studio">
+      <div>
+        <div class="hero-kicker" data-zh="🇭🇰 香港三孩爸爸親自開發・無廣告・零追蹤" data-en="🇭🇰 Built by a Hong Kong Dad of 3 · Ad-Free · Zero Tracking">🇭🇰 香港三孩爸爸親自開發・無廣告・零追蹤</div>
+        <h1 data-zh="陪小朋友喺屋企學，唔使再為教功課日日勞氣" data-en="Stress-Free Home Learning Built for Hong Kong Families">陪小朋友喺屋企學，唔使再為教功課日日勞氣</h1>
+        <p class="hero-sub" data-zh="緊貼香港教育局課程標準，涵蓋 2 歲幼兒啟蒙至小六呈分試。所有 App 堅持零廣告、零第三方追蹤，家長放心畀小朋友自己練。" data-en="Aligned with the Hong Kong EDB curriculum from toddlers (ages 2–6) to Primary 4–6 SSPA assessments. 100% ad-free and privacy-first.">緊貼香港教育局課程標準，涵蓋 2 歲幼兒啟蒙至小六呈分試。所有 App 堅持零廣告、零第三方追蹤，家長放心畀小朋友自己練。</p>
+      </div>
+    </div>
+
+    <div class="proof-strip">
+      <div class="proof-item">
+        <strong>★ 4.98 / 5.0</strong>
+        <span data-zh="App Store 4 款作品合計 48 則真實家長評分" data-en="48 verified parent ratings across 4 App Store titles">App Store 4 款作品合計 48 則真實家長評分</span>
+      </div>
+      <div class="proof-item">
+        <strong data-zh="41 單元・6,518 題" data-en="41 Units · 6,518 Questions">41 單元・6,518 題</strong>
+        <span data-zh="對齊香港教育局小四至小六課綱（支援中／英文版）" data-en="HK EDB P4–P6 syllabus with Traditional/Simplified/English toggle">對齊香港教育局小四至小六課綱（支援中／英文版）</span>
+      </div>
+      <div class="proof-item">
+        <strong data-zh="100% 無廣告・零追蹤" data-en="100% Ad-Free · Local-First">100% 無廣告・零追蹤</strong>
+        <span data-zh="學習紀錄只存本機，專為香港家庭與英小／津校設計" data-en="Zero ad SDKs or trackers — safe for EMI & CMI HK students">學習紀錄只存本機，專為香港家庭與英小／津校設計</span>
+      </div>
+    </div>
+
+    <div class="magnet-card">
+      <div>
+        <span class="magnet-tag" data-zh="🔥 香港小四至小六家長最愛免費資源" data-en="🔥 #1 FREE HK PRIMARY MATH RESOURCE">🔥 香港小四至小六家長最愛免費資源</span>
+        <h2 data-zh="免費列印：小四至小六數學 A4 工作紙大全（41 單元連答案詳解）" data-en="Free Printable HK P4–P6 Math A4 Worksheets (41 Units + Solutions)">免費列印：小四至小六數學 A4 工作紙大全（41 單元連答案詳解）</h2>
+        <p data-zh="免註冊、無廣告！每次撳「換一組新題目」即時生成全新練習，附第 2 頁分步詳解及常錯提示，一鍵切換英文版（英小同樣適用）。" data-en="No login, zero ads. Generate fresh dynamic practice sets with Page 2 step-by-step solutions, common-trap tips, and instant English/Chinese toggle.">免註冊、無廣告！每次撳「換一組新題目」即時生成全新練習，附第 2 頁分步詳解及常錯提示，一鍵切換英文版（英小同樣適用）。</p>
+      </div>
+      <div class="magnet-btns">
+        <a class="btn btn-gold" href="https://sobomath.github.io/worksheets/?utm_source=studio_hub&utm_medium=hero" target="_blank" rel="noopener" data-zh="🖨 立即免費印工作紙 →" data-en="🖨 Print Free Worksheets →">🖨 立即免費印工作紙 →</a>
+        <button type="button" class="btn btn-wa" id="btnShareWaHub" data-zh="💬 轉發給 WhatsApp 家長群" data-en="💬 Share to Parents WhatsApp">💬 轉發給 WhatsApp 家長群</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="filter-head">
+    <h2 data-zh="按小朋友年級揀啱嘅學習 App" data-en="Choose the Right App by Age & Grade">按小朋友年級揀啱嘅學習 App</h2>
+    <div class="filter-pills" role="tablist" aria-label="按年齡篩選">
+      <button type="button" class="fpill active" data-filter="all" data-zh="全部作品 (4)" data-en="All Apps (4)">全部作品 (4)</button>
+      <button type="button" class="fpill hot" data-filter="p46" data-zh="🔥 小四至小六・呈分試 (2)" data-en="🔥 P4–P6 SSPA Focus (2)">🔥 小四至小六・呈分試 (2)</button>
+      <button type="button" class="fpill" data-filter="p13" data-zh="🌱 小一至小三 (1)" data-en="🌱 P1–P3 (1)">🌱 小一至小三 (1)</button>
+      <button type="button" class="fpill" data-filter="kids" data-zh="🚂 2–6 歲幼兒 (1)" data-en="🚂 Ages 2–6 (1)">🚂 2–6 歲幼兒 (1)</button>
+    </div>
+  </div>
+
+  <!-- Group 1: P4-P6 Flagship -->
+  <div class="group-label" data-group="p46">
+    <span class="chip chip-hot" data-zh="呈分試主力雙引擎" data-en="FLAGSHIP P4–P6 SUITE">呈分試主力雙引擎</span>
+    <span data-zh="小四至小六：數學拆步＋中文 AI 紅筆批改" data-en="Primary 4–6: Structured Math + AI Chinese Essay Coach">小四至小六：數學拆步＋中文 AI 紅筆批改</span>
+  </div>
+
+  <section class="cards-grid">
+    <!-- App 1: Sobo Math -->
+    <article class="app-card flagship" data-cat="p46">
+      <div>
+        <div class="card-top">
+          <img class="app-icon" src="assets/icon-sobo-math.jpg" alt="Sobo Math 圖標">
+          <div class="app-meta">
+            <div class="tag-row">
+              <span class="tag tag-age" data-zh="小四至小六" data-en="P4–P6">小四至小六</span>
+              <span class="tag tag-star">★ 5.0 (17)</span>
+              <span class="tag tag-os">iOS / iPad</span>
+            </div>
+            <h3 class="app-title">Sobo Math - 香港小學數學練習</h3>
+            <p class="app-tagline" data-zh="告別盲目操卷：先列式・再作答，支援中英雙語" data-en="Equation-first guided practice · Bilingual ZH/EN">告別盲目操卷：先列式・再作答，支援中英雙語</p>
+          </div>
+        </div>
+        <ul class="feat-list" style="margin-top:14px">
+          <li data-zh="對齊香港教育局小四至小六 41 單元・6,518 題（含 1,900 題應用題先列式引導）" data-en="Aligned with HK EDB 41 KS2 units · 6,518 questions including 1,900 equation-first word problems">對齊香港教育局小四至小六 41 單元・6,518 題（含 1,900 題應用題先列式引導）</li>
+          <li data-zh="2 段式不洩底提示＋廣東話／普通話／英語讀題，英小與津校學生同樣適用" data-en="2-tier non-spoiler hints + Cantonese/Mandarin/English read-aloud (EMI & CMI ready)">2 段式不洩底提示＋廣東話／普通話／英語讀題，英小與津校學生同樣適用</li>
+          <li data-zh="自動分析弱項單元，家長報告可一鍵印出專屬補底 A4 練習紙" data-en="Automatic weakness diagnosis + 1-tap custom printable A4 review sheets">自動分析弱項單元，家長報告可一鍵印出專屬補底 A4 練習紙</li>
+        </ul>
+      </div>
+      <div class="card-foot">
+        <div class="btn-row">
+          <a class="btn btn-navy" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=hub_sobo&mt=8" target="_blank" rel="noopener" data-zh="App Store 免費下載" data-en="Download on App Store">App Store 免費下載</a>
+          <a class="btn btn-outline" href="https://sobomath.github.io/try.html" target="_blank" rel="noopener" data-zh="🎨 網頁免費試玩" data-en="🎨 Try Web Demo">🎨 網頁免費試玩</a>
+        </div>
+        <div class="qr-desktop">
+          <div class="qr-mini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h41v41H0z"/><path stroke="#000000" d="M2 2.5h7m1 0h1m2 0h3m3 0h1m1 0h3m3 0h1m1 0h2m1 0h7M2 3.5h1m5 0h1m2 0h1m2 0h2m3 0h3m1 0h1m1 0h6m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m5 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m5 0h1m2 0h3m2 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h4m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h5m2 0h3m1 0h2m3 0h1m5 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h2m2 0h2m1 0h1m5 0h1m1 0h1m2 0h3M2 10.5h1m3 0h1m1 0h4m4 0h3m2 0h2m2 0h4m2 0h5m2 0h1M5 11.5h1m3 0h1m4 0h1m1 0h1m3 0h2m1 0h2m1 0h1m2 0h1m4 0h1m2 0h1M2 12.5h2m1 0h1m2 0h3m3 0h1m2 0h1m2 0h2m3 0h1m2 0h4m2 0h2M3 13.5h1m2 0h2m1 0h1m1 0h1m2 0h5m2 0h3m1 0h1m10 0h2M3 14.5h3m2 0h1m1 0h2m1 0h1m6 0h1m2 0h2m1 0h1m3 0h4m3 0h2M2 15.5h1m1 0h2m1 0h1m2 0h1m2 0h3m5 0h3m1 0h1m1 0h5m2 0h2m2 0h1M2 16.5h1m2 0h2m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m5 0h5m3 0h5M2 17.5h3m4 0h2m1 0h1m2 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h7m1 0h1M2 18.5h5m1 0h3m1 0h1m3 0h1m3 0h2m2 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1M6 19.5h1m3 0h1m5 0h1m1 0h1m2 0h2m3 0h3m1 0h2m4 0h2M2 20.5h1m1 0h2m1 0h6m1 0h3m1 0h3m1 0h3m1 0h1m1 0h2m1 0h1m3 0h2M4 21.5h2m3 0h4m2 0h1m3 0h2m2 0h1m4 0h1m2 0h1m3 0h3M3 22.5h1m4 0h2m1 0h3m2 0h9m1 0h1m1 0h1m2 0h3M2 23.5h5m7 0h1m1 0h5m3 0h8m1 0h2m2 0h2M2 24.5h3m2 0h2m1 0h1m1 0h1m2 0h1m4 0h1m1 0h6m1 0h2m2 0h4m1 0h1M2 25.5h1m4 0h1m3 0h3m4 0h1m4 0h1m1 0h2m5 0h3m1 0h1m1 0h1M2 26.5h1m2 0h1m2 0h2m2 0h1m2 0h2m1 0h1m3 0h1m2 0h1m3 0h1m1 0h6m1 0h1M2 27.5h3m2 0h1m1 0h1m1 0h1m1 0h2m5 0h2m2 0h1m3 0h1m3 0h1m1 0h1m1 0h1M4 28.5h1m1 0h7m3 0h2m1 0h3m1 0h2m1 0h3m1 0h2m2 0h2M5 29.5h3m5 0h1m1 0h1m1 0h8m6 0h1m1 0h1m3 0h1M2 30.5h4m1 0h3m3 0h1m6 0h1m1 0h3m1 0h1m3 0h5m3 0h1M10 31.5h1m2 0h2m3 0h1m1 0h1m2 0h3m1 0h2m1 0h1m3 0h1m3 0h1M2 32.5h7m1 0h1m1 0h2m1 0h5m2 0h1m2 0h4m1 0h1m1 0h1m1 0h1M2 33.5h1m5 0h1m2 0h1m2 0h9m1 0h1m1 0h2m1 0h2m3 0h3m1 0h1M2 34.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m3 0h4m2 0h9M2 35.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h2m4 0h1m1 0h5m2 0h1M2 36.5h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h2m2 0h6m1 0h2m1 0h1m2 0h1m1 0h1M2 37.5h1m5 0h1m4 0h1m1 0h2m2 0h1m3 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h1M2 38.5h7m1 0h1m1 0h1m2 0h3m3 0h3m2 0h1m2 0h3m1 0h1m1 0h4"/></svg></div>
+          <div>
+            <b data-zh="用 iPhone / iPad 掃碼即下載" data-en="Scan on iPhone / iPad">用 iPhone / iPad 掃碼即下載</b>
+            <span data-zh="免費版每日自動補滿能量，全部 41 單元教學開放" data-en="Free tier includes daily energy & all 41 guided lessons">免費版每日自動補滿能量，全部 41 單元教學開放</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- App 2: 小學中文大冒險 -->
+    <article class="app-card flagship" data-cat="p46">
+      <div>
+        <div class="card-top">
+          <img class="app-icon" src="assets/icon-chinese-adventure.jpg" alt="小學中文大冒險圖標">
+          <div class="app-meta">
+            <div class="tag-row">
+              <span class="tag tag-age" data-zh="小四至小六・呈分試" data-en="P4–P6 SSPA">小四至小六・呈分試</span>
+              <span class="tag tag-star">★ 4.8 (5)</span>
+              <span class="tag tag-os">iOS / iPad</span>
+            </div>
+            <h3 class="app-title">小學中文大冒險 - 呈分試練習</h3>
+            <p class="app-tagline" data-zh="AI 呈分試紅筆導師 2.0：影相 1 分鐘逐句教改作文" data-en="AI Red-Pen Essay Coach 2.0 · HK Reading & Writing">AI 呈分試紅筆導師 2.0：影相 1 分鐘逐句教改作文</p>
+          </div>
+        </div>
+        <ul class="feat-list" style="margin-top:14px">
+          <li data-zh="專治作文夾雜廣東話口語：拍照即按呈分試標準圈出病句、錯別字並提供訂正清單" data-en="Catches Cantonese colloquialisms & typos in essays with structured HK SSPA rubric feedback">專治作文夾雜廣東話口語：拍照即按呈分試標準圈出病句、錯別字並提供訂正清單</li>
+          <li data-zh="對齊香港教育局常用字詞正字標準，提供首次免費拍照試改＋4 分鐘弱項診斷" data-en="Aligned with HK EDB standard orthography; includes free photo marking trial & 4-min diagnostic">對齊香港教育局常用字詞正字標準，提供首次免費拍照試改＋4 分鐘弱項診斷</li>
+          <li data-zh="涵蓋閱讀理解、詞語運用與寫作技巧，每日 10 分鐘無痛累積呈分試實力" data-en="Covers reading comprehension, vocabulary & writing in bite-sized 10-min daily sessions">涵蓋閱讀理解、詞語運用與寫作技巧，每日 10 分鐘無痛累積呈分試實力</li>
+        </ul>
+      </div>
+      <div class="card-foot">
+        <div class="btn-row">
+          <a class="btn btn-navy" href="https://apps.apple.com/hk/app/id6761062579?ct=hub_cn_adv&mt=8" target="_blank" rel="noopener" data-zh="App Store 免費下載" data-en="Download on App Store">App Store 免費下載</a>
+        </div>
+        <div class="qr-desktop">
+          <div class="qr-mini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h41v41H0z"/><path stroke="#000000" d="M2 2.5h7m4 0h1m2 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h7M2 3.5h1m5 0h1m2 0h2m1 0h1m3 0h4m3 0h1m4 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h2m1 0h1m4 0h9m2 0h2m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m6 0h5m4 0h5m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m2 0h2m1 0h1m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h2m1 0h2m2 0h2m1 0h1m5 0h4m2 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h2m1 0h4m7 0h1m1 0h1m2 0h1M2 10.5h1m1 0h5m2 0h3m1 0h1m4 0h1m1 0h2m1 0h3m1 0h1m2 0h5M3 11.5h3m3 0h1m3 0h2m2 0h2m8 0h2m4 0h1m1 0h1m1 0h1M2 12.5h4m1 0h5m2 0h1m7 0h1m1 0h1m3 0h2m2 0h1m1 0h5M6 13.5h1m6 0h2m1 0h1m1 0h1m1 0h1m2 0h3m4 0h3m5 0h1M5 14.5h1m1 0h4m5 0h1m3 0h1m1 0h1m1 0h1m1 0h7m1 0h2m1 0h2M3 15.5h2m4 0h2m3 0h1m2 0h1m1 0h1m3 0h1m1 0h1m4 0h2m1 0h1m4 0h1M5 16.5h5m3 0h2m2 0h3m3 0h1m3 0h9m2 0h1M4 17.5h1m1 0h2m3 0h1m3 0h2m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m2 0h2M2 18.5h1m4 0h2m2 0h2m3 0h3m4 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h1M2 19.5h2m1 0h1m1 0h1m2 0h4m2 0h2m1 0h2m1 0h2m5 0h3m3 0h3M3 20.5h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h5m1 0h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h2M5 21.5h2m2 0h1m2 0h2m1 0h3m1 0h7m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1M2 22.5h1m1 0h1m3 0h1m1 0h1m2 0h6m1 0h2m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2M3 23.5h1m1 0h3m1 0h2m2 0h2m1 0h1m1 0h1m2 0h2m1 0h3m3 0h2m3 0h1m1 0h2M2 24.5h3m1 0h7m5 0h1m1 0h1m1 0h1m1 0h1m3 0h2m1 0h5m1 0h1M5 25.5h1m1 0h1m2 0h2m3 0h2m10 0h2m1 0h2m1 0h2m2 0h1M2 26.5h2m2 0h3m1 0h1m3 0h1m1 0h2m2 0h9m2 0h2m3 0h1m1 0h1M2 27.5h1m3 0h1m3 0h3m2 0h1m1 0h2m4 0h1m1 0h1m1 0h3m2 0h2m1 0h2M2 28.5h1m3 0h1m1 0h2m1 0h1m1 0h1m6 0h1m1 0h2m2 0h3m3 0h1m1 0h5M2 29.5h1m1 0h1m1 0h1m3 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m3 0h1m1 0h2m2 0h1m1 0h1M2 30.5h1m2 0h2m1 0h2m1 0h2m3 0h1m3 0h1m3 0h1m1 0h10m2 0h1M10 31.5h2m5 0h3m1 0h5m3 0h2m3 0h2m2 0h1M2 32.5h7m3 0h1m1 0h4m1 0h1m2 0h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h3M2 33.5h1m5 0h1m1 0h2m2 0h2m1 0h1m1 0h7m2 0h3m3 0h2m1 0h1M2 34.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m2 0h1m1 0h1m1 0h2m2 0h6m1 0h3M2 35.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h3m1 0h2m1 0h5m1 0h1m1 0h3m1 0h3M2 36.5h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h1m1 0h1m3 0h2m1 0h1M2 37.5h1m5 0h1m2 0h1m5 0h1m3 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1M2 38.5h7m1 0h3m2 0h3m3 0h1m4 0h3m1 0h2m2 0h1m1 0h3"/></svg></div>
+          <div>
+            <b data-zh="掃碼即試 AI 紅筆批改作文" data-en="Scan to try AI Red-Pen Tutor">掃碼即試 AI 紅筆批改作文</b>
+            <span data-zh="放工唔使自己改到半夜，附清楚步驟畀小朋友自己訂正" data-en="Actionable revision checklist kids can follow independently">放工唔使自己改到半夜，附清楚步驟畀小朋友自己訂正</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Group 2: Early Primary & Toddlers -->
+  <div class="group-label" data-group="early">
+    <span class="chip chip-calm" data-zh="幼兒至初小啟蒙" data-en="EARLY LEARNING">幼兒至初小啟蒙</span>
+    <span data-zh="2 歲至小三：打好語文與三語基礎" data-en="Ages 2 to Primary 3: Language & Trilingual Foundations">2 歲至小三：打好語文與三語基礎</span>
+  </div>
+
+  <section class="cards-grid">
+    <!-- App 3: 學學中文樂園 -->
+    <article class="app-card" data-cat="p13">
+      <div>
+        <div class="card-top">
+          <img class="app-icon" src="assets/icon-xuexue-chinese.jpg" alt="學學中文樂園圖標">
+          <div class="app-meta">
+            <div class="tag-row">
+              <span class="tag tag-age" data-zh="小一至小三" data-en="P1–P3">小一至小三</span>
+              <span class="tag tag-star">★ 5.0 (4)</span>
+              <span class="tag tag-os">iOS / iPad</span>
+            </div>
+            <h3 class="app-title">學學中文樂園</h3>
+            <p class="app-tagline" data-zh="筆順、默書、閱讀與聽說讀寫 7 種遊戲模式" data-en="Stroke order, dictation & 7 interactive Chinese modes">筆順、默書、閱讀與聽說讀寫 7 種遊戲模式</p>
+          </div>
+        </div>
+        <ul class="feat-list" style="margin-top:14px">
+          <li data-zh="涵蓋小一至小三 10 大生活主題、280+ 天持續練習內容，貓咪「學學」伴學養成" data-en="10 life themes & 280+ days of P1–P3 Chinese lessons with companion cat Xuexue">涵蓋小一至小三 10 大生活主題、280+ 天持續練習內容，貓咪「學學」伴學養成</li>
+          <li data-zh="支援廣東話與普通話語音朗讀，一鍵切換繁體／簡體中文" data-en="Cantonese & Mandarin voiceover with instant Traditional/Simplified toggle">支援廣東話與普通話語音朗讀，一鍵切換繁體／簡體中文</li>
+          <li data-zh="支援多孩家庭分開記錄進度，100% 無廣告、零第三方追蹤" data-en="Supports multi-child family profiles with 100% zero ads & zero tracking">支援多孩家庭分開記錄進度，100% 無廣告、零第三方追蹤</li>
+        </ul>
+      </div>
+      <div class="card-foot">
+        <div class="btn-row">
+          <a class="btn btn-navy" href="https://apps.apple.com/hk/app/id6760996045?ct=hub_xuexue&mt=8" target="_blank" rel="noopener" data-zh="App Store 免費下載" data-en="Download on App Store">App Store 免費下載</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- App 4: Tiny Tram -->
+    <article class="app-card" data-cat="kids">
+      <div>
+        <div class="card-top">
+          <img class="app-icon" src="assets/icon-tiny-tram.jpg" alt="Tiny Tram 叮叮圖標">
+          <div class="app-meta">
+            <div class="tag-row">
+              <span class="tag tag-age" data-zh="2–6 歲幼兒" data-en="Ages 2–6">2–6 歲幼兒</span>
+              <span class="tag tag-star">★ 5.0 (22)</span>
+              <span class="tag tag-os">iOS / iPad</span>
+            </div>
+            <h3 class="app-title">Tiny Tram 叮叮：幼兒三語啟蒙樂園</h3>
+            <p class="app-tagline" data-zh="畫完一按變活魔法世界＋314 張粵英普字卡" data-en="Living Magic Coloring + 314 Trilingual Flashcards">畫完一按變活魔法世界＋314 張粵英普字卡</p>
+          </div>
+        </div>
+        <ul class="feat-list" style="margin-top:14px">
+          <li data-zh="全新「魔法畫作世界」：小朋友塗色的小魚與香港叮叮車一按即游入深海或駛過維港夜景" data-en="New Magic Art World: kids' colored fish & HK trams come alive into animated scenes">全新「魔法畫作世界」：小朋友塗色的小魚與香港叮叮車一按即游入深海或駛過維港夜景</li>
+          <li data-zh="314 張廣東話／英文／普通話三語字卡、家庭相片語音砌圖及音樂互動" data-en="314 Cantonese/English/Mandarin flashcards, family-photo voice puzzles & music">314 張廣東話／英文／普通話三語字卡、家庭相片語音砌圖及音樂互動</li>
+          <li data-zh="完全離線可用、無廣告、零追蹤、設家長鎖，搭飛機或餐廳等位都安心" data-en="Works fully offline with zero ads, zero tracking & Parent Gate">完全離線可用、無廣告、零追蹤、設家長鎖，搭飛機或餐廳等位都安心</li>
+        </ul>
+      </div>
+      <div class="card-foot">
+        <div class="btn-row">
+          <a class="btn btn-navy" href="https://apps.apple.com/hk/app/id6814555489?ct=hub_tinytram&mt=8" target="_blank" rel="noopener" data-zh="App Store 免費下載" data-en="Download on App Store">App Store 免費下載</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Dad Founder Trust Section -->
+  <section class="trust-box">
+    <h2 data-zh="香港三孩爸爸的 4 個堅持" data-en="4 Promises from a Hong Kong Dad of 3">香港三孩爸爸的 4 個堅持</h2>
+    <p class="sub" data-zh="最初只係為咗自己屋企三個小朋友寫嘅練習工具，而家分享畀全港家庭一齊用。" data-en="Started as custom tools built for my own three kids — now shared with families across Hong Kong.">最初只係為咗自己屋企三個小朋友寫嘅練習工具，而家分享畀全港家庭一齊用。</p>
+    <div class="trust-grid">
+      <div class="t-item">
+        <span class="t-ico">🚫</span>
+        <b data-zh="絕無彈出廣告" data-en="Zero Ads Forever">絕無彈出廣告</b>
+        <p data-zh="唔會做到一半彈出遊戲廣告分心，亦唔會設誘導幼童誤按嘅陷阱。" data-en="No distracting pop-up ads or manipulative dark patterns.">唔會做到一半彈出遊戲廣告分心，亦唔會設誘導幼童誤按嘅陷阱。</p>
+      </div>
+      <div class="t-item">
+        <span class="t-ico">🔒</span>
+        <b data-zh="零第三方追蹤" data-en="Privacy First">零第三方追蹤</b>
+        <p data-zh="學習紀錄只存本機裝置，公開透明的兒童私隱政策保護每位小朋友。" data-en="Learning data stays on-device under our strict Kids Privacy Policy.">學習紀錄只存本機裝置，公開透明的兒童私隱政策保護每位小朋友。</p>
+      </div>
+      <div class="t-item">
+        <span class="t-ico">🇭🇰</span>
+        <b data-zh="真正香港在地化" data-en="Built for HK EDB">真正香港在地化</b>
+        <p data-zh="緊貼教育局課綱、繁體正字與廣東話讀題，並兼顧英小英文版需要。" data-en="Aligned to HK EDB units, Cantonese audio & EMI English math support.">緊貼教育局課綱、繁體正字與廣東話讀題，並兼顧英小英文版需要。</p>
+      </div>
+      <div class="t-item">
+        <span class="t-ico">💬</span>
+        <b data-zh="爸爸親自回覆改進" data-en="Direct Founder Support">爸爸親自回覆改進</b>
+        <p data-zh="家長任何建議或題目回報都直接交到創辦人手上，持續更新優化。" data-en="Every parent message goes straight to the founder for fast iteration.">家長任何建議或題目回報都直接交到創辦人手上，持續更新優化。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>© 2026 <strong>Ryan Yeung Studio</strong> · Made in Hong Kong for HK Families</div>
+    <div class="footer-links">
+      <a href="privacy.html" data-zh="🔒 私隱政策（兒童安全）" data-en="🔒 Kids Privacy Policy">🔒 私隱政策（兒童安全）</a>
+      <a href="https://sobomath.github.io/worksheets/" target="_blank" rel="noopener" data-zh="🖨 免費 41 單元數學工作紙" data-en="🖨 41 Free Math Worksheets">🖨 免費 41 單元數學工作紙</a>
+      <a href="https://www.facebook.com/profile.php?id=61590451747717" target="_blank" rel="noopener">Facebook 專頁</a>
+      <a href="mailto:sisiyeung1126@icloud.com" data-zh="✉️ 電郵聯絡爸爸" data-en="✉️ Contact Founder">✉️ 電郵聯絡爸爸</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  // 1. Privacy-safe App Store Connect Campaign Link decorator (pt=128690758, zero cookies, zero PII)
+  var ASC_PT = '128690758';
+  function incomingCt(){
+    try {
+      var sp = new URLSearchParams(window.location.search || '');
+      var ct = sp.get('ct') || sp.get('utm_campaign') || '';
+      if (!ct && sp.get('utm_source')) {
+        ct = sp.get('utm_source') + (sp.get('utm_medium') ? '_' + sp.get('utm_medium') : '');
+      }
+      return String(ct || '').replace(/[^A-Za-z0-9_.-]/g, '_').slice(0, 40);
+    } catch(e){ return ''; }
+  }
+  var extCt = incomingCt();
+  document.querySelectorAll('a[href*="apps.apple.com/"]').forEach(function(a){
+    try {
+      var u = new URL(a.href);
+      u.searchParams.set('pt', ASC_PT);
+      if (!u.searchParams.get('mt')) u.searchParams.set('mt', '8');
+      if (extCt) {
+        var baseCt = u.searchParams.get('ct') || 'hub';
+        u.searchParams.set('ct', (extCt + '_' + baseCt).slice(0, 40));
+      }
+      a.href = u.toString();
+    } catch(e){}
+  });
+
+  // 2. Age Filter Tabs
+  var pills = document.querySelectorAll('.fpill');
+  var cards = document.querySelectorAll('.app-card');
+  var grpP46 = document.querySelector('[data-group="p46"]');
+  var grpEarly = document.querySelector('[data-group="early"]');
+  pills.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-filter');
+      pills.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      cards.forEach(function(c){
+        var show = (f === 'all') || (c.getAttribute('data-cat') === f);
+        c.classList.toggle('is-hidden', !show);
+      });
+      if (grpP46) grpP46.style.display = (f === 'all' || f === 'p46') ? 'flex' : 'none';
+      if (grpEarly) grpEarly.style.display = (f === 'all' || f === 'p13' || f === 'kids') ? 'flex' : 'none';
+    });
+  });
+
+  // 3. Language Toggle (ZH / EN)
+  var curLang = 'zh';
+  var langBtns = document.querySelectorAll('.lang-toggle button');
+  function applyLang(l){
+    curLang = l;
+    document.documentElement.lang = (l === 'en') ? 'en-HK' : 'zh-Hant-HK';
+    langBtns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang') === l); });
+    document.querySelectorAll('[data-zh]').forEach(function(el){
+      var txt = el.getAttribute('data-' + l);
+      if (txt) el.textContent = txt;
+    });
+  }
+  langBtns.forEach(function(b){
+    b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); });
+  });
+
+  // 4. WhatsApp One-Tap Viral Share for Free Worksheets
+  var waBtn = document.getElementById('btnShareWaHub');
+  if (waBtn) {
+    waBtn.addEventListener('click', function(){
+      var msg = (curLang === 'en')
+        ? 'Found a 100% free HK Primary 4–6 Math A4 worksheet generator (41 EDB units, step-by-step Page 2 answer key, English & Chinese toggle, zero ads/login): https://sobomath.github.io/worksheets/?utm_source=whatsapp&utm_medium=hub_share'
+        : '搵到套香港三孩爸爸整嘅免費小學數學 A4 工作紙，小四至小六全部 41 單元齊晒！免註冊無廣告，每次可以隨機換新題，仲附第 2 頁分步詳解同英小英文版，印出嚟即做得：https://sobomath.github.io/worksheets/?utm_source=whatsapp&utm_medium=hub_share';
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+  }
+})();
+</script>
+</body>
+</html>

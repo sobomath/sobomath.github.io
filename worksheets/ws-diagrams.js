@@ -1051,8 +1051,8 @@
         out.push('<rect x="' + rx + '" y="' + ry + '" width="' + rbw + '" height="' + rbh + '" fill="#eef6fc" stroke="#143a57" stroke-width="2"/>');
         var topUnk = unk === 'side' || unk === 'length';
         var sideUnk = unk === 'width';
-        var topTxt = topUnk ? '?' : (rl + ' ' + esc(uStr));
-        var sideTxt = sideUnk ? '?' : (rw + ' ' + esc(uStr));
+        var topTxt = topUnk ? '?' : (vp.lengthLabel ? esc(vp.lengthLabel) : (rl + ' ' + esc(uStr)));
+        var sideTxt = sideUnk ? '?' : (vp.widthLabel ? esc(vp.widthLabel) : (rw + ' ' + esc(uStr)));
         out.push('<text x="' + (rx + rbw / 2) + '" y="' + (ry - 7) + '" text-anchor="middle" font-size="10" font-weight="800" fill="' + (topUnk ? '#b45309' : '#143a57') + '">' + topTxt + '</text>');
         if (isSq) {
           out.push('<line x1="' + (rx + rbw / 2 - 4) + '" y1="' + (ry + rbh - 3) + '" x2="' + (rx + rbw / 2 + 4) + '" y2="' + (ry + rbh + 3) + '" stroke="#143a57" stroke-width="1.4"/>');
@@ -1068,6 +1068,14 @@
             out.push('<text x="' + (rx + rbw / 2) + '" y="' + (ry + rbh / 2 + 3.5) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0d47a1">' + esc(areaLbl) + '</text>');
           }
         }
+      } else if (sh === 'joined_sq') {
+        var js = vp.side || 4;
+        out.push('<rect x="59" y="28" width="66" height="66" fill="#eef6fc" stroke="#143a57" stroke-width="2"/>');
+        out.push('<rect x="125" y="28" width="66" height="66" fill="#e0f2fe" stroke="#143a57" stroke-width="2"/>');
+        out.push('<line x1="125" y1="28" x2="125" y2="94" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3"/>');
+        out.push('<text x="92" y="21" text-anchor="middle" font-size="9.5" font-weight="800" fill="#143a57">' + js + ' ' + esc(uStr) + '</text>');
+        out.push('<text x="158" y="21" text-anchor="middle" font-size="9.5" font-weight="800" fill="#143a57">' + js + ' ' + esc(uStr) + '</text>');
+        out.push('<text x="53" y="65" text-anchor="end" font-size="9.5" font-weight="800" fill="#143a57">' + js + ' ' + esc(uStr) + '</text>');
       } else if (sh === 'rect_cut_rect') {
         var ocw = vp.length || vp.w || 12, och = vp.width || vp.h || 8;
         var ctw = vp.cutW || 4, cth = vp.cutH || 3;
@@ -1077,8 +1085,8 @@
         var cy = vp.hollow ? Math.round(22 + (76 - chPx) / 2) : 22;
         out.push('<rect x="50" y="22" width="148" height="76" fill="#eef6fc" stroke="#143a57" stroke-width="2"/>');
         out.push('<rect x="' + cx + '" y="' + cy + '" width="' + cwPx + '" height="' + chPx + '" fill="#fff8e1" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3"/>');
-        out.push('<text x="124" y="15" text-anchor="middle" font-size="9.5" font-weight="800" fill="#143a57">' + ocw + ' ' + esc(uStr) + '</text>');
-        out.push('<text x="44" y="64" text-anchor="end" font-size="9.5" font-weight="800" fill="#143a57">' + och + ' ' + esc(uStr) + '</text>');
+        out.push('<text x="124" y="15" text-anchor="middle" font-size="9.5" font-weight="800" fill="#143a57">' + (vp.lengthLabel ? esc(vp.lengthLabel) : (ocw + ' ' + esc(uStr))) + '</text>');
+        out.push('<text x="44" y="64" text-anchor="end" font-size="9.5" font-weight="800" fill="#143a57">' + (vp.widthLabel ? esc(vp.widthLabel) : (och + ' ' + esc(uStr))) + '</text>');
         out.push('<text x="' + (cx + cwPx / 2) + '" y="' + (cy + chPx / 2 + 3.5) + '" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b45309">' + ctw + '×' + cth + ' ' + esc(uStr) + '</text>');
       } else if (sh === 'max_sq_cut') {
         var ml = vp.length || 12, mw = vp.width || 7;

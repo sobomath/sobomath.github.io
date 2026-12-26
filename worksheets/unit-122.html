@@ -547,9 +547,10 @@ a{color:var(--accent-dark)}
           }
         }
       }
+      var qSvg = (lang === 'en' && q.svge) ? q.svge : ((lang === 'sc' && q.svgs) ? q.svgs : (q.svg || null));
       out.push({
         stem: stem, exp: exp, steps: steps || [], trap: trap || '',
-        t: q.t, eq: q.eq, v: q.v || null, vp: q.vp || null, svg: q.svg || null,
+        t: q.t, eq: q.eq, v: q.v || null, vp: q.vp || null, svg: qSvg,
         opts: opts, ansLtr: ansLtr, ansTxt: ansTxt
       });
     }

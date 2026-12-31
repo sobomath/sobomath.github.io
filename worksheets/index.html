@@ -86,10 +86,13 @@ a{color:var(--accent-dark)}
 .ws-svg-nl{max-width:340px;max-height:76px}
 .ws-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:9px 0 3px 22px}
 .ws-opt{padding:6px 10px;border:1px solid #dfe7f0;border-radius:8px;background:#fafcfe;font-size:0.9rem}
-.ws-work{margin:10px 0 3px 22px;min-height:54px;border:1px dashed #c4d3e0;border-radius:8px;padding:8px 12px;font-size:0.8rem;color:#7f90a3;display:flex;justify-content:space-between;align-items:flex-end}
-.ws-work-eq{flex-direction:column;align-items:stretch;justify-content:space-between;min-height:72px;gap:12px}
+.ws-work{margin:10px 0 3px 22px;min-height:58px;border:1px dashed #c4d3e0;border-radius:8px;padding:8px 12px;font-size:0.8rem;color:#7f90a3;display:flex;justify-content:space-between;align-items:flex-end}
+.ws-work-eq{flex-direction:column;align-items:stretch;justify-content:space-between;min-height:92px;gap:14px}
 .ws-eq-line{color:#1e293b;font-weight:700;font-size:0.87rem}
 .ws-eq-ans{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.ws-mc-draft{margin:6px 0 2px 22px;min-height:40px;border:1px dashed #cbd5e1;border-radius:7px;padding:4px 9px;font-size:0.74rem;color:#7f90a3}
+.paper.ks1-early .ws-stem{font-size:1.05rem;line-height:1.62}
+.paper.ks1-early .ws-opt{font-size:0.96rem}
 .ws-blank{color:#263244;font-weight:700;font-size:0.88rem;white-space:nowrap}
 .ans-box{margin-top:22px;padding-top:16px;border-top:2px solid var(--accent)}
 .ans-box.is-hidden{display:none}
@@ -106,6 +109,8 @@ a{color:var(--accent-dark)}
 .app-cta{margin-top:20px;background:linear-gradient(135deg,#fff9e6 0%,#eef6fd 100%);border:1.5px solid #c5dff5;border-radius:16px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .app-cta h2{font-size:1.04rem;font-weight:900;color:#143a57;margin-bottom:4px}
 .app-cta p{font-size:0.88rem;color:#3d5166;max-width:540px}
+.offer-ribbon{display:inline-block;margin-top:7px;padding:4px 10px;border-radius:9px;background:#fff4d1;border:1px solid #f5c84c;color:#6c4100;font-size:0.79rem;font-weight:800;line-height:1.45}
+.offer-ribbon a{color:#143a57;font-weight:900;text-decoration:underline}
 .app-cta-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .app-cta-qr{width:64px;height:64px;flex-shrink:0;border-radius:8px;border:1px solid #d5e4f2;background:#fff;padding:3px}
 .app-cta-qr svg{width:100%;height:100%;display:block}
@@ -134,16 +139,23 @@ a{color:var(--accent-dark)}
   .paper{padding:16px 14px}
 }
 @media print{
-  @page{size:A4 portrait;margin:13mm 14mm}
-  body{background:#fff;color:#000;font-size:12.5px}
+  @page{size:A4 portrait;margin:11mm 13mm}
+  body{background:#fff;color:#000;font-size:12px;line-height:1.48;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .ws-diag-wrap,.ws-diag-wrap *{ -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important }
   .no-print,.topbar,.breadcrumb,.hero,.toolbar,.ctrl-bar,.app-cta,.pager,.footer{display:none!important}
   .wrap{max-width:100%;padding:0}
   .paper{border:none;box-shadow:none;padding:0;border-radius:0}
-  .ws-diag-wrap{background:#fff;border:1px solid #cbd5e1;padding:4px 6px}
-  .ws-svg{max-height:142px}
-  .ws-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ws-work{min-height:56px}
-  .ws-work-eq{min-height:68px}
+  .paper.ks1-early .ws-stem{font-size:14.5px;line-height:1.54}
+  .paper.ks1-early .ws-opt{font-size:13.5px}
+  .sheet-head{padding-bottom:8px;margin-bottom:8px}
+  .ws-item{padding:8px 0}
+  .ws-diag-wrap{background:#fff;border:1px solid #cbd5e1;padding:4px 6px;margin:5px 0 3px 20px}
+  .ws-svg{max-height:136px;max-width:340px;width:auto;height:auto}
+  .ws-opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;margin:6px 0 2px 20px}
+  .ws-opt{padding:4px 8px}
+  .ws-work{min-height:60px;margin:6px 0 2px 20px;padding:6px 10px}
+  .ws-work-eq{min-height:98px;gap:20px}
+  .ws-mc-draft{min-height:42px;margin:5px 0 2px 20px}
   .ans-box{display:block!important;page-break-before:always;break-before:page;border-top:2px solid #143a57;margin-top:0;padding-top:8px}
   body.no-print-ans .ans-box{display:none!important}
 }
@@ -169,6 +181,15 @@ a{color:var(--accent-dark)}
 .u-foot{font-size:0.79rem;font-weight:800;color:var(--accent-dark)}
 .u-diag{font-size:0.7rem;font-weight:800;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;padding:2px 7px;border-radius:999px}
 .empty-msg{display:none;text-align:center;padding:32px 16px;color:var(--muted);font-weight:700}
+.ws-quick-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.ws-quick-card{display:flex;flex-direction:column;gap:4px;padding:13px 15px;border-radius:14px;text-decoration:none;border:1.5px solid #bae6fd;background:linear-gradient(135deg,#f0f9ff 0%,#ffffff 100%);color:#0c4a6e;transition:transform .14s,box-shadow .14s}
+.ws-quick-card.warm{border-color:#fcd34d;background:linear-gradient(135deg,#fffbeb 0%,#ffffff 100%);color:#78350f}
+.ws-quick-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(16,43,68,.08)}
+.ws-quick-card strong{font-size:0.93rem;font-weight:900;line-height:1.35}
+.ws-quick-card span{font-size:0.8rem;opacity:.88;font-weight:700;line-height:1.4}
+@media(max-width:620px){.ws-quick-strip{grid-template-columns:1fr}}
+@media print{.filter-bar,.dom-bar{display:none!important}}
+@media print{.ws-quick-strip{display:none!important}}
 </style>
 <script src="../asc-campaign.js" defer></script>
 </head>
@@ -209,6 +230,17 @@ a{color:var(--accent-dark)}
       data-tc="按香港教育局（EDB 2017）小學數學課程完整編排（同步 11,032 題三語題庫），涵蓋小一至小三數珠、硬幣紙幣、乘除表、四則括號、基礎分數、公里毫米、升毫升、24 小時制與棒形圖，以及小四至小六分數、小數、百分數、面積體積、方程與統計圖表。點選任何單元即可免費列印 A4 練習紙，並支援繁／簡／英即時切換。"
       data-sc="按香港教育局（EDB 2017）小学数学课程完整编排（同步 11,032 题三语题库），涵盖小一至小三数珠、硬币纸币、乘除表、四则括号、基础分数、公里毫米、升毫升、24 小时制与棒形图，以及小四至小六分数、小数、百分数、面积体积、方程与统计图表。点选任何单元即可免费打印 A4 练习纸，并支持繁／简／英即时切换。"
       data-en="Aligned with the complete Hong Kong EDB 2017 Primary 1–6 Maths curriculum (synced with our 11,032-question trilingual bank). Pick any of the 80 units for instant A4 printing with custom length, difficulty, printable charts &amp; diagrams, worked steps, and TC/SC/EN switching.">按香港教育局（EDB 2017）小學數學課程完整編排（同步 11,032 題三語題庫），涵蓋小一至小三數珠、硬幣紙幣、乘除表、四則括號、基礎分數、公里毫米、升毫升、24 小時制與棒形圖，以及小四至小六分數、小數、百分數、面積體積、方程與統計圖表。點選任何單元即可免費列印 A4 練習紙，並支援繁／簡／英即時切換。</p>
+  </section>
+
+  <section class="ws-quick-strip" aria-label="家長常用捷徑">
+    <a class="ws-quick-card warm" href="exam-pack.html" data-testid="ws-index-exam-pack-cta">
+      <strong data-tc="📝 校內測考組卷：自選 2–6 個單元一次列印 A4 合併溫習卷 →" data-sc="📝 校内测考组卷：自选 2–6 个单元一次打印 A4 合并复习卷 →" data-en="📝 Exam Pack Builder: Merge 2–6 units into 1 A4 revision sheet →">📝 校內測考組卷：自選 2–6 個單元一次列印 A4 合併溫習卷 →</strong>
+      <span data-tc="內置小一至小六 6 大測考預設（含小六呈分試王牌 5 單元），支援 8／12／16 題連獨立詳解答案頁。" data-sc="内置小一至小六 6 大测考预设（含小六呈分试王牌 5 单元），支持 8／12／16 题附独立详解答案页。" data-en="6 HK exam presets (P1–P6) + custom 2–6 unit picker, 8/12/16 Qs with vector diagrams &amp; answer key.">內置小一至小六 6 大測考預設（含小六呈分試王牌 5 單元），支援 8／12／16 題連獨立詳解答案頁。</span>
+    </a>
+    <a class="ws-quick-card" href="../checkup.html" data-testid="ws-index-checkup-cta">
+      <strong data-tc="🎯 唔知印邊份？先做 2 分鐘免費弱項速測 →" data-sc="🎯 不知打哪份？先做 2 分钟免费弱项速测 →" data-en="🎯 Not sure what to print? Take the 2-Min Free Weak-Spot Checkup →">🎯 唔知印邊份？先做 2 分鐘免費弱項速測 →</strong>
+      <span data-tc="免下載、免註冊！P1–P6 各 6 題跨範疇即時診斷，即刻話你知要印邊張補底紙同試玩邊個教具。" data-sc="免下载、免注册！P1–P6 各 6 题跨范畴即时诊断，立刻告诉你要打印哪张补底纸和试玩哪个教具。" data-en="Zero download · 6 cross-strand questions per grade with instant breakdown &amp; recommended sheets.">免下載、免註冊！P1–P6 各 6 題跨範疇即時診斷，即刻話你知要印邊張補底紙同試玩邊個教具。</span>
+    </a>
   </section>
 
   <div class="filter-bar">
@@ -274,7 +306,7 @@ a{color:var(--accent-dark)}
 <a class="u-card" data-keep-lang="1" href="unit-147.html" data-grade="P3" data-dom="measures" data-search="3m2 時間(三) 时间(三) time (iii) — seconds 小三 p3 度量 度量 measures"><div class="u-top"><span class="u-badge" style="background:#e0f7fa;color:#00838f" data-tc="小三 · 3M2" data-sc="小三 · 3M2" data-en="P3 · 3M2">小三 · 3M2</span><span class="u-dom" data-tc="度量" data-sc="度量" data-en="Measures">度量</span></div><div class="u-title"><span class="u-em">⏱️</span> <span class="u-t-txt" data-tc="時間(三)" data-sc="时间(三)" data-en="Time (III) — seconds">時間(三)</span></div><div class="u-en" data-tc="Time (III) — seconds" data-sc="Time (III) — seconds" data-en="EDB 3M2 · Measures">Time (III) — seconds</div><div class="u-foot-row"><span class="u-foot" data-tc="A4 免費列印（36 題庫）→" data-sc="A4 免费打印（36 题库）→" data-en="Free A4 Print (36 Qs) →">A4 免費列印（36 題庫）→</span><span class="u-diag" data-tc="📊 含列印圖表" data-sc="📊 含打印图表" data-en="📊 Diagrams">📊 含列印圖表</span></div></a>
 <a class="u-card" data-keep-lang="1" href="unit-148.html" data-grade="P3" data-dom="measures" data-search="3m3 容量 容量 capacity (l &amp; ml) 小三 p3 度量 度量 measures"><div class="u-top"><span class="u-badge" style="background:#e0f7fa;color:#00838f" data-tc="小三 · 3M3" data-sc="小三 · 3M3" data-en="P3 · 3M3">小三 · 3M3</span><span class="u-dom" data-tc="度量" data-sc="度量" data-en="Measures">度量</span></div><div class="u-title"><span class="u-em">🧪</span> <span class="u-t-txt" data-tc="容量" data-sc="容量" data-en="Capacity (L &amp; mL)">容量</span></div><div class="u-en" data-tc="Capacity (L &amp; mL)" data-sc="Capacity (L &amp; mL)" data-en="EDB 3M3 · Measures">Capacity (L &amp; mL)</div><div class="u-foot-row"><span class="u-foot" data-tc="A4 免費列印（36 題庫）→" data-sc="A4 免费打印（36 题库）→" data-en="Free A4 Print (36 Qs) →">A4 免費列印（36 題庫）→</span><span class="u-diag" data-tc="📊 含列印圖表" data-sc="📊 含打印图表" data-en="📊 Diagrams">📊 含列印圖表</span></div></a>
 <a class="u-card" data-keep-lang="1" href="unit-149.html" data-grade="P3" data-dom="measures" data-search="3m4 時間(四) 时间(四) time (iv) — 24-hour clock 小三 p3 度量 度量 measures"><div class="u-top"><span class="u-badge" style="background:#e0f7fa;color:#00838f" data-tc="小三 · 3M4" data-sc="小三 · 3M4" data-en="P3 · 3M4">小三 · 3M4</span><span class="u-dom" data-tc="度量" data-sc="度量" data-en="Measures">度量</span></div><div class="u-title"><span class="u-em">🚆</span> <span class="u-t-txt" data-tc="時間(四)" data-sc="时间(四)" data-en="Time (IV) — 24-hour clock">時間(四)</span></div><div class="u-en" data-tc="Time (IV) — 24-hour clock" data-sc="Time (IV) — 24-hour clock" data-en="EDB 3M4 · Measures">Time (IV) — 24-hour clock</div><div class="u-foot-row"><span class="u-foot" data-tc="A4 免費列印（36 題庫）→" data-sc="A4 免费打印（36 题库）→" data-en="Free A4 Print (36 Qs) →">A4 免費列印（36 題庫）→</span><span class="u-diag" data-tc="📊 含列印圖表" data-sc="📊 含打印图表" data-en="📊 Diagrams">📊 含列印圖表</span></div></a>
-<a class="u-card" data-keep-lang="1" href="unit-150.html" data-grade="P3" data-dom="measures" data-search="3m5 重量進階 重量进阶 weight applications (kg &amp; g) 小三 p3 度量 度量 measures"><div class="u-top"><span class="u-badge" style="background:#e0f7fa;color:#00838f" data-tc="小三 · 3M5" data-sc="小三 · 3M5" data-en="P3 · 3M5">小三 · 3M5</span><span class="u-dom" data-tc="度量" data-sc="度量" data-en="Measures">度量</span></div><div class="u-title"><span class="u-em">⚖️</span> <span class="u-t-txt" data-tc="重量進階" data-sc="重量进阶" data-en="Weight applications (kg &amp; g)">重量進階</span></div><div class="u-en" data-tc="Weight applications (kg &amp; g)" data-sc="Weight applications (kg &amp; g)" data-en="EDB 3M5 · Measures">Weight applications (kg &amp; g)</div><div class="u-foot-row"><span class="u-foot" data-tc="A4 免費列印（36 題庫）→" data-sc="A4 免费打印（36 题库）→" data-en="Free A4 Print (36 Qs) →">A4 免費列印（36 題庫）→</span><span class="u-diag" data-tc="📊 含列印圖表" data-sc="📊 含打印图表" data-en="📊 Diagrams">📊 含列印圖表</span></div></a>
+<a class="u-card" data-keep-lang="1" href="unit-150.html" data-grade="P3" data-dom="measures" data-search="3m5 重量進階 重量进阶 weight applications (kg &amp; g) 小三 p3 度量 度量 measures"><div class="u-top"><span class="u-badge" style="background:#e0f7fa;color:#00838f" data-tc="小三 · 3M5" data-sc="小三 · 3M5" data-en="P3 · 3M5">小三 · 3M5</span><span class="u-dom" data-tc="度量" data-sc="度量" data-en="Measures">度量</span></div><div class="u-title"><span class="u-em">⚖️</span> <span class="u-t-txt" data-tc="重量進階" data-sc="重量进阶" data-en="Weight applications (kg &amp; g)">重量進階</span></div><div class="u-en" data-tc="Weight applications (kg &amp; g)" data-sc="Weight applications (kg &amp; g)" data-en="Extension 3M5 · Measures">Weight applications (kg &amp; g)</div><div class="u-foot-row"><span class="u-foot" data-tc="A4 免費列印（36 題庫）→" data-sc="A4 免费打印（36 题库）→" data-en="Free A4 Print (36 Qs) →">A4 免費列印（36 題庫）→</span><span class="u-diag" data-tc="📊 含列印圖表" data-sc="📊 含打印图表" data-en="📊 Diagrams">📊 含列印圖表</span></div></a>
 <a class="u-card" data-keep-lang="1" href="unit-151.html" data-grade="P3" data-dom="shape" data-search="3s1 四邊形(二) 四边形(二) quadrilaterals (ii) 小三 p3 圖形與空間 图形与空间 shape &amp; space"><div class="u-top"><span class="u-badge" style="background:#e0f7fa;color:#00838f" data-tc="小三 · 3S1" data-sc="小三 · 3S1" data-en="P3 · 3S1">小三 · 3S1</span><span class="u-dom" data-tc="圖形與空間" data-sc="图形与空间" data-en="Shape &amp; Space">圖形與空間</span></div><div class="u-title"><span class="u-em">🔷</span> <span class="u-t-txt" data-tc="四邊形(二)" data-sc="四边形(二)" data-en="Quadrilaterals (II)">四邊形(二)</span></div><div class="u-en" data-tc="Quadrilaterals (II)" data-sc="Quadrilaterals (II)" data-en="EDB 3S1 · Shape &amp; Space">Quadrilaterals (II)</div><div class="u-foot-row"><span class="u-foot" data-tc="A4 免費列印（36 題庫）→" data-sc="A4 免费打印（36 题库）→" data-en="Free A4 Print (36 Qs) →">A4 免費列印（36 題庫）→</span><span class="u-diag" data-tc="📊 含列印圖表" data-sc="📊 含打印图表" data-en="📊 Diagrams">📊 含列印圖表</span></div></a>
 <a class="u-card" data-keep-lang="1" href="unit-152.html" data-grade="P3" data-dom="shape" data-search="3s2 三角形 三角形 triangles 小三 p3 圖形與空間 图形与空间 shape &amp; space"><div class="u-top"><span class="u-badge" style="background:#e0f7fa;color:#00838f" data-tc="小三 · 3S2" data-sc="小三 · 3S2" data-en="P3 · 3S2">小三 · 3S2</span><span class="u-dom" data-tc="圖形與空間" data-sc="图形与空间" data-en="Shape &amp; Space">圖形與空間</span></div><div class="u-title"><span class="u-em">🔺</span> <span class="u-t-txt" data-tc="三角形" data-sc="三角形" data-en="Triangles">三角形</span></div><div class="u-en" data-tc="Triangles" data-sc="Triangles" data-en="EDB 3S2 · Shape &amp; Space">Triangles</div><div class="u-foot-row"><span class="u-foot" data-tc="A4 免費列印（36 題庫）→" data-sc="A4 免费打印（36 题库）→" data-en="Free A4 Print (36 Qs) →">A4 免費列印（36 題庫）→</span><span class="u-diag" data-tc="📊 含列印圖表" data-sc="📊 含打印图表" data-en="📊 Diagrams">📊 含列印圖表</span></div></a>
 <a class="u-card" data-keep-lang="1" href="unit-153.html" data-grade="P3" data-dom="data" data-search="3d1 棒形圖(一) 棒形图(一) bar charts (i) 小三 p3 數據處理 数据处理 data handling"><div class="u-top"><span class="u-badge" style="background:#e0f7fa;color:#00838f" data-tc="小三 · 3D1" data-sc="小三 · 3D1" data-en="P3 · 3D1">小三 · 3D1</span><span class="u-dom" data-tc="數據處理" data-sc="数据处理" data-en="Data Handling">數據處理</span></div><div class="u-title"><span class="u-em">📊</span> <span class="u-t-txt" data-tc="棒形圖(一)" data-sc="棒形图(一)" data-en="Bar charts (I)">棒形圖(一)</span></div><div class="u-en" data-tc="Bar charts (I)" data-sc="Bar charts (I)" data-en="EDB 3D1 · Data Handling">Bar charts (I)</div><div class="u-foot-row"><span class="u-foot" data-tc="A4 免費列印（36 題庫）→" data-sc="A4 免费打印（36 题库）→" data-en="Free A4 Print (36 Qs) →">A4 免費列印（36 題庫）→</span><span class="u-diag" data-tc="📊 含列印圖表" data-sc="📊 含打印图表" data-en="📊 Diagrams">📊 含列印圖表</span></div></a>
@@ -322,16 +354,16 @@ a{color:var(--accent-dark)}
   </section>
   <p class="empty-msg" id="emptyMsg" data-tc="找不到符合的課題，請改用其他關鍵字（例如：分數、面積、方程）。" data-sc="找不到符合的课题，请改用其他关键词（例如：分数、面积、方程）。" data-en="No matching units found. Try keywords like fractions, decimals, area, or graphs.">找不到符合的課題，請改用其他關鍵字（例如：分數、面積、方程）。</p>
 
-  <section class="app-cta">
+  <section class="app-cta" data-testid="ws-index-offer-cta">
     <div>
       <h2 data-tc="📱 想要孩子每天自主練習 15 分鐘、錯題自動講解？" data-sc="📱 想要孩子每天自主练习 15 分钟、错题自动讲解？" data-en="📱 Want your child to practise 15 mins daily with guided feedback?">📱 想要孩子每天自主練習 15 分鐘、錯題自動講解？</h2>
       <p data-html="1"
-        data-tc="<strong>Sobo Math（iOS &amp; Android・無廣告）</strong>把小一至小六全部 80 個單元（11,032 題）做成 8 款初小互動教具工坊＋高小「先列式・再作答」（2,897 題）＋ 2 段不洩底提示 ＋ 粵／普／英讀題 ＋ 數寶進化養成，家長報告更可按弱項一鍵印出專屬 A4 練習紙。"
-        data-sc="<strong>Sobo Math（iOS &amp; Android・无广告）</strong>把小一至小六全部 80 个单元（11,032 题）做成 8 款初小互动教具工坊＋高小“先列式・再作答”（2,897 题）＋ 2 段不剧透提示 ＋ 粤／普／英读题 ＋ 数宝进化养成，家长报告更可按弱项一键打印专属 A4 练习纸。"
-        data-en="<strong>Sobo Math (iOS &amp; Android, ad-free)</strong> turns all 80 P1–P6 units (11,032 questions) into 8 KS1 manipulative labs + interactive equation-first lessons (2,897 word problems) with 2-tier hints, Cantonese/Mandarin/English voice read-aloud, Sobo companion evolution & one-tap weak-spot A4 sheets."><strong>Sobo Math（iOS &amp; Android・無廣告）</strong>把小一至小六全部 80 個單元（11,032 題）做成 8 款初小互動教具工坊＋高小「先列式・再作答」（2,897 題）＋ 2 段不洩底提示 ＋ 粵／普／英讀題 ＋ 數寶進化養成，家長報告更可按弱項一鍵印出專屬 A4 練習紙。</p>
+        data-tc="<strong>Sobo Math（iOS &amp; Android・無廣告）</strong>把小一至小六全部 80 個單元（11,032 題）做成 8 款初小互動教具工坊＋「先列式・再作答」（3,125 題）＋ 2 段不洩底提示 ＋ 粵／普／英讀題 ＋ 數寶進化養成，家長報告更可按弱項一鍵印出專屬 A4 練習紙。<br><span class='offer-ribbon'>🎁 支援年費 7 日免費試用、3 個月學期衝刺包及 P1–P6 終身買斷（4 孩共用・零自動續費選項）· <a href='../tutors.html'>🏫 導師／補習社大量使用？查看合作方案 →</a></span>"
+        data-sc="<strong>Sobo Math（iOS &amp; Android・无广告）</strong>把小一至小六全部 80 个单元（11,032 题）做成 8 款初小互动教具工坊＋“先列式・再作答”（3,125 题）＋ 2 段不剧透提示 ＋ 粤／普／英读题 ＋ 数宝进化养成，家长报告更可按弱项一键打印专属 A4 练习纸。<br><span class='offer-ribbon'>🎁 支持年费 7 天免费试用、3 个月学期冲刺包及 P1–P6 终身买断（4 孩共用・零自动续费选项）· <a href='../tutors.html'>🏫 导师／补习社合作方案 →</a></span>"
+        data-en="<strong>Sobo Math (iOS &amp; Android, ad-free)</strong> turns all 80 P1–P6 units (11,032 questions) into 8 KS1 manipulative labs + interactive equation-first lessons (3,125 word problems) with 2-tier hints, Cantonese/Mandarin/English voice read-aloud, Sobo companion evolution & one-tap weak-spot A4 sheets.<br><span class='offer-ribbon'>🎁 Yearly 7-day free trial, 3-month Term Sprint &amp; one-time P1–P6 Lifetime Pass · <a href='../tutors.html'>🏫 Tutors &amp; Centres →</a></span>"><strong>Sobo Math（iOS &amp; Android・無廣告）</strong>把小一至小六全部 80 個單元（11,032 題）做成 8 款初小互動教具工坊＋「先列式・再作答」（3,125 題）＋ 2 段不洩底提示 ＋ 粵／普／英讀題 ＋ 數寶進化養成，家長報告更可按弱項一鍵印出專屬 A4 練習紙。<br><span class="offer-ribbon">🎁 支援年費 7 日免費試用、3 個月學期衝刺包及 P1–P6 終身買斷（4 孩共用・零自動續費選項）· <a href="../tutors.html">🏫 導師／補習社大量使用？查看合作方案 →</a></span></p>
     </div>
     <div class="app-cta-right">
-      <div class="app-cta-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" role="img" aria-label="Scan to download Sobo Math on the App Store" shape-rendering="crispEdges"><rect width="39" height="39" rx="2" fill="#ffffff"/><path d="M5 5h7v1h-7zM14 5h4v1h-4zM21 5h4v1h-4zM27 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM20 6h3v1h-3zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h3v1h-3zM33 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM29 8h3v1h-3zM33 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM15 9h3v1h-3zM19 9h1v1h-1zM21 9h5v1h-5zM27 9h1v1h-1zM29 9h3v1h-3zM33 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h3v1h-3zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM33 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h7v1h-7zM14 12h1v1h-1zM20 12h2v1h-2zM23 12h3v1h-3zM5 13h5v1h-5zM11 13h4v1h-4zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM16 14h3v1h-3zM22 14h6v1h-6zM29 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h2v1h-2zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h2v1h-2zM18 17h1v1h-1zM22 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h3v1h-3zM16 18h3v1h-3zM21 18h9v1h-9zM33 18h1v1h-1zM8 19h1v1h-1zM10 19h4v1h-4zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h1v1h-1zM26 19h1v1h-1zM29 19h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM24 20h2v1h-2zM29 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h2v1h-2zM15 22h4v1h-4zM21 22h1v1h-1zM23 22h2v1h-2zM27 22h3v1h-3zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM32 24h1v1h-1zM5 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM18 25h2v1h-2zM22 25h1v1h-1zM25 25h5v1h-5zM31 25h3v1h-3zM13 26h1v1h-1zM15 26h3v1h-3zM21 26h1v1h-1zM25 26h1v1h-1zM29 26h5v1h-5zM5 27h7v1h-7zM13 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h3v1h-3zM5 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM29 28h1v1h-1zM32 28h1v1h-1zM5 29h1v1h-1zM7 29h3v1h-3zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h3v1h-3zM25 29h5v1h-5zM31 29h1v1h-1zM5 30h1v1h-1zM7 30h3v1h-3zM11 30h1v1h-1zM13 30h5v1h-5zM19 30h1v1h-1zM21 30h1v1h-1zM28 30h1v1h-1zM30 30h2v1h-2zM33 30h1v1h-1zM5 31h1v1h-1zM7 31h3v1h-3zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h4v1h-4zM23 31h3v1h-3zM27 31h6v1h-6zM5 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h3v1h-3zM32 32h1v1h-1zM5 33h7v1h-7zM13 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1z" fill="#0d2137"/></svg></div>
+      <div class="app-cta-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" role="img" aria-label="Scan to download Sobo Math (iOS &amp; Android)" shape-rendering="crispEdges"><rect width="39" height="39" rx="2" fill="#ffffff"/><path d="M5 5h7v1h-7zM14 5h4v1h-4zM21 5h4v1h-4zM27 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM20 6h3v1h-3zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h3v1h-3zM33 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM29 8h3v1h-3zM33 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM15 9h3v1h-3zM19 9h1v1h-1zM21 9h5v1h-5zM27 9h1v1h-1zM29 9h3v1h-3zM33 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h3v1h-3zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM33 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h7v1h-7zM14 12h1v1h-1zM20 12h2v1h-2zM23 12h3v1h-3zM5 13h5v1h-5zM11 13h4v1h-4zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM16 14h3v1h-3zM22 14h6v1h-6zM29 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h2v1h-2zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h2v1h-2zM18 17h1v1h-1zM22 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h3v1h-3zM16 18h3v1h-3zM21 18h9v1h-9zM33 18h1v1h-1zM8 19h1v1h-1zM10 19h4v1h-4zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h1v1h-1zM26 19h1v1h-1zM29 19h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM24 20h2v1h-2zM29 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h2v1h-2zM15 22h4v1h-4zM21 22h1v1h-1zM23 22h2v1h-2zM27 22h3v1h-3zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM32 24h1v1h-1zM5 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM18 25h2v1h-2zM22 25h1v1h-1zM25 25h5v1h-5zM31 25h3v1h-3zM13 26h1v1h-1zM15 26h3v1h-3zM21 26h1v1h-1zM25 26h1v1h-1zM29 26h5v1h-5zM5 27h7v1h-7zM13 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h3v1h-3zM5 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM29 28h1v1h-1zM32 28h1v1h-1zM5 29h1v1h-1zM7 29h3v1h-3zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h3v1h-3zM25 29h5v1h-5zM31 29h1v1h-1zM5 30h1v1h-1zM7 30h3v1h-3zM11 30h1v1h-1zM13 30h5v1h-5zM19 30h1v1h-1zM21 30h1v1h-1zM28 30h1v1h-1zM30 30h2v1h-2zM33 30h1v1h-1zM5 31h1v1h-1zM7 31h3v1h-3zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h4v1h-4zM23 31h3v1h-3zM27 31h6v1h-6zM5 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h3v1h-3zM32 32h1v1h-1zM5 33h7v1h-7zM13 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1z" fill="#0d2137"/></svg></div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <a class="btn btn-gold" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=ws_index_cta&mt=8" target="_blank" rel="noopener" data-tc="前往 App Store (iOS) 免費下載 →" data-sc="前往 App Store (iOS) 免费下载 →" data-en="Download on App Store (iOS) →">前往 App Store (iOS) 免費下載 →</a>
         <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dws_index" target="_blank" rel="noopener" data-tc="🤖 Google Play (Android)" data-sc="🤖 Google Play (Android)" data-en="🤖 Google Play (Android)">🤖 Google Play (Android)</a>
@@ -345,9 +377,11 @@ a{color:var(--accent-dark)}
     <p data-tc="© 2026 Sobo Math · 獨立數學練習產品，並非香港教育局官方出品" data-sc="© 2026 Sobo Math · 独立数学练习产品，并非香港教育局官方出品" data-en="© 2026 Sobo Math · Independent primary maths resource, not affiliated with Hong Kong EDB">© 2026 Sobo Math · 獨立數學練習產品，並非香港教育局官方出品</p>
     <p style="margin-top:6px">
       <a href="../index.html" data-tc="主頁" data-sc="主页" data-en="Home">主頁</a>
+      <a href="../tutors.html" data-tc="導師／補習社合作" data-sc="导师／补习社合作" data-en="Tutors & Centres">導師／補習社合作</a>
       <a class="nav-hide-mob" href="../support.html" data-tc="支援中心" data-sc="支持中心" data-en="Support">支援中心</a>
       <a href="../privacy.html" data-tc="私隱政策" data-sc="隐私政策" data-en="Privacy">私隱政策</a>
       <a href="https://apps.apple.com/app/id6785965928?action=write-review" target="_blank" rel="noopener" data-tc="App Store 評分" data-sc="App Store 评分" data-en="Rate on App Store">App Store 評分</a>
+      <a href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames" target="_blank" rel="noopener">Google Play</a>
     </p>
   </footer>
 </main>
@@ -439,6 +473,16 @@ a{color:var(--accent-dark)}
     };
   }
   if(search) search.addEventListener('input', applyFilter);
+  try {
+    var spG = new URLSearchParams(window.location.search || '');
+    var qg = (spG.get('g') || '').toUpperCase();
+    if(qg && /^P[1-6]$/.test(qg)){
+      grade = qg;
+      for(ti = 0; ti < tabs.length; ti++){
+        tabs[ti].classList.toggle('active', tabs[ti].getAttribute('data-g') === qg);
+      }
+    }
+  } catch(e){}
   lang = detectLang();
   applyLang();
   applyFilter();

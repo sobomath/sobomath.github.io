@@ -28,14 +28,19 @@ a{color:#5bb0e5;}
 .legal-link{border:0;background:none;color:#2f7fbf;text-decoration:underline;font:inherit;font-weight:700;padding:4px;cursor:pointer;}
 .contact-card{background:#e8f5e9;border-radius:16px;padding:20px;margin:16px 0;border:1px solid #c8e6c9;}
 .contact-card h3{font-size:0.95rem;color:#2d5a3d;margin-bottom:8px;}
+.diag-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.diag-btn{min-height:44px;padding:9px 14px;border-radius:12px;border:none;background:#143a57;color:#fff;font-size:0.86rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.diag-btn.secondary{background:#fff;color:#143a57;border:1.5px solid #9cccf0;}
+.diag-note{font-size:0.76rem;color:#3d5c47;margin-top:8px;line-height:1.45;}
+.diag-status{font-size:0.8rem;color:#1b5e20;font-weight:700;margin-top:6px;min-height:1.2em;}
 .faq-item{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:14px 16px;margin-bottom:10px;}
 .faq-q{font-weight:700;color:#143a57;font-size:0.9rem;margin-bottom:4px;}
 .faq-a{font-size:0.85rem;color:#555;}
 .footer{margin-top:36px;padding-top:16px;border-top:1px solid #ddd;font-size:0.75rem;color:#999;text-align:center;}
 </style>
-<script src="i18n.js?v=53dbcf52"></script>
-<script src="parent-gate.js?v=53dbcf52"></script>
-<script src="app-store.js?v=53dbcf52"></script>
+<script src="i18n.js?v=713cb6b0"></script>
+<script src="parent-gate.js?v=713cb6b0"></script>
+<script src="app-store.js?v=713cb6b0"></script>
 </head>
 <body>
 <div class="topbar">
@@ -53,13 +58,19 @@ a{color:#5bb0e5;}
   <p data-zh-html="<strong>電郵：</strong>sisiyeung1126@icloud.com" data-sc-html="<strong>电邮：</strong>sisiyeung1126@icloud.com" data-en-html="<strong>Email:</strong> sisiyeung1126@icloud.com"><strong>電郵：</strong>sisiyeung1126@icloud.com</p>
   <p data-zh-html="<strong>開發者：</strong>Ryan Yeung Studio" data-sc-html="<strong>开发者：</strong>Ryan Yeung Studio" data-en-html="<strong>Developer:</strong> Ryan Yeung Studio"><strong>開發者：</strong>Ryan Yeung Studio</p>
   <p data-zh="我們會在 1-2 個工作天內回覆您的查詢。" data-sc="我们会在 1-2 个工作天内回复您的查询。" data-en="We aim to reply within 1–2 working days.">我們會在 1-2 個工作天內回覆您的查詢。</p>
+  <div class="diag-actions">
+    <button type="button" class="diag-btn" id="supportDiagEmailBtn" data-testid="support-diag-email-btn" data-zh="🩺 一鍵附診斷紀錄寄信給客服" data-sc="🩺 一键附诊断记录寄信给客服" data-en="🩺 Email Support with Diagnostics">🩺 一鍵附診斷紀錄寄信給客服</button>
+    <button type="button" class="diag-btn secondary" id="supportDiagCopyBtn" data-testid="support-diag-copy-btn" data-zh="📋 複製本機診斷紀錄" data-sc="📋 复制本机诊断记录" data-en="📋 Copy Local Diagnostics">📋 複製本機診斷紀錄</button>
+  </div>
+  <p class="diag-note" data-zh="診斷紀錄僅包含 App 版本、語言、語音狀態、儲存容量與本機錯誤碼，不含孩子姓名或任何個人資料（Zero-PII）。" data-sc="诊断记录仅包含 App 版本、语言、语音状态、储存容量与本机错误码，不含孩子姓名或任何个人资料（Zero-PII）。" data-en="Diagnostics include only app version, language, TTS status, storage size, and local error codes — zero names or personal data (Zero-PII).">診斷紀錄僅包含 App 版本、語言、語音狀態、儲存容量與本機錯誤碼，不含孩子姓名或任何個人資料（Zero-PII）。</p>
+  <div class="diag-status" id="supportDiagStatus" aria-live="polite"></div>
 </div>
 
 <h2 data-zh="常見問題 (FAQ)" data-sc="常见问题 (FAQ)" data-en="Frequently asked questions (FAQ)">常見問題 (FAQ)</h2>
 
 <div class="faq-item">
-  <div class="faq-q" data-zh="Q: 如何訂閱 PRO？" data-sc="Q: 如何订阅 PRO？" data-en="Q: How do I subscribe to PRO?">Q: 如何訂閱 PRO？</div>
-  <div class="faq-a" data-zh="全部 80 個單元（小一至小六）免費循序開放（完成上一單元後解鎖下一單元），無需訂閱即可開始學習。當每日能量用完、想跳轉任意單元靈活練習、做計時模擬測驗（20–35 題）或無限自適應複習時，會看到 PRO 訂閱選項；也可在「設定」中隨時查看。我們提供月費和年費方案；免費試用只會向 App Store 確認合資格的用戶顯示，期限及價格以購買畫面為準。" data-sc="全部 80 个单元（小一至小六）免费循序开放（完成上一单元后解锁下一单元），无需订阅即可开始学习。当每日能量用完、想跳转任意单元灵活练习、做计时模拟测验（20–35 题）或无限自适应复习时，会看到 PRO 订阅选项；也可在「设定」中随时查看。我们提供月费和年费方案；免费试用只会向 App Store 确认合资格的用户显示，期限及价格以购买画面为准。" data-en="All 80 units (P1–P6) unlock in order for free (finish one unit to open the next) — no subscription needed to start. You will see the PRO option when daily energy runs out, when you want to jump to any unit, take a timed mock test (20–35 questions), or use unlimited adaptive review; you can also open it any time in Settings. We offer monthly and yearly plans. Free trials appear only for users Apple confirms as eligible; length and price follow the purchase screen.">全部 80 個單元（小一至小六）免費循序開放（完成上一單元後解鎖下一單元），無需訂閱即可開始學習。當每日能量用完、想跳轉任意單元靈活練習、做計時模擬測驗（20–35 題）或無限自適應複習時，會看到 PRO 訂閱選項；也可在「設定」中隨時查看。我們提供月費和年費方案；免費試用只會向 App Store 確認合資格的用戶顯示，期限及價格以購買畫面為準。</div>
+  <div class="faq-q" data-zh="Q: 如何訂閱或買斷 PRO？" data-sc="Q: 如何订阅或买断 PRO？" data-en="Q: How do I unlock PRO?">Q: 如何訂閱或買斷 PRO？</div>
+  <div class="faq-a" data-zh="全部 80 個單元（小一至小六）免費循序開放（完成上一單元後解鎖下一單元），無需付費即可開始學習。當每日能量用完、想跳轉任意單元靈活練習、做計時模擬測驗（20–35 題）或無限自適應複習時，會看到 PRO 方案；也可在「設定」中隨時查看。我們提供月費、3 個月學期衝刺包、年費自動續期訂閱，以及「小學全套終身買斷（一次性非訂閱購買）」；免費試用只會向 App Store 確認合資格的用戶顯示，期限及價格以購買畫面為準。" data-sc="全部 80 个单元（小一至小六）免费循序开放（完成上一单元后解锁下一单元），无需付费即可开始学习。当每日能量用完、想跳转任意单元灵活练习、做计时模拟测验（20–35 题）或无限自适应复习时，会看到 PRO 方案；也可在「设定」中随时查看。我们提供月费、3 个月学期冲刺包、年费自动续期订阅，以及「小学全套终身买断（一次性非订阅购买）」；免费试用只会向 App Store 确认合资格的用户显示，期限及价格以购买画面为准。" data-en="All 80 units (P1–P6) unlock in order for free (finish one unit to open the next) — no purchase needed to start. You will see PRO options when daily energy runs out, when you want to jump to any unit, take a timed mock test (20–35 questions), or use unlimited adaptive review; you can also open it any time in Settings. We offer monthly, 3-month Term Sprint, and yearly auto-renewing subscriptions, plus a one-time P1–P6 Lifetime Pass (non-subscription). Free trials appear only for users Apple confirms as eligible; length and price follow the purchase screen.">全部 80 個單元（小一至小六）免費循序開放（完成上一單元後解鎖下一單元），無需付費即可開始學習。當每日能量用完、想跳轉任意單元靈活練習、做計時模擬測驗（20–35 題）或無限自適應複習時，會看到 PRO 方案；也可在「設定」中隨時查看。我們提供月費、3 個月學期衝刺包、年費自動續期訂閱，以及「小學全套終身買斷（一次性非訂閱購買）」；免費試用只會向 App Store 確認合資格的用戶顯示，期限及價格以購買畫面為準。</div>
 </div>
 
 <div class="faq-item">
@@ -90,7 +101,7 @@ a{color:#5bb0e5;}
 
 <div class="faq-item">
   <div class="faq-q" data-zh="Q: 免費版本包含什麼？" data-sc="Q: 免费版本包含什么？" data-en="Q: What does the free version include?">Q: 免費版本包含什麼？</div>
-  <div class="faq-a" data-zh-html="免費版本可循序解鎖單元關卡（完成上一單元後開放下一單元），並可循序學完 80 單元。練習能量：<strong>首日 15 點</strong>，之後每個香港日曆日 <strong>+15 點</strong>（最高 15；每答一題 -1、完成關卡 +2）。家長報告免費可見全部弱項名稱，並提供 1 鍵直達練習。Sobo Math PRO：<strong>付費後可跳關靈活學</strong>，並享無限練習能量、計時模擬測驗（20–35 題）、無限次自適應複習、弱項逐項一鍵練習。PRO 不會增加單元。模擬測驗可先免費體驗 10 題。訂閱價格、免費試用資格及期限以 App Store 購買畫面顯示為準。" data-sc-html="免费版本可循序解锁单元关卡（完成上一单元后开放下一单元），并可循序学完 80 单元。练习能量：<strong>首日 15 点</strong>，之后每个香港日历日 <strong>+15 点</strong>（最高 15；每答一题 -1、完成关卡 +2）。家长报告免费可见全部弱项名称，并提供 1 键直达练习。Sobo Math PRO：<strong>付费后可跳关灵活学</strong>，并享无限练习能量、计时模拟测验（20–35 题）、无限次自适应复习、弱项逐项一键练习。PRO 不会增加单元。模拟测验可先免费体验 10 题。订阅价格、免费试用资格及期限以 App Store 购买画面显示为准。" data-en-html="The free version unlocks unit stages in order (finish one unit to open the next) and lets you complete all 80 units that way. Practice energy: <strong>15 points on day one</strong>, then <strong>+15 each Hong Kong calendar day</strong> (cap 15; −1 per question answered, +2 when you finish a stage). Parent Report shows all weak-spot names for free, with one-tap practice links. Sobo Math PRO: <strong>jump units freely after purchase</strong>, plus unlimited practice energy, a timed mock test (20–35 questions), unlimited adaptive review, and one-tap practice for each weak spot. PRO does not add units. Mock exams include a free 10-question try. Subscription price, free-trial eligibility, and length follow the App Store purchase screen.">免費版本可循序解鎖單元關卡（完成上一單元後開放下一單元），並可循序學完 80 單元。練習能量：<strong>首日 15 點</strong>，之後每個香港日曆日 <strong>+15 點</strong>（最高 15；每答一題 -1、完成關卡 +2）。家長報告免費可見全部弱項名稱，並提供 1 鍵直達練習。Sobo Math PRO：<strong>付費後可跳關靈活學</strong>，並享無限練習能量、計時模擬測驗（20–35 題）、無限次自適應複習、弱項逐項一鍵練習。PRO 不會增加單元。模擬測驗可先免費體驗 10 題。訂閱價格、免費試用資格及期限以 App Store 購買畫面顯示為準。</div>
+  <div class="faq-a" data-zh-html="免費版本可循序解鎖單元關卡（完成上一單元後開放下一單元），並可循序學完 80 單元。練習能量：<strong>首日 15 點</strong>，之後每個香港日曆日 <strong>+10 點</strong>（最高 10；每答一題 -1、完成關卡 +2）。家長報告免費可見全部弱項名稱，並提供 1 鍵直達練習。Sobo Math PRO：<strong>付費後可跳關靈活學</strong>，並享無限練習能量、計時模擬測驗（20–35 題）、無限次自適應複習、弱項逐項一鍵練習。PRO 不會增加單元。模擬測驗可先免費體驗 10 題。價格、免費試用資格及期限以 App Store 購買畫面顯示為準。" data-sc-html="免费版本可循序解锁单元关卡（完成上一单元后开放下一单元），并可循序学完 80 单元。练习能量：<strong>首日 15 点</strong>，之后每个香港日历日 <strong>+10 点</strong>（最高 10；每答一题 -1、完成关卡 +2）。家长报告免费可见全部弱项名称，并提供 1 键直达练习。Sobo Math PRO：<strong>付费后可跳关灵活学</strong>，并享无限练习能量、计时模拟测验（20–35 题）、无限次自适应复习、弱项逐项一键练习。PRO 不会增加单元。模拟测验可先免费体验 10 题。价格、免费试用资格及期限以 App Store 购买画面显示为准。" data-en-html="The free version unlocks unit stages in order (finish one unit to open the next) and lets you complete all 80 units that way. Practice energy: <strong>15 points on day one</strong>, then <strong>+10 each Hong Kong calendar day</strong> (cap 10; −1 per question answered, +2 when you finish a stage). Parent Report shows all weak-spot names for free, with one-tap practice links. Sobo Math PRO: <strong>jump units freely after purchase</strong>, plus unlimited practice energy, a timed mock test (20–35 questions), unlimited adaptive review, and one-tap practice for each weak spot. PRO does not add units. Mock exams include a free 10-question try. Price, free-trial eligibility, and length follow the App Store purchase screen.">免費版本可循序解鎖單元關卡（完成上一單元後開放下一單元），並可循序學完 80 單元。練習能量：<strong>首日 15 點</strong>，之後每個香港日曆日 <strong>+10 點</strong>（最高 10；每答一題 -1、完成關卡 +2）。家長報告免費可見全部弱項名稱，並提供 1 鍵直達練習。Sobo Math PRO：<strong>付費後可跳關靈活學</strong>，並享無限練習能量、計時模擬測驗（20–35 題）、無限次自適應複習、弱項逐項一鍵練習。PRO 不會增加單元。模擬測驗可先免費體驗 10 題。價格、免費試用資格及期限以 App Store 購買畫面顯示為準。</div>
 </div>
 
 <div class="faq-item">
@@ -98,14 +109,15 @@ a{color:#5bb0e5;}
   <div class="faq-a" data-zh="請由家長完成驗證後評分：App 內「設定 → 家長專區 → 請家長在 App Store 評分」，或點本頁「相關連結」的「請家長評分」。只需家長的 Apple ID；孩子不用評分。" data-sc="请由家长完成验证后评分：App 内「设定 → 家长专区 → 请家长在 App Store 评分」，或点本页「相关连结」的「请家长评分」。只需家长的 Apple ID；孩子不用评分。" data-en="Please ask a parent to rate after verification: in the app, Settings → Parent zone → Ask a parent to rate on the App Store, or use Ask a parent to rate under Related links on this page. Use a parent Apple ID; children do not need to rate.">請由家長完成驗證後評分：App 內「設定 → 家長專區 → 請家長在 App Store 評分」，或點本頁「相關連結」的「請家長評分」。只需家長的 Apple ID；孩子不用評分。</div>
 </div>
 
-<h2 data-zh="訂閱資訊" data-sc="订阅资讯" data-en="Subscription details">訂閱資訊</h2>
+<h2 data-zh="訂閱與終身買斷資訊" data-sc="订阅与终身买断资讯" data-en="Subscription &amp; Lifetime details">訂閱與終身買斷資訊</h2>
 <ul>
-  <li data-zh-html="<strong>訂閱名稱：</strong>Sobo Math PRO" data-sc-html="<strong>订阅名称：</strong>Sobo Math PRO" data-en-html="<strong>Subscription name:</strong> Sobo Math PRO"><strong>訂閱名稱：</strong>Sobo Math PRO</li>
-  <li data-zh-html="<strong>方案：</strong>PRO 月費、PRO 年費" data-sc-html="<strong>方案：</strong>PRO 月费、PRO 年费" data-en-html="<strong>Plans:</strong> PRO Monthly, PRO Yearly"><strong>方案：</strong>PRO 月費、PRO 年費</li>
-  <li data-zh-html="<strong>月費：</strong>價格以 App Store 購買畫面為準 · 按月自動續期" data-sc-html="<strong>月费：</strong>价格以 App Store 购买画面为准 · 按月自动续期" data-en-html="<strong>Monthly:</strong> price as shown on the App Store purchase screen · auto-renews monthly"><strong>月費：</strong>價格以 App Store 購買畫面為準 · 按月自動續期</li>
+  <li data-zh-html="<strong>產品名稱：</strong>Sobo Math PRO" data-sc-html="<strong>产品名称：</strong>Sobo Math PRO" data-en-html="<strong>Product name:</strong> Sobo Math PRO"><strong>產品名稱：</strong>Sobo Math PRO</li>
+  <li data-zh-html="<strong>方案：</strong>PRO 月費、學期衝刺包（3 個月）、PRO 年費、小學全套終身買斷（P1–P6 一次性買斷）" data-sc-html="<strong>方案：</strong>PRO 月费、学期冲刺包（3 个月）、PRO 年费、小学全套终身买断（P1–P6 一次性买断）" data-en-html="<strong>Plans:</strong> PRO Monthly, Term Sprint Pass (3 Months), PRO Yearly, Primary Lifetime Pass (P1–P6 one-time purchase)"><strong>方案：</strong>PRO 月費、學期衝刺包（3 個月）、PRO 年費、小學全套終身買斷（P1–P6 一次性買斷）</li>
+  <li data-zh-html="<strong>月費／3 個月學期包：</strong>價格以 App Store 購買畫面為準 · 按月／按季自動續期" data-sc-html="<strong>月费／3 个月学期包：</strong>价格以 App Store 购买画面为准 · 按月／按季自动续期" data-en-html="<strong>Monthly / 3-Month Sprint:</strong> price as shown on the App Store purchase screen · auto-renews monthly / quarterly"><strong>月費／3 個月學期包：</strong>價格以 App Store 購買畫面為準 · 按月／按季自動續期</li>
   <li data-zh-html="<strong>年費：</strong>價格以 App Store 購買畫面為準 · 按年自動續期 · 合資格新用戶或會獲免費試用（期限以 App Store 為準）" data-sc-html="<strong>年费：</strong>价格以 App Store 购买画面为准 · 按年自动续期 · 合资格新用户或会获免费试用（期限以 App Store 为准）" data-en-html="<strong>Yearly:</strong> price as shown on the App Store purchase screen · auto-renews yearly · eligible new users may get a free trial (length as shown on the App Store)"><strong>年費：</strong>價格以 App Store 購買畫面為準 · 按年自動續期 · 合資格新用戶或會獲免費試用（期限以 App Store 為準）</li>
+  <li data-zh-html="<strong>小學全套終身買斷（P1–P6）：</strong>一次性購買（非訂閱，絕不自動續費），價格以 App Store 購買畫面為準" data-sc-html="<strong>小学全套终身买断（P1–P6）：</strong>一次性购买（非订阅，绝不自动续费），价格以 App Store 购买画面为准" data-en-html="<strong>Primary Lifetime Pass (P1–P6):</strong> one-time non-consumable purchase (never auto-renews); price as shown on the App Store purchase screen"><strong>小學全套終身買斷（P1–P6）：</strong>一次性購買（非訂閱，絕不自動續費），價格以 App Store 購買畫面為準</li>
   <li data-zh-html="<strong>付款：</strong>確認購買後從 Apple ID 帳戶扣款" data-sc-html="<strong>付款：</strong>确认购买后从 Apple ID 帐户扣款" data-en-html="<strong>Payment:</strong> charged to your Apple ID account after you confirm purchase"><strong>付款：</strong>確認購買後從 Apple ID 帳戶扣款</li>
-  <li data-zh-html="<strong>續費：</strong>當前週期結束前 24 小時內自動扣款；可於「設定 → Apple ID → 訂閱項目」隨時取消" data-sc-html="<strong>续费：</strong>当前周期结束前 24 小时内自动扣款；可于「设定 → Apple ID → 订阅项目」随时取消" data-en-html="<strong>Renewal:</strong> charged automatically within 24 hours before the period ends; cancel any time in Settings → Apple ID → Subscriptions"><strong>續費：</strong>當前週期結束前 24 小時內自動扣款；可於「設定 → Apple ID → 訂閱項目」隨時取消</li>
+  <li data-zh-html="<strong>續費：</strong>自動續期訂閱將於當前週期結束前 24 小時內自動扣款；可於「設定 → Apple ID → 訂閱項目」隨時取消（終身買斷不會自動續費）" data-sc-html="<strong>续费：</strong>自动续期订阅将于当前周期结束前 24 小时内自动扣款；可于「设定 → Apple ID → 订阅项目」随时取消（终身买断不会自动续费）" data-en-html="<strong>Renewal:</strong> auto-renewing subscriptions charge within 24 hours before the period ends; cancel any time in Settings → Apple ID → Subscriptions (Lifetime never renews)"><strong>續費：</strong>自動續期訂閱將於當前週期結束前 24 小時內自動扣款；可於「設定 → Apple ID → 訂閱項目」隨時取消（終身買斷不會自動續費）</li>
   <li data-zh-html="<strong>恢復購買：</strong>Paywall 或「設定 → 恢復購買」；需使用購買時的 Apple ID" data-sc-html="<strong>恢复购买：</strong>Paywall 或「设定 → 恢复购买」；需使用购买时的 Apple ID" data-en-html="<strong>Restore purchases:</strong> from the paywall or Settings → Restore Purchases; use the same Apple ID you bought with"><strong>恢復購買：</strong>Paywall 或「設定 → 恢復購買」；需使用購買時的 Apple ID</li>
   <li data-zh-html="<strong>管理：</strong>設定 → Apple ID → 訂閱項目" data-sc-html="<strong>管理：</strong>设定 → Apple ID → 订阅项目" data-en-html="<strong>Manage:</strong> Settings → Apple ID → Subscriptions"><strong>管理：</strong>設定 → Apple ID → 訂閱項目</li>
 </ul>
@@ -169,6 +181,77 @@ function openSupportAppStoreReview() {
   if (!url) return;
   openSupportExternal(url);
 }
+function buildSupportDiagnosticsText() {
+  try {
+    if (window.HKCDiag && typeof HKCDiag.formatEmailBody === 'function') {
+      return HKCDiag.formatEmailBody();
+    }
+  } catch (e0) {}
+  var b = window.__appBuild || {};
+  var dev = window.__deviceInfo || {};
+  var syncDiagKey = ['hkc', 'ic' + 'loud', 'diag', 'v1'].join('_');
+  var lang = 'tc', tts = 'zh-HK', reloads = '0', syncDiag = '', logs = [], totalBytes = 0, masteryBytes = 0;
+  try {
+    lang = localStorage.getItem('lang') || 'tc';
+    tts = localStorage.getItem('tts_lang') || 'zh-HK';
+    reloads = localStorage.getItem('hkc_diag_reloads_v1') || '0';
+    syncDiag = localStorage.getItem(syncDiagKey) || '';
+    var rawLogs = localStorage.getItem('hkc_diag_v1') || sessionStorage.getItem('hkc_diag_v1') || '[]';
+    var parsed = JSON.parse(rawLogs);
+    if (Array.isArray(parsed)) logs = parsed;
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      var v = localStorage.getItem(k) || '';
+      var sz = (k.length + v.length) * 2;
+      totalBytes += sz;
+      if (/^hkc_mastery_v1/.test(k)) masteryBytes += sz;
+    }
+  } catch (e1) {}
+  var lines = [
+    '--- Sobo Math Diagnostics (Zero-PII) ---',
+    'App: v' + (b.version || 'web') + (b.build ? (' (build ' + b.build + ')') : '') + ' | Platform: ' + (dev.platform || 'web'),
+    'Lang: ' + lang + ' | TTS: ' + tts + ' | Reloads: ' + reloads,
+    'Storage: total=' + Math.round(totalBytes / 1024) + 'KB, mastery=' + Math.round(masteryBytes / 1024) + 'KB'
+  ];
+  if (syncDiag) lines.push('Sync Diag: ' + syncDiag.slice(0, 240));
+  var recent = logs.slice(-12);
+  if (recent.length) {
+    lines.push('Recent Events (' + recent.length + '/' + logs.length + '):');
+    for (var j = 0; j < recent.length; j++) {
+      lines.push('  [' + (recent[j].ts || '') + '] ' + (recent[j].tag || '') + ': ' + (recent[j].d || ''));
+    }
+  } else {
+    lines.push('Recent Events: none');
+  }
+  lines.push('----------------------------------------');
+  return lines.join('\n');
+}
+function sendSupportDiagnosticsEmail() {
+  var body = buildSupportDiagnosticsText();
+  var isAndroid = !!(window.__deviceInfo && window.__deviceInfo.platform === 'Android');
+  var to = isAndroid ? 'ryan6698@gmail.com' : 'sisiyeung1126@icloud.com';
+  var subject = 'Sobo Math 技術支援診斷紀錄';
+  var mailto = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent('\n\n' + body);
+  openSupportExternal(mailto);
+}
+function copySupportDiagnostics() {
+  var body = buildSupportDiagnosticsText();
+  var st = document.getElementById('supportDiagStatus');
+  var okMsg = (window.HKCi18n && HKCi18n.t)
+    ? HKCi18n.t('✅ 已複製診斷紀錄（不含任何個人資料）', '✅ 已复制诊断记录（不含任何个人资料）', '✅ Diagnostics copied (Zero-PII)')
+    : '✅ 已複製診斷紀錄';
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(body).then(function () {
+        if (st) st.textContent = okMsg;
+      }, function () {
+        if (st) st.textContent = body.split('\n')[1] || okMsg;
+      });
+      return;
+    }
+  } catch (e) {}
+  if (st) st.textContent = okMsg;
+}
 document.addEventListener('DOMContentLoaded', function () {
   if (window.HKCi18n && HKCi18n.applyI18n) HKCi18n.applyI18n();
   try {
@@ -178,6 +261,10 @@ document.addEventListener('DOMContentLoaded', function () {
   } catch (e) {}
   var reviewBtn = document.getElementById('supportWriteReviewBtn');
   if (reviewBtn) reviewBtn.onclick = openSupportAppStoreReview;
+  var diagEmailBtn = document.getElementById('supportDiagEmailBtn');
+  if (diagEmailBtn) diagEmailBtn.onclick = sendSupportDiagnosticsEmail;
+  var diagCopyBtn = document.getElementById('supportDiagCopyBtn');
+  if (diagCopyBtn) diagCopyBtn.onclick = copySupportDiagnostics;
 });
 </script>
 </body>

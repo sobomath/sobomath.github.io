@@ -78,18 +78,19 @@ var ParentGate = (function(){
  options._nativeAttempted = true;
  var settled = false;
  // Passcode / Face ID when the device can evaluate it.
- // If that check cannot run, or it does not finish within 15 seconds,
- // fall back to a device-independent multi-step adult task (not a simple sum).
- var fallbackTimer = setTimeout(function(){
+ // Security hardening (v4.1): NEVER auto-fallback to the JS challenge on timeout —
+ // only an explicit native 'unavailable' (device without passcode/biometric) opens
+ // the hardened adult challenge. Timeout fails closed.
+ var timeoutTimer = setTimeout(function(){
  if (settled) return;
  settled = true;
  try { if (window.EventTracker) EventTracker.log('parent_gate_result', { method:'native', ok:0, reason:'timeout' }); } catch(eLog){}
- showAdultChallenge(options);
- }, 15000);
+ if (options.onCancel) options.onCancel();
+ }, 60000);
  window.AndroidApp.requestParentAuth(function(verified){
  var granted = verified === true;
  if (granted) {
- clearTimeout(fallbackTimer);
+ clearTimeout(timeoutTimer);
  try { if (window.EventTracker) EventTracker.log('parent_gate_result', { method:'native', ok:1 }); } catch(eLog){}
  unlock();
  if (settled) removeGate();
@@ -99,7 +100,7 @@ var ParentGate = (function(){
  }
  if (settled) return;
  settled = true;
- clearTimeout(fallbackTimer);
+ clearTimeout(timeoutTimer);
  if (verified === 'unavailable') {
  try { if (window.EventTracker) EventTracker.log('parent_gate_result', { method:'native', ok:0, reason:'unavailable' }); } catch(eUn){}
  showAdultChallenge(options);
@@ -134,14 +135,21 @@ var ParentGate = (function(){
  options = options || {};
  removeGate();
  ensureGateStyle();
- // Same fallback the paywall uses when passcode / Face ID cannot run
- // or times out: multi-step adult arithmetic (not a simple sum) plus hold.
- // Callers that then open an external URL set parentGatePassed so native
- // openURL still leaves the app. Denial never reaches this task.
- var factorA = 11 + Math.floor(Math.random() * 5);
- var factorB = 4 + Math.floor(Math.random() * 4);
- var offset = 10 + Math.floor(Math.random() * 5) * 5;
- var answer = factorA * factorB + offset;
+ // Hardened adult-only challenge used ONLY when device has no passcode/biometrics:
+ // Traditional/Simplified Chinese bank-cheque numerals (壹貳叁肆伍陸柒捌玖) or
+ // written-word multi-step arithmetic in English, plus 1.5s press-and-hold.
+ var ADULT_PROMPTS = [
+ { zh: '請輸入阿拉伯數字：「貳佰零捌」減「柒拾玖」＝？', sc: '请输入阿拉伯数字：“贰佰零捌”减“柒拾玖”＝？', en: 'Enter in digits: Seventeen times nine plus thirty-eight = ?', ansZh: 129, ansEn: 191 },
+ { zh: '請輸入阿拉伯數字：「叁佰肆拾貳」減「玖拾柒」＝？', sc: '请输入阿拉伯数字：“叁佰肆拾贰”减“玖拾柒”＝？', en: 'Enter in digits: Eighteen times twelve minus forty-seven = ?', ansZh: 245, ansEn: 169 },
+ { zh: '請輸入阿拉伯數字：「肆佰壹拾伍」減「捌拾陸」＝？', sc: '请输入阿拉伯数字：“肆佰壹拾伍”减“捌拾陆”＝？', en: 'Enter in digits: Nineteen times eight plus sixty-five = ?', ansZh: 329, ansEn: 217 },
+ { zh: '請輸入阿拉伯數字：「伍佰零叁」減「陸拾捌」＝？', sc: '请输入阿拉伯数字：“伍佰零叁”减“陆拾捌”＝？', en: 'Enter in digits: Sixteen times thirteen minus fifty-nine = ?', ansZh: 435, ansEn: 149 },
+ { zh: '請輸入阿拉伯數字：「陸佰貳拾肆」減「柒拾玖」＝？', sc: '请输入阿拉伯数字：“陆佰贰拾肆”减“柒拾玖”＝？', en: 'Enter in digits: Twenty-three times seven plus forty-four = ?', ansZh: 545, ansEn: 205 },
+ { zh: '請輸入阿拉伯數字：「柒佰壹拾貳」減「捌拾伍」＝？', sc: '请输入阿拉伯数字：“柒佰壹拾贰”减“捌拾伍”＝？', en: 'Enter in digits: Fourteen times fifteen minus sixty-three = ?', ansZh: 627, ansEn: 147 }
+ ];
+ var pickedPrompt = ADULT_PROMPTS[Math.floor(Math.random() * ADULT_PROMPTS.length)];
+ var isEnGate = (window.HKCi18n && HKCi18n.isEN && HKCi18n.isEN());
+ var promptText = t(pickedPrompt.zh, pickedPrompt.sc, pickedPrompt.en);
+ var answer = isEnGate ? pickedPrompt.ansEn : pickedPrompt.ansZh;
  var attempts = 0;
  var lockedUntil = 0;
  try {
@@ -176,8 +184,8 @@ var ParentGate = (function(){
  t('🔒 此驗證不會產生任何收費，僅確認由家長檢視資料或方案。',
  '🔒 此验证不会产生任何收费，仅确认由家长检视资料或方案。',
  '🔒 This check will never charge you — it only confirms a grown-up is viewing parent info or plans.') + '</p>' +
- '<label for="parentGateAnswer" style="display:block;font-weight:900;color:#143a57;margin-bottom:8px">' +
- factorA + ' × ' + factorB + ' + ' + offset + ' = ?</label>' +
+ '<label for="parentGateAnswer" style="display:block;font-weight:900;color:#143a57;margin-bottom:8px;line-height:1.45">' +
+ promptText + '</label>' +
  '<input id="parentGateAnswer" type="number" inputmode="numeric" autocomplete="off" ' +
  'style="width:100%;min-height:52px;border:2px solid #bfe0f5;border-radius:14px;text-align:center;font-size:1.4rem;font-weight:900">' +
  '<p id="parentGateError" role="alert" aria-live="polite" style="min-height:22px;color:#b71c1c;margin:8px 0 0"></p>' +
@@ -277,13 +285,29 @@ var ParentGate = (function(){
  confirm();
  }, HOLD_MS);
  }
- function cancelHold(){
+ function cancelHold(ev){
+ var wasHolding = !!holdTimer;
  if (holdTimer) clearTimeout(holdTimer);
  holdTimer = null;
  if (confirmBtn.classList) confirmBtn.classList.remove('is-holding');
  if (!confirmBtn.disabled) setConfirmText(t('按住 1.5 秒確認', '按住 1.5 秒确认', 'Hold 1.5s to confirm'));
+ // v4.4.0 clear short-tap feedback so parents never think the button is broken!
+ if (wasHolding && (!ev || ev.type === 'pointerup' || ev.type === 'keyup')) {
+ var errEl = document.getElementById('parentGateError');
+ if (errEl) {
+ errEl.style.color = '#1565c0';
+ errEl.textContent = t('👆 請按住確認掣 1.5 秒不放開', '👆 请按住确认键 1.5 秒不放开', '👆 Press and hold for 1.5 seconds without releasing');
  }
- confirmBtn.onclick = function(e){ if (e) e.preventDefault(); };
+ }
+ }
+ confirmBtn.onclick = function(e){
+ if (e) e.preventDefault();
+ var errEl = document.getElementById('parentGateError');
+ if (errEl && !errEl.textContent) {
+ errEl.style.color = '#1565c0';
+ errEl.textContent = t('👆 請按住確認掣 1.5 秒不放開', '👆 请按住确认键 1.5 秒不放开', '👆 Press and hold for 1.5 seconds without releasing');
+ }
+ };
  confirmBtn.onpointerdown = beginHold;
  confirmBtn.onpointerup = cancelHold;
  confirmBtn.onpointerleave = cancelHold;

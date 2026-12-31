@@ -1,0 +1,1889 @@
+{
+  "version": 1,
+  "grades": {
+    "P1": {
+      "label": {
+        "tc": "小一 P1",
+        "sc": "小一 P1",
+        "en": "Primary 1 (P1)"
+      },
+      "world": {
+        "tc": "奇幻草原 · 11 單元",
+        "sc": "奇幻草原 · 11 单元",
+        "en": "Wonder Meadow · 11 Units"
+      },
+      "freeFlagship": {
+        "tc": "App 內免費開放王牌第 1 關＋速測：1N2 基本加法和減法（雙十格陣湊十破十）",
+        "sc": "App 内免费开放王牌第 1 关＋速测：1N2 基本加法和减法（双十格阵凑十破十）",
+        "en": "Free Stage 1 + Diagnostic in App: 1N2 Basic Addition & Subtraction (Make-10 Ten-Frames)"
+      },
+      "examPackPreset": "P1",
+      "items": [
+        {
+          "id": "ck_p1_1",
+          "strand": "N",
+          "unitId": 102,
+          "edbCode": "1N2",
+          "unitTitle": {
+            "tc": "基本加法和減法（湊十破十）",
+            "sc": "基本加法和减法（凑十破十）",
+            "en": "Basic Addition & Subtraction"
+          },
+          "stem": {
+            "tc": "用「湊十法」計算：8 + 7 = ？",
+            "sc": "用“凑十法”计算：8 + 7 = ？",
+            "en": "Use Make-10 to find: 8 + 7 = ?"
+          },
+          "options": {
+            "tc": [
+              "13",
+              "14",
+              "15",
+              "16"
+            ],
+            "sc": [
+              "13",
+              "14",
+              "15",
+              "16"
+            ],
+            "en": [
+              "13",
+              "14",
+              "15",
+              "16"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "把 7 分成 2 和 5：先湊十 8 + 2 = 10，再加上餘下的 5，得 15，不必掰手指逐個數。",
+            "sc": "把 7 分成 2 和 5：先凑十 8 + 2 = 10，再加上余下的 5，得 15，不必掰手指逐个数。",
+            "en": "Split 7 into 2 and 5: 8 + 2 = 10, then 10 + 5 = 15 — no finger counting needed."
+          },
+          "dinnerTip": {
+            "tc": "放 8 粒提子在碟上，再拿 7 粒，請孩子先湊滿 10 粒再看多出幾粒，1 分鐘戒掉掰手指！",
+            "sc": "放 8 粒提子在碟上，再拿 7 粒，请孩子先凑满 10 粒再看多出几粒，1 分钟戒掉掰手指！",
+            "en": "Put 8 grapes on a plate and 7 beside it: ask your child to make 10 first, then count the extra 5!"
+          },
+          "worksheetHref": "worksheets/unit-102.html",
+          "labHref": "try.html?lab=tenframe"
+        },
+        {
+          "id": "ck_p1_2",
+          "strand": "N",
+          "unitId": 104,
+          "edbCode": "1N4",
+          "unitTitle": {
+            "tc": "加法和減法(一)（兩位數對齊）",
+            "sc": "加法和减法(一)（两位数对齐）",
+            "en": "Addition & Subtraction (I)"
+          },
+          "stem": {
+            "tc": "直式計算 45 + 3 時，3 應對齊個位。45 + 3 = ？",
+            "sc": "直式计算 45 + 3 时，3 应对齐个位。45 + 3 = ？",
+            "en": "Align 3 in the ones place. What is 45 + 3?"
+          },
+          "options": {
+            "tc": [
+              "75",
+              "48",
+              "42",
+              "38"
+            ],
+            "sc": [
+              "75",
+              "48",
+              "42",
+              "38"
+            ],
+            "en": [
+              "75",
+              "48",
+              "42",
+              "38"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "3 是 3 個一，要與個位的 5 相加（5 + 3 = 8），十位保持 4，所以是 48（不是 75）。",
+            "sc": "3 是 3 个一，要与个位的 5 相加（5 + 3 = 8），十位保持 4，所以是 48（不是 75）。",
+            "en": "3 ones add to 5 ones (5 + 3 = 8), keeping 4 tens → 48 (not 75)."
+          },
+          "dinnerTip": {
+            "tc": "寫下 45 + 3，故意把 3 對齊在 4 下面，讓孩子當「直式小醫生」抓錯並糾正！",
+            "sc": "写下 45 + 3，故意把 3 对齐在 4 下面，让孩子当“直式小医生”抓错并纠正！",
+            "en": "Write 45 + 3 with 3 wrongly under the 4 and let your child play 'Column Doctor' to fix it!"
+          },
+          "worksheetHref": "worksheets/unit-104.html",
+          "labHref": "try.html?lab=tenframe"
+        },
+        {
+          "id": "ck_p1_3",
+          "strand": "M",
+          "unitId": 106,
+          "edbCode": "1M2",
+          "unitTitle": {
+            "tc": "香港貨幣(一)（硬幣找續）",
+            "sc": "香港货币(一)（硬币找续）",
+            "en": "Hong Kong Coins (I)"
+          },
+          "stem": {
+            "tc": "買一枝 $7 的鉛筆，付了 1 個 $10 香港硬幣，應找回多少元？",
+            "sc": "买一枝 $7 的铅笔，付了 1 个 $10 香港硬币，应找回多少元？",
+            "en": "A pencil costs $7. You pay with one $10 HK coin. How much change do you get?"
+          },
+          "options": {
+            "tc": [
+              "$2",
+              "$3",
+              "$4",
+              "$17"
+            ],
+            "sc": [
+              "$2",
+              "$3",
+              "$4",
+              "$17"
+            ],
+            "en": [
+              "$2",
+              "$3",
+              "$4",
+              "$17"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "用付出的金額減去貨品價錢：$10 − $7 = $3（找續要用減法，不是加法）。",
+            "sc": "用付出的金额减去货品价钱：$10 − $7 = $3（找续要用减法，不是加法）。",
+            "en": "Subtract the price from the amount paid: $10 − $7 = $3."
+          },
+          "dinnerTip": {
+            "tc": "拿真硬幣（$1、$2、$5、$10）在家玩「便利店買 $7 飲品」，由孩子負責找錢！",
+            "sc": "拿真硬币（$1、$2、$5、$10）在家玩“便利店买 $7 饮品”，由孩子负责找钱！",
+            "en": "Use real HK coins ($1, $2, $5, $10) for a 1-min shop game where your child counts change for $7!"
+          },
+          "worksheetHref": "worksheets/unit-106.html",
+          "labHref": "try.html?lab=coins"
+        },
+        {
+          "id": "ck_p1_4",
+          "strand": "M",
+          "unitId": 108,
+          "edbCode": "1M4",
+          "unitTitle": {
+            "tc": "時間(一)（時正與時半）",
+            "sc": "时间(一)（时正与时半）",
+            "en": "Time (I) — Clock"
+          },
+          "stem": {
+            "tc": "鐘面上短針（時針）指著 3 和 4 的正中間，長針（分針）指著 6，現在是什麼時間？",
+            "sc": "钟面上短针（时针）指着 3 和 4 的正中间，长针（分针）指着 6，现在是什么时间？",
+            "en": "The short hand is halfway between 3 and 4, and the long hand points to 6. What time is it?"
+          },
+          "options": {
+            "tc": [
+              "3 時正",
+              "3 時半",
+              "4 時半",
+              "6 時半"
+            ],
+            "sc": [
+              "3 时正",
+              "3 时半",
+              "4 时半",
+              "6 时半"
+            ],
+            "en": [
+              "3 o'clock",
+              "Half past 3",
+              "Half past 4",
+              "Half past 6"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "長針指著 6 代表「半」，短針剛過 3 還未到 4，所以是 3 時半（不是 4 時半）。",
+            "sc": "长针指着 6 代表“半”，短针刚过 3 还未到 4，所以是 3 时半（不是 4 时半）。",
+            "en": "Long hand on 6 means half past; the short hand is just past 3 → half past 3."
+          },
+          "dinnerTip": {
+            "tc": "晚上看屋企時鐘，問孩子「短針行過 8 未到 9、長針指 6」是 8 時半還是 9 時半？",
+            "sc": "晚上看家里时钟，问孩子“短针行过 8 未到 9、长针指 6”是 8 时半还是 9 时半？",
+            "en": "Point to a wall clock at half past: ask why the hour hand sits halfway past 8 rather than on 8."
+          },
+          "worksheetHref": "worksheets/unit-108.html",
+          "labHref": "try.html?lab=clock"
+        },
+        {
+          "id": "ck_p1_5",
+          "strand": "S",
+          "unitId": 110,
+          "edbCode": "1S2",
+          "unitTitle": {
+            "tc": "平面圖形（數邊與分類）",
+            "sc": "平面图形（数边与分类）",
+            "en": "2-D Shapes & Lines"
+          },
+          "stem": {
+            "tc": "用 5 枝一樣長的直棒首尾相連，可以圍成哪一種平面圖形？",
+            "sc": "用 5 枝一样长的直棒首尾相连，可以围成哪一种平面图形？",
+            "en": "Join 5 straight sticks end-to-end. Which 2-D shape do they form?"
+          },
+          "options": {
+            "tc": [
+              "三角形",
+              "四邊形",
+              "五邊形",
+              "圓形"
+            ],
+            "sc": [
+              "三角形",
+              "四边形",
+              "五边形",
+              "圆形"
+            ],
+            "en": [
+              "Triangle",
+              "Quadrilateral",
+              "Pentagon",
+              "Circle"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "由 5 條直線邊首尾相連圍成的封閉平面圖形叫做五邊形。",
+            "sc": "由 5 条直线边首尾相连围成的封闭平面图形叫做五边形。",
+            "en": "A closed 2-D shape with 5 straight sides is a pentagon."
+          },
+          "dinnerTip": {
+            "tc": "請孩子在飯桌上找「有曲線」和「全直線」的物件（例如碗邊 vs 紙巾盒），邊玩邊記！",
+            "sc": "请孩子在饭桌上找“有曲线”和“全直线”的物件（例如碗边 vs 纸巾盒），边玩边记！",
+            "en": "At dinner, spot 1 curved object (bowl) and 1 straight-sided object (tissue box) together."
+          },
+          "worksheetHref": "worksheets/unit-110.html",
+          "labHref": "try.html#hero-u152"
+        },
+        {
+          "id": "ck_p1_6",
+          "strand": "S",
+          "unitId": 111,
+          "edbCode": "1S3",
+          "unitTitle": {
+            "tc": "方向和位置(一)",
+            "sc": "方向和位置(一)",
+            "en": "Direction & Position (I)"
+          },
+          "stem": {
+            "tc": "三隻小動物排隊等巴士：小兔排在最前面，小熊排在最後面，小狗排在哪個位置？",
+            "sc": "三只小动物排队等巴士：小兔排在最前面，小熊排在最后面，小狗排在哪个位置？",
+            "en": "Rabbit is first in line and Bear is last. Where is Dog standing?"
+          },
+          "options": {
+            "tc": [
+              "最前面",
+              "小兔和小熊之間",
+              "最後面",
+              "小兔的前面"
+            ],
+            "sc": [
+              "最前面",
+              "小兔和小熊之间",
+              "最后面",
+              "小兔的前面"
+            ],
+            "en": [
+              "At the very front",
+              "Between Rabbit and Bear",
+              "At the very back",
+              "In front of Rabbit"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "三人排成一列，小兔在最前、小熊在最後，小狗就在小兔和小熊之間。",
+            "sc": "三人排成一列，小兔在最前、小熊在最后，小狗就在小兔和小熊之间。",
+            "en": "With Rabbit first and Bear last, Dog stands right between them."
+          },
+          "dinnerTip": {
+            "tc": "把三個公仔排成一列，請孩子用「前面、後面、之間、左面、右面」描述中間那隻的位置。",
+            "sc": "把三个公仔排成一列，请孩子用“前面、后面、之间、左面、右面”描述中间那只的位置。",
+            "en": "Line up 3 toys and ask your child to describe the middle one using 'in front of', 'behind', and 'between'."
+          },
+          "worksheetHref": "worksheets/unit-111.html",
+          "labHref": "try.html#hero-u133"
+        }
+      ]
+    },
+    "P2": {
+      "label": {
+        "tc": "小二 P2",
+        "sc": "小二 P2",
+        "en": "Primary 2 (P2)"
+      },
+      "world": {
+        "tc": "寶石洞穴 · 15 單元",
+        "sc": "宝石洞穴 · 15 单元",
+        "en": "Crystal Caverns · 15 Units"
+      },
+      "freeFlagship": {
+        "tc": "App 內免費開放雙旗艦第 1 關＋速測：2N5 退位加減（算柱借位）＆ 2N3 基本乘法",
+        "sc": "App 内免费开放双旗舰第 1 关＋速测：2N5 退位加减（算柱借位）＆ 2N3 基本乘法",
+        "en": "Free Dual Flagships in App: 2N5 Regrouping Subtraction & 2N3 Basic Multiplication"
+      },
+      "examPackPreset": "P2",
+      "items": [
+        {
+          "id": "ck_p2_1",
+          "strand": "N",
+          "unitId": 125,
+          "edbCode": "2N5",
+          "unitTitle": {
+            "tc": "加法和減法(三)（隔零連續退位）",
+            "sc": "加法和减法(三)（隔零连续退位）",
+            "en": "Addition & Subtraction (III)"
+          },
+          "stem": {
+            "tc": "計算隔零退位減法：403 − 158 = ？",
+            "sc": "计算隔零退位减法：403 − 158 = ？",
+            "en": "Subtract with regrouping across zero: 403 − 158 = ?"
+          },
+          "options": {
+            "tc": [
+              "355",
+              "255",
+              "245",
+              "345"
+            ],
+            "sc": [
+              "355",
+              "255",
+              "245",
+              "345"
+            ],
+            "en": [
+              "355",
+              "255",
+              "245",
+              "345"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "十位是 0 不夠借，百位 4 退 1 變 3，十位 10 再借 1 給個位剩 9：個位 13−8=5，十位 9−5=4，百位 3−1=2，得 245。",
+            "sc": "十位是 0 不够借，百位 4 退 1 变 3，十位 10 再借 1 给个位剩 9：个位 13−8=5，十位 9−5=4，百位 3−1=2，得 245。",
+            "en": "Borrow from 4 hundreds → 3 hundreds, 9 tens, 13 ones: 13−8=5, 9−5=4, 3−1=2 → 245."
+          },
+          "dinnerTip": {
+            "tc": "問孩子「300 − 126」的十位變成 9 定係 10？用「先寫 299 − 126 再加 1」對照檢查最有效！",
+            "sc": "问孩子“300 − 126”的十位变成 9 还是 10？用“先写 299 − 126 再加 1”对照检查最有效！",
+            "en": "Ask why the tens digit in 300 − 126 becomes 9 (not 10) after lending 1 to the ones!"
+          },
+          "worksheetHref": "worksheets/unit-125.html",
+          "labHref": "try.html?lab=tenframe"
+        },
+        {
+          "id": "ck_p2_2",
+          "strand": "N",
+          "unitId": 123,
+          "edbCode": "2N3",
+          "unitTitle": {
+            "tc": "基本乘法（乘數意義）",
+            "sc": "基本乘法（乘数意义）",
+            "en": "Basic Multiplication"
+          },
+          "stem": {
+            "tc": "每盒有 6 粒朱古力，買了 4 盒，合共有多少粒朱古力？",
+            "sc": "每盒有 6 粒巧克力，买了 4 盒，合共有多少粒巧克力？",
+            "en": "Each box holds 6 chocolates. How many chocolates are in 4 boxes?"
+          },
+          "options": {
+            "tc": [
+              "10 粒",
+              "18 粒",
+              "24 粒",
+              "28 粒"
+            ],
+            "sc": [
+              "10 粒",
+              "18 粒",
+              "24 粒",
+              "28 粒"
+            ],
+            "en": [
+              "10",
+              "18",
+              "24",
+              "28"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "4 盒「每盒 6 粒」即 4 個 6：6 × 4 = 24（切勿錯加成 6 + 4 = 10）。",
+            "sc": "4 盒“每盒 6 粒”即 4 个 6：6 × 4 = 24（切勿错加成 6 + 4 = 10）。",
+            "en": "4 equal groups of 6 → 6 × 4 = 24 (do not add 6 + 4)."
+          },
+          "dinnerTip": {
+            "tc": "買雞蛋或益力多排裝時，請孩子用乘法算一排有幾支，而非逐支數！",
+            "sc": "买鸡蛋或益力多排装时，请孩子用乘法算一排有几支，而非逐支数！",
+            "en": "Spot egg cartons or drink packs in the fridge and count total items by multiplying rows × columns."
+          },
+          "worksheetHref": "worksheets/unit-123.html",
+          "labHref": "try.html?lab=tenframe"
+        },
+        {
+          "id": "ck_p2_3",
+          "strand": "N",
+          "unitId": 124,
+          "edbCode": "2N4",
+          "unitTitle": {
+            "tc": "四位數（中間有零讀法）",
+            "sc": "四位数（中间有零读法）",
+            "en": "4-Digit Numbers"
+          },
+          "stem": {
+            "tc": "四位數 3005 正確的中文讀法是？",
+            "sc": "四位数 3005 正确的中文读法是？",
+            "en": "How do you write 3005 in words?"
+          },
+          "options": {
+            "tc": [
+              "三千零五",
+              "三千零零五",
+              "三百零五",
+              "三千五"
+            ],
+            "sc": [
+              "三千零五",
+              "三千零零五",
+              "三百零五",
+              "三千五"
+            ],
+            "en": [
+              "Three thousand and five",
+              "Three thousand zero zero five",
+              "Three hundred and five",
+              "Three thousand fifty"
+            ]
+          },
+          "ansIdx": 0,
+          "explain": {
+            "tc": "數字中間連續有兩個 0 時只讀一個「零」：3005 讀作「三千零五」。",
+            "sc": "数字中间连续有两个 0 时只读一个“零”：3005 读作“三千零五”。",
+            "en": "Consecutive inner zeros are read once: three thousand and five (3,005)."
+          },
+          "dinnerTip": {
+            "tc": "在街上讀車牌或價錢牌（如 2040 vs 2004），考孩子中間的零要讀幾次、尾零要不要讀！",
+            "sc": "在街上读车牌或价钱牌（如 2040 vs 2004），考孩子中间的零要读几次、尾零要不要读！",
+            "en": "Compare 2040 vs 2004 aloud and ask which zeros are spoken and which trailing zeros are silent."
+          },
+          "worksheetHref": "worksheets/unit-124.html",
+          "labHref": "try.html?lab=coins"
+        },
+        {
+          "id": "ck_p2_4",
+          "strand": "M",
+          "unitId": 128,
+          "edbCode": "2M2",
+          "unitTitle": {
+            "tc": "時間(二)（跨時計算）",
+            "sc": "时间(二)（跨时计算）",
+            "en": "Time (II) — Hours & Minutes"
+          },
+          "stem": {
+            "tc": "卡通片由上午 9:45 開始，播放 30 分鐘後結束，結束時間是？",
+            "sc": "卡通片由上午 9:45 开始，播放 30 分钟后结束，结束时间是？",
+            "en": "A cartoon starts at 9:45 a.m. and lasts 30 minutes. When does it end?"
+          },
+          "options": {
+            "tc": [
+              "上午 9:75",
+              "上午 10:05",
+              "上午 10:15",
+              "上午 10:30"
+            ],
+            "sc": [
+              "上午 9:75",
+              "上午 10:05",
+              "上午 10:15",
+              "上午 10:30"
+            ],
+            "en": [
+              "9:75 a.m.",
+              "10:05 a.m.",
+              "10:15 a.m.",
+              "10:30 a.m."
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "1 小時 = 60 分鐘：由 9:45 先加 15 分鐘到 10:00，再加餘下 15 分鐘到上午 10:15。",
+            "sc": "1 小时 = 60 分钟：由 9:45 先加 15 分钟到 10:00，再加余下 15 分钟到上午 10:15。",
+            "en": "1 hour = 60 minutes: 9:45 + 15 min = 10:00, then + 15 min = 10:15 a.m."
+          },
+          "dinnerTip": {
+            "tc": "出門前問孩子「現在 8:50，搭車 25 分鐘，幾點到學校？」，教他先湊滿整點再加！",
+            "sc": "出门前问孩子“现在 8:50，搭车 25 分钟，几点到学校？”，教他先凑满整点再加！",
+            "en": "Ask 'It is 8:50 and the ride takes 25 min — what time do we arrive?' Bridge to 9:00 first!"
+          },
+          "worksheetHref": "worksheets/unit-128.html",
+          "labHref": "try.html?lab=clock"
+        },
+        {
+          "id": "ck_p2_5",
+          "strand": "S",
+          "unitId": 133,
+          "edbCode": "2S3",
+          "unitTitle": {
+            "tc": "方向和位置(二)（面向南找左面）",
+            "sc": "方向和位置(二)（面向南找左面）",
+            "en": "Four Compass Directions"
+          },
+          "stem": {
+            "tc": "小寶面向「南」站立，他的「左面」是哪一個方向？",
+            "sc": "小宝面向“南”站立，他的“左面”是哪一个方向？",
+            "en": "Sobo is facing South. Which compass direction is on his LEFT?"
+          },
+          "options": {
+            "tc": [
+              "西",
+              "東",
+              "北",
+              "南"
+            ],
+            "sc": [
+              "西",
+              "东",
+              "北",
+              "南"
+            ],
+            "en": [
+              "West",
+              "East",
+              "North",
+              "South"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "面向北時左面是西；轉身 180° 面向南時，左右互換，左面變成「東」（切勿死背「左西右東」）。",
+            "sc": "面向北时左面是西；转身 180° 面向南时，左右互换，左面变成“东”（切勿死背“左西右东”）。",
+            "en": "Facing North, West is left; turn 180° to face South and left flips to East!"
+          },
+          "dinnerTip": {
+            "tc": "在客廳貼一張「北」字紙，叫孩子真身轉去面向南再舉起左手，3 秒秒懂！",
+            "sc": "在客厅贴一张“北”字纸，叫孩子真身转去面向南再举起左手，3 秒秒懂！",
+            "en": "Pick a wall as North, have your child turn to face South and raise their left hand to feel East!"
+          },
+          "worksheetHref": "worksheets/unit-133.html",
+          "labHref": "try.html#hero-u133"
+        },
+        {
+          "id": "ck_p2_6",
+          "strand": "D",
+          "unitId": 135,
+          "edbCode": "2D1",
+          "unitTitle": {
+            "tc": "象形圖（比較相差）",
+            "sc": "象形图（比较相差）",
+            "en": "Pictograms"
+          },
+          "stem": {
+            "tc": "象形圖中 1 個 🍎 代表 1 位同學。喜歡芒果有 7 個 🍎，喜歡香蕉有 4 個 🍎，兩者相差多少人？",
+            "sc": "象形图中 1 个 🍎 代表 1 位同学。喜欢芒果有 7 个 🍎，喜欢香蕉有 4 个 🍎，两者相差多少人？",
+            "en": "In a pictogram (1 🍎 = 1 pupil), Mango has 7 🍎 and Banana has 4 🍎. How many more chose Mango?"
+          },
+          "options": {
+            "tc": [
+              "11 人",
+              "3 人",
+              "4 人",
+              "7 人"
+            ],
+            "sc": [
+              "11 人",
+              "3 人",
+              "4 人",
+              "7 人"
+            ],
+            "en": [
+              "11 pupils",
+              "3 pupils",
+              "4 pupils",
+              "7 pupils"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "問「相差」要用減法：7 − 4 = 3 人（不要相加成 11 人）。",
+            "sc": "问“相差”要用减法：7 − 4 = 3 人（不要相加成 11 人）。",
+            "en": "'How many more' means subtraction: 7 − 4 = 3 pupils."
+          },
+          "dinnerTip": {
+            "tc": "點算屋企水果數量畫個簡易象形圖，問孩子「最多同最少相差幾個？」",
+            "sc": "点算家里水果数量画个简易象形图，问孩子“最多和最少相差几个？”",
+            "en": "Sketch a quick 2-row pictogram of fruit at home and ask for the difference between the two rows."
+          },
+          "worksheetHref": "worksheets/unit-135.html",
+          "labHref": "try.html#hero-u41"
+        }
+      ]
+    },
+    "P3": {
+      "label": {
+        "tc": "小三 P3",
+        "sc": "小三 P3",
+        "en": "Primary 3 (P3)"
+      },
+      "world": {
+        "tc": "彩虹瀑布 · 13 單元",
+        "sc": "彩虹瀑布 · 13 单元",
+        "en": "Rainbow Falls · 13 Units"
+      },
+      "freeFlagship": {
+        "tc": "App 內免費開放王牌第 1 關＋速測：3N4 四則運算(一)（先乘除與括號優先）",
+        "sc": "App 内免费开放王牌第 1 关＋速测：3N4 四则运算(一)（先乘除与括号优先）",
+        "en": "Free Stage 1 + Diagnostic in App: 3N4 Four Operations (Brackets & Order of Operations)"
+      },
+      "examPackPreset": "P3",
+      "items": [
+        {
+          "id": "ck_p3_1",
+          "strand": "N",
+          "unitId": 144,
+          "edbCode": "3N4",
+          "unitTitle": {
+            "tc": "四則運算(一)（括號優先）",
+            "sc": "四则运算(一)（括号优先）",
+            "en": "Four Operations (I)"
+          },
+          "stem": {
+            "tc": "計算：420 − (150 + 80) = ？",
+            "sc": "计算：420 − (150 + 80) = ？",
+            "en": "Calculate: 420 − (150 + 80) = ?"
+          },
+          "options": {
+            "tc": [
+              "350",
+              "190",
+              "270",
+              "210"
+            ],
+            "sc": [
+              "350",
+              "190",
+              "270",
+              "210"
+            ],
+            "en": [
+              "350",
+              "190",
+              "270",
+              "210"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "有括號必先算括號內：150 + 80 = 230，再算 420 − 230 = 190（切勿由左至右錯算 420 − 150 + 80 = 350）。",
+            "sc": "有括号必先算括号内：150 + 80 = 230，再算 420 − 230 = 190（切勿由左至右错算 420 − 150 + 80 = 350）。",
+            "en": "Brackets first: 150 + 80 = 230, then 420 − 230 = 190 (not 420 − 150 + 80 = 350)."
+          },
+          "dinnerTip": {
+            "tc": "買兩件分別 $18 和 $12 的東西、付 $50，問孩子為何列 50 − (18 + 12) 而不是 50 − 18 + 12！",
+            "sc": "买两件分别 $18 和 $12 的东西、付 $50，问孩子为何列 50 − (18 + 12) 而不是 50 − 18 + 12！",
+            "en": "Paying $50 for $18 and $12 items: ask why we write 50 − (18 + 12) instead of 50 − 18 + 12."
+          },
+          "worksheetHref": "worksheets/unit-144.html",
+          "labHref": "try.html?lab=wall"
+        },
+        {
+          "id": "ck_p3_2",
+          "strand": "N",
+          "unitId": 145,
+          "edbCode": "3N5",
+          "unitTitle": {
+            "tc": "分數(一)（同分子比較）",
+            "sc": "分数(一)（同分子比较）",
+            "en": "Fractions (I)"
+          },
+          "stem": {
+            "tc": "同一個薄餅，小明吃了 1/4，小美吃了 1/6，誰吃得較多？",
+            "sc": "同一个披萨，小明吃了 1/4，小美吃了 1/6，谁吃得较多？",
+            "en": "From the same pizza, Ming ate 1/4 and Mei ate 1/6. Who ate more?"
+          },
+          "options": {
+            "tc": [
+              "小美（1/6 較大）",
+              "小明（1/4 較大）",
+              "兩人一樣多",
+              "無法比較"
+            ],
+            "sc": [
+              "小美（1/6 较大）",
+              "小明（1/4 较大）",
+              "两人一样多",
+              "无法比较"
+            ],
+            "en": [
+              "Mei (1/6 is bigger)",
+              "Ming (1/4 is bigger)",
+              "The same amount",
+              "Cannot tell"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "分母代表平分的份數：平分 4 份每塊比平分 6 份更大，所以 1/4 > 1/6（分子相同，分母愈小分數愈大）。",
+            "sc": "分母代表平分的份数：平分 4 份每块比平分 6 份更大，所以 1/4 > 1/6（分子相同，分母越小分数越大）。",
+            "en": "Sharing a pizza into 4 slices gives bigger pieces than 6 slices → 1/4 > 1/6."
+          },
+          "dinnerTip": {
+            "tc": "切月餅或蛋糕時問孩子：「你想吃 1/4 塊還是 1/8 塊？」用肚餓直覺秒破「分母大就大」盲點！",
+            "sc": "切月饼或蛋糕时问孩子：“你想吃 1/4 块还是 1/8 块？”用直觉秒破“分母大就大”盲点！",
+            "en": "When slicing cake, ask 'Would you rather have 1/4 or 1/8?' Instant intuition beats rote rules!"
+          },
+          "worksheetHref": "worksheets/unit-145.html",
+          "labHref": "try.html?lab=wall"
+        },
+        {
+          "id": "ck_p3_3",
+          "strand": "M",
+          "unitId": 146,
+          "edbCode": "3M1",
+          "unitTitle": {
+            "tc": "長度和距離(四)（km 與 mm）",
+            "sc": "长度和距离(四)（km 与 mm）",
+            "en": "Length (IV) — km & mm"
+          },
+          "stem": {
+            "tc": "把 79 毫米（mm）改寫成厘米（cm）和毫米，以下哪項正確？",
+            "sc": "把 79 毫米（mm）改写成厘米（cm）和毫米，以下哪项正确？",
+            "en": "Convert 79 mm into centimetres and millimetres:"
+          },
+          "options": {
+            "tc": [
+              "79 cm 0 mm",
+              "7 cm 90 mm",
+              "7 cm 9 mm",
+              "70 cm 9 mm"
+            ],
+            "sc": [
+              "79 cm 0 mm",
+              "7 cm 90 mm",
+              "7 cm 9 mm",
+              "70 cm 9 mm"
+            ],
+            "en": [
+              "79 cm 0 mm",
+              "7 cm 90 mm",
+              "7 cm 9 mm",
+              "70 cm 9 mm"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "1 cm = 10 mm，所以 79 mm = 70 mm + 9 mm = 7 cm 9 mm。",
+            "sc": "1 cm = 10 mm，所以 79 mm = 70 mm + 9 mm = 7 cm 9 mm。",
+            "en": "Since 1 cm = 10 mm, 79 mm = 7 cm 9 mm."
+          },
+          "dinnerTip": {
+            "tc": "拿間尺量一根薯條或擦膠，請孩子同時讀出「幾 cm 幾 mm」和「合共幾 mm」。",
+            "sc": "拿尺子量一块橡皮擦，请孩子同时读出“几 cm 几 mm”和“合共几 mm”。",
+            "en": "Measure an eraser on a ruler and read it both as 'cm and mm' and as total mm."
+          },
+          "worksheetHref": "worksheets/unit-146.html",
+          "labHref": "try.html#hero-u152"
+        },
+        {
+          "id": "ck_p3_4",
+          "strand": "M",
+          "unitId": 149,
+          "edbCode": "3M4",
+          "unitTitle": {
+            "tc": "時間(四)（24 小時制）",
+            "sc": "时间(四)（24 小时制）",
+            "en": "Time (IV) — 24-Hour Clock"
+          },
+          "stem": {
+            "tc": "「下午 4:25」用 24 小時報時制表示是？",
+            "sc": "“下午 4:25”用 24 小时报时制表示是？",
+            "en": "Write 4:25 p.m. in 24-hour time:"
+          },
+          "options": {
+            "tc": [
+              "04:25",
+              "14:25",
+              "16:25",
+              "18:25"
+            ],
+            "sc": [
+              "04:25",
+              "14:25",
+              "16:25",
+              "18:25"
+            ],
+            "en": [
+              "04:25",
+              "14:25",
+              "16:25",
+              "18:25"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "下午時間轉 24 小時制要把小時加 12：4 + 12 = 16，分鐘不變 → 16:25。",
+            "sc": "下午时间转 24 小时制要把小时加 12：4 + 12 = 16，分钟不变 → 16:25。",
+            "en": "For p.m. times from 1 p.m. onward, add 12 to the hour: 4 + 12 = 16 → 16:25."
+          },
+          "dinnerTip": {
+            "tc": "看港鐵／巴士 App 的 24 小時到站時間（如 19:15），請孩子秒轉成「晚上 7 時 15 分」！",
+            "sc": "看地铁／巴士 App 的 24 小时到站时间（如 19:15），请孩子秒转成“晚上 7 时 15 分”！",
+            "en": "Check a 24-hour timetable (e.g. 19:15) and have your child convert it to 7:15 p.m. in 3 seconds."
+          },
+          "worksheetHref": "worksheets/unit-149.html",
+          "labHref": "try.html?lab=clock"
+        },
+        {
+          "id": "ck_p3_5",
+          "strand": "S",
+          "unitId": 152,
+          "edbCode": "3S2",
+          "unitTitle": {
+            "tc": "三角形（三邊關係）",
+            "sc": "三角形（三边关系）",
+            "en": "Triangles"
+          },
+          "stem": {
+            "tc": "以下哪一組長度的三枝木棒「不能」圍成一個三角形？",
+            "sc": "以下哪一组长度的三枝木棒“不能”围成一个三角形？",
+            "en": "Which set of 3 sticks CANNOT form a triangle?"
+          },
+          "options": {
+            "tc": [
+              "3 cm、4 cm、5 cm",
+              "5 cm、5 cm、5 cm",
+              "3 cm、4 cm、7 cm",
+              "4 cm、5 cm、6 cm"
+            ],
+            "sc": [
+              "3 cm、4 cm、5 cm",
+              "5 cm、5 cm、5 cm",
+              "3 cm、4 cm、7 cm",
+              "4 cm、5 cm、6 cm"
+            ],
+            "en": [
+              "3 cm, 4 cm, 5 cm",
+              "5 cm, 5 cm, 5 cm",
+              "3 cm, 4 cm, 7 cm",
+              "4 cm, 5 cm, 6 cm"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "三角形任意兩短邊之和必須「大於」最長邊：3 + 4 = 7，只會被壓成一條直線，無法撐起三角形。",
+            "sc": "三角形任意两短边之和必须“大于”最长边：3 + 4 = 7，只会被压成一条直线，无法撑起三角形。",
+            "en": "The two shorter sides must add up to MORE than the longest side: 3 + 4 = 7 flattens into a straight line!"
+          },
+          "dinnerTip": {
+            "tc": "用 3 根飲管剪成 3 cm、4 cm、7 cm 親手試拼，孩子親眼見到「拍平撐唔起」一世唔會忘記！",
+            "sc": "用 3 根吸管剪成 3 cm、4 cm、7 cm 亲手试拼，孩子亲眼见到“拍平撑不起”一辈子不会忘记！",
+            "en": "Try our free 3-Stick Cosine Lab below — watching 3-4-7 snap flat explains the rule better than any textbook!"
+          },
+          "worksheetHref": "worksheets/unit-152.html",
+          "labHref": "try.html#hero-u152"
+        },
+        {
+          "id": "ck_p3_6",
+          "strand": "D",
+          "unitId": 153,
+          "edbCode": "3D1",
+          "unitTitle": {
+            "tc": "棒形圖(一)（一格代表多單位）",
+            "sc": "棒形图(一)（一格代表多单位）",
+            "en": "Bar Charts (I)"
+          },
+          "stem": {
+            "tc": "棒形圖每 1 格代表 5 人，閱讀組的棒高佔 4 格，閱讀組共有多少人？",
+            "sc": "棒形图每 1 格代表 5 人，阅读组的棒高占 4 格，阅读组共有多少人？",
+            "en": "On a bar chart where 1 grid unit represents 5 pupils, the Reading Club bar is 4 units tall. How many pupils?"
+          },
+          "options": {
+            "tc": [
+              "9 人",
+              "15 人",
+              "20 人",
+              "25 人"
+            ],
+            "sc": [
+              "9 人",
+              "15 人",
+              "20 人",
+              "25 人"
+            ],
+            "en": [
+              "9 pupils",
+              "15 pupils",
+              "20 pupils",
+              "25 pupils"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "每格代表 5 人，4 格即 5 × 4 = 20 人（讀棒形圖前必先看清縱軸每格代表多少）。",
+            "sc": "每格代表 5 人，4 格即 5 × 4 = 20 人（读棒形图前必先看清纵轴每格代表多少）。",
+            "en": "4 grid units × 5 pupils per unit = 20 pupils."
+          },
+          "dinnerTip": {
+            "tc": "看任何圖表時養成先用手指指著縱軸刻度讀出「1 格代表幾多」的習慣，直接防小三至小六失分！",
+            "sc": "看任何图表时养成先用手指指着纵轴刻度读出“1 格代表多少”的习惯，直接防小三至小六失分！",
+            "en": "Always point to the vertical scale first and ask 'What is 1 unit worth?' before reading any bar."
+          },
+          "worksheetHref": "worksheets/unit-153.html",
+          "labHref": "try.html#hero-u41"
+        }
+      ]
+    },
+    "P4": {
+      "label": {
+        "tc": "小四 P4",
+        "sc": "小四 P4",
+        "en": "Primary 4 (P4)"
+      },
+      "world": {
+        "tc": "森林村莊 · 14 單元",
+        "sc": "森林村庄 · 14 单元",
+        "en": "Forest Village · 14 Units"
+      },
+      "freeFlagship": {
+        "tc": "App 內免費開放王牌第 1 關＋速測：4N6 分數(二)（約簡、帶假互化與分數加減）",
+        "sc": "App 内免费开放王牌第 1 关＋速测：4N6 分数(二)（约简、带假互化与分数加减）",
+        "en": "Free Stage 1 + Diagnostic in App: 4N6 Fractions (II) — Simplifying, Mixed Numbers & Operations"
+      },
+      "examPackPreset": "P4",
+      "items": [
+        {
+          "id": "ck_p4_1",
+          "strand": "N",
+          "unitId": 5,
+          "edbCode": "4N5",
+          "unitTitle": {
+            "tc": "四則運算(二)（先乘除後加減）",
+            "sc": "四则运算(二)（先乘除后加减）",
+            "en": "Four Operations (II)"
+          },
+          "stem": {
+            "tc": "計算：6 + 8 × 3 = ？",
+            "sc": "计算：6 + 8 × 3 = ？",
+            "en": "Calculate: 6 + 8 × 3 = ?"
+          },
+          "options": {
+            "tc": [
+              "42",
+              "30",
+              "24",
+              "17"
+            ],
+            "sc": [
+              "42",
+              "30",
+              "24",
+              "17"
+            ],
+            "en": [
+              "42",
+              "30",
+              "24",
+              "17"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "混合計算要「先乘除，後加減」：先算 8 × 3 = 24，再算 6 + 24 = 30（切勿先加 6 + 8 = 14）。",
+            "sc": "混合计算要“先乘除，后加减”：先算 8 × 3 = 24，再算 6 + 24 = 30（切勿先加 6 + 8 = 14）。",
+            "en": "Multiply before adding: 8 × 3 = 24, then 6 + 24 = 30 (not 14 × 3 = 42)."
+          },
+          "dinnerTip": {
+            "tc": "考孩子「10 − 2 × 4」等於 32 定係 2？提醒乘除像磁鐵一樣黏得比加減更緊！",
+            "sc": "考孩子“10 − 2 × 4”等于 32 还是 2？提醒乘除像磁铁一样黏得比加减更紧！",
+            "en": "Ask 'Is 10 − 2 × 4 equal to 32 or 2?' Remind them × and ÷ stick tighter than + and −!"
+          },
+          "worksheetHref": "worksheets/unit-05.html",
+          "labHref": "try.html?lab=wall"
+        },
+        {
+          "id": "ck_p4_2",
+          "strand": "N",
+          "unitId": 6,
+          "edbCode": "4N6",
+          "unitTitle": {
+            "tc": "分數(二)（同分母加減化最簡）",
+            "sc": "分数(二)（同分母加减化最简）",
+            "en": "Fractions (II)"
+          },
+          "stem": {
+            "tc": "計算 2/8 + 4/8，並把答案化至最簡分數：",
+            "sc": "计算 2/8 + 4/8，并把答案化至最简分数：",
+            "en": "Calculate 2/8 + 4/8 and express in lowest terms:"
+          },
+          "options": {
+            "tc": [
+              "6/16",
+              "6/8",
+              "3/4",
+              "1/2"
+            ],
+            "sc": [
+              "6/16",
+              "6/8",
+              "3/4",
+              "1/2"
+            ],
+            "en": [
+              "6/16",
+              "6/8",
+              "3/4",
+              "1/2"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "同分母相加，分母不變只加分子：2/8 + 4/8 = 6/8，再上下同除以 2 約成最簡分數 3/4。",
+            "sc": "同分母相加，分母不变只加分子：2/8 + 4/8 = 6/8，再上下同除以 2 约成最简分数 3/4。",
+            "en": "Keep the denominator 8: 2/8 + 4/8 = 6/8, then divide top & bottom by 2 → 3/4."
+          },
+          "dinnerTip": {
+            "tc": "寫下 6/8，問孩子「老師見到 6/8 會唔會扣分？」養成每次交卷前必問「約簡未？」的習慣。",
+            "sc": "写下 6/8，问孩子“老师见到 6/8 会不会扣分？”养成每次交卷前必问“约简了吗？”的习惯。",
+            "en": "Ask 'Can 6/8 be simplified further?' Build the habit of checking lowest terms before every final answer."
+          },
+          "worksheetHref": "worksheets/unit-06.html",
+          "labHref": "try.html?lab=wall"
+        },
+        {
+          "id": "ck_p4_3",
+          "strand": "N",
+          "unitId": 4,
+          "edbCode": "4N4",
+          "unitTitle": {
+            "tc": "公倍數和公因數（H.C.F. / L.C.M.）",
+            "sc": "公倍数和公因数（H.C.F. / L.C.M.）",
+            "en": "Common Multiples & Factors"
+          },
+          "stem": {
+            "tc": "12 和 18 的最大公因數（H.C.F.）是？",
+            "sc": "12 和 18 的最大公因数（H.C.F.）是？",
+            "en": "What is the H.C.F. of 12 and 18?"
+          },
+          "options": {
+            "tc": [
+              "3",
+              "6",
+              "12",
+              "36"
+            ],
+            "sc": [
+              "3",
+              "6",
+              "12",
+              "36"
+            ],
+            "en": [
+              "3",
+              "6",
+              "12",
+              "36"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "12 的因數有 1,2,3,4,6,12；18 的因數有 1,2,3,6,9,18；最大公因數是 6（36 是 L.C.M.，切勿混淆）。",
+            "sc": "12 的因数有 1,2,3,4,6,12；18 的因数有 1,2,3,6,9,18；最大公因数是 6（36 是 L.C.M.，切勿混淆）。",
+            "en": "Common factors of 12 and 18 are 1, 2, 3, 6 → H.C.F. = 6 (36 is the L.C.M.)."
+          },
+          "dinnerTip": {
+            "tc": "幫孩子區分：因數細過或等於原數（用來「平分」），倍數大過或等於原數（用來「重逢」）。",
+            "sc": "帮孩子区分：因数小于或等于原数（用来“平分”），倍数大于或等于原数（用来“重逢”）。",
+            "en": "Remember: H.C.F. fits inside the numbers (splitting evenly), L.C.M. grows beyond them (meeting again)."
+          },
+          "worksheetHref": "worksheets/unit-04.html",
+          "labHref": "try.html?lab=wall"
+        },
+        {
+          "id": "ck_p4_4",
+          "strand": "M",
+          "unitId": 9,
+          "edbCode": "4M1",
+          "unitTitle": {
+            "tc": "周界(一)（長方形周界）",
+            "sc": "周界(一)（长方形周界）",
+            "en": "Perimeter (I)"
+          },
+          "stem": {
+            "tc": "一個長方形長 8 cm、闊 5 cm，它的周界是多少？",
+            "sc": "一个长方形长 8 cm、宽 5 cm，它的周界是多少？",
+            "en": "A rectangle is 8 cm long and 5 cm wide. What is its perimeter?"
+          },
+          "options": {
+            "tc": [
+              "13 cm",
+              "26 cm",
+              "40 cm",
+              "21 cm"
+            ],
+            "sc": [
+              "13 cm",
+              "26 cm",
+              "40 cm",
+              "21 cm"
+            ],
+            "en": [
+              "13 cm",
+              "26 cm",
+              "40 cm",
+              "21 cm"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "周界是圍繞外圍四條邊總長：(8 + 5) × 2 = 26 cm（13 cm 漏了 ×2；40 cm² 才是面積）。",
+            "sc": "周界是围绕外围四条边总长：(8 + 5) × 2 = 26 cm（13 cm 漏了 ×2；40 cm² 才是面积）。",
+            "en": "Perimeter = (8 + 5) × 2 = 26 cm (13 cm forgot ×2; 40 cm² is area)."
+          },
+          "dinnerTip": {
+            "tc": "叫孩子用手指沿著餐墊「外框摸一圈」叫周界，用手掌「拍滿中間」叫面積，一秒唔再撈亂！",
+            "sc": "叫孩子用手指沿着餐垫“外框摸一圈”叫周界，用手掌“拍满中间”叫面积，一秒不再搞混！",
+            "en": "Trace the edge of a placemat for perimeter, pat the flat surface inside for area — zero confusion!"
+          },
+          "worksheetHref": "worksheets/unit-09.html",
+          "labHref": "try.html#hero-u152"
+        },
+        {
+          "id": "ck_p4_5",
+          "strand": "M",
+          "unitId": 10,
+          "edbCode": "4M2",
+          "unitTitle": {
+            "tc": "面積(一)（正方形面積）",
+            "sc": "面积(一)（正方形面积）",
+            "en": "Area (I)"
+          },
+          "stem": {
+            "tc": "一個正方形的周界是 20 cm，它的面積是多少 cm²？",
+            "sc": "一个正方形的周界是 20 cm，它的面积是多少 cm²？",
+            "en": "A square has a perimeter of 20 cm. What is its area in cm²?"
+          },
+          "options": {
+            "tc": [
+              "20 cm²",
+              "25 cm²",
+              "80 cm²",
+              "400 cm²"
+            ],
+            "sc": [
+              "20 cm²",
+              "25 cm²",
+              "80 cm²",
+              "400 cm²"
+            ],
+            "en": [
+              "20 cm²",
+              "25 cm²",
+              "80 cm²",
+              "400 cm²"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "先由周界反求邊長：20 ÷ 4 = 5 cm；再算面積：5 × 5 = 25 cm²。",
+            "sc": "先由周界反求边长：20 ÷ 4 = 5 cm；再算面积：5 × 5 = 25 cm²。",
+            "en": "Find side length first: 20 ÷ 4 = 5 cm; then area = 5 × 5 = 25 cm²."
+          },
+          "dinnerTip": {
+            "tc": "見到「已知正方形周界求面積」，問孩子第一步要除以幾？（除以 4 先找邊長！）",
+            "sc": "见到“已知正方形周界求面积”，问孩子第一步要除以几？（除以 4 先找边长！）",
+            "en": "Whenever given a square's perimeter to find area, ask 'What is Step 1?' → Divide by 4 for 1 side!"
+          },
+          "worksheetHref": "worksheets/unit-10.html",
+          "labHref": "try.html?lab=wall"
+        },
+        {
+          "id": "ck_p4_6",
+          "strand": "S",
+          "unitId": 11,
+          "edbCode": "4S1",
+          "unitTitle": {
+            "tc": "四邊形(三)（特性辨識）",
+            "sc": "四边形(三)（特性辨识）",
+            "en": "Quadrilaterals (III)"
+          },
+          "stem": {
+            "tc": "以下哪一種四邊形「只有一對」對邊互相平行？",
+            "sc": "以下哪一种四边形“只有一对”对边互相平行？",
+            "en": "Which quadrilateral has ONLY ONE pair of parallel opposite sides?"
+          },
+          "options": {
+            "tc": [
+              "長方形",
+              "平行四邊形",
+              "梯形",
+              "菱形"
+            ],
+            "sc": [
+              "长方形",
+              "平行四边形",
+              "梯形",
+              "菱形"
+            ],
+            "en": [
+              "Rectangle",
+              "Parallelogram",
+              "Trapezium",
+              "Rhombus"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "梯形（Trapezium）只有一對對邊平行；長方形、平行四邊形及菱形均有兩對對邊平行。",
+            "sc": "梯形（Trapezium）只有一对对边平行；长方形、平行四边形及菱形均有两对对边平行。",
+            "en": "A trapezium has only one pair of parallel sides; the other three all have two pairs."
+          },
+          "dinnerTip": {
+            "tc": "英小家長留意：香港 EMI 課程梯形用英式「Trapezium」（不是美式 Trapezoid），Sobo 英數已全對齊！",
+            "sc": "英小家长留意：香港 EMI 课程梯形用英式“Trapezium”（不是美式 Trapezoid），Sobo 英数已全对齐！",
+            "en": "HK EMI tip: Hong Kong exams use British 'Trapezium' (not US 'Trapezoid') — Sobo uses authentic HK EMI terms."
+          },
+          "worksheetHref": "worksheets/unit-11.html",
+          "labHref": "try.html#hero-u152"
+        }
+      ]
+    },
+    "P5": {
+      "label": {
+        "tc": "小五 P5",
+        "sc": "小五 P5",
+        "en": "Primary 5 (P5)"
+      },
+      "world": {
+        "tc": "海洋群島 · 12 單元",
+        "sc": "海洋群岛 · 12 单元",
+        "en": "Ocean Islands · 12 Units"
+      },
+      "freeFlagship": {
+        "tc": "App 內免費開放雙旗艦第 1 關＋速測：5A2 簡易方程(一)（天平解方程）＆ 5N2 異分母分數加減",
+        "sc": "App 内免费开放双旗舰第 1 关＋速测：5A2 简易方程(一)（天平解方程）＆ 5N2 异分母分数加减",
+        "en": "Free Dual Flagships in App: 5A2 Simple Equations (Balance Scale) & 5N2 Unlike Fractions"
+      },
+      "examPackPreset": "P5",
+      "items": [
+        {
+          "id": "ck_p5_1",
+          "strand": "N",
+          "unitId": 16,
+          "edbCode": "5N2",
+          "unitTitle": {
+            "tc": "分數(三)（異分母加減）",
+            "sc": "分数(三)（异分母加减）",
+            "en": "Fractions (III) — Unlike Denominators"
+          },
+          "stem": {
+            "tc": "計算 1/2 + 1/3 = ？（以最簡分數作答）",
+            "sc": "计算 1/2 + 1/3 = ？（以最简分数作答）",
+            "en": "Calculate 1/2 + 1/3 in lowest terms:"
+          },
+          "options": {
+            "tc": [
+              "2/5",
+              "5/6",
+              "2/6",
+              "3/5"
+            ],
+            "sc": [
+              "2/5",
+              "5/6",
+              "2/6",
+              "3/5"
+            ],
+            "en": [
+              "2/5",
+              "5/6",
+              "2/6",
+              "3/5"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "異分母必須先通分（L.C.M. = 6）：3/6 + 2/6 = 5/6（切勿把分子與分母直接相加成 2/5！）。",
+            "sc": "异分母必须先通分（L.C.M. = 6）：3/6 + 2/6 = 5/6（切勿把分子与分母直接相加成 2/5！）。",
+            "en": "Find L.C.M. = 6 first: 3/6 + 2/6 = 5/6 (never add numerators and denominators directly to get 2/5!)."
+          },
+          "dinnerTip": {
+            "tc": "考孩子「1/2 + 1/3 點解無可能等於 2/5？」——因為 2/5 連一半（1/2）都未夠，越加越細即刻穿幫！",
+            "sc": "考孩子“1/2 + 1/3 为什么不可能等于 2/5？”——因为 2/5 连一半（1/2）都不够，越加越小立刻穿帮！",
+            "en": "Ask why 1/2 + 1/3 cannot be 2/5: 2/5 is smaller than 1/2 alone! Sanity checks kill this trap forever."
+          },
+          "worksheetHref": "worksheets/unit-16.html",
+          "labHref": "try.html#hero-u16"
+        },
+        {
+          "id": "ck_p5_2",
+          "strand": "N",
+          "unitId": 19,
+          "edbCode": "5N5",
+          "unitTitle": {
+            "tc": "分數(五)（整數除以分數）",
+            "sc": "分数(五)（整数除以分数）",
+            "en": "Fractions (V) — Division"
+          },
+          "stem": {
+            "tc": "計算：6 ÷ 2/3 = ？",
+            "sc": "计算：6 ÷ 2/3 = ？",
+            "en": "Calculate: 6 ÷ 2/3 = ?"
+          },
+          "options": {
+            "tc": [
+              "4",
+              "9",
+              "1/9",
+              "12"
+            ],
+            "sc": [
+              "4",
+              "9",
+              "1/9",
+              "12"
+            ],
+            "en": [
+              "4",
+              "9",
+              "1/9",
+              "12"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "除以分數等於乘以它的倒數：6 × 3/2 = 18/2 = 9（切勿忘記翻轉直接算 6 × 2/3 = 4）。",
+            "sc": "除以分数等于乘以它的倒数：6 × 3/2 = 18/2 = 9（切勿忘记翻转直接算 6 × 2/3 = 4）。",
+            "en": "Dividing by a fraction multiplies by its reciprocal: 6 × 3/2 = 9 (not 6 × 2/3 = 4)."
+          },
+          "dinnerTip": {
+            "tc": "問孩子「6 塊薄餅，每人分 1/2 塊，夠分幾人？」12 人（變大）！幫孩子建立除以真分數會變大的數感。",
+            "sc": "问孩子“6 块披萨，每人分 1/2 块，够分几人？”12 人（变大）！帮孩子建立除以真分数会变大的数感。",
+            "en": "Ask '6 pizzas shared at 1/2 pizza each feeds how many?' 12! Dividing by < 1 makes the answer larger."
+          },
+          "worksheetHref": "worksheets/unit-19.html",
+          "labHref": "try.html#hero-u16"
+        },
+        {
+          "id": "ck_p5_3",
+          "strand": "A",
+          "unitId": 21,
+          "edbCode": "5A2",
+          "unitTitle": {
+            "tc": "簡易方程(一)（一步天平求解）",
+            "sc": "简易方程(一)（一步天平求解）",
+            "en": "Simple Equations (I)"
+          },
+          "stem": {
+            "tc": "解方程：3x = 24，求 x = ？",
+            "sc": "解方程：3x = 24，求 x = ？",
+            "en": "Solve the equation: 3x = 24. What is x?"
+          },
+          "options": {
+            "tc": [
+              "21",
+              "8",
+              "27",
+              "72"
+            ],
+            "sc": [
+              "21",
+              "8",
+              "27",
+              "72"
+            ],
+            "en": [
+              "21",
+              "8",
+              "27",
+              "72"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "3x 代表 3 × x，天平兩邊同時除以 3：x = 24 ÷ 3 = 8（最後代回 3 × 8 = 24 驗算！）。",
+            "sc": "3x 代表 3 × x，天平两边同时除以 3：x = 24 ÷ 3 = 8（最后代回 3 × 8 = 24 验算！）。",
+            "en": "3x means 3 × x. Divide both sides by 3 → x = 8, then check 3 × 8 = 24."
+          },
+          "dinnerTip": {
+            "tc": "玩完方程後必問一句「代返入原式左右兩邊一樣嗎？」，養成呈分試零粗心驗算習慣！",
+            "sc": "玩完方程后必问一句“代回原式左右两边一样吗？”，养成呈分试零粗心验算习惯！",
+            "en": "Always ask 'Substitute x back — do both sides match?' That 3-second check eliminates careless errors."
+          },
+          "worksheetHref": "worksheets/unit-21.html",
+          "labHref": "try.html?lab=balance"
+        },
+        {
+          "id": "ck_p5_4",
+          "strand": "M",
+          "unitId": 22,
+          "edbCode": "5M1",
+          "unitTitle": {
+            "tc": "面積(二)（三角形面積）",
+            "sc": "面积(二)（三角形面积）",
+            "en": "Area (II) — Triangles"
+          },
+          "stem": {
+            "tc": "一個三角形的底是 8 cm、對應的高是 5 cm，它的面積是多少 cm²？",
+            "sc": "一个三角形的底是 8 cm、对应的高是 5 cm，它的面积是多少 cm²？",
+            "en": "A triangle has base 8 cm and height 5 cm. What is its area?"
+          },
+          "options": {
+            "tc": [
+              "40 cm²",
+              "20 cm²",
+              "13 cm²",
+              "26 cm²"
+            ],
+            "sc": [
+              "40 cm²",
+              "20 cm²",
+              "13 cm²",
+              "26 cm²"
+            ],
+            "en": [
+              "40 cm²",
+              "20 cm²",
+              "13 cm²",
+              "26 cm²"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "三角形面積 = 底 × 高 ÷ 2 = 8 × 5 ÷ 2 = 20 cm²（40 cm² 漏了 ÷2，是小五最常見失分位！）。",
+            "sc": "三角形面积 = 底 × 高 ÷ 2 = 8 × 5 ÷ 2 = 20 cm²（40 cm² 漏了 ÷2，是小五最常见失分位！）。",
+            "en": "Triangle area = base × height ÷ 2 = 8 × 5 ÷ 2 = 20 cm² (40 forgot ÷2!)."
+          },
+          "dinnerTip": {
+            "tc": "把一張長方形紙沿對角線對摺剪開，讓孩子親眼看到三角形就是平行四邊形的一半（必 ÷2）！",
+            "sc": "把一张长方形纸沿对角线对折剪开，让孩子亲眼看到三角形就是平行四边形的一半（必 ÷2）！",
+            "en": "Fold a rectangular napkin diagonally to show a triangle is always HALF the rectangle (must ÷2)."
+          },
+          "worksheetHref": "worksheets/unit-22.html",
+          "labHref": "try.html#hero-u152"
+        },
+        {
+          "id": "ck_p5_5",
+          "strand": "M",
+          "unitId": 23,
+          "edbCode": "5M2",
+          "unitTitle": {
+            "tc": "體積(一)（長方體體積）",
+            "sc": "体积(一)（长方体体积）",
+            "en": "Volume (I)"
+          },
+          "stem": {
+            "tc": "一個長方體盒子長 5 cm、闊 4 cm、高 3 cm，它的體積是多少 cm³？",
+            "sc": "一个长方体盒子长 5 cm、宽 4 cm、高 3 cm，它的体积是多少 cm³？",
+            "en": "A cuboid box is 5 cm long, 4 cm wide and 3 cm high. What is its volume?"
+          },
+          "options": {
+            "tc": [
+              "12 cm³",
+              "20 cm³",
+              "60 cm³",
+              "94 cm³"
+            ],
+            "sc": [
+              "12 cm³",
+              "20 cm³",
+              "60 cm³",
+              "94 cm³"
+            ],
+            "en": [
+              "12 cm³",
+              "20 cm³",
+              "60 cm³",
+              "94 cm³"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "長方體體積 = 長 × 闊 × 高 = 5 × 4 × 3 = 60 cm³（切勿錯加成 5 + 4 + 3 = 12）。",
+            "sc": "长方体体积 = 长 × 宽 × 高 = 5 × 4 × 3 = 60 cm³（切勿错加成 5 + 4 + 3 = 12）。",
+            "en": "Volume = length × width × height = 5 × 4 × 3 = 60 cm³."
+          },
+          "dinnerTip": {
+            "tc": "拿屋企紙巾盒請孩子指明長、闊、高三條邊，想像「底層排 5×4 粒方塊，再疊高 3 層」。",
+            "sc": "拿家里纸巾盒请孩子指明长、宽、高三条边，想象“底层排 5×4 粒方块，再叠高 3 层”。",
+            "en": "Use a tissue box: picture 5 × 4 cubes on the base layer, stacked 3 layers high!"
+          },
+          "worksheetHref": "worksheets/unit-23.html",
+          "labHref": "try.html?lab=balance"
+        },
+        {
+          "id": "ck_p5_6",
+          "strand": "N",
+          "unitId": 15,
+          "edbCode": "5N1",
+          "unitTitle": {
+            "tc": "多位數（四捨五入至萬位）",
+            "sc": "多位数（四舍五入至万位）",
+            "en": "Large Numbers — Rounding"
+          },
+          "stem": {
+            "tc": "把 486,200 四捨五入至最接近的「萬位」是？",
+            "sc": "把 486,200 四舍五入至最接近的“万位”是？",
+            "en": "Round 486,200 to the nearest ten thousand:"
+          },
+          "options": {
+            "tc": [
+              "480,000",
+              "490,000",
+              "500,000",
+              "486,000"
+            ],
+            "sc": [
+              "480,000",
+              "490,000",
+              "500,000",
+              "486,000"
+            ],
+            "en": [
+              "480,000",
+              "490,000",
+              "500,000",
+              "486,000"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "取至萬位要看下一位「千位」的 6（滿 5 進 1），所以萬位 8 進為 9，後面全部補 0 → 490,000。",
+            "sc": "取至万位要看下一位“千位”的 6（满 5 进 1），所以万位 8 进为 9，后面全部补 0 → 490,000。",
+            "en": "Look at the thousands digit (6 ≥ 5): round 8 up to 9 and zero the rest → 490,000."
+          },
+          "dinnerTip": {
+            "tc": "看樓盤或車價新聞時（如 $5,480,000），教孩子「由右邊每 4 個位畫一條線」一眼讀萬位！",
+            "sc": "看楼盘或车价新闻时（如 $5,480,000），教孩子“由右边每 4 个位画一条线”一眼读万位！",
+            "en": "Practice reading big numbers in news headlines by grouping digits cleanly into thousands or ten-thousands."
+          },
+          "worksheetHref": "worksheets/unit-15.html",
+          "labHref": "try.html?lab=percent"
+        }
+      ]
+    },
+    "P6": {
+      "label": {
+        "tc": "小六 P6（呈分試）",
+        "sc": "小六 P6（呈分试）",
+        "en": "Primary 6 (P6 · SSPA)"
+      },
+      "world": {
+        "tc": "天空王國 · 15 單元",
+        "sc": "天空王国 · 15 单元",
+        "en": "Sky Kingdom · 15 Units"
+      },
+      "freeFlagship": {
+        "tc": "App 內免費開放三王牌第 1 關＋速測：6N1 小數除法、6N4 百分數應用、6A1 進階兩步方程",
+        "sc": "App 内免费开放三王牌第 1 关＋速测：6N1 小数除法、6N4 百分数应用、6A1 进阶两步方程",
+        "en": "Free Triple Flagships in App: 6N1 Decimal Division, 6N4 Percentages (II) & 6A1 2-Step Equations"
+      },
+      "examPackPreset": "P6",
+      "items": [
+        {
+          "id": "ck_p6_1",
+          "strand": "N",
+          "unitId": 27,
+          "edbCode": "6N1",
+          "unitTitle": {
+            "tc": "小數除法（餘數還原陷阱）",
+            "sc": "小数除法（余数还原陷阱）",
+            "en": "Decimal Division — Remainder Trap"
+          },
+          "stem": {
+            "tc": "一條長 5 米的絲帶，每 0.65 米剪成一段，最多可剪成 7 段，還餘絲帶多少米？",
+            "sc": "一条长 5 米的丝带，每 0.65 米剪成一段，最多可剪成 7 段，还余丝带多少米？",
+            "en": "A 5 m ribbon is cut into 0.65 m pieces (7 full pieces). How many metres remain?"
+          },
+          "options": {
+            "tc": [
+              "45 米",
+              "4.5 米",
+              "0.45 米",
+              "0.045 米"
+            ],
+            "sc": [
+              "45 米",
+              "4.5 米",
+              "0.45 米",
+              "0.045 米"
+            ],
+            "en": [
+              "45 m",
+              "4.5 m",
+              "0.45 m",
+              "0.045 m"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "直式放大 100 倍（500 ÷ 65 = 7 餘 45）後，餘數必須除回 100 還原：45 ÷ 100 = 0.45 米（也可用 5 − 0.65 × 7 = 0.45 驗算！）。",
+            "sc": "直式放大 100 倍（500 ÷ 65 = 7 余 45）后，余数必须除回 100 还原：45 ÷ 100 = 0.45 米（也可用 5 − 0.65 × 7 = 0.45 验算！）。",
+            "en": "Scaling ×100 gives 500 ÷ 65 = 7 R 45; scale the remainder back ÷100 → 0.45 m (check: 5 − 0.65×7 = 0.45)."
+          },
+          "dinnerTip": {
+            "tc": "問孩子「5 米絲帶剪完會唔會剩返 45 米？」一句常識反問，永久拆穿呈分試頭號餘數陷阱！",
+            "sc": "问孩子“5 米丝带剪完会不会剩下 45 米？”一句常识反问，永久拆穿呈分试头号余数陷阱！",
+            "en": "Ask 'Can cutting a 5 m ribbon leave 45 m behind?' Sanity-checking against the original length kills this trap!"
+          },
+          "worksheetHref": "worksheets/unit-27.html",
+          "labHref": "try.html#hero-u27"
+        },
+        {
+          "id": "ck_p6_2",
+          "strand": "N",
+          "unitId": 30,
+          "edbCode": "6N4",
+          "unitTitle": {
+            "tc": "百分數(二)（逆推原價）",
+            "sc": "百分数(二)（逆推原价）",
+            "en": "Percentages (II) — Original Price"
+          },
+          "stem": {
+            "tc": "一件外套以八折出售，折實價為 $160，它的「原價」是多少元？",
+            "sc": "一件外套以八折出售，折实价为 $160，它的“原价”是多少元？",
+            "en": "A jacket sold at 20% off (80% of original) costs $160. What was the original price?"
+          },
+          "options": {
+            "tc": [
+              "$128",
+              "$192",
+              "$200",
+              "$180"
+            ],
+            "sc": [
+              "$128",
+              "$192",
+              "$200",
+              "$180"
+            ],
+            "en": [
+              "$128",
+              "$192",
+              "$200",
+              "$180"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "已知折實價（原價的 80%）逆推 100% 原價要用除法：160 ÷ 80% = 160 ÷ 0.8 = $200（切勿錯算 160 × 1.2 = $192！）。",
+            "sc": "已知折实价（原价的 80%）逆推 100% 原价要用除法：160 ÷ 80% = 160 ÷ 0.8 = $200（切勿错算 160 × 1.2 = $192！）。",
+            "en": "Divide by 0.8 to reverse a 20% discount: $160 ÷ 0.8 = $200 (never $160 × 1.2 = $192!)."
+          },
+          "dinnerTip": {
+            "tc": "逛超市見八折價 $80，問孩子「原價係 80 ÷ 0.8 定 80 × 1.2？」再把原價 × 0.8 驗證！",
+            "sc": "逛超市见八折价 $80，问孩子“原价是 80 ÷ 0.8 还是 80 × 1.2？”再把原价 × 0.8 验证！",
+            "en": "Spot an 80%-off/20%-off tag: ask why original = sale ÷ 0.8, then verify by multiplying back by 0.8."
+          },
+          "worksheetHref": "worksheets/unit-30.html",
+          "labHref": "try.html?lab=percent"
+        },
+        {
+          "id": "ck_p6_3",
+          "strand": "A",
+          "unitId": 31,
+          "edbCode": "6A1",
+          "unitTitle": {
+            "tc": "簡易方程(二)（括號方程）",
+            "sc": "简易方程(二)（括号方程）",
+            "en": "Simple Equations (II)"
+          },
+          "stem": {
+            "tc": "解方程：3(x − 2) = 15，求 x = ？",
+            "sc": "解方程：3(x − 2) = 15，求 x = ？",
+            "en": "Solve: 3(x − 2) = 15. Find x:"
+          },
+          "options": {
+            "tc": [
+              "3",
+              "5",
+              "7",
+              "17/3"
+            ],
+            "sc": [
+              "3",
+              "5",
+              "7",
+              "17/3"
+            ],
+            "en": [
+              "3",
+              "5",
+              "7",
+              "17/3"
+            ]
+          },
+          "ansIdx": 2,
+          "explain": {
+            "tc": "兩邊先除以 3 得 x − 2 = 5，再兩邊加 2 得 x = 7（若拆括號則為 3x − 6 = 15，切勿漏乘括號內的 2！）。",
+            "sc": "两边先除以 3 得 x − 2 = 5，再两边加 2 得 x = 7（若拆括号则为 3x − 6 = 15，切勿漏乘括号内的 2！）。",
+            "en": "Divide both sides by 3 → x − 2 = 5 → x = 7 (if expanding, 3x − 6 = 15; don't forget 3 × 2!)."
+          },
+          "dinnerTip": {
+            "tc": "解括號方程時問孩子：「3 乘入去要派給括號內邊幾個數？」兩份都要派，代回驗算最穩陣！",
+            "sc": "解括号方程时问孩子：“3 乘进去要派给括号内哪几个数？”两份都要派，代回验算最稳妥！",
+            "en": "Ask 'Who inside (x − 2) gets multiplied by 3?' Both terms! Always plug x back in to check."
+          },
+          "worksheetHref": "worksheets/unit-31.html",
+          "labHref": "try.html?lab=balance"
+        },
+        {
+          "id": "ck_p6_4",
+          "strand": "M",
+          "unitId": 34,
+          "edbCode": "6M3",
+          "unitTitle": {
+            "tc": "周界(二)（半圓周界加直徑）",
+            "sc": "周界(二)（半圆周界加直径）",
+            "en": "Perimeter (II) — Semicircle"
+          },
+          "stem": {
+            "tc": "一個直徑是 10 cm 的「半圓」，它的周界約是多少 cm？（π 取 3.14）",
+            "sc": "一个直径是 10 cm 的“半圆”，它的周界约是多少 cm？（π 取 3.14）",
+            "en": "A semicircle has diameter 10 cm. What is its perimeter? (Take π = 3.14)"
+          },
+          "options": {
+            "tc": [
+              "15.7 cm",
+              "25.7 cm",
+              "31.4 cm",
+              "20.7 cm"
+            ],
+            "sc": [
+              "15.7 cm",
+              "25.7 cm",
+              "31.4 cm",
+              "20.7 cm"
+            ],
+            "en": [
+              "15.7 cm",
+              "25.7 cm",
+              "31.4 cm",
+              "20.7 cm"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "半圓周界 = 半條曲弧 + 一條直徑 = (10 × 3.14 ÷ 2) + 10 = 15.7 + 10 = 25.7 cm（15.7 漏了底下的直邊！）。",
+            "sc": "半圆周界 = 半条曲弧 + 一条直径 = (10 × 3.14 ÷ 2) + 10 = 15.7 + 10 = 25.7 cm（15.7 漏了底下的直边！）。",
+            "en": "Semicircle perimeter = half arc + straight diameter = 15.7 + 10 = 25.7 cm (15.7 forgot the straight edge!)."
+          },
+          "dinnerTip": {
+            "tc": "把圓形餅乾掰開一半，讓孩子用手指沿半圓外框走一圈——必定經過那條直直的切口（+ 直徑）！",
+            "sc": "把圆形饼干掰开一半，让孩子用手指沿半圆外框走一圈——必定经过那条直直的切口（+ 直径）！",
+            "en": "Break a round biscuit in half and trace all the way around — you MUST walk along the straight diameter too!"
+          },
+          "worksheetHref": "worksheets/unit-34.html",
+          "labHref": "try.html#hero-u27"
+        },
+        {
+          "id": "ck_p6_5",
+          "strand": "M",
+          "unitId": 35,
+          "edbCode": "6M4",
+          "unitTitle": {
+            "tc": "速率（全程平均速率含休息）",
+            "sc": "速率（全程平均速率含休息）",
+            "en": "Speed — Average Speed"
+          },
+          "stem": {
+            "tc": "單車手先騎行 30 公里用了 1.5 小時，中途休息 0.5 小時，再騎行 10 公里用了 0.5 小時。全程平均速率是多少 km/h？",
+            "sc": "单车手先骑行 30 公里用了 1.5 小时，中途休息 0.5 小时，再骑行 10 公里用了 0.5 小时。全程平均速率是多少 km/h？",
+            "en": "A cyclist rides 30 km in 1.5 h, rests 0.5 h, then rides 10 km in 0.5 h. What is the overall average speed?"
+          },
+          "options": {
+            "tc": [
+              "20 km/h",
+              "16 km/h",
+              "18 km/h",
+              "25 km/h"
+            ],
+            "sc": [
+              "20 km/h",
+              "16 km/h",
+              "18 km/h",
+              "25 km/h"
+            ],
+            "en": [
+              "20 km/h",
+              "16 km/h",
+              "18 km/h",
+              "25 km/h"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "全程平均速率 = 總路程 ÷ 總時間（必須包括休息時間！）：(30 + 10) ÷ (1.5 + 0.5 + 0.5) = 40 ÷ 2.5 = 16 km/h。",
+            "sc": "全程平均速率 = 总路程 ÷ 总时间（必须包括休息时间！）：(30 + 10) ÷ (1.5 + 0.5 + 0.5) = 40 ÷ 2.5 = 16 km/h。",
+            "en": "Average speed = total distance ÷ total time (INCLUDING rest!): 40 ÷ 2.5 = 16 km/h (20 km/h skipped the rest!)."
+          },
+          "dinnerTip": {
+            "tc": "坐車或行山停低飲水時問孩子：「計全程平均速率，停低休息嗰段時間計唔計？」（一定要計！）",
+            "sc": "坐车或爬山停下喝水时问孩子：“算全程平均速率，停下休息那段时间算不算？”（一定要算！）",
+            "en": "On a family walk, ask 'Does our water break count in total time for average speed?' Always YES!"
+          },
+          "worksheetHref": "worksheets/unit-35.html",
+          "labHref": "try.html#hero-u27"
+        },
+        {
+          "id": "ck_p6_6",
+          "strand": "D",
+          "unitId": 41,
+          "edbCode": "6D4",
+          "unitTitle": {
+            "tc": "統計的應用及誤用（截斷縱軸）",
+            "sc": "统计的应用及误用（截断纵轴）",
+            "en": "Using & Misusing Statistics"
+          },
+          "stem": {
+            "tc": "一幅銷量棒形圖的縱軸由 50 開始，甲品牌是 65、乙品牌是 53。圖中甲柱看起來高出 5 倍，實際上甲約是乙的幾倍？",
+            "sc": "一幅销量棒形图的纵轴由 50 开始，甲品牌是 65、乙品牌是 53。图中甲柱看起来高出 5 倍，实际上甲约是乙的几倍？",
+            "en": "A bar chart's vertical axis starts at 50 (Brand A = 65, Brand B = 53), making A look 5× taller. What is the true ratio A ÷ B?"
+          },
+          "options": {
+            "tc": [
+              "約 5 倍",
+              "約 1.23 倍",
+              "約 3 倍",
+              "兩者相等"
+            ],
+            "sc": [
+              "约 5 倍",
+              "约 1.23 倍",
+              "约 3 倍",
+              "两者相等"
+            ],
+            "en": [
+              "About 5×",
+              "About 1.23×",
+              "About 3×",
+              "Equal"
+            ]
+          },
+          "ansIdx": 1,
+          "explain": {
+            "tc": "比較倍數必須用真實數值相除（縱軸應由 0 開始）：65 ÷ 53 ≈ 1.23 倍；截斷縱軸刻意誇大了視覺差距。",
+            "sc": "比较倍数必须用真实数值相除（纵轴应由 0 开始）：65 ÷ 53 ≈ 1.23 倍；截断纵轴刻意夸大了视觉差距。",
+            "en": "Compare true values from 0: 65 ÷ 53 ≈ 1.23× — a truncated axis exaggerates small differences!"
+          },
+          "dinnerTip": {
+            "tc": "打開下面「拉回 0 軸」免費教具，讓孩子親手把截斷軸拉回 0，30 秒拆穿新聞與廣告的誤導圖！",
+            "sc": "打开下面“拉回 0 轴”免费教具，让孩子亲手把截断轴拉回 0，30 秒拆穿新闻与广告的误导图！",
+            "en": "Open our Zero-Axis Lab below and drag the baseline back to 0 to watch the fake 5× gap vanish!"
+          },
+          "worksheetHref": "worksheets/unit-41.html",
+          "labHref": "try.html#hero-u41"
+        }
+      ]
+    }
+  }
+}

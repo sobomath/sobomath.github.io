@@ -45,6 +45,7 @@
   }
 
   var _decoratedCount = 0;
+  var _decoratedPlayCount = 0;
 
   function decorateLinks() {
     var incoming = incomingCampaign();
@@ -69,6 +70,32 @@
         _decoratedCount++;
       } catch (eUrl) {}
     }
+    // Dual-platform Google Play Install Referrer UTM attribution (100% cookie-free, zero PII)
+    var playLinks = document.querySelectorAll('a[href*="play.google.com/store/apps/details"]');
+    _decoratedPlayCount = 0;
+    var sp = null;
+    try { sp = new URLSearchParams(window.location.search || ''); } catch (eSp) {}
+    var utmSrc = sanitizeCt((sp && sp.get('utm_source')) || (incoming ? 'sobo_campaign' : 'sobomath_web'));
+    var utmMed = sanitizeCt((sp && sp.get('utm_medium')) || 'web');
+    var utmCmp = sanitizeCt((sp && (sp.get('utm_campaign') || sp.get('ct'))) || incoming || '');
+    for (var pi = 0; pi < playLinks.length; pi++) {
+      var pa = playLinks[pi];
+      var phref = pa.getAttribute('href') || '';
+      try {
+        var pu = new URL(phref, window.location.origin);
+        var existingRef = pu.searchParams.get('referrer') || '';
+        var refParams = new URLSearchParams(existingRef);
+        if (!refParams.get('utm_source')) refParams.set('utm_source', utmSrc);
+        if (!refParams.get('utm_medium')) refParams.set('utm_medium', utmMed);
+        if (utmCmp) {
+          var baseCmp = sanitizeCt(refParams.get('utm_campaign') || '');
+          refParams.set('utm_campaign', baseCmp && baseCmp !== utmCmp ? sanitizeCt(utmCmp + '_' + baseCmp) : utmCmp);
+        }
+        pu.searchParams.set('referrer', refParams.toString());
+        pa.setAttribute('href', pu.toString());
+        _decoratedPlayCount++;
+      } catch (ePlay) {}
+    }
   }
 
   window.SoboAscCampaign = {
@@ -76,7 +103,7 @@
     decorateLinks: decorateLinks,
     status: function () {
       var pt = resolveProviderToken();
-      return { providerTokenSet: !!pt, decoratedLinks: _decoratedCount };
+      return { providerTokenSet: !!pt, decoratedLinks: _decoratedCount, decoratedPlayLinks: _decoratedPlayCount };
     }
   };
 

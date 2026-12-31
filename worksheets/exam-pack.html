@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6785965928">
+<title>校內測考組卷｜免費自選 2–6 單元 A4 合併溫習卷（P1–P6 連詳解）｜Sobo Math</title>
+<meta name="description" content="專為香港小學測驗、考試及呈分試設計！免費自選小一至小六 2–6 個 EDB 單元，一鍵合併列印單張 A4 模擬溫習卷，內含高清向量圖表、列式草稿區及獨立分步詳解答案頁，100% 本機運行零註冊。">
+<link rel="canonical" href="https://sobomath.github.io/worksheets/exam-pack.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:site_name" content="Sobo Math">
+<meta property="og:title" content="免費香港小學測考組卷｜自選 2–6 單元一鍵印出 A4 溫習卷｜Sobo Math">
+<meta property="og:description" content="不用逐份印紙剪貼！內置小一至小六 6 大測考預設（含小六呈分試王牌 5 單元），支援 8／12／16 題連向量圖表與獨立答案頁，免費繁／簡／英切換。">
+<meta property="og:url" content="https://sobomath.github.io/worksheets/exam-pack.html">
+<meta property="og:image" content="https://sobomath.github.io/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="校內測考組卷｜免費自選 2–6 單元 A4 合併溫習卷｜Sobo Math">
+<meta name="twitter:description" content="免費合併小一至小六 2–6 個 EDB 單元為單張 A4 溫習卷，連高清圖表與獨立答案詳解。">
+<meta name="twitter:image" content="https://sobomath.github.io/og-cover.png">
+<script src="../asc-campaign.js" defer></script>
+<script src="ws-diagrams.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f8fc;--surface:#ffffff;--ink:#143a57;--muted:#52667a;
+  --accent:#2f7fbf;--accent-dark:#1d567f;--border:#d8e6f2;
+  --gold:#ff9800;--green:#2e7d32;--font:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sans-serif;
+}
+html{-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+a{color:var(--accent-dark)}
+.topbar{background:#102b44;color:#fff;padding:10px 14px;position:sticky;top:0;z-index:40;box-shadow:0 2px 10px rgba(16,43,68,.18)}
+.topbar-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{color:#fff;text-decoration:none;font-weight:900;font-size:1rem;display:inline-flex;align-items:center;gap:8px;min-height:38px}
+.brand-avatar{width:30px;height:30px;border-radius:50%;background:rgba(255,213,79,.22);padding:2px;object-fit:contain;border:1px solid rgba(255,213,79,.45)}
+.brand-sub{font-size:0.75rem;opacity:.85;font-weight:600}
+.nav-links{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.nav-links a{color:#fff;text-decoration:none;font-size:0.8rem;font-weight:700;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.nav-links a.cta-top{background:linear-gradient(135deg,#ffd54f,#ff9800);color:#102b44;border:none;font-weight:900}
+.lang-seg{display:inline-flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:10px;padding:2px;gap:2px}
+.lang-seg button{border:none;background:transparent;color:#d9ecfb;font-family:inherit;font-size:0.78rem;font-weight:800;padding:5px 9px;border-radius:8px;cursor:pointer;min-height:30px}
+.lang-seg button.active{background:#fff;color:#102b44}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 56px}
+.breadcrumb{font-size:0.82rem;color:var(--muted);margin-bottom:12px}
+.breadcrumb a{color:var(--accent-dark);text-decoration:none;font-weight:700}
+.hero{background:linear-gradient(150deg,#102b44 0%,#1b527f 58%,#2f7fbf 100%);color:#fff;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 8px 24px rgba(16,43,68,.16)}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:0.74rem;font-weight:800;background:rgba(255,255,255,.17);color:#fff}
+.pill-gold{background:rgba(255,213,79,.22);border:1px solid rgba(255,213,79,.48);color:#ffe082}
+.hero h1{font-size:1.34rem;line-height:1.32;font-weight:900;margin-bottom:6px}
+.hero p{font-size:0.9rem;opacity:.94;max-width:740px}
+.builder-card{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(16,43,68,.05)}
+.sec-lbl{font-size:0.86rem;font-weight:900;color:#143a57;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.preset-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 12px;border-radius:12px;border:1.5px solid #cbd9e6;background:#f8fbff;color:#143a57;font-family:inherit;cursor:pointer;text-align:left;transition:all .14s}
+.preset-btn:hover{border-color:var(--accent);background:#eef6fd}
+.preset-btn.active{background:linear-gradient(145deg,#102b44,#1d567f);color:#fff;border-color:#102b44;box-shadow:0 6px 14px rgba(16,43,68,.18)}
+.preset-btn strong{font-size:0.84rem;font-weight:900;line-height:1.3}
+.preset-btn span{font-size:0.72rem;opacity:.82;line-height:1.35}
+.grade-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.g-tab{min-height:36px;padding:5px 12px;border-radius:999px;border:1.5px solid #cbd9e6;background:#fff;color:#143a57;font-family:inherit;font-size:0.82rem;font-weight:800;cursor:pointer}
+.g-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.unit-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:7px;max-height:240px;overflow-y:auto;padding:4px 2px}
+.u-chk{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:10px;border:1.5px solid #dce7f2;background:#fbfdff;cursor:pointer;font-size:0.82rem;font-weight:700;user-select:none;transition:border-color .12s,background .12s}
+.u-chk:hover{border-color:var(--accent)}
+.u-chk.checked{background:#e8f4fd;border-color:#2f7fbf;color:#0d3b66}
+.u-chk input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0}
+.u-chk .uc-code{font-weight:900;color:#1565c0;flex-shrink:0;font-size:0.76rem}
+.selected-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:11px;border-top:1px dashed #d6e2ed;font-size:0.81rem}
+.sel-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#e0f2fe;border:1px solid #7dd3fc;color:#0c4a6e;font-weight:800;font-size:0.76rem;cursor:pointer}
+.sel-chip:hover{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.sel-hint{color:#b45309;font-weight:800;font-size:0.79rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:11px;font-family:inherit;font-size:0.86rem;font-weight:800;cursor:pointer;text-decoration:none;border:1.5px solid transparent;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-secondary{background:#fff;color:var(--ink);border-color:var(--border)}
+.btn-secondary:hover{background:#eef5fc}
+.btn-gold{background:linear-gradient(135deg,#ffd54f,#ff9800);color:#102b44;font-weight:900}
+.ctrl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff;border:1.5px solid var(--border);border-radius:13px;padding:10px 13px;margin-bottom:14px;font-size:0.82rem}
+.ctrl-grp{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ctrl-lbl{font-weight:800;color:var(--muted)}
+.chip-btn{border:1px solid #cbd9e6;background:#f8fbff;color:var(--ink);border-radius:8px;padding:4px 9px;font-family:inherit;font-size:0.8rem;font-weight:800;cursor:pointer;min-height:30px}
+.chip-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ctrl-chk{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--ink);cursor:pointer;user-select:none}
+.ctrl-chk input{width:16px;height:16px;accent-color:var(--accent)}
+.paper{background:#fff;border:1.5px solid #cbd9e6;border-radius:16px;padding:22px 20px;box-shadow:0 4px 16px rgba(16,43,68,.06)}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid #143a57}
+.sheet-title{font-size:1.1rem;font-weight:900;color:#143a57}
+.sheet-sub{font-size:0.81rem;color:var(--muted);margin-top:2px}
+.sheet-fields{display:flex;flex-wrap:wrap;gap:14px;font-size:0.84rem;font-weight:700;color:#334155}
+.ws-list{list-style:none}
+.ws-item{padding:13px 0;border-bottom:1px dashed #d6e2ed;page-break-inside:avoid;break-inside:avoid}
+.ws-item:last-child{border-bottom:none}
+.ws-q-row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ws-num{font-weight:900;color:#1565C0;flex-shrink:0}
+.ws-utag{display:inline-block;padding:1px 7px;border-radius:999px;background:#eef6fd;border:1px solid #bfdbfe;color:#1e40af;font-size:0.72rem;font-weight:800;margin-right:4px;vertical-align:middle}
+.ws-stem{font-weight:700;font-size:0.96rem;color:#162233;line-height:1.55;flex:1;min-width:0;overflow-wrap:anywhere}
+.ws-diag-wrap{margin:8px 0 4px 22px;padding:6px 8px;background:#fafdff;border:1px solid #e2ecf5;border-radius:10px;display:block;width:fit-content;max-width:calc(100% - 22px);overflow:hidden}
+.ws-diag-wrap svg{max-width:100%;height:auto}
+.ws-svg{display:block;width:100%;max-width:350px;max-height:156px;height:auto}
+.ws-svg-sm{max-width:250px;max-height:132px}
+.ws-svg-nl{max-width:340px;max-height:76px}
+.ws-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:9px 0 3px 22px}
+.ws-opt{padding:6px 10px;border:1px solid #dfe7f0;border-radius:8px;background:#fafcfe;font-size:0.9rem;overflow-wrap:anywhere}
+.ws-work{margin:10px 0 3px 22px;min-height:58px;border:1px dashed #c4d3e0;border-radius:8px;padding:8px 12px;font-size:0.8rem;color:#7f90a3;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;overflow:hidden;max-width:calc(100% - 22px)}
+.ws-work-eq{flex-direction:column;align-items:stretch;justify-content:space-between;min-height:90px;gap:14px}
+.ws-eq-line{color:#1e293b;font-weight:700;font-size:0.86rem;overflow:hidden;white-space:nowrap;max-width:100%}
+.ws-eq-ans{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.ws-mc-draft{margin:6px 0 2px 22px;min-height:38px;border:1px dashed #cbd5e1;border-radius:7px;padding:4px 9px;font-size:0.74rem;color:#7f90a3}
+.ws-blank{color:#263244;font-weight:700;font-size:0.88rem;white-space:nowrap}
+.ans-box{margin-top:22px;padding-top:16px;border-top:2px solid var(--accent)}
+.ans-box.is-hidden{display:none}
+.ans-title{font-size:1.02rem;font-weight:900;color:#143a57;margin-bottom:10px}
+.ans-list{list-style:none}
+.ws-ans-item{padding:8px 0;border-bottom:1px solid #edf2f7;font-size:0.88rem;line-height:1.55;page-break-inside:avoid;break-inside:avoid}
+.ws-ans-item:last-child{border-bottom:none}
+.ws-ans-val{font-weight:800;color:var(--green);margin-right:4px}
+.ws-exp{color:#4a5c70}
+.ws-steps{margin:4px 0 0 18px;font-size:0.82rem;color:#334155}
+.ws-steps li{margin:2px 0}
+.ws-trap{margin:4px 0 0 18px;font-size:0.81rem;color:#9a3412;background:#fff7ed;border-left:3px solid #ea580c;padding:3px 8px;border-radius:4px}
+.print-qr-footer{margin-top:16px;padding-top:12px;border-top:1.5px dashed #c8d8e6;display:flex;align-items:center;justify-content:space-between;gap:12px;page-break-inside:avoid;break-inside:avoid}
+.print-qr-text{font-size:0.78rem;color:#3d5166;line-height:1.45}
+.print-qr-text b{color:#143a57;display:block;font-size:0.82rem}
+.print-qr-box{width:54px;height:54px;flex-shrink:0;border:1px solid #d0dde9;border-radius:6px;padding:2px;background:#fff}
+.print-qr-box svg{width:100%;height:100%;display:block}
+.app-cta{margin-top:20px;background:linear-gradient(135deg,#fff9e6 0%,#eef6fd 100%);border:1.5px solid #c5dff5;border-radius:16px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.app-cta h2{font-size:1.04rem;font-weight:900;color:#143a57;margin-bottom:4px}
+.app-cta p{font-size:0.88rem;color:#3d5166;max-width:540px}
+.app-cta-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.app-cta-qr{width:64px;height:64px;flex-shrink:0;border-radius:8px;border:1px solid #d5e4f2;background:#fff;padding:3px}
+.app-cta-qr svg{width:100%;height:100%;display:block}
+.loading-box{text-align:center;padding:36px 16px;color:var(--muted);font-weight:800}
+.footer{margin-top:26px;text-align:center;font-size:0.8rem;color:var(--muted)}
+.footer a{color:var(--accent-dark);text-decoration:none;margin:0 8px}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#102b44;color:#fff;padding:11px 18px;border-radius:12px;font-size:0.88rem;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:9999}
+@media(max-width:680px){
+  .topbar{position:static}
+  .preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brand-sub,.nav-hide-mob{display:none}
+  .nav-links{width:100%;justify-content:flex-start;gap:5px;flex-wrap:wrap}
+  .nav-links a{padding:6px 8px;font-size:0.75rem;white-space:nowrap}
+  .ws-opts{grid-template-columns:1fr;margin-left:14px}
+  .ws-work,.ws-diag-wrap{margin-left:14px;max-width:calc(100% - 14px)}
+  .paper{padding:16px 13px}
+}
+@media(max-width:440px){
+  .preset-grid{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A4 portrait;margin:11mm 13mm}
+  body{background:#fff;color:#000;font-size:12px;line-height:1.48;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .ws-diag-wrap,.ws-diag-wrap *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .no-print,.topbar,.breadcrumb,.hero,.builder-card,.toolbar,.ctrl-bar,.app-cta,.footer{display:none!important}
+  .wrap{max-width:100%;padding:0}
+  .paper{border:none;box-shadow:none;padding:0;border-radius:0}
+  .sheet-head{padding-bottom:8px;margin-bottom:8px}
+  .ws-item{padding:8px 0}
+  .ws-diag-wrap{background:#fff;border:1px solid #cbd5e1;padding:4px 6px;margin:5px 0 3px 20px}
+  .ws-svg{max-height:136px;max-width:340px;width:auto;height:auto}
+  .ws-opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;margin:6px 0 2px 20px}
+  .ws-opt{padding:4px 8px}
+  .ws-work{min-height:58px;margin:6px 0 2px 20px;padding:6px 10px}
+  .ws-work-eq{min-height:94px;gap:18px}
+  .ans-box{display:block!important;page-break-before:always;break-before:page;border-top:2px solid #143a57;margin-top:0;padding-top:8px}
+  body.no-print-ans .ans-box{display:none!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-avatar" src="../sobo-baby.png" alt="Sobo Math" width="30" height="30">
+      <span>Sobo Math</span>
+      <span class="brand-sub" id="brandSub">校內測考 A4 組卷器</span>
+    </a>
+    <nav class="nav-links">
+      <a href="../checkup.html" id="navCheckup">🎯 2 分鐘速測</a>
+      <a href="index.html" id="navAll">全部 80 單元</a>
+      <a class="nav-hide-mob" href="../try.html" id="navTry">🎨 互動教具</a>
+      <div class="lang-seg" role="group" aria-label="Language" data-testid="exam-lang-seg">
+        <button type="button" data-lang="tc" class="active">繁</button>
+        <button type="button" data-lang="sc">简</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="cta-top" id="navApp" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=ws_exam_pack_nav&amp;mt=8" target="_blank" rel="noopener">免費下載 App</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="breadcrumb no-print">
+    <a href="../index.html" id="bcHome">Sobo Math 首頁</a> › <a href="index.html" id="bcAll">免費工作紙（80 單元）</a> › <span id="bcCur">校內測考合併組卷器</span>
+  </div>
+
+  <section class="hero no-print">
+    <div class="pill-row">
+      <span class="pill pill-gold" id="pillTag">📝 香港校內測考・呈分試專設</span>
+      <span class="pill" id="pillFree">100% 免費・零註冊・無浮水印</span>
+      <span class="pill" id="pillDiag">📊 自動配高清向量圖表與獨立詳解頁</span>
+    </div>
+    <h1 id="heroTitle">校內測考 A4 溫習套卷自訂器（自選 2–6 個單元一次列印）</h1>
+    <p id="heroDesc">香港小學測驗與呈分試每次橫跨 3–6 個單元。不用逐份印紙剪貼——點選下方年級預設或自由勾選小一至小六 2–6 個 EDB 單元，即場在瀏覽器本機合拼成一張完整 A4 溫習卷連分步答案頁。</p>
+  </section>
+
+  <section class="builder-card no-print" data-testid="exam-pack-builder">
+    <div class="sec-lbl">
+      <span id="lblPresets">⚡ 一鍵香港熱門測考預設組合（P1–P6）</span>
+    </div>
+    <div class="preset-grid" id="presetGrid"></div>
+
+    <div class="sec-lbl">
+      <span id="lblCustom">🧩 或自由勾選 2–6 個 EDB 單元（可跨年級混搭）</span>
+      <span id="selCountBadge" style="font-size:0.78rem;color:#1565c0">已選 5 / 6 個單元</span>
+    </div>
+    <div class="grade-tabs" id="gradeTabs" role="tablist">
+      <button type="button" class="g-tab" data-g="P1">P1 小一</button>
+      <button type="button" class="g-tab" data-g="P2">P2 小二</button>
+      <button type="button" class="g-tab" data-g="P3">P3 小三</button>
+      <button type="button" class="g-tab" data-g="P4">P4 小四</button>
+      <button type="button" class="g-tab" data-g="P5">P5 小五</button>
+      <button type="button" class="g-tab active" data-g="P6">P6 小六</button>
+    </div>
+    <div class="unit-picker" id="unitPicker"></div>
+    <div class="selected-bar" id="selectedBar"></div>
+  </section>
+
+  <div class="toolbar no-print">
+    <button type="button" class="btn btn-primary" id="btnPrint" data-testid="exam-print-btn">🖨 列印 / 儲存 A4 PDF</button>
+    <button type="button" class="btn btn-secondary" id="btnRebuild" data-testid="exam-rebuild-btn">🔄 重新抽題組卷</button>
+    <button type="button" class="btn btn-secondary" id="btnToggleAns" data-testid="exam-toggle-ans-btn">👁 顯示答案詳解</button>
+    <button type="button" class="btn btn-secondary" id="btnCopyText">📋 複製試卷文字</button>
+    <a class="btn btn-secondary" id="btnWaShare" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text=">💬 WhatsApp 分享工具</a>
+  </div>
+
+  <div class="ctrl-bar no-print">
+    <div class="ctrl-grp">
+      <span class="ctrl-lbl" id="lblCount">總題數：</span>
+      <button type="button" class="chip-btn" data-qcnt="8" data-testid="exam-qcnt-8">8</button>
+      <button type="button" class="chip-btn active" data-qcnt="12" data-testid="exam-qcnt-12">12</button>
+      <button type="button" class="chip-btn" data-qcnt="16" data-testid="exam-qcnt-16">16</button>
+    </div>
+    <div class="ctrl-grp">
+      <span class="ctrl-lbl" id="lblDiff">難度：</span>
+      <button type="button" class="chip-btn active" data-diff="all" id="diffAll">全部</button>
+      <button type="button" class="chip-btn" data-diff="easy" id="diffEasy">基礎</button>
+      <button type="button" class="chip-btn" data-diff="hard" id="diffHard">進階</button>
+    </div>
+    <label class="ctrl-chk"><input type="checkbox" id="chkPrintAns" checked><span id="lblPrintAns">列印獨立答案頁</span></label>
+    <label class="ctrl-chk"><input type="checkbox" id="chkDetail" checked><span id="lblDetail">顯示分步與常錯陷阱</span></label>
+  </div>
+
+  <article class="paper" id="examPaper" data-testid="exam-paper">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title" id="sheetTitle">Sobo Math 校內測考綜合溫習卷</div>
+        <div class="sheet-sub" id="sheetSub">載入所選單元題庫中…</div>
+      </div>
+      <div class="sheet-fields" id="sheetFields">
+        <span>姓名：____________</span>
+        <span>日期：____________</span>
+        <span>得分：____ / 12</span>
+      </div>
+    </div>
+
+    <ol class="ws-list" id="wsQuestionList">
+      <li class="loading-box">⏳ 正在合拼所選單元題庫與向量圖表…</li>
+    </ol>
+
+    <div class="print-qr-footer">
+      <div class="print-qr-text">
+        <b id="qrTitle">▶ 這份溫習卷有題目卡關？掃描免費看互動圖解＋不洩底提示</b>
+        <span id="qrSub">涵蓋香港 P1–P6 全 80 單元「先列式・再作答」＋ 粵／普／英讀題｜sobomath.github.io</span>
+      </div>
+      <div class="print-qr-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" role="img" aria-label="Scan to download Sobo Math (iOS &amp; Android)" shape-rendering="crispEdges"><rect width="39" height="39" rx="2" fill="#ffffff"/><path d="M5 5h7v1h-7zM14 5h4v1h-4zM21 5h4v1h-4zM27 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM20 6h3v1h-3zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h3v1h-3zM33 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM29 8h3v1h-3zM33 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM15 9h3v1h-3zM19 9h1v1h-1zM21 9h5v1h-5zM27 9h1v1h-1zM29 9h3v1h-3zM33 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h3v1h-3zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM33 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h7v1h-7zM14 12h1v1h-1zM20 12h2v1h-2zM23 12h3v1h-3zM5 13h5v1h-5zM11 13h4v1h-4zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM16 14h3v1h-3zM22 14h6v1h-6zM29 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h2v1h-2zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h2v1h-2zM18 17h1v1h-1zM22 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h3v1h-3zM16 18h3v1h-3zM21 18h9v1h-9zM33 18h1v1h-1zM8 19h1v1h-1zM10 19h4v1h-4zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h1v1h-1zM26 19h1v1h-1zM29 19h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM24 20h2v1h-2zM29 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h2v1h-2zM15 22h4v1h-4zM21 22h1v1h-1zM23 22h2v1h-2zM27 22h3v1h-3zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM32 24h1v1h-1zM5 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM18 25h2v1h-2zM22 25h1v1h-1zM25 25h5v1h-5zM31 25h3v1h-3zM13 26h1v1h-1zM15 26h3v1h-3zM21 26h1v1h-1zM25 26h1v1h-1zM29 26h5v1h-5zM5 27h7v1h-7zM13 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h3v1h-3zM5 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM29 28h1v1h-1zM32 28h1v1h-1zM5 29h1v1h-1zM7 29h3v1h-3zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h3v1h-3zM25 29h5v1h-5zM31 29h1v1h-1zM5 30h1v1h-1zM7 30h3v1h-3zM11 30h1v1h-1zM13 30h5v1h-5zM19 30h1v1h-1zM21 30h1v1h-1zM28 30h1v1h-1zM30 30h2v1h-2zM33 30h1v1h-1zM5 31h1v1h-1zM7 31h3v1h-3zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h4v1h-4zM23 31h3v1h-3zM27 31h6v1h-6zM5 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h3v1h-3zM32 32h1v1h-1zM5 33h7v1h-7zM13 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1z" fill="#0d2137"/></svg></div>
+    </div>
+
+    <section class="ans-box is-hidden" id="wsAnswerBox" data-testid="exam-answer-box">
+      <div class="ans-title" id="ansTitle">✅ 參考答案與解題步驟（獨立答案頁）</div>
+      <ol class="ans-list" id="wsAnswerList"></ol>
+    </section>
+  </article>
+
+  <section class="app-cta no-print">
+    <div>
+      <h2 id="ctaTitle">📱 想 App 按孩子每次答錯自動鎖定弱項並計時操卷？</h2>
+      <p id="ctaDesc"><strong>Sobo Math（iOS &amp; Android・無廣告）</strong>內置 P1–P6 全 80 單元互動教具、小六呈分試限時模擬卷與 3 秒家長交機卡，錯題自動歸類並可按弱項一鍵再印專屬補底紙。</p>
+    </div>
+    <div class="app-cta-right">
+      <div class="app-cta-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" role="img" aria-label="Scan to download Sobo Math (iOS &amp; Android)" shape-rendering="crispEdges"><rect width="39" height="39" rx="2" fill="#ffffff"/><path d="M5 5h7v1h-7zM14 5h4v1h-4zM21 5h4v1h-4zM27 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM20 6h3v1h-3zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h3v1h-3zM33 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM29 8h3v1h-3zM33 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM15 9h3v1h-3zM19 9h1v1h-1zM21 9h5v1h-5zM27 9h1v1h-1zM29 9h3v1h-3zM33 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h3v1h-3zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM33 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h7v1h-7zM14 12h1v1h-1zM20 12h2v1h-2zM23 12h3v1h-3zM5 13h5v1h-5zM11 13h4v1h-4zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM16 14h3v1h-3zM22 14h6v1h-6zM29 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h2v1h-2zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h2v1h-2zM18 17h1v1h-1zM22 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h3v1h-3zM16 18h3v1h-3zM21 18h9v1h-9zM33 18h1v1h-1zM8 19h1v1h-1zM10 19h4v1h-4zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h1v1h-1zM26 19h1v1h-1zM29 19h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM24 20h2v1h-2zM29 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h2v1h-2zM15 22h4v1h-4zM21 22h1v1h-1zM23 22h2v1h-2zM27 22h3v1h-3zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM32 24h1v1h-1zM5 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM18 25h2v1h-2zM22 25h1v1h-1zM25 25h5v1h-5zM31 25h3v1h-3zM13 26h1v1h-1zM15 26h3v1h-3zM21 26h1v1h-1zM25 26h1v1h-1zM29 26h5v1h-5zM5 27h7v1h-7zM13 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h3v1h-3zM5 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM29 28h1v1h-1zM32 28h1v1h-1zM5 29h1v1h-1zM7 29h3v1h-3zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h3v1h-3zM25 29h5v1h-5zM31 29h1v1h-1zM5 30h1v1h-1zM7 30h3v1h-3zM11 30h1v1h-1zM13 30h5v1h-5zM19 30h1v1h-1zM21 30h1v1h-1zM28 30h1v1h-1zM30 30h2v1h-2zM33 30h1v1h-1zM5 31h1v1h-1zM7 31h3v1h-3zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h4v1h-4zM23 31h3v1h-3zM27 31h6v1h-6zM5 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h3v1h-3zM32 32h1v1h-1zM5 33h7v1h-7zM13 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1z" fill="#0d2137"/></svg></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a class="btn btn-gold" id="ctaAppBtn" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=ws_exam_pack_cta&amp;mt=8" target="_blank" rel="noopener">App Store (iOS) 免費下載 →</a>
+        <a class="btn btn-secondary" id="ctaPlayBtn" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dws_exam_pack" target="_blank" rel="noopener">🤖 Google Play (Android)</a>
+        <a class="btn btn-secondary" id="ctaCheckupBtn" href="../checkup.html">🎯 先做 2 分鐘免費弱項速測 →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer no-print">
+    <p id="footCopy">© 2026 Sobo Math · 香港小學數學免費測考溫習卷組卷器（100% 瀏覽器本機運行，零資料上傳）</p>
+    <p style="margin-top:6px">
+      <a href="../index.html" id="footHome">首頁</a>
+      <a href="index.html" id="footAll">全部 80 單元工作紙</a>
+      <a href="../curriculum.html" id="footCur">EDB 80 單元對照表</a>
+      <a href="../tutors.html" id="footTut">導師／補習社合作</a>
+      <a href="../privacy.html" id="footPriv">私隱政策</a>
+    </p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var UNITS = [{"id":101,"code":"1N1","grade":"P1","title":"20 以內的數","titleSc":"20 以内的数","titleEn":"Numbers within 20","emoji":"🔢"},{"id":102,"code":"1N2","grade":"P1","title":"基本加法和減法","titleSc":"基本加法和减法","titleEn":"Basic addition & subtraction","emoji":"➕"},{"id":103,"code":"1N3","grade":"P1","title":"100 以內的數","titleSc":"100 以内的数","titleEn":"Numbers within 100","emoji":"💯"},{"id":104,"code":"1N4","grade":"P1","title":"加法和減法(一)","titleSc":"加法和减法(一)","titleEn":"Addition & subtraction (I)","emoji":"🧮"},{"id":105,"code":"1M1","grade":"P1","title":"長度和距離(一)","titleSc":"长度和距离(一)","titleEn":"Length & distance (I)","emoji":"📏"},{"id":106,"code":"1M2","grade":"P1","title":"貨幣(一)","titleSc":"货币(一)","titleEn":"Hong Kong Coins (I)","emoji":"🪙"},{"id":107,"code":"1M3","grade":"P1","title":"長度和距離(二)","titleSc":"长度和距离(二)","titleEn":"Length & distance (II) — cm","emoji":"📐"},{"id":108,"code":"1M4","grade":"P1","title":"時間(一)","titleSc":"时间(一)","titleEn":"Time (I) — clock & calendar","emoji":"🕐"},{"id":109,"code":"1S1","grade":"P1","title":"立體圖形(一)","titleSc":"立体图形(一)","titleEn":"3-D shapes (I)","emoji":"🧊"},{"id":110,"code":"1S2","grade":"P1","title":"平面圖形","titleSc":"平面图形","titleEn":"2-D shapes & lines","emoji":"🔺"},{"id":111,"code":"1S3","grade":"P1","title":"方向和位置(一)","titleSc":"方向和位置(一)","titleEn":"Direction & position (I)","emoji":"🧭"},{"id":121,"code":"2N1","grade":"P2","title":"三位數","titleSc":"三位数","titleEn":"3-digit numbers","emoji":"🔢"},{"id":122,"code":"2N2","grade":"P2","title":"加法和減法(二)","titleSc":"加法和减法(二)","titleEn":"Addition & subtraction (II)","emoji":"➕"},{"id":123,"code":"2N3","grade":"P2","title":"基本乘法","titleSc":"基本乘法","titleEn":"Basic multiplication","emoji":"✖️"},{"id":124,"code":"2N4","grade":"P2","title":"四位數","titleSc":"四位数","titleEn":"4-digit numbers","emoji":"🧮"},{"id":125,"code":"2N5","grade":"P2","title":"加法和減法(三)","titleSc":"加法和减法(三)","titleEn":"Addition & subtraction (III)","emoji":"➖"},{"id":126,"code":"2N6","grade":"P2","title":"基本除法","titleSc":"基本除法","titleEn":"Basic division","emoji":"➗"},{"id":127,"code":"2M1","grade":"P2","title":"長度和距離(三)","titleSc":"长度和距离(三)","titleEn":"Length & distance (III) — m","emoji":"📏"},{"id":128,"code":"2M2","grade":"P2","title":"時間(二)","titleSc":"时间(二)","titleEn":"Time (II) — hours & minutes","emoji":"⏰"},{"id":129,"code":"2M3","grade":"P2","title":"香港通用的貨幣(二)","titleSc":"香港通用的货币(二)","titleEn":"Hong Kong Money (II)","emoji":"💵"},{"id":130,"code":"2M4","grade":"P2","title":"重量","titleSc":"重量","titleEn":"Weight (g & kg)","emoji":"⚖️"},{"id":131,"code":"2S1","grade":"P2","title":"立體圖形(二)","titleSc":"立体图形(二)","titleEn":"3-D shapes (II)","emoji":"🧊"},{"id":132,"code":"2S2","grade":"P2","title":"角","titleSc":"角","titleEn":"Angles (I)","emoji":"📐"},{"id":133,"code":"2S3","grade":"P2","title":"方向和位置(二)","titleSc":"方向和位置(二)","titleEn":"Four compass directions","emoji":"🧭"},{"id":134,"code":"2S4","grade":"P2","title":"四邊形(一)","titleSc":"四边形(一)","titleEn":"Quadrilaterals (I)","emoji":"⬜"},{"id":135,"code":"2D1","grade":"P2","title":"象形圖","titleSc":"象形图","titleEn":"Pictograms","emoji":"📊"},{"id":141,"code":"3N1","grade":"P3","title":"五位數","titleSc":"五位数","titleEn":"5-digit numbers","emoji":"🔢"},{"id":142,"code":"3N2","grade":"P3","title":"乘法(一)","titleSc":"乘法(一)","titleEn":"Multiplication (I)","emoji":"✖️"},{"id":143,"code":"3N3","grade":"P3","title":"除法(一)","titleSc":"除法(一)","titleEn":"Division (I)","emoji":"➗"},{"id":144,"code":"3N4","grade":"P3","title":"四則運算(一)","titleSc":"四则运算(一)","titleEn":"Four operations (I)","emoji":"🧮"},{"id":145,"code":"3N5","grade":"P3","title":"分數(一)","titleSc":"分数(一)","titleEn":"Fractions (I)","emoji":"🍕"},{"id":146,"code":"3M1","grade":"P3","title":"長度和距離(四)","titleSc":"长度和距离(四)","titleEn":"Length & distance (IV) — km & mm","emoji":"📏"},{"id":147,"code":"3M2","grade":"P3","title":"時間(三)","titleSc":"时间(三)","titleEn":"Time (III) — seconds","emoji":"⏱️"},{"id":148,"code":"3M3","grade":"P3","title":"容量","titleSc":"容量","titleEn":"Capacity (L & mL)","emoji":"🧪"},{"id":149,"code":"3M4","grade":"P3","title":"時間(四)","titleSc":"时间(四)","titleEn":"Time (IV) — 24-hour clock","emoji":"🚆"},{"id":150,"code":"3M5","grade":"P3","title":"重量進階","titleSc":"重量进阶","titleEn":"Weight applications (kg & g)","emoji":"⚖️"},{"id":151,"code":"3S1","grade":"P3","title":"四邊形(二)","titleSc":"四边形(二)","titleEn":"Quadrilaterals (II)","emoji":"🔷"},{"id":152,"code":"3S2","grade":"P3","title":"三角形","titleSc":"三角形","titleEn":"Triangles","emoji":"🔺"},{"id":153,"code":"3D1","grade":"P3","title":"棒形圖(一)","titleSc":"棒形图(一)","titleEn":"Bar charts (I)","emoji":"📊"},{"id":1,"code":"4N1","grade":"P4","title":"乘法(二)","titleSc":"乘法(二)","titleEn":"Multiplication (II)","emoji":"✖️"},{"id":2,"code":"4N2","grade":"P4","title":"除法(二)","titleSc":"除法(二)","titleEn":"Division (II)","emoji":"➗"},{"id":3,"code":"4N3","grade":"P4","title":"倍數和因數","titleSc":"倍数和因数","titleEn":"Multiples and factors","emoji":"🔢"},{"id":4,"code":"4N4","grade":"P4","title":"公倍數和公因數","titleSc":"公倍数和公因数","titleEn":"Common multiples and factors","emoji":"🔗"},{"id":5,"code":"4N5","grade":"P4","title":"四則運算(二)","titleSc":"四则运算(二)","titleEn":"Four operations (II)","emoji":"🧮"},{"id":6,"code":"4N6","grade":"P4","title":"分數(二)","titleSc":"分数(二)","titleEn":"Fractions (II)","emoji":"🍕"},{"id":7,"code":"4N7","grade":"P4","title":"小數(一)","titleSc":"小数(一)","titleEn":"Decimals (I)","emoji":"💯"},{"id":8,"code":"4N8","grade":"P4","title":"小數(二)","titleSc":"小数(二)","titleEn":"Decimals (II)","emoji":"🔢"},{"id":9,"code":"4M1","grade":"P4","title":"周界(一)","titleSc":"周界(一)","titleEn":"Perimeter (I)","emoji":"📐"},{"id":10,"code":"4M2","grade":"P4","title":"面積(一)","titleSc":"面积(一)","titleEn":"Area (I)","emoji":"🔲"},{"id":11,"code":"4S1","grade":"P4","title":"四邊形(三)","titleSc":"四边形(三)","titleEn":"Quadrilaterals (III)","emoji":"⬜"},{"id":12,"code":"4S2","grade":"P4","title":"圖形分割和拼砌","titleSc":"图形分割和拼砌","titleEn":"Splitting and joining shapes","emoji":"🧩"},{"id":13,"code":"4S3","grade":"P4","title":"方向和位置(三)","titleSc":"方向和位置(三)","titleEn":"Direction and position (III)","emoji":"🧭"},{"id":14,"code":"4D1","grade":"P4","title":"棒形圖(二)","titleSc":"棒形图(二)","titleEn":"Bar charts (II)","emoji":"📊"},{"id":15,"code":"5N1","grade":"P5","title":"多位數","titleSc":"多位数","titleEn":"Large numbers","emoji":"🔢"},{"id":16,"code":"5N2","grade":"P5","title":"分數(三)","titleSc":"分数(三)","titleEn":"Fractions (III)","emoji":"🍰"},{"id":17,"code":"5N3","grade":"P5","title":"分數(四)","titleSc":"分数(四)","titleEn":"Fractions (IV)","emoji":"🍰"},{"id":18,"code":"5N4","grade":"P5","title":"小數(三)","titleSc":"小数(三)","titleEn":"Decimals (III)","emoji":"💯"},{"id":19,"code":"5N5","grade":"P5","title":"分數(五)","titleSc":"分数(五)","titleEn":"Fractions (V)","emoji":"🍰"},{"id":20,"code":"5A1","grade":"P5","title":"代數的初步認識","titleSc":"代数的初步认识","titleEn":"Introduction to algebra","emoji":"🔮"},{"id":21,"code":"5A2","grade":"P5","title":"簡易方程(一)","titleSc":"简易方程(一)","titleEn":"Simple equations (I)","emoji":"⚖️"},{"id":22,"code":"5M1","grade":"P5","title":"面積(二)","titleSc":"面积(二)","titleEn":"Area (II)","emoji":"🔲"},{"id":23,"code":"5M2","grade":"P5","title":"體積(一)","titleSc":"体积(一)","titleEn":"Volume (I)","emoji":"🧊"},{"id":24,"code":"5S1","grade":"P5","title":"圓","titleSc":"圆","titleEn":"Circles","emoji":"⭕"},{"id":25,"code":"5S2","grade":"P5","title":"立體圖形(三)","titleSc":"立体图形(三)","titleEn":"Solids (III)","emoji":"📦"},{"id":26,"code":"5D1","grade":"P5","title":"棒形圖(三)","titleSc":"棒形图(三)","titleEn":"Bar charts (III)","emoji":"📊"},{"id":27,"code":"6N1","grade":"P6","title":"小數(四)","titleSc":"小数(四)","titleEn":"Decimals (IV)","emoji":"💯"},{"id":28,"code":"6N2","grade":"P6","title":"小數(五)","titleSc":"小数(五)","titleEn":"Decimals (V)","emoji":"🔢"},{"id":29,"code":"6N3","grade":"P6","title":"百分數(一)","titleSc":"百分数(一)","titleEn":"Percentages (I)","emoji":"📈"},{"id":30,"code":"6N4","grade":"P6","title":"百分數(二)","titleSc":"百分数(二)","titleEn":"Percentages (II)","emoji":"📈"},{"id":31,"code":"6A1","grade":"P6","title":"簡易方程(二)","titleSc":"简易方程(二)","titleEn":"Simple equations (II)","emoji":"⚖️"},{"id":32,"code":"6M1","grade":"P6","title":"角(度)","titleSc":"角(度)","titleEn":"Angles (degrees)","emoji":"📐"},{"id":33,"code":"6M2","grade":"P6","title":"體積(二)","titleSc":"体积(二)","titleEn":"Volume (II)","emoji":"🧊"},{"id":34,"code":"6M3","grade":"P6","title":"周界(二)","titleSc":"周界(二)","titleEn":"Perimeter (II)","emoji":"⭕"},{"id":35,"code":"6M4","grade":"P6","title":"速率","titleSc":"速率","titleEn":"Speed","emoji":"🏃"},{"id":36,"code":"6M5","grade":"P6","title":"面積(三)","titleSc":"面积(三)","titleEn":"Area (III)","emoji":"🔵"},{"id":37,"code":"6S1","grade":"P6","title":"對稱","titleSc":"对称","titleEn":"Symmetry","emoji":"🦋"},{"id":38,"code":"6D1","grade":"P6","title":"平均數","titleSc":"平均数","titleEn":"Averages","emoji":"⚖️"},{"id":39,"code":"6D2","grade":"P6","title":"折線圖","titleSc":"折线图","titleEn":"Broken-line graphs","emoji":"📉"},{"id":40,"code":"6D3","grade":"P6","title":"圓形圖","titleSc":"圆形图","titleEn":"Pie charts","emoji":"🥧"},{"id":41,"code":"6D4","grade":"P6","title":"統計的應用及誤用","titleSc":"统计的应用及误用","titleEn":"Using and misusing statistics","emoji":"🔍"}];
+  var PRESETS = [{"grade":"P6","ids":[27,30,31,34,41],"tc":"🎯 小六呈分試王牌 5 單元","sc":"🎯 小六呈分试王牌 5 单元","en":"🎯 P6 SSPA Top 5 Units","subTc":"6N1 小數除法 · 6N4 百分數(二) · 6A1 進階方程 · 6M3 圓周 · 6D4 統計誤導","subSc":"6N1 小数除法 · 6N4 百分数(二) · 6A1 进阶方程 · 6M3 圆周 · 6D4 统计误导","subEn":"6N1 Decimal Div · 6N4 Percent · 6A1 Equations · 6M3 Circles · 6D4 Stats"},{"grade":"P5","ids":[16,22,21,17],"tc":"🎯 小五下學期必考 4 單元","sc":"🎯 小五下学期必考 4 单元","en":"🎯 P5 Key Exam 4 Units","subTc":"5N2 異分母分數 · 5M1 面積 · 5A2 簡易方程 · 5N3 分數乘法","subSc":"5N2 异分母分数 · 5M1 面积 · 5A2 简易方程 · 5N3 分数乘法","subEn":"5N2 Fractions · 5M1 Area · 5A2 Algebra · 5N3 Fraction Mult"},{"grade":"P4","ids":[5,6,9,10],"tc":"🎯 小四期終綜合 4 單元","sc":"🎯 小四期终综合 4 单元","en":"🎯 P4 Term Review 4 Units","subTc":"4N5 四則運算 · 4N6 分數(二) · 4M1 周界 · 4M2 面積","subSc":"4N5 四则运算 · 4N6 分数(二) · 4M1 周界 · 4M2 面积","subEn":"4N5 Mixed Ops · 4N6 Fractions · 4M1 Perimeter · 4M2 Area"},{"grade":"P3","ids":[144,145,149,152],"tc":"🎯 小三基礎鞏固 4 單元","sc":"🎯 小三基础巩固 4 单元","en":"🎯 P3 Core Review 4 Units","subTc":"3N4 四則運算 · 3N5 分數(一) · 3M4 時間(四) · 3S2 三角形","subSc":"3N4 四则运算 · 3N5 分数(一) · 3M4 时间(四) · 3S2 三角形","subEn":"3N4 Brackets · 3N5 Fractions · 3M4 Time · 3S2 Triangles"},{"grade":"P2","ids":[125,123,128,133],"tc":"🎯 小二重點溫習 4 單元","sc":"🎯 小二重点复习 4 单元","en":"🎯 P2 Key Review 4 Units","subTc":"2N5 退位加減 · 2N3 基本乘法 · 2M2 時分 · 2S3 方向","subSc":"2N5 退位加减 · 2N3 基本乘法 · 2M2 时分 · 2S3 方向","subEn":"2N5 Regrouping · 2N3 Multiplication · 2M2 Time · 2S3 Directions"},{"grade":"P1","ids":[102,104,106,108],"tc":"🎯 小一基礎檢視 4 單元","sc":"🎯 小一基础检视 4 单元","en":"🎯 P1 Core Check 4 Units","subTc":"1N2 20 以內加減 · 1N4 兩位數加減 · 1M2 香港硬幣 · 1M4 時鐘","subSc":"1N2 20 以内加减 · 1N4 两位数加减 · 1M2 香港硬币 · 1M4 时钟","subEn":"1N2 Within 20 · 1N4 2-Digit Add/Sub · 1M2 HK Coins · 1M4 Clocks"}];
+  var UNIT_MAP = {};
+  var i;
+  for (i = 0; i < UNITS.length; i++) UNIT_MAP[UNITS[i].id] = UNITS[i];
+
+  var lang = 'tc';
+  var activeGradeTab = 'P6';
+  var selectedIds = [27, 30, 31, 34, 41];
+  var activePresetGrade = 'P6';
+  var qCount = 12;
+  var diffFilter = 'all';
+  var seed = 1;
+  var showAns = false;
+  var showDetail = true;
+  var printAns = true;
+  var poolCache = {};
+  var curItems = [];
+  var buildSeq = 0;
+
+  var GRADE_LBL = {
+    P1: { tc:'小一', sc:'小一', en:'P1' },
+    P2: { tc:'小二', sc:'小二', en:'P2' },
+    P3: { tc:'小三', sc:'小三', en:'P3' },
+    P4: { tc:'小四', sc:'小四', en:'P4' },
+    P5: { tc:'小五', sc:'小五', en:'P5' },
+    P6: { tc:'小六', sc:'小六', en:'P6' }
+  };
+
+  var UI = {
+    tc: {
+      docTitle: '校內測考組卷｜免費自選 2–6 單元 A4 合併溫習卷（P1–P6 連詳解）｜Sobo Math',
+      brandSub: '校內測考 A4 組卷器',
+      navCheckup: '🎯 2 分鐘速測',
+      navAll: '全部 80 單元',
+      navTry: '🎨 互動教具',
+      navApp: '免費下載 App',
+      bcHome: 'Sobo Math 首頁',
+      bcAll: '免費工作紙（80 單元）',
+      bcCur: '校內測考合併組卷器',
+      pillTag: '📝 香港校內測考・呈分試專設',
+      pillFree: '100% 免費・零註冊・無浮水印',
+      pillDiag: '📊 自動配高清向量圖表與獨立詳解頁',
+      heroTitle: '校內測考 A4 溫習套卷自訂器（自選 2–6 個單元一次列印）',
+      heroDesc: '香港小學測驗與呈分試每次橫跨 3–6 個單元。不用逐份印紙剪貼——點選下方年級預設或自由勾選小一至小六 2–6 個 EDB 單元，即場在瀏覽器本機合拼成一張完整 A4 溫習卷連分步答案頁。',
+      lblPresets: '⚡ 一鍵香港熱門測考預設組合（P1–P6）',
+      lblCustom: '🧩 或自由勾選 2–6 個 EDB 單元（可跨年級混搭）',
+      btnPrint: '🖨 列印 / 儲存 A4 PDF',
+      btnRebuild: '🔄 重新抽題組卷',
+      btnShowAns: '👁 顯示答案詳解',
+      btnHideAns: '🙈 隱藏答案詳解',
+      btnCopy: '📋 複製試卷文字',
+      btnWa: '💬 WhatsApp 分享工具',
+      lblCount: '總題數：',
+      lblDiff: '難度：',
+      diffAll: '全部',
+      diffEasy: '基礎',
+      diffHard: '進階',
+      lblPrintAns: '列印獨立答案頁',
+      lblDetail: '顯示分步與常錯陷阱',
+      sheetTitle: 'Sobo Math 香港小學數學・跨單元測考溫習卷',
+      workEq: '列式：________________________________________',
+      workDraft: '計算過程／草稿區',
+      mcDraft: '草稿區：',
+      workAns: '答：______________',
+      ansTitle: '✅ 參考答案與解題步驟（獨立答案頁）',
+      trapLbl: '⚠️ 常錯陷阱：',
+      qrTitle: '▶ 這份溫習卷有題目卡關？掃描免費看互動圖解＋不洩底提示',
+      qrSub: '涵蓋香港 P1–P6 全 80 單元「先列式・再作答」＋ 粵／普／英讀題｜sobomath.github.io',
+      ctaTitle: '📱 想 App 按孩子每次答錯自動鎖定弱項並計時操卷？',
+      ctaDesc: '<strong>Sobo Math（iOS &amp; Android・無廣告）</strong>內置 P1–P6 全 80 單元互動教具、小六呈分試限時模擬卷與 3 秒家長交機卡，錯題自動歸類並可按弱項一鍵再印專屬補底紙。',
+      ctaApp: 'App Store (iOS) 免費下載 →',
+      ctaPlay: '🤖 Google Play (Android)',
+      ctaCheckup: '🎯 先做 2 分鐘免費弱項速測 →',
+      footCopy: '© 2026 Sobo Math · 香港小學數學免費測考溫習卷組卷器（100% 瀏覽器本機運行，零資料上傳）',
+      footHome: '首頁', footAll: '全部 80 單元工作紙', footCur: 'EDB 80 單元對照表', footTut: '導師／補習社合作', footPriv: '私隱政策',
+      minHint: '請至少選擇 2 個單元（最多 6 個）以合併組卷。',
+      maxToast: '最多同時合併 6 個單元，請先取消其中一個單元。',
+      loading: '⏳ 正在合拼所選單元題庫與向量圖表…',
+      copyOk: '✅ 已複製合併溫習卷與答案！',
+      waMsg: '免費香港小學數學測考組卷器！可自選 P1–P6 2–6 個單元一次印出 A4 溫習卷連詳解答案：https://sobomath.github.io/worksheets/exam-pack.html'
+    },
+    sc: {
+      docTitle: '校内测考组卷｜免费自选 2–6 单元 A4 合并复习卷（P1–P6 附详解）｜Sobo Math',
+      brandSub: '校内测考 A4 组卷器',
+      navCheckup: '🎯 2 分钟速测',
+      navAll: '全部 80 单元',
+      navTry: '🎨 互动教具',
+      navApp: '免费下载 App',
+      bcHome: 'Sobo Math 首页',
+      bcAll: '免费工作纸（80 单元）',
+      bcCur: '校内测考合并组卷器',
+      pillTag: '📝 香港校内测考・呈分试专设',
+      pillFree: '100% 免费・零注册・无水印',
+      pillDiag: '📊 自动配高清向量图表与独立详解页',
+      heroTitle: '校内测考 A4 复习套卷自订器（自选 2–6 个单元一次打印）',
+      heroDesc: '香港小学测验与呈分试每次横跨 3–6 个单元。不用逐份打印剪贴——点选下方年级预设或自由勾选小一至小六 2–6 个 EDB 单元，即场在浏览器本地合并成一张完整 A4 复习卷附分步答案页。',
+      lblPresets: '⚡ 一键香港热门测考预设组合（P1–P6）',
+      lblCustom: '🧩 或自由勾选 2–6 个 EDB 单元（可跨年级混搭）',
+      btnPrint: '🖨 打印 / 保存 A4 PDF',
+      btnRebuild: '🔄 重新抽题组卷',
+      btnShowAns: '👁 显示答案详解',
+      btnHideAns: '🙈 隐藏答案详解',
+      btnCopy: '📋 复制试卷文字',
+      btnWa: '💬 WhatsApp 分享工具',
+      lblCount: '总题数：',
+      lblDiff: '难度：',
+      diffAll: '全部',
+      diffEasy: '基础',
+      diffHard: '进阶',
+      lblPrintAns: '打印独立答案页',
+      lblDetail: '显示分步与常错陷阱',
+      sheetTitle: 'Sobo Math 香港小学数学・跨单元测考复习卷',
+      workEq: '列式：________________________________________',
+      workDraft: '计算过程／草稿区',
+      mcDraft: '草稿区：',
+      workAns: '答：______________',
+      ansTitle: '✅ 参考答案与解题步骤（独立答案页）',
+      trapLbl: '⚠️ 常错陷阱：',
+      qrTitle: '▶ 这份复习卷有题目卡关？扫描免费看互动图解＋不剧透提示',
+      qrSub: '涵盖香港 P1–P6 全 80 单元“先列式・再作答”＋ 粤／普／英读题｜sobomath.github.io',
+      ctaTitle: '📱 想 App 按孩子每次答错自动锁定弱项并计时刷卷？',
+      ctaDesc: '<strong>Sobo Math（iOS &amp; Android・无广告）</strong>内置 P1–P6 全 80 单元互动教具、小六呈分试限时模拟卷与 3 秒家长交机卡，错题自动归类并可按弱项一键再打印专属补底纸。',
+      ctaApp: 'App Store (iOS) 免费下载 →',
+      ctaPlay: '🤖 Google Play (Android)',
+      ctaCheckup: '🎯 先做 2 分钟免费弱项速测 →',
+      footCopy: '© 2026 Sobo Math · 香港小学数学免费测考复习卷组卷器（100% 浏览器本地运行，零数据上传）',
+      footHome: '首页', footAll: '全部 80 单元工作纸', footCur: 'EDB 80 单元对照表', footTut: '导师／补习社合作', footPriv: '隐私政策',
+      minHint: '请至少选择 2 个单元（最多 6 个）以合并组卷。',
+      maxToast: '最多同时合并 6 个单元，请先取消其中一个单元。',
+      loading: '⏳ 正在合并所选单元题库与向量图表…',
+      copyOk: '✅ 已复制合并复习卷与答案！',
+      waMsg: '免费香港小学数学测考组卷器！可自选 P1–P6 2–6 个单元一次打印 A4 复习卷附详解答案：https://sobomath.github.io/worksheets/exam-pack.html'
+    },
+    en: {
+      docTitle: 'Multi-Unit A4 Exam Pack Builder (HK P1–P6 Free Printable) | Sobo Math',
+      brandSub: 'A4 Exam Pack Builder',
+      navCheckup: '🎯 2-Min Checkup',
+      navAll: 'All 80 Units',
+      navTry: '🎨 Visual Labs',
+      navApp: 'Get the App',
+      bcHome: 'Sobo Math Home',
+      bcAll: 'Free Worksheets (80 Units)',
+      bcCur: 'Exam Pack Builder',
+      pillTag: '📝 Built for HK School Tests & P6 SSPA',
+      pillFree: '100% Free · No Sign-up · No Watermark',
+      pillDiag: '📊 Vector Charts & Separate Answer Key',
+      heroTitle: 'Multi-Unit A4 Exam Revision Pack Builder (Pick 2–6 Units)',
+      heroDesc: 'Hong Kong primary tests always span 3–6 units. Pick a one-tap grade preset or mix any 2–6 EDB P1–P6 units to build one clean A4 revision paper with vector diagrams and a separate worked answer sheet — 100% local in your browser.',
+      lblPresets: '⚡ One-Tap HK Exam Presets (P1–P6)',
+      lblCustom: '🧩 Or Tick Any 2–6 EDB Units (Cross-Grade Supported)',
+      btnPrint: '🖨 Print / Save A4 PDF',
+      btnRebuild: '🔄 Draw New Set',
+      btnShowAns: '👁 Show Answer Key',
+      btnHideAns: '🙈 Hide Answer Key',
+      btnCopy: '📋 Copy Text',
+      btnWa: '💬 Share on WhatsApp',
+      lblCount: 'Total Qs:',
+      lblDiff: 'Level:',
+      diffAll: 'All',
+      diffEasy: 'Foundation',
+      diffHard: 'Challenge',
+      lblPrintAns: 'Separate Answer Page',
+      lblDetail: 'Show steps & traps',
+      sheetTitle: 'Sobo Math HK Primary Maths · Multi-Unit Revision Pack',
+      workEq: 'Equation: ____________________________________',
+      workDraft: 'Working space',
+      mcDraft: 'Working:',
+      workAns: 'Answer: ______________',
+      ansTitle: '✅ Answer Key & Worked Steps (Separate Answer Page)',
+      trapLbl: '⚠️ Watch out: ',
+      qrTitle: '▶ Stuck on a question? Scan for free visual step-by-step hints!',
+      qrSub: 'All 80 HK P1–P6 units · Guided equation-first + voice read-aloud | sobomath.github.io',
+      ctaTitle: '📱 Want timed mock papers & automatic weak-spot tracking?',
+      ctaDesc: '<strong>Sobo Math (iOS &amp; Android, ad-free)</strong> covers all 80 HK P1–P6 units with interactive labs, timed P6 SSPA mock papers, and 3-second parent receipts.',
+      ctaApp: 'Download on App Store (iOS) →',
+      ctaPlay: '🤖 Google Play (Android)',
+      ctaCheckup: '🎯 Take 2-Min Weak-Spot Checkup →',
+      footCopy: '© 2026 Sobo Math · Free HK Primary Maths A4 Exam Pack Builder (100% client-side, zero uploads)',
+      footHome: 'Home', footAll: 'All 80 Worksheets', footCur: '80-Unit EDB Directory', footTut: 'Tutors & Centres', footPriv: 'Privacy',
+      minHint: 'Select at least 2 units (up to 6) to build a combined sheet.',
+      maxToast: 'Maximum 6 units per exam pack — untick one first.',
+      loading: '⏳ Merging selected unit pools & vector diagrams…',
+      copyOk: '✅ Exam pack & answer key copied!',
+      waMsg: 'Free HK Primary Maths A4 Exam Pack Builder — merge any 2–6 P1–P6 EDB units into one printable sheet with answer key: https://sobomath.github.io/worksheets/exam-pack.html'
+    }
+  };
+
+  function escHtml(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function setText(id, val){ var el = document.getElementById(id); if(el) el.textContent = val; }
+  function setHtml(id, val){ var el = document.getElementById(id); if(el) el.innerHTML = val; }
+  function toast(msg){
+    var el = document.createElement('div');
+    el.className = 'toast'; el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 2600);
+  }
+  function seeded(n){
+    var x = Math.sin(n * 9301 + 49297) * 233280;
+    return x - Math.floor(x);
+  }
+  function shuffle(arr, sBase){
+    var a = arr.slice(), i, j, t;
+    for(i = a.length - 1; i > 0; i--){
+      j = Math.floor(seeded(sBase + i * 19) * (i + 1));
+      t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function pad2(n){ return n < 10 ? ('0' + n) : String(n); }
+  function unitTitle(u){ return lang === 'en' ? u.titleEn : (lang === 'sc' ? u.titleSc : u.title); }
+  function gradeLbl(g){ return (GRADE_LBL[g] && GRADE_LBL[g][lang]) || g; }
+
+  function parseUnitHtml(html){
+    var marker = 'var POOL = [';
+    var start = html.indexOf(marker);
+    if(start < 0) return [];
+    var jsonStart = start + 'var POOL = '.length;
+    var end = html.indexOf('];\n  var META =', jsonStart);
+    if(end < 0) end = html.indexOf('];\r\n  var META =', jsonStart);
+    if(end < 0) end = html.indexOf('];', jsonStart);
+    if(end < 0) return [];
+    try {
+      return JSON.parse(html.slice(jsonStart, end + 1));
+    } catch(e) {
+      return [];
+    }
+  }
+
+  function loadUnitPool(uid){
+    if(poolCache[uid]) return Promise.resolve(poolCache[uid]);
+    return fetch('unit-' + pad2(uid) + '.html')
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function(txt){
+        var arr = parseUnitHtml(txt);
+        poolCache[uid] = arr;
+        return arr;
+      });
+  }
+
+  function filterByDiff(pool){
+    if(diffFilter === 'all') return pool;
+    var out = [], i;
+    if(diffFilter === 'easy'){
+      for(i = 0; i < pool.length; i++) if((pool[i].df || 2) <= 1) out.push(pool[i]);
+      if(out.length < 3) return pool.slice().sort(function(a,b){ return (a.df||2)-(b.df||2); }).slice(0, Math.max(4, Math.ceil(pool.length/2)));
+      return out;
+    }
+    if(diffFilter === 'hard'){
+      for(i = 0; i < pool.length; i++) if((pool[i].df || 2) >= 3) out.push(pool[i]);
+      if(out.length < 3){
+        out = [];
+        for(i = 0; i < pool.length; i++) if((pool[i].df || 2) >= 2) out.push(pool[i]);
+      }
+      return out.length >= 3 ? out : pool;
+    }
+    return pool;
+  }
+
+  function renderPresets(){
+    var html = '', i, p;
+    for(i = 0; i < PRESETS.length; i++){
+      p = PRESETS[i];
+      var lbl = lang === 'en' ? p.en : (lang === 'sc' ? p.sc : p.tc);
+      var sub = lang === 'en' ? p.subEn : (lang === 'sc' ? p.subSc : p.subTc);
+      html += '<button type="button" class="preset-btn' + (activePresetGrade === p.grade ? ' active' : '') + '" data-preset="' + p.grade + '" data-testid="exam-preset-' + p.grade + '">' +
+        '<strong>' + escHtml(lbl) + '</strong><span>' + escHtml(sub) + '</span></button>';
+    }
+    setHtml('presetGrid', html);
+    var btns = document.querySelectorAll('#presetGrid [data-preset]');
+    for(i = 0; i < btns.length; i++){
+      btns[i].onclick = function(){
+        var g = this.getAttribute('data-preset');
+        applyPreset(g);
+      };
+    }
+  }
+
+  function applyPreset(grade){
+    var i, p = null;
+    for(i = 0; i < PRESETS.length; i++) if(PRESETS[i].grade === grade) p = PRESETS[i];
+    if(!p) return;
+    activePresetGrade = grade;
+    activeGradeTab = grade;
+    selectedIds = p.ids.slice();
+    seed = 1;
+    renderBuilder();
+    rebuildPack();
+  }
+
+  function renderBuilder(){
+    var T = UI[lang] || UI.tc;
+    renderPresets();
+    var gTabs = document.querySelectorAll('#gradeTabs .g-tab');
+    var i, u;
+    for(i = 0; i < gTabs.length; i++){
+      var g = gTabs[i].getAttribute('data-g');
+      gTabs[i].classList.toggle('active', g === activeGradeTab);
+      gTabs[i].textContent = lang === 'en' ? g : (g + ' ' + gradeLbl(g));
+    }
+    setText('selCountBadge', lang === 'en'
+      ? ('Selected: ' + selectedIds.length + ' / 6 units')
+      : (lang === 'sc' ? ('已选 ' + selectedIds.length + ' / 6 个单元') : ('已選 ' + selectedIds.length + ' / 6 個單元')));
+
+    var listHtml = '';
+    for(i = 0; i < UNITS.length; i++){
+      u = UNITS[i];
+      if(u.grade !== activeGradeTab) continue;
+      var isChk = selectedIds.indexOf(u.id) >= 0;
+      listHtml += '<label class="u-chk' + (isChk ? ' checked' : '') + '">' +
+        '<input type="checkbox" value="' + u.id + '"' + (isChk ? ' checked' : '') + '>' +
+        '<span class="uc-code">' + escHtml(u.code) + '</span>' +
+        '<span>' + escHtml(unitTitle(u)) + '</span></label>';
+    }
+    setHtml('unitPicker', listHtml);
+    var chks = document.querySelectorAll('#unitPicker input[type="checkbox"]');
+    for(i = 0; i < chks.length; i++){
+      chks[i].onchange = function(){
+        var uid = Number(this.value);
+        var idx = selectedIds.indexOf(uid);
+        if(this.checked){
+          if(selectedIds.length >= 6){
+            this.checked = false;
+            toast((UI[lang] || UI.tc).maxToast);
+            return;
+          }
+          if(idx < 0) selectedIds.push(uid);
+        } else {
+          if(idx >= 0) selectedIds.splice(idx, 1);
+        }
+        activePresetGrade = '';
+        renderBuilder();
+        rebuildPack();
+      };
+    }
+
+    var barHtml = '';
+    if(selectedIds.length < 2){
+      barHtml = '<span class="sel-hint">⚠️ ' + escHtml(T.minHint) + '</span>';
+    } else {
+      for(i = 0; i < selectedIds.length; i++){
+        u = UNIT_MAP[selectedIds[i]];
+        if(!u) continue;
+        barHtml += '<button type="button" class="sel-chip" data-rm-uid="' + u.id + '" title="Remove">' +
+          escHtml(u.code + ' ' + unitTitle(u)) + ' ×</button>';
+      }
+    }
+    setHtml('selectedBar', barHtml);
+    var rms = document.querySelectorAll('#selectedBar [data-rm-uid]');
+    for(i = 0; i < rms.length; i++){
+      rms[i].onclick = function(){
+        var uid = Number(this.getAttribute('data-rm-uid'));
+        var ix = selectedIds.indexOf(uid);
+        if(ix >= 0) selectedIds.splice(ix, 1);
+        activePresetGrade = '';
+        renderBuilder();
+        rebuildPack();
+      };
+    }
+  }
+
+  function syncChrome(){
+    var T = UI[lang] || UI.tc;
+    document.documentElement.lang = lang === 'en' ? 'en-HK' : (lang === 'sc' ? 'zh-Hans' : 'zh-Hant-HK');
+    document.title = T.docTitle;
+    if(printAns) document.body.classList.remove('no-print-ans');
+    else document.body.classList.add('no-print-ans');
+
+    setText('brandSub', T.brandSub);
+    setText('navCheckup', T.navCheckup);
+    setText('navAll', T.navAll);
+    setText('navTry', T.navTry);
+    setText('navApp', T.navApp);
+    setText('bcHome', T.bcHome);
+    setText('bcAll', T.bcAll);
+    setText('bcCur', T.bcCur);
+    setText('pillTag', T.pillTag);
+    setText('pillFree', T.pillFree);
+    setText('pillDiag', T.pillDiag);
+    setText('heroTitle', T.heroTitle);
+    setText('heroDesc', T.heroDesc);
+    setText('lblPresets', T.lblPresets);
+    setText('lblCustom', T.lblCustom);
+    setText('btnPrint', T.btnPrint);
+    setText('btnRebuild', T.btnRebuild);
+    setText('btnToggleAns', showAns ? T.btnHideAns : T.btnShowAns);
+    setText('btnCopyText', T.btnCopy);
+    setText('btnWaShare', T.btnWa);
+    var waEl = document.getElementById('btnWaShare');
+    if(waEl) waEl.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(T.waMsg);
+    setText('lblCount', T.lblCount);
+    setText('lblDiff', T.lblDiff);
+    setText('diffAll', T.diffAll);
+    setText('diffEasy', T.diffEasy);
+    setText('diffHard', T.diffHard);
+    setText('lblPrintAns', T.lblPrintAns);
+    setText('lblDetail', T.lblDetail);
+    setText('qrTitle', T.qrTitle);
+    setText('qrSub', T.qrSub);
+    setText('ctaTitle', T.ctaTitle);
+    setHtml('ctaDesc', T.ctaDesc);
+    setText('ctaAppBtn', T.ctaApp);
+    setText('ctaPlayBtn', T.ctaPlay);
+    setText('ctaCheckupBtn', T.ctaCheckup);
+    setText('footCopy', T.footCopy);
+    setText('footHome', T.footHome);
+    setText('footAll', T.footAll);
+    setText('footCur', T.footCur);
+    setText('footTut', T.footTut);
+    setText('footPriv', T.footPriv);
+
+    var lBtns = document.querySelectorAll('.lang-seg button');
+    var i;
+    for(i = 0; i < lBtns.length; i++) lBtns[i].classList.toggle('active', lBtns[i].getAttribute('data-lang') === lang);
+    var cBtns = document.querySelectorAll('[data-qcnt]');
+    for(i = 0; i < cBtns.length; i++) cBtns[i].classList.toggle('active', Number(cBtns[i].getAttribute('data-qcnt')) === qCount);
+    var dBtns = document.querySelectorAll('[data-diff]');
+    for(i = 0; i < dBtns.length; i++) dBtns[i].classList.toggle('active', dBtns[i].getAttribute('data-diff') === diffFilter);
+  }
+
+  function renderPaper(){
+    var T = UI[lang] || UI.tc;
+    var isEn = lang === 'en', isSc = lang === 'sc';
+    var codes = [], i;
+    for(i = 0; i < selectedIds.length; i++){
+      if(UNIT_MAP[selectedIds[i]]) codes.push(UNIT_MAP[selectedIds[i]].code);
+    }
+    setText('sheetTitle', T.sheetTitle + (codes.length ? ('｜' + codes.join(' · ')) : ''));
+    setText('sheetSub', isEn
+      ? (selectedIds.length + ' units merged · ' + curItems.length + ' questions · Set #' + seed)
+      : (isSc
+        ? ('已合并 ' + selectedIds.length + ' 个单元 · 共 ' + curItems.length + ' 题 · 第 ' + seed + ' 组模拟卷')
+        : ('已合併 ' + selectedIds.length + ' 個單元 · 共 ' + curItems.length + ' 題 · 第 ' + seed + ' 組模擬卷')));
+    setHtml('sheetFields', isEn
+      ? ('<span>Name: ____________</span><span>Date: ____________</span><span>Score: ____ / ' + curItems.length + '</span>')
+      : ('<span>姓名：____________</span><span>日期：____________</span><span>得分：____ / ' + curItems.length + '</span>'));
+    setText('ansTitle', T.ansTitle);
+
+    if(!curItems.length){
+      setHtml('wsQuestionList', '<li class="loading-box">' + escHtml(T.minHint) + '</li>');
+      setHtml('wsAnswerList', '');
+      return;
+    }
+
+    var letters = ['A','B','C','D','E','F'];
+    var qHtml = '', aHtml = '', it, k;
+    for(i = 0; i < curItems.length; i++){
+      it = curItems[i];
+      var u = UNIT_MAP[it._uid];
+      var uTag = u ? (gradeLbl(u.grade) + ' ' + u.code + ' ' + unitTitle(u)) : '';
+      var stem = lang === 'en' ? it.qe : (lang === 'sc' ? it.qs : it.q);
+      var exp = lang === 'en' ? it.ee : (lang === 'sc' ? it.es : it.e);
+      var steps = lang === 'en' ? it.ste : (lang === 'sc' ? it.sts : it.st);
+      var trap = lang === 'en' ? it.tre : (lang === 'sc' ? it.trs : it.tr);
+      var ul = lang === 'en' ? (it.ue || it.u || '') : (lang === 'sc' ? (it.us || it.u || '') : (it.u || ''));
+      var opts = null, ansLtr = '', ansTxt = lang === 'en' ? it.ae : (lang === 'sc' ? it.as : it.a);
+      if(it.t === 'mc' && it.o && it.o.length >= 2){
+        var dispOpts = lang === 'en' ? (it.oe || it.o) : (lang === 'sc' ? (it.os || it.o) : it.o);
+        var order = [];
+        for(k = 0; k < dispOpts.length; k++) order.push(k);
+        order = shuffle(order, it._uid * 53 + seed * 97 + i * 23);
+        opts = [];
+        for(k = 0; k < order.length; k++){
+          var ltr = letters[k] || String(k + 1);
+          opts.push({ ltr: ltr, txt: dispOpts[order[k]] });
+          if(order[k] === it.ai){ ansLtr = ltr; ansTxt = dispOpts[order[k]]; }
+        }
+      }
+      var qSvg = (lang === 'en' && it.svge) ? it.svge : ((lang === 'sc' && it.svgs) ? it.svgs : (it.svg || null));
+      if(!qSvg && it.v && it.vp && window.SoboWsDiagrams){
+        qSvg = window.SoboWsDiagrams.render(it.v, it.vp, lang);
+      }
+      qHtml += '<li class="ws-item" data-qid="' + escHtml(it.id) + '" data-uid="' + it._uid + '">' +
+        '<div class="ws-q-row"><span class="ws-num">' + (i + 1) + '.</span>' +
+        '<span class="ws-stem"><span class="ws-utag">' + escHtml(uTag) + '</span>' + escHtml(stem) + '</span></div>';
+      if(qSvg) qHtml += '<div class="ws-diag-wrap">' + qSvg + '</div>';
+      var ulSfx = ul ? (' ' + escHtml(ul)) : '';
+      if(opts){
+        qHtml += '<div class="ws-opts">';
+        for(k = 0; k < opts.length; k++){
+          qHtml += '<div class="ws-opt"><b>' + opts[k].ltr + '.</b> ' + escHtml(opts[k].txt) + '</div>';
+        }
+        qHtml += '</div>';
+        if(stem && stem.length >= 24) qHtml += '<div class="ws-mc-draft">' + escHtml(T.mcDraft) + '</div>';
+      } else if(it.eq){
+        qHtml += '<div class="ws-work ws-work-eq"><div class="ws-eq-line">' + T.workEq + '</div>' +
+          '<div class="ws-eq-ans"><span>' + T.workDraft + '</span><span class="ws-blank">' + T.workAns + ulSfx + '</span></div></div>';
+      } else {
+        qHtml += '<div class="ws-work"><span>' + T.workDraft + '</span><span class="ws-blank">' + T.workAns + ulSfx + '</span></div>';
+      }
+      qHtml += '</li>';
+
+      var rawAns = ansTxt;
+      if(!ansLtr && ul && String(rawAns).indexOf(ul) < 0) rawAns = rawAns + ' ' + ul;
+      var aDisp = ansLtr ? (ansLtr + '. ' + ansTxt) : rawAns;
+      aHtml += '<li class="ws-ans-item"><b>' + (i + 1) + '.</b> <span class="ws-utag">' + escHtml(u ? u.code : '') + '</span> ' +
+        '<span class="ws-ans-val">' + escHtml(aDisp) + '</span>' +
+        (exp ? (' <span class="ws-exp">— ' + escHtml(exp) + '</span>') : '');
+      if(showDetail){
+        if(steps && steps.length){
+          aHtml += '<ol class="ws-steps">';
+          for(k = 0; k < steps.length; k++) aHtml += '<li>' + escHtml(steps[k]) + '</li>';
+          aHtml += '</ol>';
+        }
+        if(trap) aHtml += '<div class="ws-trap">' + T.trapLbl + escHtml(trap) + '</div>';
+      }
+      aHtml += '</li>';
+    }
+    setHtml('wsQuestionList', qHtml);
+    setHtml('wsAnswerList', aHtml);
+    var ansBox = document.getElementById('wsAnswerBox');
+    if(ansBox) ansBox.classList.toggle('is-hidden', !showAns);
+  }
+
+  function rebuildPack(){
+    var T = UI[lang] || UI.tc;
+    if(selectedIds.length < 2){
+      curItems = [];
+      renderPaper();
+      return;
+    }
+    var mySeq = ++buildSeq;
+    setHtml('wsQuestionList', '<li class="loading-box">' + escHtml(T.loading) + '</li>');
+    var reqs = selectedIds.map(function(uid){ return loadUnitPool(uid); });
+    Promise.all(reqs).then(function(pools){
+      if(mySeq !== buildSeq) return;
+      var buckets = [], i, j;
+      for(i = 0; i < pools.length; i++){
+        var uid = selectedIds[i];
+        var filtered = filterByDiff(pools[i] || []);
+        var shuf = shuffle(filtered, uid * 131 + seed * 47);
+        buckets.push({ uid: uid, items: shuf, cursor: 0 });
+      }
+      var picked = [], seenIds = {};
+      var guard = 0;
+      while(picked.length < qCount && guard < 200){
+        guard++;
+        var progressed = false;
+        for(i = 0; i < buckets.length && picked.length < qCount; i++){
+          var b = buckets[i];
+          while(b.cursor < b.items.length){
+            var cand = b.items[b.cursor++];
+            var key = b.uid + ':' + cand.id;
+            if(!seenIds[key]){
+              seenIds[key] = true;
+              var copy = Object.assign({}, cand, { _uid: b.uid });
+              picked.push(copy);
+              progressed = true;
+              break;
+            }
+          }
+        }
+        if(!progressed) break;
+      }
+      picked.sort(function(a, b){ return (a.df || 2) - (b.df || 2); });
+      curItems = picked;
+      renderPaper();
+    }).catch(function(err){
+      if(mySeq !== buildSeq) return;
+      setHtml('wsQuestionList', '<li class="loading-box">⚠️ 載入題庫失敗：' + escHtml(String(err)) + '</li>');
+    });
+  }
+
+  function copyStr(str, okMsg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(str).then(function(){ toast(okMsg); }, function(){ fallbackCopy(str, okMsg); });
+    } else { fallbackCopy(str, okMsg); }
+  }
+  function fallbackCopy(str, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = str; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast(okMsg); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('btnPrint').onclick = function(){ window.print(); };
+  document.getElementById('btnRebuild').onclick = function(){ seed += 1; rebuildPack(); };
+  document.getElementById('btnToggleAns').onclick = function(){ showAns = !showAns; syncChrome(); renderPaper(); };
+  document.getElementById('btnCopyText').onclick = function(){
+    var T = UI[lang] || UI.tc;
+    var lines = [document.getElementById('sheetTitle').textContent, ''];
+    for(var i = 0; i < curItems.length; i++){
+      var it = curItems[i];
+      var u = UNIT_MAP[it._uid];
+      var stem = lang === 'en' ? it.qe : (lang === 'sc' ? it.qs : it.q);
+      lines.push((i + 1) + '. [' + (u ? u.code : '') + '] ' + stem);
+    }
+    lines.push('', '────────────────────', T.ansTitle);
+    for(var j = 0; j < curItems.length; j++){
+      var it2 = curItems[j];
+      var a = lang === 'en' ? it2.ae : (lang === 'sc' ? it2.as : it2.a);
+      var e = lang === 'en' ? it2.ee : (lang === 'sc' ? it2.es : it2.e);
+      lines.push((j + 1) + '. ' + a + (e ? (' — ' + e) : ''));
+    }
+    lines.push('', 'https://sobomath.github.io/worksheets/exam-pack.html');
+    copyStr(lines.join('\n'), T.copyOk);
+  };
+
+  var gTabs = document.querySelectorAll('#gradeTabs .g-tab');
+  for(i = 0; i < gTabs.length; i++){
+    gTabs[i].onclick = function(){
+      activeGradeTab = this.getAttribute('data-g');
+      renderBuilder();
+    };
+  }
+  var lBtns = document.querySelectorAll('.lang-seg button');
+  for(i = 0; i < lBtns.length; i++){
+    lBtns[i].onclick = function(){
+      lang = this.getAttribute('data-lang') || 'tc';
+      try { localStorage.setItem('sobo_ws_lang', lang); } catch(e){}
+      syncChrome();
+      renderBuilder();
+      renderPaper();
+    };
+  }
+  var cBtns = document.querySelectorAll('[data-qcnt]');
+  for(i = 0; i < cBtns.length; i++){
+    cBtns[i].onclick = function(){
+      qCount = Number(this.getAttribute('data-qcnt')) || 12;
+      syncChrome();
+      rebuildPack();
+    };
+  }
+  var dBtns = document.querySelectorAll('[data-diff]');
+  for(i = 0; i < dBtns.length; i++){
+    dBtns[i].onclick = function(){
+      diffFilter = this.getAttribute('data-diff') || 'all';
+      seed = 1;
+      syncChrome();
+      rebuildPack();
+    };
+  }
+  document.getElementById('chkPrintAns').onchange = function(){ printAns = !!this.checked; syncChrome(); };
+  document.getElementById('chkDetail').onchange = function(){ showDetail = !!this.checked; renderPaper(); };
+
+  // Init from URL ?lang= & ?g=P1..P6
+  try {
+    var sp = new URLSearchParams(window.location.search || '');
+    var ql = sp.get('lang');
+    if(ql === 'en' || ql === 'sc' || ql === 'tc') lang = ql;
+    else {
+      var saved = localStorage.getItem('sobo_ws_lang');
+      if(saved === 'en' || saved === 'sc' || saved === 'tc') lang = saved;
+    }
+    var qg = (sp.get('g') || '').toUpperCase();
+    if(qg && /^P[1-6]$/.test(qg)){
+      for(i = 0; i < PRESETS.length; i++){
+        if(PRESETS[i].grade === qg){
+          activePresetGrade = qg;
+          activeGradeTab = qg;
+          selectedIds = PRESETS[i].ids.slice();
+        }
+      }
+    }
+  } catch(e){}
+
+  syncChrome();
+  renderBuilder();
+  rebuildPack();
+})();
+</script>
+</body>
+</html>

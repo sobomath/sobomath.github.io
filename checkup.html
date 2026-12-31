@@ -144,12 +144,29 @@
 .act-lab{background:var(--sb-emerald-50);border:1px solid var(--sb-border-emerald);color:var(--sb-emerald-ink)}
 .act-lab:hover{background:var(--sb-emerald-100);border-color:rgba(20,99,76,.42)}
 
+/* 4-Char Zero-PII Checkup Sync Code Card */
+.sync-code-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;margin:0 0 24px;border-radius:var(--sb-radius-md);background:linear-gradient(135deg,#0B1523 0%,#14263E 100%);border:1px solid rgba(189,147,68,.42);color:#FFFFFF;box-shadow:var(--sb-shadow-sm)}
+.sync-code-copy{flex:1 1 260px;min-width:0}
+.sync-code-eyebrow{font-size:.7rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#DFC183;margin-bottom:4px}
+.sync-code-title{font-size:.98rem;font-weight:800;color:#FFFFFF;margin:0 0 4px;line-height:1.32}
+.sync-code-desc{font-size:.82rem;color:rgba(248,250,252,.78);margin:0;line-height:1.52}
+.sync-code-pill-wrap{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sync-code-val{font-family:var(--sb-font-mono);font-size:1.55rem;font-weight:850;letter-spacing:.22em;padding:9px 16px 9px 20px;border-radius:var(--sb-radius-sm);background:rgba(255,255,255,.08);border:1px solid rgba(223,193,131,.55);color:#F3DFB4}
+.sync-code-btn{min-height:44px;padding:8px 14px;border-radius:var(--sb-radius-sm);border:1px solid rgba(223,193,131,.65);background:#DFC183;color:#0B1523;font-size:.82rem;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;transition:transform var(--sb-dur-fast) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out)}
+.sync-code-btn:hover{background:#EBD29B}
+.sync-code-btn:active{transform:scale(.98)}
+
 /* Obsidian Conversion Footer Card */
 .app-box{border-radius:var(--sb-radius-lg);padding:clamp(24px,3.6vw,32px) clamp(22px,3.4vw,30px);margin-top:26px}
 .app-box-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:var(--sb-track-eyebrow);text-transform:uppercase;color:#DFC183;margin-bottom:8px}
 .app-box h3{font-size:clamp(1.16rem,2vw,1.38rem);font-weight:800;color:#FFFFFF;letter-spacing:var(--sb-track-tight);margin:0 0 8px}
 .app-box p{font-size:.9rem;color:var(--sb-ink-inverse-soft);margin:0 0 18px;line-height:1.62;max-width:660px}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.sister-app-strip{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;font-size:.82rem;color:rgba(240,244,248,.78)}
+.sister-app-strip strong{color:#DFC183;font-weight:760}
+.sister-app-links{display:flex;flex-wrap:wrap;gap:12px}
+.sister-app-links a{color:#FFFFFF;font-weight:720;text-decoration:none;border-bottom:1px solid rgba(223,193,131,.55);padding-bottom:1px;transition:color var(--sb-dur-fast),border-color var(--sb-dur-fast)}
+.sister-app-links a:hover{color:#DFC183;border-color:#DFC183}
 
 @media(max-width:860px){
   .ck-brand-sub{display:none}
@@ -173,6 +190,7 @@
 }
 </style>
 <script src="asc-campaign.js" defer></script>
+<script src="checkup-code.js" defer></script>
 <script src="site-motion.js" defer></script>
 </head>
 <body>
@@ -275,6 +293,18 @@
       </div>
     </div>
 
+    <div class="sync-code-card" id="syncCodeCard" data-testid="checkup-sync-code-card" style="display:none">
+      <div class="sync-code-copy">
+        <div class="sync-code-eyebrow" id="syncCodeEyebrow">ZERO-PII WEB → APP BRIDGE</div>
+        <h3 class="sync-code-title" id="syncCodeTitle">4 碼速測同步碼（下載 App 免重測）</h3>
+        <p class="sync-code-desc" id="syncCodeDesc">打開 Sobo Math App 在起點畫面輸入此 4 碼，立即免重測直跳本次失分單元（不含任何個人資料）。</p>
+      </div>
+      <div class="sync-code-pill-wrap">
+        <span class="sync-code-val" id="syncCodeVal" data-testid="checkup-sync-code-val">----</span>
+        <button type="button" class="sync-code-btn" id="syncCodeCopyBtn" data-testid="checkup-sync-code-copy">複製同步碼</button>
+      </div>
+    </div>
+
     <h3 class="sec-subhead"><span class="sb-index-num">01</span><span id="strandTitle">五大範疇即時分析</span></h3>
     <div class="strand-grid" id="strandGrid"></div>
 
@@ -303,6 +333,13 @@
           <span id="btnRetakeTxt">測另一個年級</span>
         </button>
       </div>
+      <div class="sister-app-strip" data-testid="checkup-chinese-crosspromo">
+        <span id="sisterStripTxt"><strong>同廠中數雙科配搭：</strong>同時強化香港小學中文詞彙、成語與閱讀理解 —《小學中文大冒險》（零廣告 Zero-SDK）</span>
+        <span class="sister-app-links">
+          <a id="sisterIosLink" href="https://apps.apple.com/hk/app/id6761062579?ct=sobo_web_checkup&amp;mt=8" target="_blank" rel="noopener">App Store (iOS) →</a>
+          <a id="sisterPlayLink" href="https://play.google.com/store/apps/details?id=com.chinesegames.app&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dcheckup_crosspromo" target="_blank" rel="noopener">Google Play →</a>
+        </span>
+      </div>
     </div>
   </section>
 </main>
@@ -317,8 +354,8 @@
       <a href="worksheets/exam-pack.html" id="ftPack">測考合併組卷</a>
       <a href="curriculum.html" id="ftCurr">EDB 課程總覽</a>
       <a href="privacy.html" id="ftPriv">私隱政策</a>
-            <a href="https://apps.apple.com/app/apple-store/id6814555489?pt=128690758&amp;ct=sister_sobo_checkup&amp;mt=8" target="_blank" rel="noopener" data-tc="家有 2–5 歲？Tiny Tram 叮叮小電車" data-sc="家有 2–5 岁？Tiny Tram 叮叮小电车" data-en="Ages 2–6: Tiny Tram">家有 2–5 歲？Tiny Tram 叮叮小電車</a>
-      </div>
+      <a href="https://apps.apple.com/app/apple-store/id6814555489?pt=128690758&amp;ct=sister_sobo_checkup&amp;mt=8" target="_blank" rel="noopener" data-tc="家有 2–5 歲？Tiny Tram 叮叮小電車" data-sc="家有 2–5 岁？Tiny Tram 叮叮小电车" data-en="Ages 2–6: Tiny Tram">家有 2–5 歲？Tiny Tram 叮叮小電車</a>
+    </div>
   </div>
 </footer>
 
@@ -380,8 +417,13 @@
       hasWeakSub: '這些正是香港校內測考最常失分的題型。下方已配對免費 A4 補底工作紙與 30 秒互動圖解，今晚即可輕鬆釐清。',
       appEyebrow: 'SOBO MATH · DAILY PRACTICE',
       appTitle: '讓孩子每天 10 分鐘，把弱項徹底練穩',
+      syncEyebrow: 'ZERO-PII WEB → APP BRIDGE',
+      syncTitle: '4 碼速測同步碼（下載 App 免重測）',
+      syncDesc: '下載 Sobo Math App 後在歡迎頁輸入此 4 碼，立即自動對齊年級並鎖定本次失分單元（零個人資料）。',
+      syncCopy: '複製同步碼', syncCopied: '已複製',
       resIos: 'App Store (iOS) 免費下載', resPlay: 'Google Play (Android)',
       resPack: '自訂校內測考合併 A4 卷', resWa: 'WhatsApp 分享給家長', retake: '測另一個年級',
+      sisterStripHtml: '<strong>同廠中數雙科配搭：</strong>同時強化香港小學中文詞彙、成語與閱讀理解 —《小學中文大冒險》（零廣告 Zero-SDK）',
       footTxt: '© 2026 Ryan Yeung Studio · Sobo Math（零廣告零追蹤，所有測驗結果只保留在你的裝置瀏覽器內）',
       ftHome: '主頁', ftTry: '互動教具試玩', ftWs: '80 單元工作紙', ftPack: '測考合併組卷', ftCurr: 'EDB 課程總覽', ftPriv: '私隱政策'
     },
@@ -412,8 +454,13 @@
       hasWeakSub: '这些正是香港校内测考最常失分的题型。下方已配对免费 A4 补底工作纸与 30 秒互动图解，今晚即可轻松厘清。',
       appEyebrow: 'SOBO MATH · DAILY PRACTICE',
       appTitle: '让孩子每天 10 分钟，把弱项彻底练稳',
+      syncEyebrow: 'ZERO-PII WEB → APP BRIDGE',
+      syncTitle: '4 码速测同步码（下载 App 免重测）',
+      syncDesc: '下载 Sobo Math App 后在欢迎页输入此 4 码，立即自动对齐年级并锁定本次失分单元（零个人资料）。',
+      syncCopy: '复制同步码', syncCopied: '已复制',
       resIos: 'App Store (iOS) 免费下载', resPlay: 'Google Play (Android)',
       resPack: '自订校内测考合并 A4 卷', resWa: 'WhatsApp 分享给家长', retake: '测另一个年级',
+      sisterStripHtml: '<strong>同厂中数双科配搭：</strong>同时强化香港小学中文词汇、成语与阅读理解 —《小学中文大冒险》（零广告 Zero-SDK）',
       footTxt: '© 2026 Ryan Yeung Studio · Sobo Math（零广告零追踪，所有测验结果只保留在你的装置浏览器内）',
       ftHome: '主页', ftTry: '互动教具试玩', ftWs: '80 单元工作纸', ftPack: '测考合并组卷', ftCurr: 'EDB 课程总览', ftPriv: '隐私政策'
     },
@@ -444,8 +491,13 @@
       hasWeakSub: 'These are the exact traps that cost marks in HK school exams. Use the matched free A4 sheets and 30-second visual labs below tonight.',
       appEyebrow: 'SOBO MATH · DAILY PRACTICE',
       appTitle: 'Turn weak units into lasting mastery in 10 minutes a day',
+      syncEyebrow: 'ZERO-PII WEB → APP BRIDGE',
+      syncTitle: '4-Char Checkup Code (Skip Retesting in App)',
+      syncDesc: 'Enter this 4-character code on Sobo Math’s welcome screen to pre-load grade & weak units offline (zero personal data).',
+      syncCopy: 'Copy Code', syncCopied: 'Copied',
       resIos: 'Download Free on App Store', resPlay: 'Google Play (Android)',
       resPack: 'Build Multi-Unit A4 Exam Pack', resWa: 'Share Checkup on WhatsApp', retake: 'Test Another Grade',
+      sisterStripHtml: '<strong>Dual-Subject Pairing:</strong> Strengthen HK Primary Chinese vocabulary, idioms &amp; comprehension with sister app <strong>Primary Chinese Adventure</strong> (Zero-SDK)',
       footTxt: '© 2026 Ryan Yeung Studio · Sobo Math (Zero ads, zero tracking — all results stay strictly on your device)',
       ftHome: 'Home', ftTry: 'Interactive Labs', ftWs: '80 Worksheets', ftPack: 'Exam Paper Builder', ftCurr: 'EDB Curriculum', ftPriv: 'Privacy'
     }
@@ -477,8 +529,13 @@
     document.getElementById('detailTitle').textContent = u.detailTitle;
     document.getElementById('appBoxEyebrow').textContent = u.appEyebrow;
     document.getElementById('appBoxTitle').textContent = u.appTitle;
+    if (document.getElementById('syncCodeEyebrow')) document.getElementById('syncCodeEyebrow').textContent = u.syncEyebrow;
+    if (document.getElementById('syncCodeTitle')) document.getElementById('syncCodeTitle').textContent = u.syncTitle;
+    if (document.getElementById('syncCodeDesc')) document.getElementById('syncCodeDesc').textContent = u.syncDesc;
+    if (document.getElementById('syncCodeCopyBtn')) document.getElementById('syncCodeCopyBtn').textContent = u.syncCopy;
+    if (document.getElementById('sisterStripTxt') && u.sisterStripHtml) document.getElementById('sisterStripTxt').innerHTML = u.sisterStripHtml;
     document.getElementById('resIosTxt').textContent = u.resIos;
-    document.getElementById('resPlayTxt').textContent = u.resPlay;
+    if (document.getElementById('resPlayTxt')) document.getElementById('resPlayTxt').textContent = u.resPlay;
     document.getElementById('resPackTxt').textContent = u.resPack;
     document.getElementById('resWaTxt').textContent = u.resWa;
     document.getElementById('btnRetakeTxt').textContent = u.retake;
@@ -591,13 +648,51 @@
     var items = gd.items;
     var okCount = 0;
     var byStrand = {};
+    var correctFlags = [];
+    var missedCodes = [];
     items.forEach(function(it, idx){
       var ok = answers[idx] === it.ansIdx;
+      correctFlags.push(ok);
       if (ok) okCount++;
+      else missedCodes.push(it.edbCode);
       if (!byStrand[it.strand]) byStrand[it.strand] = { ok: 0, tot: 0 };
       byStrand[it.strand].tot++;
       if (ok) byStrand[it.strand].ok++;
     });
+    var syncCode = (window.SoboCheckupCode && SoboCheckupCode.encodeFromBooleans)
+      ? SoboCheckupCode.encodeFromBooleans(curGrade, correctFlags) : '';
+    var syncCard = document.getElementById('syncCodeCard');
+    var syncVal = document.getElementById('syncCodeVal');
+    var syncBtn = document.getElementById('syncCodeCopyBtn');
+    if (syncCard && syncVal && syncCode) {
+      syncVal.textContent = syncCode;
+      syncCard.style.display = 'flex';
+      if (syncBtn) {
+        syncBtn.textContent = u.syncCopy;
+        syncBtn.onclick = function(){
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(syncCode);
+          } catch (eCp) {}
+          syncBtn.textContent = u.syncCopied + ' ' + syncCode;
+          setTimeout(function(){ syncBtn.textContent = u.syncCopy; }, 2200);
+        };
+      }
+      var playBtn = document.getElementById('resPlayBtn');
+      if (playBtn) {
+        playBtn.href = 'https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&referrer=' +
+          encodeURIComponent('utm_source=sobomath_web&utm_medium=checkup_result&utm_content=ck_' + syncCode);
+      }
+    }
+    var waBtn = document.getElementById('resWaBtn');
+    if (waBtn) {
+      var gradeLbl = L(gd.label);
+      var waMsg = lang === 'en'
+        ? ('Just tried Sobo Math’s free 2-min HK maths checkup (' + gradeLbl + '): ' + okCount + '/6 cleared' + (missedCodes.length ? (' · focus units: ' + missedCodes.join(', ')) : '') + ' + instant free A4 sheets! Try it here: https://sobomath.github.io/checkup.html?g=' + curGrade + '&lang=en')
+        : (lang === 'sc'
+          ? ('刚用了 Sobo Math 2 分钟香港小学数学速测（' + gradeLbl + '）：答对 ' + okCount + '/6 题' + (missedCodes.length ? ('，找到重点补底单元 ' + missedCodes.join('、')) : '，全数过关') + '，免费即印 A4 补底工作纸！分享给各位家长：https://sobomath.github.io/checkup.html?g=' + curGrade + '&lang=sc')
+          : ('啱啱用咗 Sobo Math 2 分鐘香港小學數學速測（' + gradeLbl + '）：答對 ' + okCount + '/6 題' + (missedCodes.length ? ('，搵到重點補底單元 ' + missedCodes.join('、')) : '，全數過關') + '，仲免費即印 A4 補底工作紙！分享畀各位家長：https://sobomath.github.io/checkup.html?g=' + curGrade));
+      waBtn.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(waMsg);
+    }
     var missCount = items.length - okCount;
     var overallPct = Math.round((okCount / items.length) * 100);
 

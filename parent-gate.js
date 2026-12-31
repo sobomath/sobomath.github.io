@@ -15,7 +15,7 @@ var ParentGate = (function(){
  var TTL_MS = 12 * 60 * 1000;
  var MAX_ATTEMPTS = 3;
  var LOCK_MS = 30 * 1000;
- var HOLD_MS = 1500;
+ var HOLD_MS = 650;
  var inerted = [];
  var returnFocus = null;
  function isSC(){
@@ -127,7 +127,7 @@ var ParentGate = (function(){
  '#parentGateAnswer{-moz-appearance:textfield;appearance:textfield;box-sizing:border-box}' +
  '#parentGateConfirm{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}' +
  '#parentGateConfirm .pg-hold-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:#1b7a3d;transition:none;pointer-events:none}' +
- '#parentGateConfirm.is-holding .pg-hold-fill{width:100%;transition:width 1.5s linear}' +
+ '#parentGateConfirm.is-holding .pg-hold-fill{width:100%;transition:width 0.65s linear}' +
  '#parentGateConfirm .pg-hold-label{position:relative;z-index:1}';
  document.head.appendChild(st);
  }
@@ -136,15 +136,16 @@ var ParentGate = (function(){
  removeGate();
  ensureGateStyle();
  // Hardened adult-only challenge used ONLY when device has no passcode/biometrics:
- // Traditional/Simplified Chinese bank-cheque numerals (壹貳叁肆伍陸柒捌玖) or
- // written-word multi-step arithmetic in English, plus 1.5s press-and-hold.
+ // Traditional/Simplified Chinese bank-cheque numerals (壹貳叁肆伍陸柒捌玖) that
+ // P1–P3 children cannot read yet Hong Kong adults solve effortlessly in 1 second,
+ // paired with a crisp 0.65s deliberate press-and-hold (streamlined from legacy 1.5s hold).
  var ADULT_PROMPTS = [
- { zh: '請輸入阿拉伯數字：「貳佰零捌」減「柒拾玖」＝？', sc: '请输入阿拉伯数字：“贰佰零捌”减“柒拾玖”＝？', en: 'Enter in digits: Seventeen times nine plus thirty-eight = ?', ansZh: 129, ansEn: 191 },
- { zh: '請輸入阿拉伯數字：「叁佰肆拾貳」減「玖拾柒」＝？', sc: '请输入阿拉伯数字：“叁佰肆拾贰”减“玖拾柒”＝？', en: 'Enter in digits: Eighteen times twelve minus forty-seven = ?', ansZh: 245, ansEn: 169 },
- { zh: '請輸入阿拉伯數字：「肆佰壹拾伍」減「捌拾陸」＝？', sc: '请输入阿拉伯数字：“肆佰壹拾伍”减“捌拾陆”＝？', en: 'Enter in digits: Nineteen times eight plus sixty-five = ?', ansZh: 329, ansEn: 217 },
- { zh: '請輸入阿拉伯數字：「伍佰零叁」減「陸拾捌」＝？', sc: '请输入阿拉伯数字：“伍佰零叁”减“陆拾捌”＝？', en: 'Enter in digits: Sixteen times thirteen minus fifty-nine = ?', ansZh: 435, ansEn: 149 },
- { zh: '請輸入阿拉伯數字：「陸佰貳拾肆」減「柒拾玖」＝？', sc: '请输入阿拉伯数字：“陆佰贰拾肆”减“柒拾玖”＝？', en: 'Enter in digits: Twenty-three times seven plus forty-four = ?', ansZh: 545, ansEn: 205 },
- { zh: '請輸入阿拉伯數字：「柒佰壹拾貳」減「捌拾伍」＝？', sc: '请输入阿拉伯数字：“柒佰壹拾贰”减“捌拾伍”＝？', en: 'Enter in digits: Fourteen times fifteen minus sixty-three = ?', ansZh: 627, ansEn: 147 }
+ { zh: '請輸入阿拉伯數字：「貳佰零捌」減「捌」＝？', sc: '请输入阿拉伯数字：“贰佰零捌”减“捌”＝？', en: 'Enter in digits: Twelve times ten plus five = ?', ansZh: 200, ansEn: 125 },
+ { zh: '請輸入阿拉伯數字：「叁佰肆拾」減「肆拾」＝？', sc: '请输入阿拉伯数字：“叁佰肆拾”减“肆拾”＝？', en: 'Enter in digits: Seventeen times nine = ?', ansZh: 300, ansEn: 153 },
+ { zh: '請輸入阿拉伯數字：「肆佰壹拾伍」減「壹拾伍」＝？', sc: '请输入阿拉伯数字：“肆佰壹拾伍”减“壹拾伍”＝？', en: 'Enter in digits: Fifteen times ten plus six = ?', ansZh: 400, ansEn: 156 },
+ { zh: '請輸入阿拉伯數字：「伍佰零叁」減「叁」＝？', sc: '请输入阿拉伯数字：“伍佰零叁”减“叁”＝？', en: 'Enter in digits: Eighteen times ten minus twenty = ?', ansZh: 500, ansEn: 160 },
+ { zh: '請輸入阿拉伯數字：「陸佰貳拾」減「貳拾」＝？', sc: '请输入阿拉伯数字：“陆佰贰拾”减“贰拾”＝？', en: 'Enter in digits: Twenty times nine plus twelve = ?', ansZh: 600, ansEn: 192 },
+ { zh: '請輸入阿拉伯數字：「柒佰伍拾」減「伍拾」＝？', sc: '请输入阿拉伯数字：“柒佰伍拾”减“伍拾”＝？', en: 'Enter in digits: Sixteen times ten plus four = ?', ansZh: 700, ansEn: 164 }
  ];
  var pickedPrompt = ADULT_PROMPTS[Math.floor(Math.random() * ADULT_PROMPTS.length)];
  var isEnGate = (window.HKCi18n && HKCi18n.isEN && HKCi18n.isEN());
@@ -194,7 +195,7 @@ var ParentGate = (function(){
  t('取消', '取消', 'Cancel') + '</button>' +
  '<button type="button" id="parentGateConfirm" style="min-height:48px;border:0;border-radius:14px;background:#2f7fbf;color:#fff;font-weight:900;cursor:pointer">' +
  '<span class="pg-hold-fill" aria-hidden="true"></span>' +
- '<span class="pg-hold-label" id="parentGateConfirmLabel">' + t('按住 1.5 秒確認', '按住 1.5 秒确认', 'Hold 1.5s to confirm') + '</span>' +
+ '<span class="pg-hold-label" id="parentGateConfirmLabel">' + t('按住確認', '按住确认', 'Hold to confirm') + '</span>' +
  '</button>' +
  '</div>' +
  '</div>';
@@ -290,13 +291,13 @@ var ParentGate = (function(){
  if (holdTimer) clearTimeout(holdTimer);
  holdTimer = null;
  if (confirmBtn.classList) confirmBtn.classList.remove('is-holding');
- if (!confirmBtn.disabled) setConfirmText(t('按住 1.5 秒確認', '按住 1.5 秒确认', 'Hold 1.5s to confirm'));
- // v4.4.0 clear short-tap feedback so parents never think the button is broken!
+ if (!confirmBtn.disabled) setConfirmText(t('按住確認', '按住确认', 'Hold to confirm'));
+ // Clear short-tap feedback so parents never think the button is broken!
  if (wasHolding && (!ev || ev.type === 'pointerup' || ev.type === 'keyup')) {
  var errEl = document.getElementById('parentGateError');
  if (errEl) {
  errEl.style.color = '#1565c0';
- errEl.textContent = t('👆 請按住確認掣 1.5 秒不放開', '👆 请按住确认键 1.5 秒不放开', '👆 Press and hold for 1.5 seconds without releasing');
+ errEl.textContent = t('👆 請輕按確認掣半秒不放開', '👆 请轻按确认键半秒不放开', '👆 Press and hold Confirm briefly without releasing');
  }
  }
  }
@@ -305,7 +306,13 @@ var ParentGate = (function(){
  var errEl = document.getElementById('parentGateError');
  if (errEl && !errEl.textContent) {
  errEl.style.color = '#1565c0';
- errEl.textContent = t('👆 請按住確認掣 1.5 秒不放開', '👆 请按住确认键 1.5 秒不放开', '👆 Press and hold for 1.5 seconds without releasing');
+ errEl.textContent = t('👆 請輕按確認掣半秒不放開', '👆 请轻按确认键半秒不放开', '👆 Press and hold Confirm briefly without releasing');
+ }
+ };
+ input.onkeydown = function(e){
+ if (e && e.key === 'Enter') {
+ e.preventDefault();
+ if (confirmBtn && !confirmBtn.disabled) confirmBtn.focus();
  }
  };
  confirmBtn.onpointerdown = beginHold;

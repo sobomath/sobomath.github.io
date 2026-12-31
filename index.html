@@ -1142,6 +1142,72 @@ h1, h2, .sb-section-sub {
   border-color: var(--sb-border-gold);
 }
 
+/* ── Dual-Subject Zero-Ad Ecosystem Card ── */
+.dual-subject-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: clamp(18px, 3vw, 32px);
+  align-items: center;
+  border-radius: var(--sb-radius-xl);
+  padding: clamp(22px, 3.4vw, 34px);
+  border: 1px solid rgba(210, 174, 104, 0.28);
+}
+.dual-subject-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: var(--sb-track-eyebrow);
+  text-transform: uppercase;
+  color: #DFC183;
+  margin-bottom: 8px;
+}
+.dual-subject-card h2 {
+  font-size: clamp(1.16rem, 2.2vw, 1.48rem);
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: var(--sb-track-tight);
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+.dual-subject-card p {
+  font-size: 0.88rem;
+  color: var(--sb-ink-inverse-soft, rgba(240, 244, 248, 0.82));
+  line-height: 1.66;
+  margin: 0;
+}
+.dual-subject-card p strong { color: #FFFFFF; font-weight: 740; }
+.dual-subject-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dual-subject-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+.dual-subject-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(248, 250, 252, 0.90);
+  font-size: 0.74rem;
+  font-weight: 680;
+}
+.dual-subject-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 820px) {
+  .dual-subject-card { grid-template-columns: 1fr; }
+  .dual-subject-btns a { flex: 1 1 190px; }
+}
+
 /* ── Responsive Discipline (375px / 390px / 768px / 1280px) ── */
 @media (max-width: 1080px) {
   .home-topbar .sb-brand-sub { display: none; }
@@ -1790,11 +1856,38 @@ h1, h2, .sb-section-sub {
       </a>
     </div>
   </section>
+
+  <!-- Sister-App Dual-Subject Zero-Ad Ecosystem -->
+  <section class="sb-section sb-reveal">
+    <div class="sb-card-dark dual-subject-card" data-testid="home-dual-subject-card">
+      <div>
+        <div class="dual-subject-eyebrow" data-tc="RYAN YEUNG STUDIO · 零廣告香港小學中數雙科生態" data-sc="RYAN YEUNG STUDIO · 零广告香港小学中数双科生态" data-en="RYAN YEUNG STUDIO · ZERO-AD HK PRIMARY ECOSYSTEM">RYAN YEUNG STUDIO · 零廣告香港小學中數雙科生態</div>
+        <h2 data-tc="中文與數學同步打好根基：同廠出品《小學中文大冒險》" data-sc="中文与数学同步打好根基：同厂出品《小学中文大冒险》" data-en="Pair Maths with Chinese: Sister App — Primary Chinese Adventure">中文與數學同步打好根基：同廠出品《小學中文大冒險》</h2>
+        <p data-html-tc="同由香港三孩爸爸獨立研發、恪守 <strong>Zero-SDK 零廣告零追蹤</strong>。覆蓋香港小學必考字詞辨析、成語運用、語文基礎與閱讀理解闖關，讓孩子每天 15 分鐘把主科中數一次練穩。" data-html-sc="同由香港三孩爸爸独立研发、恪守 <strong>Zero-SDK 零广告零追踪</strong>。覆盖香港小学必考字词辨析、成语运用、语文基础与阅读理解闯关，让孩子每天 15 分钟把主科中数一次练稳。" data-html-en="Crafted by the same HK dad-of-3 studio with the exact same <strong>Zero-SDK, zero-ad privacy pledge</strong>. Master HK primary Chinese vocabulary, idioms, grammar &amp; comprehension alongside Sobo Math.">同由香港三孩爸爸獨立研發、恪守 <strong>Zero-SDK 零廣告零追蹤</strong>。覆蓋香港小學必考字詞辨析、成語運用、語文基礎與閱讀理解闖關，讓孩子每天 15 分鐘把主科中數一次練穩。</p>
+      </div>
+      <div class="dual-subject-actions">
+        <div class="dual-subject-badges">
+          <span class="dual-subject-badge"><svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-tc="零廣告 · Zero-SDK" data-sc="零广告 · Zero-SDK" data-en="Ad-Free · Zero-SDK">零廣告 · Zero-SDK</span></span>
+          <span class="dual-subject-badge"><svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-tc="粵語語音導航" data-sc="粤语语音导航" data-en="Cantonese Voice">粵語語音導航</span></span>
+          <span class="dual-subject-badge"><svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-tc="iOS / Android 雙平台" data-sc="iOS / Android 双平台" data-en="iOS &amp; Android">iOS / Android 雙平台</span></span>
+        </div>
+        <div class="dual-subject-btns">
+          <a class="sb-btn-gold sb-btn-sm" href="https://apps.apple.com/hk/app/id6761062579?ct=sobo_web_home&amp;mt=8" target="_blank" rel="noopener">
+            <span data-tc="App Store 下載《小學中文大冒險》" data-sc="App Store 下载《小学中文大冒险》" data-en="Primary Chinese on App Store">App Store 下載《小學中文大冒險》</span>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a class="sb-btn-ghost is-inverse sb-btn-sm" href="https://play.google.com/store/apps/details?id=com.chinesegames.app&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dhome_crosspromo" target="_blank" rel="noopener">
+            <span data-tc="Google Play (Android)" data-sc="Google Play (Android)" data-en="Google Play (Android)">Google Play (Android)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="sb-footer">
   <div class="sb-footer-in">
-    <p>© 2026 Ryan Yeung Studio · Sobo Math（獨立數學練習產品，與「小學中文大冒險」為不同產品，並非香港教育局官方出品）</p>
+    <p>© 2026 Ryan Yeung Studio · Sobo Math（與同廠《小學中文大冒險》組成零廣告香港小學中數雙科生態，並非香港教育局官方出品）</p>
     <div class="sb-footer-links">
       <a href="checkup.html" data-tc="2 分鐘弱項速測" data-sc="2 分钟弱项速测" data-en="2-Min Checkup">2 分鐘弱項速測</a>
       <a href="try.html" data-tc="互動教學試玩" data-sc="互动教学试玩" data-en="Interactive Labs">互動教學試玩</a>

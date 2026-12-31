@@ -465,6 +465,137 @@ h1, h2, .sb-section-sub {
   font-size: 0.79rem !important;
   color: rgba(226, 233, 242, 0.66) !important;
 }
+/* ── Interactive Student-Tier Volume Calculator ── */
+.tier-calc {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(215, 180, 110, 0.24);
+  text-align: left;
+}
+.tier-calc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+}
+.tier-calc-label {
+  font-size: 0.76rem;
+  font-weight: 760;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #DFC183;
+}
+.tier-calc-badge {
+  font-size: 0.74rem;
+  font-weight: 720;
+  color: #B4E5CF;
+  background: rgba(14, 77, 59, 0.45);
+  border: 1px solid rgba(134, 211, 179, 0.28);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.tier-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.tier-btn {
+  min-height: 48px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(248, 250, 252, 0.88);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+.tier-btn:hover {
+  border-color: rgba(223, 193, 131, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+}
+.tier-btn.active {
+  background: #DFC183;
+  border-color: #F3DFB4;
+  color: #0B1523;
+  box-shadow: 0 6px 20px rgba(189, 147, 68, 0.28);
+}
+.tier-btn b {
+  font-size: 0.94rem;
+  font-weight: 820;
+  font-variant-numeric: tabular-nums;
+}
+.tier-btn span {
+  font-size: 0.71rem;
+  font-weight: 660;
+  opacity: 0.84;
+}
+.tier-calc-out {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+.tier-calc-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+}
+.tier-calc-total {
+  font-size: 1.38rem;
+  font-weight: 840;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.tier-calc-unit {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #DFC183;
+  font-variant-numeric: tabular-nums;
+}
+.tier-calc-perk {
+  font-size: 0.79rem;
+  color: rgba(240, 244, 248, 0.78);
+}
+.sb-btn-wa-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  background: #14634C;
+  border: 1px solid rgba(134, 211, 179, 0.36);
+  color: #FFFFFF;
+  font-weight: 760;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: transform 0.15s, background-color 0.15s;
+}
+.sb-btn-wa-dark:hover {
+  background: #19795D;
+  transform: translateY(-1px);
+}
+@media (max-width: 640px) {
+  .tier-btn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* ── Responsive Discipline (375px / 390px / 768px / 1280px) ── */
 @media (max-width: 920px) {
@@ -818,11 +949,48 @@ h1, h2, .sb-section-sub {
       <span class="chapter-eyebrow" data-tc="零後台 · 直達開發者回覆" data-sc="零后台 · 直达开发者回复" data-en="DIRECT DEVELOPER SUPPORT · ZERO MIDDLEMEN">零後台 · 直達開發者回覆</span>
     </div>
     <h2 data-html-tc="申請導師免費試用 ／ 查詢<span>學生團購優惠碼</span>" data-html-sc="申请导师免费试用 ／ 查询<span>学生团购优惠码</span>" data-html-en="Request Free Tutor Trial / <span>Bulk Student Codes</span>">申請導師免費試用 ／ 查詢<span>學生團購優惠碼</span></h2>
-    <p data-tc="無需填寫繁複表單，請直接電郵開發者（香港三孩爸爸 Ryan）並簡單註明「補習社／私人導師／學校」、任教年級及約略學生人數，我們將於 1–2 個工作天內回覆報價與專屬試用碼。" data-sc="无需填写繁复表单，请直接电邮开发者（香港三孩爸爸 Ryan）并简单注明“补习社／私人导师／学校”、任教年级及约略学生人数，我们将在 1–2 个工作日内回复报价与专属试用码。" data-en="No lengthy forms needed — simply email developer Ryan (HK dad of 3) with your role (tutor / tuition centre / school), grades taught, and estimated student count. We reply within 1–2 business days.">無需填寫繁複表單，請直接電郵開發者（香港三孩爸爸 Ryan）並簡單註明「補習社／私人導師／學校」、任教年級及約略學生人數，我們將於 1–2 個工作天內回覆報價與專屬試用碼。</p>
+    <p data-tc="無需填寫繁複表單，先點選學生規模估算參考團購價，再透過 WhatsApp 或電郵直達開發者（香港三孩爸爸 Ryan），1–2 個工作天內回覆報價與導師試用碼。" data-sc="无需填写繁复表单，先点选学生规模估算参考团购价，再通过 WhatsApp 或电邮直达开发者（香港三孩爸爸 Ryan），1–2 个工作日内回复报价与导师试用码。" data-en="No lengthy forms needed — pick your student tier below to estimate bulk pricing, then tap WhatsApp or Email to reach developer Ryan directly (reply within 1–2 business days).">無需填寫繁複表單，先點選學生規模估算參考團購價，再透過 WhatsApp 或電郵直達開發者（香港三孩爸爸 Ryan），1–2 個工作天內回覆報價與導師試用碼。</p>
+
+    <div class="tier-calc" data-testid="tutors-tier-calculator">
+      <div class="tier-calc-head">
+        <span class="tier-calc-label" id="calcHeading">互動學生規模團購預算機</span>
+        <span class="tier-calc-badge" id="calcTierBadge">中型補習社 · 慳 14%</span>
+      </div>
+      <div class="tier-btn-grid" role="group" aria-label="Student tier selector">
+        <button type="button" class="tier-btn" data-tier="10" data-testid="tutors-tier-10">
+          <b>10 位學生</b>
+          <span data-tc="私人導師" data-sc="私人导师" data-en="Private Tutor">私人導師</span>
+        </button>
+        <button type="button" class="tier-btn active" data-tier="30" data-testid="tutors-tier-30">
+          <b>30 位學生</b>
+          <span data-tc="補習中心" data-sc="补习中心" data-en="Tuition Centre">補習中心</span>
+        </button>
+        <button type="button" class="tier-btn" data-tier="80" data-testid="tutors-tier-80">
+          <b>80 位學生</b>
+          <span data-tc="多班機構" data-sc="多班机构" data-en="Multi-Class">多班機構</span>
+        </button>
+        <button type="button" class="tier-btn" data-tier="200" data-testid="tutors-tier-200">
+          <b>200 位學生</b>
+          <span data-tc="學校 / VPP" data-sc="学校 / VPP" data-en="School / VPP">學校 / VPP</span>
+        </button>
+      </div>
+      <div class="tier-calc-out">
+        <div class="tier-calc-price">
+          <span class="tier-calc-total" id="calcTotalVal">HK$7,440 / 年</span>
+          <span class="tier-calc-unit" id="calcUnitVal">HK$248 / 學生 / 年</span>
+        </div>
+        <span class="tier-calc-perk" id="calcPerkVal">包 Apple Offer / Play Promo 兌換碼 ＋ 贈 2 份導師 PRO</span>
+      </div>
+    </div>
+
     <div class="tutors-btn-row">
-      <a class="sb-btn-ivory sb-btn-lg" data-testid="tutors-mailto-btn" href="mailto:ryan6698@gmail.com?subject=Sobo%20Math%20%E5%B0%8E%E5%B8%AB%EF%BC%8F%E8%A3%9C%E7%BF%92%E7%A4%BE%E5%90%88%E4%BD%9C%E6%9F%A5%E8%A9%A2&amp;body=%E4%BD%A0%E5%A5%BD%20Ryan%EF%BC%8C%0A%0A%E6%88%91%E6%98%AF%E9%A6%99%E6%B8%AF%E5%B0%8F%E5%AD%B8%E6%95%B8%E5%AD%B8%E5%B0%8E%E5%B8%AB%EF%BC%8F%E8%A3%9C%E7%BF%92%E7%A4%BE%EF%BC%8C%E6%83%B3%E6%9F%A5%E8%A9%A2%20Sobo%20Math%20%E5%90%88%E4%BD%9C%E6%96%B9%E6%A1%88%EF%BC%9A%0A-%20%E6%A9%9F%E6%A7%8B%EF%BC%8F%E7%A8%B1%E5%91%BC%EF%BC%9A%0A-%20%E4%BB%BB%E6%95%99%E5%B9%B4%E7%B4%9A%EF%BC%88P1%E2%80%93P6%EF%BC%89%EF%BC%9A%0A-%20%E9%A0%90%E8%A8%88%E5%AD%B8%E7%94%9F%E4%BA%BA%E6%95%B8%EF%BC%9A%0A-%20%E6%9F%A5%E8%A9%A2%E9%A0%85%E7%9B%AE%EF%BC%88%E5%B0%8E%E5%B8%AB%E5%85%8D%E8%B2%BB%E8%A9%A6%E7%94%A8%20%2F%20%E5%AD%B8%E7%94%9F%E5%9C%98%E8%B3%BC%E5%84%AA%E6%83%A0%E7%A2%BC%20%2F%20%E5%AD%B8%E6%A0%A1%20VPP%EF%BC%89%EF%BC%9A">
+      <a class="sb-btn-wa-dark" id="tutorsWaBtn" data-testid="tutors-whatsapp-btn" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text=%E4%BD%A0%E5%A5%BD%20Ryan%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%20Sobo%20Math%20%E5%B0%8E%E5%B8%AB%EF%BC%8F%E8%A3%9C%E7%BF%92%E7%A4%BE%E5%9C%98%E8%B3%BC%E6%96%B9%E6%A1%88%EF%BC%88%E9%A0%90%E8%A8%88%2030%20%E4%BD%8D%E5%AD%B8%E7%94%9F%EF%BC%8C%E5%8F%83%E8%80%83%E5%83%B9%20HK%24248%2F%E7%94%9F%2F%E5%B9%B4%EF%BC%89%E3%80%82">
+        <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+        <span id="tutorsWaLbl">WhatsApp 一鍵索取此方案報價</span>
+      </a>
+      <a class="sb-btn-ivory sb-btn-lg" id="tutorsMailtoBtn" data-testid="tutors-mailto-btn" href="mailto:ryan6698@gmail.com?subject=Sobo%20Math%20%E5%B0%8E%E5%B8%AB%EF%BC%8F%E8%A3%9C%E7%BF%92%E7%A4%BE%E5%90%88%E4%BD%9C%E6%9F%A5%E8%A9%A2&amp;body=%E4%BD%A0%E5%A5%BD%20Ryan%EF%BC%8C%0A%0A%E6%88%91%E6%98%AF%E9%A6%99%E6%B8%AF%E5%B0%8F%E5%AD%B8%E6%95%B8%E5%AD%B8%E5%B0%8E%E5%B8%AB%EF%BC%8F%E8%A3%9C%E7%BF%92%E7%A4%BE%EF%BC%8C%E6%83%B3%E6%9F%A5%E8%A9%A2%20Sobo%20Math%20%E5%90%88%E4%BD%9C%E6%96%B9%E6%A1%88%EF%BC%9A%0A-%20%E6%A9%9F%E6%A7%8B%EF%BC%8F%E7%A8%B1%E5%91%BC%EF%BC%9A%0A-%20%E4%BB%BB%E6%95%99%E5%B9%B4%E7%B4%9A%EF%BC%88P1%E2%80%93P6%EF%BC%89%EF%BC%9A%0A-%20%E9%A0%90%E8%A8%88%E5%AD%B8%E7%94%9F%E4%BA%BA%E6%95%B8%EF%BC%9A30%20%E4%BD%8D%0A-%20%E6%9F%A5%E8%A9%A2%E9%A0%85%E7%9B%AE%EF%BC%88%E5%B0%8E%E5%B8%AB%E5%85%8D%E8%B2%BB%E8%A9%A6%E7%94%A8%20%2F%20%E5%AD%B8%E7%94%9F%E5%9C%98%E8%B3%BC%E5%84%AA%E6%83%A0%E7%A2%BC%20%2F%20%E5%AD%B8%E6%A0%A1%20VPP%EF%BC%89%EF%BC%9A">
         <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        <span data-tc="一鍵發送合作查詢電郵（ryan6698@gmail.com）" data-sc="一键发送合作查询电邮（ryan6698@gmail.com）" data-en="Send Partner Inquiry Email (ryan6698@gmail.com)">一鍵發送合作查詢電郵（ryan6698@gmail.com）</span>
+        <span data-tc="電郵索取正式報價（ryan6698@gmail.com）" data-sc="电邮索取正式报价（ryan6698@gmail.com）" data-en="Email Formal Quote (ryan6698@gmail.com)">電郵索取正式報價（ryan6698@gmail.com）</span>
       </a>
       <a class="sb-btn-gold sb-btn-lg" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_tutors_cta&amp;mt=8" target="_blank" rel="noopener">
         <span data-tc="先免費下載 iOS App 體驗" data-sc="先免费下载 iOS App 体验" data-en="Try iOS App Free">先免費下載 iOS App 體驗</span>
@@ -843,27 +1011,104 @@ h1, h2, .sb-section-sub {
       <a href="curriculum.html" data-tc="EDB 課程總表" data-sc="EDB 课程总表" data-en="EDB Curriculum">EDB 課程總表</a>
       <a href="support.html" data-tc="支援中心" data-sc="支持中心" data-en="Support">支援中心</a>
       <a href="privacy.html" data-tc="私隱政策" data-sc="隐私政策" data-en="Privacy">私隱政策</a>
-            <a href="https://apps.apple.com/app/apple-store/id6814555489?pt=128690758&amp;ct=sister_sobo_tutors&amp;mt=8" target="_blank" rel="noopener" data-tc="家有 2–5 歲？Tiny Tram 叮叮小電車" data-sc="家有 2–5 岁？Tiny Tram 叮叮小电车" data-en="Ages 2–6: Tiny Tram">家有 2–5 歲？Tiny Tram 叮叮小電車</a>
-      </div>
+      <a href="https://apps.apple.com/app/apple-store/id6814555489?pt=128690758&amp;ct=sister_sobo_tutors&amp;mt=8" target="_blank" rel="noopener" data-tc="家有 2–5 歲？Tiny Tram 叮叮小電車" data-sc="家有 2–5 岁？Tiny Tram 叮叮小电车" data-en="Ages 2–6: Tiny Tram">家有 2–5 歲？Tiny Tram 叮叮小電車</a>
+    </div>
   </div>
 </footer>
 
 <script>
 (function(){
-  function applyLang(l){
-    Array.prototype.slice.call(document.querySelectorAll('[data-' + l + ']')).forEach(function(el){
-      el.textContent = el.getAttribute('data-' + l);
+  var curLang = 'tc';
+  var curTier = 30;
+  var TIERS = {
+    10: {
+      unit: 288,
+      badge: { tc: '小班入門 · 贈 1 份導師 PRO', sc: '小班入门 · 赠 1 份导师 PRO', en: 'Starter · +1 Tutor PRO' },
+      perk: { tc: '包 Apple Offer / Play Promo 兌換碼 ＋ 贈 1 份導師 PRO', sc: '含 Apple Offer / Play Promo 兑换码 ＋ 赠 1 份导师 PRO', en: 'Official store codes + 1 complimentary Tutor PRO pass' }
+    },
+    30: {
+      unit: 248,
+      badge: { tc: '中型補習社 · 慳 14%', sc: '中型补习社 · 省 14%', en: 'Tuition Centre · Save 14%' },
+      perk: { tc: '包 Apple Offer / Play Promo 兌換碼 ＋ 贈 2 份導師 PRO', sc: '含 Apple Offer / Play Promo 兑换码 ＋ 赠 2 份导师 PRO', en: 'Official store codes + 2 complimentary Tutor PRO passes' }
+    },
+    80: {
+      unit: 218,
+      badge: { tc: '多班機構 · 慳 24%', sc: '多班机构 · 省 24%', en: 'Multi-Class · Save 24%' },
+      perk: { tc: '包批量官方兌換碼 ＋ 贈 4 份導師 PRO ＋ 自訂測考卷頁眉支援', sc: '含批量官方兑换码 ＋ 赠 4 份导师 PRO ＋ 自订测考卷页眉支持', en: 'Bulk store codes + 4 Tutor PRO passes + Custom Exam Pack branding' }
+    },
+    200: {
+      unit: 198,
+      badge: { tc: '學校 / 連鎖 VPP · 慳 31%', sc: '学校 / 连锁 VPP · 省 31%', en: 'School / VPP · Save 31%' },
+      perk: { tc: '支援 Apple School Manager (VPP) 或官方批量碼 ＋ 全科組導師試用', sc: '支持 Apple School Manager (VPP) 或官方批量码 ＋ 全科组导师试用', en: 'Apple School Manager (VPP) or bulk store codes + full maths dept passes' }
+    }
+  };
+  function fmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function renderTierCalc(){
+    var cfg = TIERS[curTier] || TIERS[30];
+    var total = curTier * cfg.unit;
+    var headingEl = document.getElementById('calcHeading');
+    var badgeEl = document.getElementById('calcTierBadge');
+    var totEl = document.getElementById('calcTotalVal');
+    var unitEl = document.getElementById('calcUnitVal');
+    var perkEl = document.getElementById('calcPerkVal');
+    var waBtn = document.getElementById('tutorsWaBtn');
+    var waLbl = document.getElementById('tutorsWaLbl');
+    var mailBtn = document.getElementById('tutorsMailtoBtn');
+    if (headingEl) headingEl.textContent = curLang === 'en' ? 'Interactive Student-Tier Bulk Estimator' : (curLang === 'sc' ? '互动学生规模团购预算机' : '互動學生規模團購預算機');
+    if (badgeEl) badgeEl.textContent = cfg.badge[curLang] || cfg.badge.tc;
+    if (totEl) totEl.textContent = 'HK$' + fmtNum(total) + (curLang === 'en' ? ' / yr' : ' / 年');
+    if (unitEl) unitEl.textContent = 'HK$' + cfg.unit + (curLang === 'en' ? ' / student / yr' : (curLang === 'sc' ? ' / 学生 / 年' : ' / 學生 / 年'));
+    if (perkEl) perkEl.textContent = cfg.perk[curLang] || cfg.perk.tc;
+    if (waLbl) waLbl.textContent = curLang === 'en'
+      ? ('WhatsApp Quote (' + curTier + ' Students)')
+      : (curLang === 'sc' ? ('WhatsApp 一键索取 ' + curTier + ' 人报价') : ('WhatsApp 一鍵索取 ' + curTier + ' 人報價'));
+    Array.prototype.slice.call(document.querySelectorAll('.tier-btn')).forEach(function(btn){
+      var t = Number(btn.getAttribute('data-tier'));
+      btn.classList.toggle('active', t === curTier);
+      var bEl = btn.querySelector('b');
+      if (bEl) bEl.textContent = curLang === 'en' ? (t + ' Students') : (curLang === 'sc' ? (t + ' 位学生') : (t + ' 位學生'));
     });
-    Array.prototype.slice.call(document.querySelectorAll('[data-html-' + l + ']')).forEach(function(el){
-      el.innerHTML = el.getAttribute('data-html-' + l);
-    });
+    if (waBtn) {
+      var waText = curLang === 'en'
+        ? ('Hi Ryan, I would like to inquire about Sobo Math bulk licensing for ~' + curTier + ' students (est. HK$' + cfg.unit + '/student/yr, total HK$' + fmtNum(total) + '/yr).')
+        : (curLang === 'sc'
+          ? ('你好 Ryan，我想查询 Sobo Math 导师／补习社团购方案（预计 ' + curTier + ' 位学生，参考价 HK$' + cfg.unit + '/生/年，合计约 HK$' + fmtNum(total) + '/年）。')
+          : ('你好 Ryan，我想查詢 Sobo Math 導師／補習社團購方案（預計 ' + curTier + ' 位學生，參考價 HK$' + cfg.unit + '/生/年，合計約 HK$' + fmtNum(total) + '/年）。'));
+      waBtn.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(waText);
+    }
+    if (mailBtn) {
+      var subj = curLang === 'en'
+        ? ('Sobo Math Bulk Tutor / School Quote (' + curTier + ' students)')
+        : ('Sobo Math 導師／補習社合作查詢（' + curTier + ' 位學生）');
+      var body = curLang === 'en'
+        ? ('Hi Ryan,\n\nI am interested in Sobo Math for HK primary maths:\n- Centre / School / Name:\n- Grades taught (P1–P6):\n- Estimated students: ' + curTier + ' (est. HK$' + cfg.unit + '/student/yr, HK$' + fmtNum(total) + '/yr)\n- Plan interest (Free Tutor Trial / Offer Codes / School VPP):\n')
+        : ('你好 Ryan，\n\n我是香港小學數學導師／補習社，想查詢 Sobo Math 合作方案：\n- 機構／稱呼：\n- 任教年級（P1–P6）：\n- 預計學生人數：' + curTier + ' 位（參考價 HK$' + cfg.unit + '/生/年，合計約 HK$' + fmtNum(total) + '/年）\n- 查詢項目（導師免費試用 / 學生團購優惠碼 / 學校 VPP）：\n');
+      mailBtn.href = 'mailto:ryan6698@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    }
   }
+  function applyLang(l){
+    curLang = l || 'tc';
+    Array.prototype.slice.call(document.querySelectorAll('[data-' + curLang + ']')).forEach(function(el){
+      el.textContent = el.getAttribute('data-' + curLang);
+    });
+    Array.prototype.slice.call(document.querySelectorAll('[data-html-' + curLang + ']')).forEach(function(el){
+      el.innerHTML = el.getAttribute('data-html-' + curLang);
+    });
+    renderTierCalc();
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.tier-btn')).forEach(function(btn){
+    btn.onclick = function(){
+      curTier = Number(btn.getAttribute('data-tier')) || 30;
+      renderTierCalc();
+    };
+  });
   Array.prototype.slice.call(document.querySelectorAll('.lang-seg button')).forEach(function(b){
     b.onclick = function(){
       Array.prototype.slice.call(document.querySelectorAll('.lang-seg button')).forEach(function(x){ x.classList.toggle('active', x === b); });
       applyLang(b.getAttribute('data-lang') || 'tc');
     };
   });
+  renderTierCalc();
 })();
 </script>
 </body>

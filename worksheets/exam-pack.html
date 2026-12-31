@@ -117,6 +117,16 @@ a{color:var(--accent-dark)}
 .chip-btn.active{background:var(--sb-navy-900);color:#FFFFFF;box-shadow:0 1px 4px rgba(6,13,23,.22)}
 .ctrl-chk{display:inline-flex;align-items:center;gap:7px;font-weight:660;color:var(--sb-ink-2);cursor:pointer;user-select:none;min-height:34px;padding:2px 4px}
 .ctrl-chk input{width:16px;height:16px;accent-color:var(--sb-navy-900);cursor:pointer}
+.masthead-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;width:100%;padding-top:10px;margin-top:2px;border-top:1px dashed var(--border-strong)}
+.masthead-input{flex:1 1 240px;min-width:0;min-height:36px;padding:6px 12px;border-radius:9px;border:1px solid var(--border-strong);background:#FCFBF9;color:var(--sb-navy-900);font-family:inherit;font-size:0.82rem;font-weight:660;transition:border-color .15s,box-shadow .15s}
+.masthead-input:focus{outline:none;border-color:var(--sb-navy-900);box-shadow:0 0 0 2px rgba(11,21,35,.10);background:#FFFFFF}
+.masthead-clear{min-height:34px;padding:5px 10px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--muted);font-family:inherit;font-size:0.76rem;font-weight:700;cursor:pointer}
+.masthead-clear:hover{border-color:var(--sb-navy-900);color:var(--sb-navy-900)}
+.pro-16q-hint{display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;background:linear-gradient(135deg,#0B1523 0%,#13243A 100%);color:rgba(248,250,252,.90);border:1px solid rgba(210,174,104,.32);border-radius:12px;padding:11px 16px;margin:-10px 0 18px;font-size:0.82rem;line-height:1.5}
+.pro-16q-hint.is-show{display:flex}
+.pro-16q-hint strong{color:#DFC183;font-weight:760}
+.pro-16q-hint a{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:#DFC183;color:#0B1523;font-weight:800;font-size:0.78rem;text-decoration:none;white-space:nowrap}
+.pro-16q-hint a:hover{background:#EBD29B}
 
 /* Museum A4 Paper Desk Presentation (Screen) */
 .paper,.sb-paper-desk,#examPaper{scroll-margin-top:76px}
@@ -327,6 +337,16 @@ a{color:var(--accent-dark)}
     </div>
     <label class="ctrl-chk"><input type="checkbox" id="chkPrintAns" checked><span id="lblPrintAns">列印獨立答案頁</span></label>
     <label class="ctrl-chk"><input type="checkbox" id="chkDetail" checked><span id="lblDetail">顯示分步與常錯陷阱</span></label>
+    <div class="masthead-row">
+      <label class="ctrl-lbl" for="customMastheadInput" id="lblMasthead">導師／機構自訂頁眉（選填）：</label>
+      <input type="text" class="masthead-input" id="customMastheadInput" data-testid="exam-custom-masthead-input" maxlength="48" placeholder="例：明德數學教室・小六呈分試衝刺卷（留空即用預設標題）">
+      <button type="button" class="masthead-clear" id="btnClearMasthead" style="display:none">重設預設</button>
+    </div>
+  </div>
+
+  <div class="pro-16q-hint no-print" id="pro16qHint" data-testid="exam-16q-pro-hint">
+    <span id="pro16qText"><strong>16 題已接近校內限時測考篇幅：</strong>想由 App 自動倒數計時、追蹤每題用時並按弱項生成專屬補底訓練？</span>
+    <a id="pro16qLink" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=ws_exam_pack_16q&amp;mt=8" target="_blank" rel="noopener">免費下載 Sobo Math App →</a>
   </div>
 
   <article class="paper sb-paper-desk" id="examPaper" data-testid="exam-paper">
@@ -407,6 +427,7 @@ a{color:var(--accent-dark)}
   var showAns = false;
   var showDetail = true;
   var printAns = true;
+  var customMasthead = '';
   var poolCache = {};
   var curItems = [];
   var buildSeq = 0;
@@ -451,6 +472,12 @@ a{color:var(--accent-dark)}
       diffHard: '進階',
       lblPrintAns: '列印獨立答案頁',
       lblDetail: '顯示分步與常錯陷阱',
+      lblMasthead: '導師／機構自訂頁眉（選填）：',
+      mastheadPh: '例：明德數學教室・小六呈分試衝刺卷（留空即用預設標題）',
+      mastheadClear: '重設預設',
+      pro16qHtml: '<strong>16 題已接近校內限時測考篇幅：</strong>想由 App 自動倒數計時、追蹤每題用時並按弱項生成專屬補底訓練？',
+      pro16qCta: '免費下載 Sobo Math App →',
+      poweredBy: 'Powered by Sobo Math',
       sheetTitle: 'Sobo Math 香港小學數學・跨單元測考溫習卷',
       workEq: '列式：________________________________________',
       workDraft: '計算過程／草稿區',
@@ -503,6 +530,12 @@ a{color:var(--accent-dark)}
       diffHard: '进阶',
       lblPrintAns: '打印独立答案页',
       lblDetail: '显示分步与常错陷阱',
+      lblMasthead: '导师／机构自订页眉（选填）：',
+      mastheadPh: '例：明德数学教室・小六呈分试冲刺卷（留空即用预设标题）',
+      mastheadClear: '重设预设',
+      pro16qHtml: '<strong>16 题已接近校内限时测考篇幅：</strong>想由 App 自动倒数计时、追踪每题用时并按弱项生成专属补底训练？',
+      pro16qCta: '免费下载 Sobo Math App →',
+      poweredBy: 'Powered by Sobo Math',
       sheetTitle: 'Sobo Math 香港小学数学・跨单元测考复习卷',
       workEq: '列式：________________________________________',
       workDraft: '计算过程／草稿区',
@@ -555,6 +588,12 @@ a{color:var(--accent-dark)}
       diffHard: 'Challenge',
       lblPrintAns: 'Separate Answer Page',
       lblDetail: 'Show steps & traps',
+      lblMasthead: 'School / Tutor Masthead (optional):',
+      mastheadPh: 'e.g. St. Mary Maths Tutorial · P6 Term Mock Pack',
+      mastheadClear: 'Reset',
+      pro16qHtml: '<strong>16 Qs matches full HK school test length:</strong> Want automated exam countdown, per-question pacing &amp; AI weak-spot tracking?',
+      pro16qCta: 'Try Sobo Math App Free →',
+      poweredBy: 'Powered by Sobo Math',
       sheetTitle: 'Sobo Math HK Primary Maths · Multi-Unit Revision Pack',
       workEq: 'Equation: ____________________________________',
       workDraft: 'Working space',
@@ -798,6 +837,15 @@ a{color:var(--accent-dark)}
     setText('diffHard', T.diffHard);
     setText('lblPrintAns', T.lblPrintAns);
     setText('lblDetail', T.lblDetail);
+    setText('lblMasthead', T.lblMasthead);
+    var mInp = document.getElementById('customMastheadInput');
+    if(mInp) mInp.placeholder = T.mastheadPh;
+    var mClr = document.getElementById('btnClearMasthead');
+    if(mClr){ mClr.textContent = T.mastheadClear; mClr.style.display = customMasthead ? '' : 'none'; }
+    setHtml('pro16qText', T.pro16qHtml);
+    setText('pro16qLink', T.pro16qCta);
+    var proHint = document.getElementById('pro16qHint');
+    if(proHint) proHint.classList.toggle('is-show', qCount >= 16);
     setText('qrTitle', T.qrTitle);
     setText('qrSub', T.qrSub);
     setText('ctaTitle', T.ctaTitle);
@@ -828,12 +876,14 @@ a{color:var(--accent-dark)}
     for(i = 0; i < selectedIds.length; i++){
       if(UNIT_MAP[selectedIds[i]]) codes.push(UNIT_MAP[selectedIds[i]].code);
     }
-    setText('sheetTitle', T.sheetTitle + (codes.length ? ('｜' + codes.join(' · ')) : ''));
-    setText('sheetSub', isEn
+    var baseTitle = customMasthead ? customMasthead : T.sheetTitle;
+    setText('sheetTitle', baseTitle + (codes.length ? ('｜' + codes.join(' · ')) : ''));
+    var subMeta = isEn
       ? (selectedIds.length + ' units merged · ' + curItems.length + ' questions · Set #' + seed)
       : (isSc
         ? ('已合并 ' + selectedIds.length + ' 个单元 · 共 ' + curItems.length + ' 题 · 第 ' + seed + ' 组模拟卷')
-        : ('已合併 ' + selectedIds.length + ' 個單元 · 共 ' + curItems.length + ' 題 · 第 ' + seed + ' 組模擬卷')));
+        : ('已合併 ' + selectedIds.length + ' 個單元 · 共 ' + curItems.length + ' 題 · 第 ' + seed + ' 組模擬卷'));
+    setText('sheetSub', customMasthead ? (subMeta + ' · ' + T.poweredBy) : subMeta);
     setHtml('sheetFields', isEn
       ? ('<span>Name: ____________</span><span>Date: ____________</span><span>Score: ____ / ' + curItems.length + '</span>')
       : ('<span>姓名：____________</span><span>日期：____________</span><span>得分：____ / ' + curItems.length + '</span>'));
@@ -1049,8 +1099,34 @@ a{color:var(--accent-dark)}
   }
   document.getElementById('chkPrintAns').onchange = function(){ printAns = !!this.checked; syncChrome(); };
   document.getElementById('chkDetail').onchange = function(){ showDetail = !!this.checked; renderPaper(); };
+  var mInputEl = document.getElementById('customMastheadInput');
+  var mClearEl = document.getElementById('btnClearMasthead');
+  if(mInputEl){
+    mInputEl.oninput = function(){
+      customMasthead = String(this.value || '').trim().slice(0, 48);
+      try { if(customMasthead) localStorage.setItem('sobo_exam_masthead', customMasthead); else localStorage.removeItem('sobo_exam_masthead'); } catch(e){}
+      if(mClearEl) mClearEl.style.display = customMasthead ? '' : 'none';
+      renderPaper();
+    };
+  }
+  if(mClearEl){
+    mClearEl.onclick = function(){
+      customMasthead = '';
+      if(mInputEl) mInputEl.value = '';
+      try { localStorage.removeItem('sobo_exam_masthead'); } catch(e){}
+      mClearEl.style.display = 'none';
+      renderPaper();
+    };
+  }
 
-  // Init from URL ?lang= & ?g=P1..P6
+  // Init from URL ?lang= & ?g=P1..P6 & saved tutor masthead
+  try {
+    var savedMh = localStorage.getItem('sobo_exam_masthead');
+    if(savedMh){
+      customMasthead = String(savedMh).trim().slice(0, 48);
+      if(mInputEl) mInputEl.value = customMasthead;
+    }
+  } catch(e){}
   try {
     var sp = new URLSearchParams(window.location.search || '');
     var ql = sp.get('lang');

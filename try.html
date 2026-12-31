@@ -43,189 +43,221 @@ window.UnitCommon = {
 <script src="visuals/balance-scale.js"></script>
 <script src="visuals/percent-grid-lab.js"></script>
 <script src="visuals/ten-frame-lab.js"></script>
+<link rel="stylesheet" href="site-theme.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sans-serif;background:#f3f8fd;color:#143a57;line-height:1.58}
-.topbar{background:#0d2137;color:#fff;padding:10px 16px;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(13,33,55,.22)}
-.topbar-in{max-width:820px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.brand{color:#fff;text-decoration:none;font-weight:900;font-size:1rem;display:inline-flex;align-items:center;gap:8px;min-height:44px}
-.brand img{width:28px;height:28px;border-radius:50%;background:rgba(255,213,79,.2);padding:2px}
-.nav-r{display:flex;gap:8px;align-items:center}
-.nav-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.26);border-radius:10px;padding:8px 12px;font-weight:800;font-size:0.82rem;cursor:pointer;font-family:inherit;text-decoration:none}
-.nav-cta{background:linear-gradient(135deg,#ffd54f,#ff9800);color:#0d2137;border:none;font-weight:900}
-.wrap{max-width:820px;margin:0 auto;padding:14px 14px 56px}
-.hero{background:linear-gradient(150deg,#0d2137 0%,#184a73 100%);color:#fff;border-radius:18px;padding:15px 18px;margin-bottom:12px}
-.hero-tag{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,213,79,.18);border:1px solid rgba(255,213,79,.48);color:#ffd54f;font-size:0.74rem;font-weight:850;margin-bottom:5px}
-.hero h1{font-size:1.22rem;font-weight:900;margin-bottom:4px;color:#fff;line-height:1.3}
-.hero p{font-size:0.84rem;color:#d9edfc;line-height:1.48}
+.try-wrap{--sb-container:920px}
+.try-topbar-in{max-width:920px}
+.nav-r{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.nav-lang-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;min-width:44px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:6px 11px;font-weight:850;font-size:.8rem;cursor:pointer;font-family:inherit;transition:background-color var(--sb-dur-fast) var(--sb-ease-out)}
+.nav-lang-btn:hover{background:rgba(255,255,255,.2)}
 
-/* ── TOP 5 HERO SHOWCASE (FIRST-FOLD CONVERSION ENGINE) ── */
-.hero5-card{background:linear-gradient(168deg,#ffffff 0%,#f0f8ff 100%);border:2px solid #38bdf8;border-radius:20px;padding:16px 14px;margin-bottom:18px;box-shadow:0 12px 30px rgba(13,33,55,.10);scroll-margin-top:76px}
-.hero5-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
-.hero5-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#fff4d1;border:1.5px solid #f59e0b;color:#92400e;font-size:.74rem;font-weight:900;margin-bottom:4px}
-.hero5-head h2{font-size:1.1rem;font-weight:900;color:#0d2137;line-height:1.3}
-.hero5-head p{font-size:.82rem;color:#3d5368;line-height:1.45;margin-top:2px}
-.hero5-prog{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:12px;background:#eef7ff;border:1.5px solid #bae6fd;margin-bottom:10px;flex-wrap:wrap}
-.hero5-prog-txt{font-size:.8rem;font-weight:900;color:#0c4a6e}
-.hero5-prog-bar{flex:1;min-width:110px;height:9px;border-radius:999px;background:#dbeafe;overflow:hidden}
-.hero5-prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#0284c7,#16a34a);border-radius:999px;transition:width .35s cubic-bezier(.22,1,.36,1)}
-.hero5-stars{display:inline-flex;gap:3px;font-size:.92rem}
-.hero5-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:11px}
-.hero5-tab{position:relative;min-height:56px;padding:7px 4px;border-radius:13px;border:1.5px solid #cfe2f2;background:#fff;color:#143a57;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-weight:900;font-size:.78rem;line-height:1.2;transition:transform .12s,box-shadow .15s}
+/* ── COMPACT EDITORIAL HERO (KEEPS TOP 5 FIRST-FOLD) ── */
+.try-hero{padding:18px 22px;margin-bottom:16px;border-radius:22px}
+.try-hero h1{font-size:clamp(1.24rem,2.4vw,1.62rem);margin:7px 0 6px;line-height:1.28}
+.try-hero p{font-size:.88rem;max-width:760px;margin:0;line-height:1.52}
+
+/* ── MUSEUM-GRADE TOP 5 FLAGSHIP SHOWCASE ── */
+.hero5-card{position:relative;overflow:hidden;background:var(--sb-surface);border:1px solid var(--sb-border-strong);border-radius:24px;padding:20px 18px;margin-bottom:24px;box-shadow:var(--sb-shadow-lg);scroll-margin-top:78px}
+.hero5-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--sb-navy-900) 0%,var(--sb-cobalt-600) 48%,var(--sb-gold-500) 100%)}
+.hero5-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.hero5-head h2{font-size:clamp(1.12rem,2vw,1.34rem);font-weight:900;color:var(--sb-navy-900);letter-spacing:var(--sb-track-tight);margin:6px 0 3px;line-height:1.28}
+.hero5-head p{font-size:.86rem;color:var(--sb-muted);margin:0;line-height:1.48}
+
+.hero5-prog{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:14px;background:var(--sb-bg-subtle);border:1px solid var(--sb-border);margin-bottom:12px;flex-wrap:wrap}
+.hero5-prog-txt{font-size:.82rem;font-weight:900;color:var(--sb-navy-900)}
+.hero5-prog-bar{flex:1;min-width:110px;height:9px;border-radius:999px;background:rgba(15,35,60,.09);overflow:hidden}
+.hero5-prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--sb-cobalt-600),var(--sb-emerald-500));border-radius:999px;transition:width .38s var(--sb-ease-out)}
+.hero5-stars{display:inline-flex;gap:3px;font-size:.98rem;letter-spacing:1px}
+
+.hero5-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.hero5-tab{position:relative;min-height:62px;padding:8px 6px;border-radius:14px;border:1px solid var(--sb-border-strong);background:var(--sb-surface-tinted);color:var(--sb-navy-900);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-weight:850;font-size:.8rem;line-height:1.2;box-shadow:var(--sb-shadow-xs);transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-base) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out)}
+.hero5-tab:hover:not(.active){transform:translateY(-2px);border-color:var(--sb-cobalt-600);background:#ffffff;box-shadow:var(--sb-shadow-sm)}
 .hero5-tab:active{transform:scale(.97)}
-.hero5-tab .h5-g{font-size:.67rem;font-weight:850;padding:1px 6px;border-radius:999px;background:#e0f2fe;color:#0369a1}
-.hero5-tab.active{background:linear-gradient(150deg,#0d2137,#1a507b);color:#fff;border-color:#0d2137;box-shadow:0 5px 14px rgba(13,33,55,.24)}
-.hero5-tab.active .h5-g{background:rgba(255,213,79,.22);color:#ffd54f}
-.hero5-tab.done::after{content:"✓";position:absolute;top:4px;right:5px;width:16px;height:16px;border-radius:50%;background:#16a34a;color:#fff;font-size:.66rem;font-weight:900;display:flex;align-items:center;justify-content:center}
-.hero5-stage{background:#fff;border:1.5px solid #cfe2f2;border-radius:16px;padding:13px 12px}
-.hero5-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.hero5-paper{background:#fef2f2;border:1.5px solid #fecaca;border-radius:11px;padding:8px 10px;font-size:.79rem;color:#991b1b;font-weight:800;line-height:1.4}
-.hero5-sobo{background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:11px;padding:8px 10px;font-size:.79rem;color:#065f46;font-weight:800;line-height:1.4}
-.hero5-presets{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}
-.hero5-preset{min-height:36px;padding:5px 10px;border-radius:999px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e3a5f;font-size:.78rem;font-weight:850;cursor:pointer;font-family:inherit}
-.hero5-preset.active{background:#0284c7;border-color:#0369a1;color:#fff}
-.hero5-ctrl-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:9px 0 6px}
-.hero5-btn{min-height:42px;padding:7px 12px;border-radius:11px;border:1.5px solid #9cccf0;background:#f4f9fe;color:#143a57;font-weight:850;font-size:.82rem;cursor:pointer;font-family:inherit;transition:transform .1s,background .15s}
-.hero5-btn:active{transform:scale(.96)}
-.hero5-btn.primary{background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;border-color:#0369a1}
-.hero5-btn.success{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border-color:#15803d}
-.hero5-btn.warn{background:#fff7ed;border-color:#fb923c;color:#c2410c}
-.hero5-btn.active{background:#0d2137;color:#ffd54f;border-color:#0d2137}
-.hero5-readout{margin-top:8px;padding:9px 11px;border-radius:11px;background:#f0f9ff;border:1.5px solid #bae6fd;font-size:.83rem;font-weight:850;color:#0c4a6e;line-height:1.45;text-align:center}
-.hero5-readout.ok{background:#ecfdf5;border-color:#34d399;color:#065f46}
-.hero5-readout.bad{background:#fef2f2;border-color:#f87171;color:#991b1b}
-.hero5-slider-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.82rem;font-weight:850;color:#143a57;flex-wrap:wrap;justify-content:center}
-.hero5-slider-row input[type="range"]{flex:1;min-width:120px;min-height:36px;accent-color:#0284c7;cursor:pointer}
-.hero5-meter{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;margin-bottom:6px;font-size:.78rem;font-weight:900}
-.hero5-meter.bad{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c}
-.hero5-meter.ok{background:#ecfdf5;border:1px solid #86efac;color:#166534}
-.hero5-foot{margin-top:11px;padding-top:10px;border-top:1.5px dashed #d8e6f2;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
-.hero5-act{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:7px 12px;border-radius:11px;font-size:.8rem;font-weight:900;text-decoration:none;cursor:pointer;font-family:inherit;border:1.5px solid #cbd5e1;background:#fff;color:#143a57}
-.hero5-act.ws{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8}
-.hero5-act.wa{border-color:#86efac;background:#f0fdf4;color:#15803d}
-.hero5-act.dl{border:none;background:linear-gradient(135deg,#ffd54f,#ff9800);color:#0d2137}
-.hero5-milestone{display:none;margin-top:10px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#ecfdf5,#eff6ff);border:2px solid #22c55e;text-align:center}
-.hero5-milestone.show{display:block}
-.hero5-milestone h3{font-size:.96rem;font-weight:900;color:#14532d;margin-bottom:4px}
-.hero5-milestone p{font-size:.82rem;color:#1e3a5f;font-weight:700;margin-bottom:8px}
+.hero5-tab .h5-g{font-size:.69rem;font-weight:900;padding:2px 7px;border-radius:999px;background:var(--sb-cobalt-50);color:var(--sb-cobalt-ink);letter-spacing:.02em}
+.hero5-tab.active{background:var(--sb-hero-grad);color:#ffffff;border-color:var(--sb-navy-900);box-shadow:var(--sb-shadow-navy)}
+.hero5-tab.active .h5-g{background:rgba(255,212,73,.2);color:#ffe074}
+.hero5-tab.done::after{content:"✓";position:absolute;top:5px;right:5px;width:17px;height:17px;border-radius:50%;background:var(--sb-emerald-600);color:#fff;font-size:.66rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(5,150,105,.35)}
+
+.hero5-stage{background:linear-gradient(180deg,#fcfbf8 0%,#ffffff 100%);border:1px solid var(--sb-border-strong);border-radius:18px;padding:16px 15px}
+.hero5-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.hero5-paper{background:var(--sb-coral-50);border:1px solid var(--sb-border-coral);border-left:4px solid var(--sb-coral-600);border-radius:12px;padding:9px 12px;font-size:.81rem;color:var(--sb-coral-ink);font-weight:800;line-height:1.48}
+.hero5-sobo{background:var(--sb-emerald-50);border:1px solid var(--sb-border-emerald);border-left:4px solid var(--sb-emerald-600);border-radius:12px;padding:9px 12px;font-size:.81rem;color:var(--sb-emerald-ink);font-weight:800;line-height:1.48}
+.hero5-canvas-well{background:#ffffff;background-image:radial-gradient(rgba(15,35,60,.065) 1px,transparent 1px);background-size:18px 18px;border:1px solid var(--sb-border);border-radius:14px;padding:12px 10px;margin:8px 0}
+
+.hero5-presets{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:10px}
+.hero5-preset{min-height:36px;padding:5px 12px;border-radius:999px;border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900);font-size:.79rem;font-weight:850;cursor:pointer;font-family:inherit;transition:all var(--sb-dur-fast) var(--sb-ease-out)}
+.hero5-preset:hover:not(.active){border-color:var(--sb-cobalt-600);background:var(--sb-cobalt-50)}
+.hero5-preset.active{background:var(--sb-cobalt-600);border-color:var(--sb-cobalt-700);color:#fff;box-shadow:0 3px 10px -2px rgba(29,99,184,.36)}
+
+.hero5-ctrl-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:11px 0 8px}
+.hero5-btn{min-height:42px;padding:8px 13px;border-radius:12px;border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900);font-weight:850;font-size:.82rem;cursor:pointer;font-family:inherit;box-shadow:var(--sb-shadow-xs);transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-fast) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out)}
+.hero5-btn:hover{transform:translateY(-1px);box-shadow:var(--sb-shadow-sm);border-color:var(--sb-cobalt-600)}
+.hero5-btn:active{transform:scale(.97)}
+.hero5-btn.primary{background:var(--sb-cobalt-grad);color:#fff;border-color:var(--sb-cobalt-700);box-shadow:var(--sb-shadow-cobalt)}
+.hero5-btn.success{background:var(--sb-emerald-grad);color:#fff;border-color:var(--sb-emerald-700);box-shadow:var(--sb-shadow-emerald)}
+.hero5-btn.warn{background:var(--sb-gold-50);border-color:var(--sb-border-gold);color:var(--sb-gold-ink)}
+.hero5-btn.active{background:var(--sb-navy-900);color:#ffd449;border-color:var(--sb-navy-900)}
+
+.hero5-readout{margin-top:9px;padding:10px 13px;border-radius:12px;background:var(--sb-cobalt-50);border:1px solid var(--sb-border-cobalt);font-size:.84rem;font-weight:850;color:var(--sb-cobalt-ink);line-height:1.5;text-align:center}
+.hero5-readout.ok{background:var(--sb-emerald-50);border-color:var(--sb-border-emerald);color:var(--sb-emerald-ink)}
+.hero5-readout.bad{background:var(--sb-coral-50);border-color:var(--sb-border-coral);color:var(--sb-coral-ink)}
+
+.hero5-slider-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:.83rem;font-weight:850;color:var(--sb-navy-900);flex-wrap:wrap;justify-content:center}
+.hero5-slider-row input[type="range"]{flex:1;min-width:110px;min-height:36px;accent-color:var(--sb-cobalt-600);cursor:pointer}
+.hero5-meter{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-radius:11px;margin-bottom:8px;font-size:.8rem;font-weight:900;flex-wrap:wrap}
+.hero5-meter.bad{background:var(--sb-coral-50);border:1px solid var(--sb-border-coral);color:var(--sb-coral-ink)}
+.hero5-meter.ok{background:var(--sb-emerald-50);border:1px solid var(--sb-border-emerald);color:var(--sb-emerald-ink)}
+
+.hero5-foot{margin-top:13px;padding-top:12px;border-top:1px dashed var(--sb-border-strong);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.hero5-act{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:8px 13px;border-radius:11px;font-size:.81rem;font-weight:850;text-decoration:none;cursor:pointer;font-family:inherit;border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900);transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-fast) var(--sb-ease-out)}
+.hero5-act:hover{transform:translateY(-1px);box-shadow:var(--sb-shadow-xs)}
+.hero5-act.ws{border-color:var(--sb-border-cobalt);background:var(--sb-cobalt-50);color:var(--sb-cobalt-ink)}
+.hero5-act.wa{border-color:var(--sb-border-emerald);background:var(--sb-emerald-50);color:var(--sb-emerald-ink)}
+.hero5-act.dl{border-color:rgba(255,232,148,.7);background:var(--sb-gold-grad);color:var(--sb-navy-900);font-weight:900;box-shadow:0 4px 12px -2px rgba(245,158,11,.35)}
+
+.hero5-milestone{display:none;margin-top:14px;padding:16px 16px;border-radius:16px;background:linear-gradient(145deg,#ecfdf5 0%,#fffbeb 100%);border:1.5px solid var(--sb-emerald-500);text-align:center;box-shadow:var(--sb-shadow-sm)}
+.hero5-milestone.show{display:block;animation:sb-panel-in 320ms var(--sb-ease-out) both}
+.hero5-milestone h3{font-size:1rem;font-weight:900;color:var(--sb-emerald-ink);margin:0 0 5px}
+.hero5-milestone p{font-size:.84rem;color:var(--sb-ink-2);font-weight:700;margin:0 0 11px;line-height:1.5}
+
 .h133-compass-wrap{position:relative;width:236px;height:236px;margin:6px auto;user-select:none}
-.h133-ring{position:absolute;inset:0;transition:transform .38s cubic-bezier(.22,1,.36,1)}
-.h133-sobo{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;transition:transform .35s cubic-bezier(.22,1,.36,1);pointer-events:none}
-.h133-node{position:absolute;width:72px;padding:5px 4px;border-radius:11px;border:1.5px solid #0284c7;background:#f0f9ff;color:#0c4a6e;font-size:.72rem;font-weight:900;text-align:center;cursor:pointer;transform:translate(-50%,-50%);transition:transform .38s cubic-bezier(.22,1,.36,1),background .15s}
+.h133-ring{position:absolute;inset:0;transition:transform .38s var(--sb-ease-out)}
+.h133-sobo{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;transition:transform .35s var(--sb-ease-out);pointer-events:none}
+.h133-node{position:absolute;width:72px;padding:5px 4px;border-radius:11px;border:1.5px solid var(--sb-cobalt-600);background:#f0f9ff;color:var(--sb-navy-900);font-size:.72rem;font-weight:900;text-align:center;cursor:pointer;transform:translate(-50%,-50%);transition:transform .38s var(--sb-ease-out),background .15s}
 .h133-node.north{background:#dc2626;border-color:#991b1b;color:#fff}
 .h133-node.quiz-hit{background:#16a34a;border-color:#15803d;color:#fff}
 .h133-node.quiz-miss{background:#fee2e2;border-color:#dc2626;color:#991b1b}
-.h133-quiz-bar{margin:6px 0;padding:8px 10px;border-radius:11px;background:#fffbeb;border:1.5px solid #fcd34d;font-size:.82rem;font-weight:900;color:#92400e;text-align:center}
+.h133-quiz-bar{margin:6px 0 8px;padding:9px 12px;border-radius:12px;background:var(--sb-gold-50);border:1px solid var(--sb-border-gold);font-size:.83rem;font-weight:850;color:var(--sb-gold-ink);text-align:center}
 
-/* ── SECONDARY GALLERY ("MORE FREE LABS" — PRESERVES GATE 53 CONTRACTS) ── */
-.more-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:18px 0 10px}
-.more-head h2{font-size:1.04rem;font-weight:900;color:#0d2137}
-.more-head span{font-size:.78rem;font-weight:800;color:#475569}
-.lab-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.lab-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:7px 6px;border-radius:14px;border:1.5px solid #cfe2f2;background:#fff;color:#143a57;font-family:inherit;cursor:pointer;text-align:center;transition:all .14s}
-.lab-tab .lt-grade{font-size:0.74rem;font-weight:800;padding:2px 8px;border-radius:999px;background:#eaf4fc;color:#1565c0}
-.lab-tab .lt-name{font-size:0.84rem;font-weight:900;line-height:1.25}
-.lab-tab.active{background:linear-gradient(150deg,#143a57,#226395);color:#fff;border-color:#143a57;box-shadow:0 6px 16px rgba(20,58,87,.22)}
-.lab-tab.active .lt-grade{background:rgba(255,213,79,.22);color:#ffd54f}
-.stage-card{background:#fff;border:1.5px solid #d8e6f2;border-radius:18px;padding:16px 14px;box-shadow:0 8px 24px rgba(20,58,87,.07);margin-bottom:14px}
-.stage-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed #d8e6f2}
-.stage-head h2{font-size:1.04rem;font-weight:900;color:#0d2137}
-#stageWsLink{display:inline-flex;align-items:center;min-height:44px;padding:4px 2px}
-.stage-desc{font-size:0.85rem;color:#3d5368;margin-bottom:10px;line-height:1.5}
-.preset-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
-.preset-btn{min-height:42px;padding:7px 12px;border-radius:10px;border:1.5px solid #c5dff5;background:#f4f9fe;color:#143a57;font-weight:800;font-size:0.84rem;cursor:pointer;font-family:inherit}
-.preset-btn.active{background:#2f7fbf;color:#fff;border-color:#2f7fbf}
-.lab-mount{min-height:220px}
-.lab-mount .btn-primary{min-height:44px;padding:10px 16px;border-radius:12px;border:none;background:linear-gradient(135deg,#2f7fbf,#143a57);color:#fff;font-weight:900;font-size:0.9rem;cursor:pointer;font-family:inherit}
-.lab-mount .btn-secondary{min-height:44px;padding:9px 14px;border-radius:12px;border:1.5px solid #b9d5ec;background:#fff;color:#143a57;font-weight:800;font-size:0.86rem;cursor:pointer;font-family:inherit}
-.lab-mount .ks1-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:9px 14px;border-radius:12px;border:1.5px solid #cbd9e6;background:#fff;color:#143a57;font-family:inherit;font-size:0.86rem;font-weight:900;cursor:pointer}
-.lab-mount .ks1-btn-primary{background:#2e8b57;border-color:#2e8b57;color:#fff}
-.lab-mount .ks1-btn-gold{background:linear-gradient(135deg,#ffd54f,#ff9800);border-color:#f59e0b;color:#143a57}
-.lab-mount .ks1-btn-sky{background:#e3f2fd;border-color:#90caf9;color:#0d47a1}
-.lab-mount .ks1-btn-soft{background:#f1f5f9;border-color:#cbd5e1;color:#334155}
-.lab-mount .mbs-wrap{margin:0;padding:14px;border-radius:14px;background:linear-gradient(160deg,#f5faff,#edf5fc);border:1.5px solid #cfe2f2}
+/* ── SECONDARY GALLERY ("MORE FREE LABS" — 7 LABS, GATE 53/72 PRESERVED) ── */
+.more-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:26px 0 12px}
+.more-head h2{font-size:clamp(1.06rem,1.9vw,1.24rem);font-weight:900;color:var(--sb-navy-900);letter-spacing:var(--sb-track-tight);margin:4px 0 0;line-height:1.3}
+.more-head-sub{font-size:.78rem;font-weight:800;color:var(--sb-muted)}
+
+.lab-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
+.lab-tab{flex:1 1 180px;max-width:222px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;padding:9px 10px;border-radius:14px;border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900);font-family:inherit;cursor:pointer;text-align:center;box-shadow:var(--sb-shadow-xs);transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-base) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out)}
+.lab-tab:hover:not(.active){transform:translateY(-2px);border-color:var(--sb-cobalt-600);box-shadow:var(--sb-shadow-sm)}
+.lab-tab .lt-grade{font-size:.71rem;font-weight:850;padding:2px 8px;border-radius:999px;background:var(--sb-bg-subtle);color:var(--sb-cobalt-ink)}
+.lab-tab .lt-name{font-size:.84rem;font-weight:900;line-height:1.25}
+.lab-tab.active{background:var(--sb-hero-grad);color:#fff;border-color:var(--sb-navy-900);box-shadow:var(--sb-shadow-navy)}
+.lab-tab.active .lt-grade{background:rgba(255,212,73,.2);color:#ffe074}
+
+.stage-card{margin-bottom:22px;border:1px solid var(--sb-border-strong)}
+.stage-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--sb-border-strong)}
+.stage-head h2{font-size:clamp(1.04rem,1.7vw,1.2rem);font-weight:900;color:var(--sb-navy-900);letter-spacing:var(--sb-track-tight);margin:0}
+#stageWsLink{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:6px 12px;border-radius:10px;background:var(--sb-cobalt-50);border:1px solid var(--sb-border-cobalt);color:var(--sb-cobalt-ink);font-size:.81rem;font-weight:850;text-decoration:none;transition:background-color var(--sb-dur-fast) var(--sb-ease-out)}
+#stageWsLink:hover{background:var(--sb-cobalt-100)}
+.stage-desc{font-size:.88rem;color:var(--sb-ink-2);margin:0 0 12px;line-height:1.55}
+.preset-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.preset-btn{min-height:40px;padding:7px 13px;border-radius:10px;border:1px solid var(--sb-border-strong);background:var(--sb-surface-tinted);color:var(--sb-navy-900);font-weight:800;font-size:.83rem;cursor:pointer;font-family:inherit;transition:all var(--sb-dur-fast) var(--sb-ease-out)}
+.preset-btn:hover:not(.active){border-color:var(--sb-cobalt-600);background:var(--sb-cobalt-50)}
+.preset-btn.active{background:var(--sb-cobalt-600);color:#fff;border-color:var(--sb-cobalt-700)}
+
+/* Preserved visual-engine mount styles (zero class collision) */
+.lab-mount{min-height:220px;overflow-x:hidden}
+.lab-mount .btn-primary{min-height:44px;padding:10px 16px;border-radius:12px;border:none;background:var(--sb-cobalt-grad);color:#fff;font-weight:900;font-size:.88rem;cursor:pointer;font-family:inherit}
+.lab-mount .btn-secondary{min-height:44px;padding:9px 14px;border-radius:12px;border:1px solid var(--sb-border-strong);background:#fff;color:var(--sb-navy-900);font-weight:800;font-size:.85rem;cursor:pointer;font-family:inherit}
+.lab-mount .ks1-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:9px 14px;border-radius:12px;border:1.5px solid #cbd9e6;background:#fff;color:var(--sb-navy-900);font-family:inherit;font-size:.85rem;font-weight:900;cursor:pointer}
+.lab-mount .ks1-btn-primary{background:var(--sb-emerald-600);border-color:var(--sb-emerald-700);color:#fff}
+.lab-mount .ks1-btn-gold{background:var(--sb-gold-grad);border-color:var(--sb-gold-500);color:var(--sb-navy-900)}
+.lab-mount .ks1-btn-sky{background:var(--sb-cobalt-50);border-color:var(--sb-border-cobalt);color:var(--sb-cobalt-ink)}
+.lab-mount .ks1-btn-soft{background:var(--sb-bg-subtle);border-color:var(--sb-border-strong);color:var(--sb-ink-2)}
+.lab-mount .mbs-wrap{margin:0;padding:14px;border-radius:16px;background:linear-gradient(160deg,#fcfbf8,#f4f8fc);border:1px solid var(--sb-border-strong)}
 .lab-mount .mbs-btns{display:flex;flex-direction:column;gap:8px;max-width:340px;margin:10px auto 0}
-.pedagogy-note{margin-top:12px;padding:11px 14px;border-radius:12px;background:#fffbf0;border:1.5px solid #ffe082;color:#5d4037;font-size:0.83rem;line-height:1.55}
-.pedagogy-note b{color:#0d2137}
-.celebrate-bar{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:#e8f5e9;border:1.5px solid #81c784;color:#1b5e20;font-size:0.86rem;font-weight:800;text-align:center}
-.celebrate-bar.show{display:block}
-.celebrate-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:12px;background:linear-gradient(135deg,#ffd54f,#ffb300);color:#0d2137;font-weight:900;font-size:0.86rem;text-decoration:none}
-.celebrate-cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:9px}
-.celebrate-cta.android{background:#fff;color:#0d2137;border:1.5px solid #2e7d32}
-.ks1-demo-box{padding:14px;border-radius:16px;background:linear-gradient(160deg,#f5faff,#edf5fc);border:1.5px solid #cfe2f2;text-align:center}
+
+.pedagogy-note{margin-top:14px;font-size:.85rem;line-height:1.6}
+.pedagogy-note b{color:var(--sb-navy-900)}
+
+.celebrate-bar{display:none;margin-top:14px;padding:14px 16px;border-radius:15px;background:linear-gradient(145deg,#ecfdf5 0%,#fffbeb 100%);border:1.5px solid var(--sb-emerald-500);color:var(--sb-emerald-ink);font-size:.88rem;font-weight:850;text-align:center}
+.celebrate-bar.show{display:block;animation:sb-panel-in 300ms var(--sb-ease-out) both}
+.celebrate-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:12px;background:var(--sb-gold-grad);color:var(--sb-navy-900);font-weight:900;font-size:.86rem;text-decoration:none;box-shadow:var(--sb-shadow-glow)}
+.celebrate-cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.celebrate-cta.android{background:#fff;color:var(--sb-navy-900);border:1px solid var(--sb-border-emerald);box-shadow:var(--sb-shadow-xs)}
+
+.ks1-demo-box{padding:16px 14px;border-radius:16px;background:linear-gradient(165deg,#fcfbf8 0%,#f4f8fc 100%);border:1px solid var(--sb-border-strong);text-align:center}
 .ks1-coin-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0}
-.ks1-coin-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;min-height:62px;padding:6px;border-radius:14px;border:1.5px solid #c5dff5;background:#fff;cursor:pointer;font-family:inherit;font-weight:900;color:#0d2137}
-.ks1-coin-tray{min-height:64px;padding:10px;border-radius:14px;background:#fff;border:2px dashed #9cccf0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:10px 0}
+.ks1-coin-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;min-height:62px;padding:6px;border-radius:14px;border:1px solid var(--sb-border-strong);background:#fff;cursor:pointer;font-family:inherit;font-weight:900;color:var(--sb-navy-900);box-shadow:var(--sb-shadow-xs);transition:transform var(--sb-dur-fast) var(--sb-ease-out)}
+.ks1-coin-btn:hover{transform:translateY(-2px);border-color:var(--sb-cobalt-600)}
+.ks1-coin-tray{min-height:64px;padding:10px;border-radius:14px;background:#fff;border:2px dashed rgba(29,99,184,.3);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:10px 0}
 .ks1-clock-ctrls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
-.cta-card{background:linear-gradient(155deg,#143a57 0%,#1d537d 100%);color:#fff;border-radius:18px;padding:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 8px 24px rgba(20,58,87,.2)}
-.cta-card h3{font-size:1.04rem;font-weight:900;color:#ffd54f;margin-bottom:4px}
-.cta-card p{font-size:0.84rem;color:#dfeffb;max-width:460px;line-height:1.5}
-.cta-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.cta-qr{width:66px;height:66px;border-radius:10px;background:#fff;padding:3px;flex-shrink:0}
-.cta-qr svg{width:100%;height:100%;display:block}
-.cta-btns{display:flex;flex-direction:column;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:12px;font-weight:900;font-size:0.88rem;text-decoration:none;cursor:pointer;font-family:inherit;text-align:center}
-.btn-gold{background:linear-gradient(135deg,#ffd54f,#ffb300);color:#0d2137;box-shadow:0 4px 14px rgba(255,179,0,.35)}
-.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32);font-size:0.82rem;font-weight:800}
-@media(max-width:600px){
-  .topbar{padding:6px 10px}
-  .topbar-in{flex-wrap:nowrap;gap:6px}
-  .brand{font-size:0.88rem;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  .brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .nav-r{gap:6px;flex-shrink:0}
-  .nav-btn{padding:6px 10px;font-size:0.78rem}
-  #navWsLink,#navTutorsLink{display:none}
-  .wrap{padding:8px 10px 44px}
-  .hero{padding:10px 13px;margin-bottom:8px;border-radius:14px}
-  .hero p{display:none}
-  .hero h1{font-size:1.02rem;margin:0}
-  .hero5-card{padding:12px 10px;border-radius:16px}
-  .hero5-tabs{display:flex;overflow-x:auto;gap:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
-  .hero5-tabs::-webkit-scrollbar{display:none}
-  .hero5-tab{flex:0 0 auto;min-width:92px;padding:6px 8px;min-height:50px}
-  .hero5-cmp{grid-template-columns:1fr;gap:6px}
-  .hero5-foot{justify-content:center}
-  .lab-tabs{display:flex;overflow-x:auto;gap:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+
+/* ── HIGH-CONTRAST CONVERSION CARD ── */
+.cta-card{border-radius:22px;padding:24px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.cta-copy{flex:1 1 360px;min-width:0}
+.cta-card h3{font-size:1.14rem;font-weight:900;color:#ffd449;letter-spacing:var(--sb-track-tight);margin:0 0 6px}
+.cta-card p{font-size:.87rem;color:var(--sb-ink-inverse-soft);line-height:1.58;margin:0}
+.cta-offer-tip{margin-top:10px!important;padding:9px 12px;border-radius:12px;background:rgba(255,212,73,.14);border:1px solid rgba(255,212,73,.4);color:#ffe074!important;font-size:.82rem!important;font-weight:800;line-height:1.48}
+.cta-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cta-qr{padding:8px;border-radius:14px;background:#fff;box-shadow:var(--sb-shadow-sm);flex-shrink:0}
+.cta-qr svg{width:76px;height:76px;display:block}
+.cta-btns{display:flex;flex-direction:column;gap:8px;min-width:225px}
+
+@media(max-width:640px){
+  .try-topbar-in{gap:7px}
+  .sb-brand{width:100%;font-size:.94rem;justify-content:flex-start}
+  .nav-r{width:100%;justify-content:space-between;gap:6px;flex-wrap:nowrap}
+  #navWsLink,#navTutorsLink{display:none!important}
+  .nav-r a{flex:1 1 auto;font-size:.77rem;padding:6px 8px;min-height:38px;white-space:nowrap}
+  .nav-lang-btn{min-height:38px;padding:6px 10px;font-size:.77rem;flex:0 0 auto}
+  .try-hero{padding:13px 15px;margin-bottom:12px;border-radius:16px}
+  .try-hero p{display:none}
+  .try-hero h1{font-size:1.08rem;margin:6px 0 0}
+  .hero5-card{padding:15px 12px;border-radius:18px}
+  .hero5-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding-bottom:0}
+  .hero5-tab{flex:1 1 calc(33.333% - 6px);min-width:94px;padding:6px 5px;min-height:52px;font-size:.75rem}
+  .hero5-cmp{grid-template-columns:1fr;gap:7px}
+  .hero5-stage{padding:12px 10px}
+  .hero5-foot{justify-content:stretch}
+  .hero5-act{flex:1 1 100%}
+  .lab-tabs{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:7px;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:3px}
   .lab-tabs::-webkit-scrollbar{display:none}
-  .lab-tab{flex:0 0 auto;flex-direction:row;min-height:44px;padding:6px 12px;gap:6px;white-space:nowrap}
+  .lab-tab{flex:0 0 auto;max-width:none;flex-direction:row;min-height:44px;padding:7px 12px;gap:6px;white-space:nowrap}
   .lab-tab .lt-grade{display:none}
+  .cta-card{padding:18px 15px}
+  .cta-right{width:100%;justify-content:center}
+  .cta-btns{width:100%;min-width:0}
+  .cta-qr{display:none}
 }
 </style>
 <script src="asc-campaign.js" defer></script>
+<script src="site-motion.js" defer></script>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="index.html"><img src="sobo-baby.png" alt="Sobo"><span id="brandTitle">Sobo Math · Top 5 王牌教具</span></a>
-    <div class="nav-r">
-      <button type="button" class="nav-btn" id="btnLabLang">EN</button>
-      <a class="nav-btn" id="navCheckupLink" href="checkup.html">🎯 2 分鐘速測</a>
-      <a class="nav-btn" id="navWsLink" href="worksheets/index.html">免費工作紙</a>
-      <a class="nav-btn" id="navTutorsLink" href="tutors.html">🏫 導師合作</a>
-      <a class="nav-btn nav-cta" id="navAppLink" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_nav&amp;mt=8" target="_blank" rel="noopener">下載 App</a>
-    </div>
+<header class="sb-topbar sb-topbar-mobile-static">
+  <div class="sb-topbar-in try-topbar-in">
+    <a class="sb-brand" href="index.html">
+      <img src="sobo-baby.png" alt="Sobo" width="32" height="32">
+      <span id="brandTitle">Sobo Math · Top 5 王牌教具</span>
+    </a>
+    <nav class="sb-glass-nav nav-r" aria-label="Main navigation">
+      <button type="button" class="nav-lang-btn" id="btnLabLang">EN</button>
+      <a id="navCheckupLink" href="checkup.html">🎯 2 分鐘速測</a>
+      <a id="navWsLink" href="worksheets/index.html">免費工作紙</a>
+      <a id="navTutorsLink" href="tutors.html">🏫 導師合作</a>
+      <a class="sb-nav-cta" id="navAppLink" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_nav&amp;mt=8" target="_blank" rel="noopener">下載 App</a>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <span class="hero-tag" id="heroTag">🏆 家長必試 · 免下載 30 秒體驗香港 P1–P6 最強教具</span>
+<main class="sb-wrap try-wrap">
+  <section class="sb-hero sb-hero-card-band try-hero">
+    <span class="sb-pill sb-pill-glass-gold" id="heroTag">🏆 家長必試 · 免下載 30 秒體驗香港 P1–P6 最強教具</span>
     <h1 id="heroTitle">紙本講十次唔明？親試 5 個一玩開竅王牌數學教具！</h1>
-    <p id="heroSub">嚴選香港小一至小六全 80 單元中最令家長驚歎的 5 個「動態圖解」：親手還原小數餘數、拉回 0 軸拆穿誤導圖、鎖定原切線通分、餘弦三棒實測三角形與旋北地圖，免費在瀏覽器即時試玩。</p>
+    <p class="sb-hero-lead" id="heroSub">嚴選香港小一至小六全 80 單元中最令家長驚歎的 5 個「動態圖解」：親手還原小數餘數、拉回 0 軸拆穿誤導圖、鎖定原切線通分、餘弦三棒實測三角形與旋北地圖，免費在瀏覽器即時試玩。</p>
   </section>
 
   <!-- ═══ FIRST-FOLD HERO: TOP 5 "GAME BEATS PAPER" FLAGSHIP LABS ═══ -->
   <section class="hero5-card" id="heroTop5Showcase" data-testid="docs-top5-showcase">
     <div class="hero5-head">
       <div>
-        <span class="hero5-badge" id="hero5Badge">🏆 80 單元精選 TOP 5 · 對應香港教育局課程</span>
+        <span class="sb-pill sb-pill-gold" id="hero5Badge">🏆 80 單元精選 TOP 5 · 對應香港教育局課程</span>
         <h2 id="hero5Title">Top 5「比紙本更易明」王牌互動實驗室</h2>
         <p id="hero5Sub">點選下方任一單元並親手操作，即時對比「紙本盲點」vs「Sobo 互動開竅」：</p>
       </div>
     </div>
 
     <div class="hero5-prog" id="hero5ProgBar" data-testid="hero5-progress-bar">
-      <span class="hero5-prog-txt" id="hero5ProgTxt">已親試開竅：0 / 5 個王牌教具</span>
+      <span class="hero5-prog-txt sb-num" id="hero5ProgTxt">已親試開竅：0 / 5 個王牌教具</span>
       <div class="hero5-prog-bar"><div class="hero5-prog-fill" id="hero5ProgFill"></div></div>
       <span class="hero5-stars" id="hero5Stars" aria-hidden="true">☆☆☆☆☆</span>
     </div>
@@ -251,12 +283,14 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
   </section>
 
   <!-- ═══ SECONDARY GALLERY: MORE FREE INTERACTIVE LABS (P1–P6) ═══ -->
-  <div class="more-head">
-    <h2 id="moreLabsTitle">🎨 更多免費互動教具（小一雙十格陣・天平解方程・分數牆・百格百分數・香港硬幣・雙環時鐘）</h2>
-    <span id="moreLabsSub">App 內真實引擎直接運行</span>
+  <div class="more-head sb-reveal">
+    <div>
+      <span class="sb-section-eyebrow" id="moreLabsSub">App 內真實引擎直接運行</span>
+      <h2 id="moreLabsTitle">🎨 更多免費互動教具（小一雙十格陣・天平解方程・分數牆・百格百分數・香港硬幣・雙環時鐘）</h2>
+    </div>
   </div>
 
-  <div class="lab-tabs" role="tablist">
+  <div class="lab-tabs sb-reveal" role="tablist">
     <button type="button" class="lab-tab" data-lab="tenframe" data-testid="try-tab-tenframe">
       <span class="lt-grade" data-zh="小一 1N2" data-en="P1 · 1N2">小一 1N2</span>
       <span class="lt-name" data-zh="🟢 雙十格陣湊十" data-en="🟢 Make-10 Frame">🟢 雙十格陣湊十</span>
@@ -287,35 +321,49 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
     </button>
   </div>
 
-  <section class="stage-card">
+  <section class="sb-card stage-card sb-reveal">
     <div class="stage-head">
       <h2 id="stageTitle">⚖️ 天平解方程（小五／六 5A2・6A1）</h2>
-      <a id="stageWsLink" href="worksheets/unit-21.html" style="font-size:0.82rem;font-weight:800;color:#2f7fbf;text-decoration:none">📄 同單元免費工作紙 →</a>
+      <a id="stageWsLink" href="worksheets/unit-21.html">📄 同單元免費工作紙 →</a>
     </div>
     <p class="stage-desc" id="stageDesc"></p>
     <div class="preset-row" id="presetRow" style="display:none"></div>
     <div class="lab-mount" id="labMount"></div>
     <div class="celebrate-bar" id="celebrateBar"></div>
-    <div class="pedagogy-note" id="pedagogyNote"></div>
+    <div class="sb-callout sb-callout-gold pedagogy-note" id="pedagogyNote"></div>
   </section>
 
-  <section class="cta-card" data-testid="try-offer-cta">
-    <div>
+  <section class="sb-card-dark cta-card sb-reveal" data-testid="try-offer-cta">
+    <div class="cta-copy">
       <h3 id="ctaTitle">📱 喜歡這種「親手玩明」的學法？</h3>
       <p id="ctaDesc">Sobo Math（iOS / Android・無廣告）收錄小一至小六（P1–P6）全 80 單元的專屬互動圖解與教具 ＋ 11,032 題練習 ＋ 高小 2,897 題「先列式・再作答」拆步引導 ＋ 3 秒家長交機卡與 A4 弱項紙，免費即可循序學完全部單元。</p>
-      <p id="ctaOfferTip" style="margin-top:8px;padding:7px 11px;border-radius:10px;background:rgba(255,213,79,.16);border:1px solid rgba(255,213,79,.45);color:#ffd54f;font-size:0.8rem;font-weight:800;line-height:1.45">🎁 彈性方案：年費含合資格新用戶 7 日免費試用，另提供 3 個月學期衝刺包及「P1–P6 終身買斷（零自動續費）」· <a href="tutors.html" style="color:#fff;text-decoration:underline;font-weight:900">🏫 導師／補習社合作 →</a></p>
+      <p id="ctaOfferTip" class="cta-offer-tip">🎁 彈性方案：年費含合資格新用戶 7 日免費試用，另提供 3 個月學期衝刺包及「P1–P6 終身買斷（零自動續費）」· <a href="tutors.html" style="color:#fff;text-decoration:underline;font-weight:900">🏫 導師／補習社合作 →</a></p>
     </div>
     <div class="cta-right">
       <div class="cta-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" role="img" aria-label="Scan to download Sobo Math on the App Store" shape-rendering="crispEdges"><rect width="39" height="39" rx="2" fill="#ffffff"/><path d="M5 5h7v1h-7zM14 5h4v1h-4zM21 5h4v1h-4zM27 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM20 6h3v1h-3zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h3v1h-3zM33 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM29 8h3v1h-3zM33 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM15 9h3v1h-3zM19 9h1v1h-1zM21 9h5v1h-5zM27 9h1v1h-1zM29 9h3v1h-3zM33 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h3v1h-3zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM33 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h7v1h-7zM14 12h1v1h-1zM20 12h2v1h-2zM23 12h3v1h-3zM5 13h5v1h-5zM11 13h4v1h-4zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM16 14h3v1h-3zM22 14h6v1h-6zM29 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h2v1h-2zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h2v1h-2zM18 17h1v1h-1zM22 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h3v1h-3zM16 18h3v1h-3zM21 18h9v1h-9zM33 18h1v1h-1zM8 19h1v1h-1zM10 19h4v1h-4zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h1v1h-1zM26 19h1v1h-1zM29 19h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM24 20h2v1h-2zM29 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h2v1h-2zM15 22h4v1h-4zM21 22h1v1h-1zM23 22h2v1h-2zM27 22h3v1h-3zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM32 24h1v1h-1zM5 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM18 25h2v1h-2zM22 25h1v1h-1zM25 25h5v1h-5zM31 25h3v1h-3zM13 26h1v1h-1zM15 26h3v1h-3zM21 26h1v1h-1zM25 26h1v1h-1zM29 26h5v1h-5zM5 27h7v1h-7zM13 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h3v1h-3zM5 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM29 28h1v1h-1zM32 28h1v1h-1zM5 29h1v1h-1zM7 29h3v1h-3zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h3v1h-3zM25 29h5v1h-5zM31 29h1v1h-1zM5 30h1v1h-1zM7 30h3v1h-3zM11 30h1v1h-1zM13 30h5v1h-5zM19 30h1v1h-1zM21 30h1v1h-1zM28 30h1v1h-1zM30 30h2v1h-2zM33 30h1v1h-1zM5 31h1v1h-1zM7 31h3v1h-3zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h4v1h-4zM23 31h3v1h-3zM27 31h6v1h-6zM5 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h3v1h-3zM32 32h1v1h-1zM5 33h7v1h-7zM13 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1z" fill="#0d2137"/></svg></div>
       <div class="cta-btns">
-        <a class="btn btn-gold" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_cta&amp;mt=8" target="_blank" rel="noopener" id="ctaAppBtn">📱 App Store (iOS) 免費下載 →</a>
-        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dtry_cta" target="_blank" rel="noopener" id="ctaPlayBtn" data-testid="try-android-cta">🤖 Google Play (Android) 免費下載 →</a>
-        <a class="btn btn-ghost" href="checkup.html" id="ctaCheckupBtn">🎯 免費做 2 分鐘 P1–P6 弱項速測</a>
-        <a class="btn btn-ghost" href="worksheets/index.html" id="ctaWsBtn">📄 瀏覽 P1–P6 全 80 單元免費 A4 工作紙</a>
+        <a class="sb-btn-gold sb-btn-sm" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_cta&amp;mt=8" target="_blank" rel="noopener" id="ctaAppBtn">📱 App Store (iOS) 免費下載 →</a>
+        <a class="sb-btn-ghost is-inverse sb-btn-sm" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dtry_cta" target="_blank" rel="noopener" id="ctaPlayBtn" data-testid="try-android-cta">🤖 Google Play (Android) 免費下載 →</a>
+        <a class="sb-btn-emerald sb-btn-sm" href="checkup.html" id="ctaCheckupBtn">🎯 免費做 2 分鐘 P1–P6 弱項速測</a>
+        <a class="sb-btn-ghost is-inverse sb-btn-sm" href="worksheets/index.html" id="ctaWsBtn">📄 瀏覽 P1–P6 全 80 單元免費 A4 工作紙</a>
       </div>
     </div>
   </section>
 </main>
+
+<footer class="sb-footer">
+  <div class="sb-footer-in">
+    <p id="tryFootTxt">© 2026 Ryan Yeung Studio · Sobo Math（零廣告、免註冊，所有互動教具均在瀏覽器本機運行）</p>
+    <div class="sb-footer-links">
+      <a href="index.html" id="ftHome">主頁</a>
+      <a href="checkup.html" id="ftCheckup">2 分鐘弱項速測</a>
+      <a href="worksheets/index.html" id="ftWs">80 單元工作紙</a>
+      <a href="curriculum.html" id="ftCurr">EDB 課程總覽</a>
+      <a href="tutors.html" id="ftTutors">導師合作</a>
+      <a href="privacy.html" id="ftPriv">私隱政策</a>
+    </div>
+  </div>
+</footer>
 
 <script>
 (function(){
@@ -471,17 +519,17 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
     var unit = isEN() ? p.unitEn : p.unitZh;
     var scaledDvd = Math.round(p.dvd * p.mul);
     var scaledDiv = Math.round(p.div * p.mul);
-    var ribbonW = 280;
+    var ribbonW = 296;
     var segW = ribbonW * (p.div / p.dvd);
-    var remW = Math.max(14, ribbonW * (parseFloat(p.trueRem) / p.dvd));
+    var remW = Math.max(16, ribbonW * (parseFloat(p.trueRem) / p.dvd));
     var segs = '';
     for (var i = 0; i < p.q; i++) {
-      var x = 20 + i * segW;
-      segs += '<rect x="' + x.toFixed(1) + '" y="36" width="' + Math.max(8, segW - 2).toFixed(1) + '" height="30" rx="5" fill="#0284c7"/>' +
+      var x = 22 + i * segW;
+      segs += '<rect x="' + x.toFixed(1) + '" y="36" width="' + Math.max(8, segW - 2).toFixed(1) + '" height="30" rx="5" fill="#1d63b8"/>' +
         '<text x="' + (x + segW / 2).toFixed(1) + '" y="55" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">' + (u27Zoom ? scaledDiv : p.div) + '</text>';
     }
-    var rx = 20 + p.q * segW;
-    segs += '<rect x="' + rx.toFixed(1) + '" y="36" width="' + remW.toFixed(1) + '" height="30" rx="5" fill="' + (solved ? '#16a34a' : '#ea580c') + '"/>' +
+    var rx = 22 + p.q * segW;
+    segs += '<rect x="' + rx.toFixed(1) + '" y="36" width="' + remW.toFixed(1) + '" height="30" rx="5" fill="' + (solved ? '#059669' : '#c2410c') + '"/>' +
       '<text x="' + (rx + remW / 2).toFixed(1) + '" y="55" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">' + (u27Zoom ? p.scaledRem : p.trueRem) + '</text>';
 
     var presetsHtml = '<div class="hero5-presets">';
@@ -493,8 +541,8 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
     var stepPills = '';
     for (var si = 0; si < p.steps.length; si++) {
       var activeS = (si === u27Shift);
-      stepPills += '<span style="display:inline-block;padding:2px 9px;border-radius:999px;margin:0 3px;font-weight:900;font-size:.82rem;' +
-        (activeS ? (solved ? 'background:#16a34a;color:#fff' : 'background:#ea580c;color:#fff') : 'background:#e2e8f0;color:#64748b') + '">' + p.steps[si] + '</span>' +
+      stepPills += '<span class="sb-num" style="display:inline-block;padding:2px 10px;border-radius:999px;margin:0 3px;font-weight:900;font-size:.82rem;' +
+        (activeS ? (solved ? 'background:#059669;color:#fff' : 'background:#c2410c;color:#fff') : 'background:#eae6dc;color:#506378') + '">' + p.steps[si] + '</span>' +
         (si < p.steps.length - 1 ? '<span style="color:#94a3b8;font-weight:900">→</span>' : '');
     }
 
@@ -508,17 +556,19 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
             '✅ Sobo Breakthrough: Toggle ×' + p.mul + ' zoom vs true tape, then shift decimal point left to ' + p.trueRem + ' ' + unit + '!') + '</div>' +
         '</div>' +
         presetsHtml +
-        '<svg viewBox="0 0 320 96" width="100%" style="max-width:390px;display:block;margin:0 auto">' +
-          '<text x="160" y="18" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0d2137">' +
-            (u27Zoom ? T('🔍 ×' + p.mul + ' 放大視角：' + scaledDvd + ' ÷ ' + scaledDiv + ' = ' + p.q + ' 份 … 餘 ' + p.scaledRem + '（已放大 ' + p.mul + ' 倍！）', '🔍 ×' + p.mul + ' Zoom: ' + scaledDvd + ' ÷ ' + scaledDiv + ' = ' + p.q + ' … R ' + p.scaledRem + ' (scaled ×' + p.mul + '!)')
-                     : T('📏 真實原長視角：' + p.dvd + ' ' + unit + ' ÷ ' + p.div + ' ' + unit + ' = ' + p.q + ' 份 … 餘 ' + p.trueRem + ' ' + unit, '📏 True Length: ' + p.dvd + ' ' + unit + ' ÷ ' + p.div + ' ' + unit + ' = ' + p.q + ' … R ' + p.trueRem + ' ' + unit)) +
-          '</text>' + segs +
-          '<text x="160" y="86" text-anchor="middle" font-size="10.8" font-weight="900" fill="' + (solved ? '#15803d' : '#b45309') + '">' +
-            (solved ? T('✓ 驗算成立：' + p.div + ' × ' + p.q + ' + ' + p.trueRem + ' = ' + p.dvd + ' ' + unit, '✓ Verified: ' + p.div + ' × ' + p.q + ' + ' + p.trueRem + ' = ' + p.dvd + ' ' + unit)
-                    : T('商 ' + p.q + ' 不變，但餘數 ' + curVal + ' 仍未還原小數點！', 'Quotient ' + p.q + ' stays, but remainder ' + curVal + ' is still scaled!')) +
-          '</text>' +
-        '</svg>' +
-        '<div style="text-align:center;margin:4px 0 6px">' + stepPills + '</div>' +
+        '<div class="hero5-canvas-well">' +
+          '<svg viewBox="0 0 340 96" width="100%" style="max-width:430px;display:block;margin:0 auto">' +
+            '<text x="170" y="18" text-anchor="middle" font-size="10.2" font-weight="900" fill="#0b1f36">' +
+              (u27Zoom ? T('🔍 ×' + p.mul + ' 放大視角：' + scaledDvd + ' ÷ ' + scaledDiv + ' = ' + p.q + ' 份 … 餘 ' + p.scaledRem + '（已放大 ' + p.mul + ' 倍！）', '🔍 ×' + p.mul + ' Zoom: ' + scaledDvd + ' ÷ ' + scaledDiv + ' = ' + p.q + ' … R ' + p.scaledRem + ' (scaled ×' + p.mul + '!)')
+                       : T('📏 真實原長視角：' + p.dvd + ' ' + unit + ' ÷ ' + p.div + ' ' + unit + ' = ' + p.q + ' 份 … 餘 ' + p.trueRem + ' ' + unit, '📏 True Length: ' + p.dvd + ' ' + unit + ' ÷ ' + p.div + ' ' + unit + ' = ' + p.q + ' … R ' + p.trueRem + ' ' + unit)) +
+            '</text>' + segs +
+            '<text x="170" y="86" text-anchor="middle" font-size="10.6" font-weight="900" fill="' + (solved ? '#047857' : '#b45309') + '">' +
+              (solved ? T('✓ 驗算成立：' + p.div + ' × ' + p.q + ' + ' + p.trueRem + ' = ' + p.dvd + ' ' + unit, '✓ Verified: ' + p.div + ' × ' + p.q + ' + ' + p.trueRem + ' = ' + p.dvd + ' ' + unit)
+                      : T('商 ' + p.q + ' 不變，但餘數 ' + curVal + ' 仍未還原小數點！', 'Quotient ' + p.q + ' stays, but remainder ' + curVal + ' is still scaled!')) +
+            '</text>' +
+          '</svg>' +
+          '<div style="text-align:center;margin:6px 0 2px">' + stepPills + '</div>' +
+        '</div>' +
         '<div class="hero5-ctrl-row">' +
           '<button type="button" class="hero5-btn ' + (u27Zoom ? 'active' : '') + '" id="h27ZoomBtn">🔍 ×' + p.mul + ' ' + T('放大視角', 'Zoom View') + '</button>' +
           '<button type="button" class="hero5-btn ' + (!u27Zoom ? 'active' : '') + '" id="h27RealBtn">📏 ' + T('真實原長', 'True Length') + '</button>' +
@@ -577,24 +627,26 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
         presetsHtml +
         '<div class="hero5-meter ' + (honest ? 'ok' : 'bad') + '">' +
           '<span>' + (honest ? T('🟢 誠實比例模式（從 0 起跳）', '🟢 Honest Scale (Zero Baseline)') : T('🔴 截斷失真警報（起點 = ' + u41Base + '）', '🔴 Truncated Axis Alert (Start = ' + u41Base + ')')) + '</span>' +
-          '<span>' + T('視覺高度比：', 'Visual ratio: ') + ratio.toFixed(2) + '×</span>' +
+          '<span class="sb-num">' + T('視覺高度比：', 'Visual ratio: ') + ratio.toFixed(2) + '×</span>' +
         '</div>' +
-        '<svg viewBox="0 0 320 148" width="100%" style="max-width:390px;display:block;margin:0 auto">' +
-          '<line x1="50" y1="18" x2="50" y2="122" stroke="#475569" stroke-width="2.2"/>' +
-          '<line x1="50" y1="122" x2="298" y2="122" stroke="#475569" stroke-width="2.2"/>' +
-          '<text x="43" y="24" text-anchor="end" font-size="11" font-weight="800" fill="#475569">' + p.maxY + '</text>' +
-          '<text x="43" y="125" text-anchor="end" font-size="11.5" font-weight="900" fill="' + (honest ? '#15803d' : '#dc2626') + '">' + u41Base + '</text>' +
-          (honest ? '' : '<path d="M 44 111 L 56 106 L 44 101" fill="none" stroke="#dc2626" stroke-width="2.4"/>') +
-          '<rect x="92" y="' + (122 - hA).toFixed(1) + '" width="64" height="' + hA.toFixed(1) + '" rx="7" fill="#0284c7"/>' +
-          '<text x="124" y="' + (115 - hA).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">' + aLbl + ': ' + p.a + '</text>' +
-          '<rect x="192" y="' + (122 - hB).toFixed(1) + '" width="64" height="' + hB.toFixed(1) + '" rx="7" fill="#f59e0b"/>' +
-          '<text x="224" y="' + (115 - hB).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">' + bLbl + ': ' + p.b + '</text>' +
-          '<text x="174" y="141" text-anchor="middle" font-size="11" font-weight="900" fill="' + (honest ? '#15803d' : '#dc2626') + '">' +
-            T('真實數值比 ' + trueRatio.toFixed(2) + '×　｜　目前視覺高度比 ' + ratio.toFixed(2) + '×', 'True ratio ' + trueRatio.toFixed(2) + '×  |  Visual bar height ' + ratio.toFixed(2) + '×') +
-          '</text>' +
-        '</svg>' +
+        '<div class="hero5-canvas-well">' +
+          '<svg viewBox="0 0 320 148" width="100%" style="max-width:410px;display:block;margin:0 auto">' +
+            '<line x1="50" y1="18" x2="50" y2="122" stroke="#475569" stroke-width="2.2"/>' +
+            '<line x1="50" y1="122" x2="298" y2="122" stroke="#475569" stroke-width="2.2"/>' +
+            '<text x="43" y="24" text-anchor="end" font-size="11" font-weight="800" fill="#475569">' + p.maxY + '</text>' +
+            '<text x="43" y="125" text-anchor="end" font-size="11.5" font-weight="900" fill="' + (honest ? '#047857' : '#dc2626') + '">' + u41Base + '</text>' +
+            (honest ? '' : '<path d="M 44 111 L 56 106 L 44 101" fill="none" stroke="#dc2626" stroke-width="2.4"/>') +
+            '<rect x="92" y="' + (122 - hA).toFixed(1) + '" width="64" height="' + hA.toFixed(1) + '" rx="7" fill="#1d63b8"/>' +
+            '<text x="124" y="' + (115 - hA).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="900" fill="#154b8c">' + aLbl + ': ' + p.a + '</text>' +
+            '<rect x="192" y="' + (122 - hB).toFixed(1) + '" width="64" height="' + hB.toFixed(1) + '" rx="7" fill="#f59e0b"/>' +
+            '<text x="224" y="' + (115 - hB).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="900" fill="#92400e">' + bLbl + ': ' + p.b + '</text>' +
+            '<text x="174" y="141" text-anchor="middle" font-size="11" font-weight="900" fill="' + (honest ? '#047857' : '#dc2626') + '">' +
+              T('真實數值比 ' + trueRatio.toFixed(2) + '×　｜　目前視覺高度比 ' + ratio.toFixed(2) + '×', 'True ratio ' + trueRatio.toFixed(2) + '×  |  Visual bar height ' + ratio.toFixed(2) + '×') +
+            '</text>' +
+          '</svg>' +
+        '</div>' +
         '<div class="hero5-slider-row">' +
-          '<span>' + T('縱軸起點：', 'Y-axis start: ') + '<strong id="h41Val">' + u41Base + '</strong></span>' +
+          '<span>' + T('縱軸起點：', 'Y-axis start: ') + '<strong class="sb-num" id="h41Val">' + u41Base + '</strong></span>' +
           '<input type="range" id="heroU41Slider" min="0" max="' + p.trapBase + '" step="5" value="' + u41Base + '">' +
         '</div>' +
         '<div class="hero5-ctrl-row">' +
@@ -632,7 +684,7 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
 
     function traySvg(x0, label, num, den, fillCol, cutN){
       var W = 122, H = 46;
-      var out = '<text x="' + (x0 + W / 2) + '" y="17" text-anchor="middle" font-size="12" font-weight="900" fill="#0d2137">' + label + '</text>';
+      var out = '<text x="' + (x0 + W / 2) + '" y="17" text-anchor="middle" font-size="12" font-weight="900" fill="#0b1f36">' + label + '</text>';
       var fillW = (num / den) * W;
       out += '<rect x="' + x0 + '" y="24" width="' + W + '" height="' + H + '" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>' +
         '<rect x="' + x0 + '" y="24" width="' + fillW.toFixed(1) + '" height="' + H + '" rx="4" fill="' + fillCol + '" fill-opacity="0.86"/>';
@@ -640,7 +692,7 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
         var aligned = (cutN % den === 0);
         for (var c = 1; c < cutN; c++) {
           var cx = x0 + (c / cutN) * W;
-          out += '<line x1="' + cx.toFixed(1) + '" y1="24" x2="' + cx.toFixed(1) + '" y2="' + (24 + H) + '" stroke="' + (aligned ? '#0284c7' : '#dc2626') + '" stroke-width="1.8" stroke-dasharray="4,3"/>';
+          out += '<line x1="' + cx.toFixed(1) + '" y1="24" x2="' + cx.toFixed(1) + '" y2="' + (24 + H) + '" stroke="' + (aligned ? '#1d63b8' : '#dc2626') + '" stroke-width="1.8" stroke-dasharray="4,3"/>';
         }
       }
       for (var k = 1; k < den; k++) {
@@ -648,7 +700,7 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
         out += '<line x1="' + ox.toFixed(1) + '" y1="22" x2="' + ox.toFixed(1) + '" y2="' + (26 + H) + '" stroke="#0f172a" stroke-width="3.5"/>';
       }
       if (cutN === p.lcm) {
-        out += '<text x="' + (x0 + W / 2) + '" y="87" text-anchor="middle" font-size="11.5" font-weight="900" fill="#15803d">= ' + (num * (p.lcm / den)) + '/' + p.lcm + '</text>';
+        out += '<text x="' + (x0 + W / 2) + '" y="87" text-anchor="middle" font-size="11.5" font-weight="900" fill="#047857">= ' + (num * (p.lcm / den)) + '/' + p.lcm + '</text>';
       }
       return out;
     }
@@ -657,10 +709,10 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
     if (u16Merged && u16Cut === p.lcm) {
       var MW = 264, MH = 32, mx0 = 28, my0 = 104;
       var cellW = MW / p.lcm;
-      mergedSvg += '<text x="160" y="99" text-anchor="middle" font-size="10.5" font-weight="900" fill="#15803d">' +
+      mergedSvg += '<text x="160" y="99" text-anchor="middle" font-size="10.5" font-weight="900" fill="#047857">' +
         T('✨ 合併結果：' + aScaled + '/' + p.lcm + ' ' + p.op + ' ' + bScaled + '/' + p.lcm + ' = ' + p.resN + '/' + p.lcm,
           '✨ Combined: ' + aScaled + '/' + p.lcm + ' ' + p.op + ' ' + bScaled + '/' + p.lcm + ' = ' + p.resN + '/' + p.lcm) + '</text>';
-      mergedSvg += '<rect x="' + mx0 + '" y="' + my0 + '" width="' + MW + '" height="' + MH + '" rx="6" fill="#f1f5f9" stroke="#15803d" stroke-width="2.2"/>';
+      mergedSvg += '<rect x="' + mx0 + '" y="' + my0 + '" width="' + MW + '" height="' + MH + '" rx="6" fill="#f1f5f9" stroke="#047857" stroke-width="2.2"/>';
       if (isAdd) {
         mergedSvg += '<rect x="' + mx0 + '" y="' + my0 + '" width="' + (aScaled * cellW).toFixed(1) + '" height="' + MH + '" rx="4" fill="#f59e0b" fill-opacity="0.9"/>';
         mergedSvg += '<rect x="' + (mx0 + aScaled * cellW).toFixed(1) + '" y="' + my0 + '" width="' + (bScaled * cellW).toFixed(1) + '" height="' + MH + '" rx="4" fill="#38bdf8" fill-opacity="0.9"/>';
@@ -706,12 +758,14 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
             '✅ Sobo Breakthrough: Preserved dark cut lines expose bad splits immediately and merge cleanly into ' + p.resN + '/' + p.lcm + '!') + '</div>' +
         '</div>' +
         presetsHtml +
-        '<svg viewBox="0 0 320 ' + (u16Merged ? '144' : '98') + '" width="100%" style="max-width:390px;display:block;margin:0 auto">' +
-          traySvg(16, p.aN + '/' + p.aD, p.aN, p.aD, '#f59e0b', u16Cut) +
-          '<text x="160" y="53" text-anchor="middle" font-size="18" font-weight="900" fill="#0d2137">' + p.op + '</text>' +
-          traySvg(182, p.bN + '/' + p.bD, p.bN, p.bD, '#38bdf8', u16Cut) +
-          mergedSvg +
-        '</svg>' +
+        '<div class="hero5-canvas-well">' +
+          '<svg viewBox="0 0 320 ' + (u16Merged ? '144' : '98') + '" width="100%" style="max-width:410px;display:block;margin:0 auto">' +
+            traySvg(16, p.aN + '/' + p.aD, p.aN, p.aD, '#f59e0b', u16Cut) +
+            '<text x="160" y="53" text-anchor="middle" font-size="18" font-weight="900" fill="#0b1f36">' + p.op + '</text>' +
+            traySvg(182, p.bN + '/' + p.bD, p.bN, p.bD, '#38bdf8', u16Cut) +
+            mergedSvg +
+          '</svg>' +
+        '</div>' +
         '<div class="hero5-ctrl-row">' +
           '<button type="button" class="hero5-btn warn ' + (u16Cut === p.trapN ? 'active' : '') + '" id="h16CutTrap">' + T('試切 ' + p.trapN + ' 格（陷阱）', 'Cut ' + p.trapN + ' (Trap)') + '</button>' +
           '<button type="button" class="hero5-btn ' + (u16Cut === p.altN ? 'active' : '') + '" id="h16CutAlt">' + T('試切 ' + p.altN + ' 格', 'Cut ' + p.altN) + '</button>' +
@@ -755,20 +809,19 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
       var sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
       var px = xL + s1 * scale * cosA;
       var py = yB - s1 * scale * sinA;
-      var fillPoly = '<polygon points="' + xL.toFixed(1) + ',' + yB + ' ' + xR.toFixed(1) + ',' + yB + ' ' + px.toFixed(1) + ',' + py.toFixed(1) + '" fill="#dcfce7" fill-opacity="0.65"/>';
+      var fillPoly = '<polygon points="' + xL.toFixed(1) + ',' + yB + ' ' + xR.toFixed(1) + ',' + yB + ' ' + px.toFixed(1) + ',' + py.toFixed(1) + '" fill="#d1fae5" fill-opacity="0.7"/>';
       var rightMark = '';
       if (isRight) {
-        // Right angle sits at vertex (px, py) between legs s1 and s2
         var ux1 = (xL - px) / (s1 * scale) * 12, uy1 = (yB - py) / (s1 * scale) * 12;
         var ux2 = (xR - px) / (s2 * scale) * 12, uy2 = (yB - py) / (s2 * scale) * 12;
         rightMark = '<path d="M ' + (px + ux1).toFixed(1) + ' ' + (py + uy1).toFixed(1) + ' L ' + (px + ux1 + ux2).toFixed(1) + ' ' + (py + uy1 + uy2).toFixed(1) + ' L ' + (px + ux2).toFixed(1) + ' ' + (py + uy2).toFixed(1) + '" fill="none" stroke="#dc2626" stroke-width="2.2"/>';
       }
       svgBody = fillPoly + svgBody + rightMark +
-        '<line x1="' + xL.toFixed(1) + '" y1="' + yB + '" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#16a34a" stroke-width="6.5" stroke-linecap="round"/>' +
-        '<line x1="' + xR.toFixed(1) + '" y1="' + yB + '" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#0284c7" stroke-width="6.5" stroke-linecap="round"/>' +
-        '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="5.5" fill="#15803d"/>' +
-        '<text x="' + ((xL + px) / 2 - 14).toFixed(1) + '" y="' + ((yB + py) / 2 - 4).toFixed(1) + '" font-size="11.5" font-weight="900" fill="#15803d">' + s1 + '</text>' +
-        '<text x="' + ((xR + px) / 2 + 14).toFixed(1) + '" y="' + ((yB + py) / 2 - 4).toFixed(1) + '" font-size="11.5" font-weight="900" fill="#0369a1">' + s2 + '</text>';
+        '<line x1="' + xL.toFixed(1) + '" y1="' + yB + '" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#059669" stroke-width="6.5" stroke-linecap="round"/>' +
+        '<line x1="' + xR.toFixed(1) + '" y1="' + yB + '" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#1d63b8" stroke-width="6.5" stroke-linecap="round"/>' +
+        '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="5.5" fill="#047857"/>' +
+        '<text x="' + ((xL + px) / 2 - 14).toFixed(1) + '" y="' + ((yB + py) / 2 - 4).toFixed(1) + '" font-size="11.5" font-weight="900" fill="#047857">' + s1 + '</text>' +
+        '<text x="' + ((xR + px) / 2 + 14).toFixed(1) + '" y="' + ((yB + py) / 2 - 4).toFixed(1) + '" font-size="11.5" font-weight="900" fill="#154b8c">' + s2 + '</text>';
     } else if (state === 'flat') {
       var mx = xL + s1 * scale;
       svgBody += '<line x1="' + xL.toFixed(1) + '" y1="' + (yB - 9) + '" x2="' + mx.toFixed(1) + '" y2="' + (yB - 9) + '" stroke="#d97706" stroke-width="6.5" stroke-linecap="round"/>' +
@@ -791,14 +844,16 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
           '<div class="hero5-sobo">' + T('✅ Sobo 互動開竅：以真實幾何算角並即時顯示香港 EDB 分類，3-4-7 一按啪平、2-3-6 空中斷開！', '✅ Sobo Breakthrough: Real trigonometry classifies HK EDB triangles live — 3-4-7 collapses flat and 2-3-6 snaps open!') + '</div>' +
         '</div>' +
         '<div class="hero5-meter ' + (state === 'closed' ? 'ok' : 'bad') + '" style="justify-content:center">' + T(clsBadgeZh, clsBadgeEn) + '</div>' +
-        '<svg viewBox="0 0 320 142" width="100%" style="max-width:390px;display:block;margin:0 auto">' + svgBody + '</svg>' +
+        '<div class="hero5-canvas-well">' +
+          '<svg viewBox="0 0 320 142" width="100%" style="max-width:410px;display:block;margin:0 auto">' + svgBody + '</svg>' +
+        '</div>' +
         '<div class="hero5-ctrl-row">' +
           '<button type="button" class="hero5-btn primary" id="h152Right">' + T('∟ 3-4-5 直角', '∟ 3-4-5 Right-angled') + '</button>' +
           '<button type="button" class="hero5-btn" id="h152Iso">' + T('△ 5-5-6 等腰', '△ 5-5-6 Isosceles') + '</button>' +
           '<button type="button" class="hero5-btn warn" id="h152Flat">' + T('⚠️ 3-4-7 壓平陷阱', '⚠️ 3-4-7 Flat Trap') + '</button>' +
           '<button type="button" class="hero5-btn warn" id="h152Gap">' + T('❌ 2-3-6 空中斷開', '❌ 2-3-6 Red Gap') + '</button>' +
         '</div>' +
-        '<div class="hero5-slider-row"><span>a=' + u152A + '</span><input type="range" id="h152Ra" min="2" max="9" value="' + u152A + '"><span>b=' + u152B + '</span><input type="range" id="h152Rb" min="2" max="9" value="' + u152B + '"><span>c=' + u152C + '</span><input type="range" id="h152Rc" min="2" max="9" value="' + u152C + '"></div>' +
+        '<div class="hero5-slider-row sb-num"><span>a=' + u152A + '</span><input type="range" id="h152Ra" min="2" max="9" value="' + u152A + '"><span>b=' + u152B + '</span><input type="range" id="h152Rb" min="2" max="9" value="' + u152B + '"><span>c=' + u152C + '</span><input type="range" id="h152Rc" min="2" max="9" value="' + u152C + '"></div>' +
         '<div class="hero5-readout ' + (state === 'closed' ? 'ok' : 'bad') + '">' +
           (state === 'closed'
             ? T('✅ 圍成「' + clsBadgeZh.replace('📐 ','') + '」！較短兩棒 ' + s1 + ' + ' + s2 + ' = ' + sum + ' > ' + base + '！試按「3-4-7 壓平陷阱」看看！',
@@ -834,7 +889,6 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
     var relZh = u133AskRel === 3 ? '左手邊' : (u133AskRel === 1 ? '右手邊' : '身後');
     var relEn = u133AskRel === 3 ? 'on Sobo’s LEFT' : (u133AskRel === 1 ? 'on Sobo’s RIGHT' : 'BEHIND Sobo');
 
-    // 4 compass stations positioned around the rotating ring (0=Top/N, 1=Right/E, 2=Bottom/S, 3=Left/W)
     var pos = [[50, 14], [86, 50], [50, 86], [14, 50]];
     var nodesHtml = '';
     for (var d = 0; d < 4; d++) {
@@ -860,21 +914,23 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
           '<div class="hero5-sobo">' + T('✅ Sobo 互動開竅：整幅香港公園地圖連北方箭咀一齊轉 90°，再轉動小寶，左右前後即時鎖定！', '✅ Sobo Breakthrough: Entire HK park map rotates 90° with North as Sobo turns — Left/Right/Back click instantly!') + '</div>' +
         '</div>' +
         quizBar +
-        '<div class="h133-compass-wrap">' +
-          '<div class="h133-ring" style="transform:rotate(' + ringDeg + 'deg)">' +
-            '<svg viewBox="0 0 236 236" width="236" height="236" style="position:absolute;inset:0;pointer-events:none">' +
-              '<circle cx="118" cy="118" r="82" fill="#f8fafc" stroke="#bae6fd" stroke-width="2" stroke-dasharray="5,4"/>' +
-              '<line x1="118" y1="42" x2="118" y2="194" stroke="#e2e8f0" stroke-width="1.5"/>' +
-              '<line x1="42" y1="118" x2="194" y2="118" stroke="#e2e8f0" stroke-width="1.5"/>' +
-            '</svg>' +
-            nodesHtml +
-          '</div>' +
-          '<div class="h133-sobo" style="transform:rotate(' + soboDeg + 'deg)">' +
-            '<svg viewBox="0 0 68 68" width="68" height="68">' +
-              '<polygon points="34,4 22,42 34,34 46,42" fill="#f59e0b" stroke="#b45309" stroke-width="2.2"/>' +
-              '<circle cx="34" cy="36" r="14" fill="#0d2137"/>' +
-              '<text x="34" y="40" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffd54f">Sobo</text>' +
-            '</svg>' +
+        '<div class="hero5-canvas-well">' +
+          '<div class="h133-compass-wrap">' +
+            '<div class="h133-ring" style="transform:rotate(' + ringDeg + 'deg)">' +
+              '<svg viewBox="0 0 236 236" width="236" height="236" style="position:absolute;inset:0;pointer-events:none">' +
+                '<circle cx="118" cy="118" r="82" fill="#fcfbf8" stroke="#bfdbfe" stroke-width="2" stroke-dasharray="5,4"/>' +
+                '<line x1="118" y1="42" x2="118" y2="194" stroke="#e2e8f0" stroke-width="1.5"/>' +
+                '<line x1="42" y1="118" x2="194" y2="118" stroke="#e2e8f0" stroke-width="1.5"/>' +
+              '</svg>' +
+              nodesHtml +
+            '</div>' +
+            '<div class="h133-sobo" style="transform:rotate(' + soboDeg + 'deg)">' +
+              '<svg viewBox="0 0 68 68" width="68" height="68">' +
+                '<polygon points="34,4 22,42 34,34 46,42" fill="#f59e0b" stroke="#b45309" stroke-width="2.2"/>' +
+                '<circle cx="34" cy="36" r="14" fill="#0b1f36"/>' +
+                '<text x="34" y="40" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffd449">Sobo</text>' +
+              '</svg>' +
+            '</div>' +
           '</div>' +
         '</div>' +
         '<div class="hero5-ctrl-row">' +
@@ -966,6 +1022,7 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
       activeHero = this.getAttribute('data-hero');
       playTone('tick');
       renderHero();
+      if (window.SoboMotion && SoboMotion.animateIn) SoboMotion.animateIn(document.getElementById('hero5Mount'));
     };
   }
 
@@ -1017,7 +1074,7 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
       : '<circle cx="24" cy="24" r="' + c.r + '" fill="' + c.fill + '" stroke="' + c.ring + '" stroke-width="3"/>';
     var inner = c.cents === 1000 ? '<circle cx="24" cy="24" r="15" fill="#f7c948" stroke="#c79b22" stroke-width="1"/>' : '';
     return '<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">' + shape + inner +
-      '<text x="24" y="28" text-anchor="middle" font-size="11" font-weight="900" fill="#143a57">' + c.label + '</text></svg>';
+      '<text x="24" y="28" text-anchor="middle" font-size="11" font-weight="900" fill="#0b1f36">' + c.label + '</text></svg>';
   }
 
   function renderCoinsLab(box, preset) {
@@ -1029,7 +1086,7 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
       var status = diff === 0 ? T('🎉 剛剛好湊出 ' + fmtMoney(cur) + '！付款成功！', '🎉 Exact match: ' + fmtMoney(cur) + '! Paid!')
         : diff > 0 ? T('還欠 ' + fmtMoney(diff) + ' · 點擊下方香港硬幣加入錢盤', 'Need ' + fmtMoney(diff) + ' more · tap HK coins below')
         : T('多出了 ' + fmtMoney(-diff) + ' · 點擊錢盤上的硬幣取走', 'Over by ' + fmtMoney(-diff) + ' · tap a tray coin to remove');
-      var trayHtml = tray.length ? '' : '<span style="color:#6a8096;font-size:0.84rem;font-weight:700">' + T('點擊下方硬幣放入錢盤', 'Tap coins below to add to tray') + '</span>';
+      var trayHtml = tray.length ? '' : '<span style="color:#506378;font-size:0.84rem;font-weight:700">' + T('點擊下方硬幣放入錢盤', 'Tap coins below to add to tray') + '</span>';
       for (var ti = 0; ti < tray.length; ti++) trayHtml += '<button type="button" data-tray-idx="' + ti + '" style="border:none;background:none;cursor:pointer;padding:2px">' + coinSvgHtml(tray[ti]) + '</button>';
       var btnsHtml = '';
       for (var ci = 0; ci < HK_COINS.length; ci++) {
@@ -1038,9 +1095,9 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
       }
       box.innerHTML =
         '<div class="ks1-demo-box" data-testid="try-coins-lab">' +
-          '<div style="font-size:0.95rem;font-weight:900;color:#0d2137;margin-bottom:4px">' + T('目標：買 ' + preset.itemZh, 'Goal: Buy ' + preset.itemEn) + '</div>' +
-          '<div style="font-size:1.35rem;font-weight:900;color:' + (diff === 0 ? '#1b5e20' : diff < 0 ? '#c62828' : '#1565c0') + '">' + T('錢盤總額：', 'Tray total: ') + fmtMoney(cur) + '</div>' +
-          '<div style="font-size:0.84rem;color:#3d5368;margin-top:2px;font-weight:700">' + status + '</div>' +
+          '<div style="font-size:0.95rem;font-weight:900;color:#0b1f36;margin-bottom:4px">' + T('目標：買 ' + preset.itemZh, 'Goal: Buy ' + preset.itemEn) + '</div>' +
+          '<div class="sb-num" style="font-size:1.38rem;font-weight:900;color:' + (diff === 0 ? '#047857' : diff < 0 ? '#dc2626' : '#1d63b8') + '">' + T('錢盤總額：', 'Tray total: ') + fmtMoney(cur) + '</div>' +
+          '<div style="font-size:0.84rem;color:#2b425b;margin-top:2px;font-weight:700">' + status + '</div>' +
           '<div class="ks1-coin-tray">' + trayHtml + '</div>' +
           '<div class="ks1-coin-grid">' + btnsHtml + '</div>' +
           '<button type="button" class="btn-secondary" id="ks1CoinClear">' + T('清空錢盤', 'Clear tray') + '</button>' +
@@ -1062,24 +1119,24 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
         var ix = 110 + Math.cos(rad) * 66, iy = 110 + Math.sin(rad) * 66 + 4;
         var ox = 110 + Math.cos(rad) * 91, oy = 110 + Math.sin(rad) * 91 + 3;
         var minLbl = i === 12 ? '00' : (i * 5 < 10 ? '0' + (i * 5) : String(i * 5));
-        marks += '<text x="' + ix.toFixed(1) + '" y="' + iy.toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#143a57">' + i + '</text>';
-        marks += '<text x="' + ox.toFixed(1) + '" y="' + oy.toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#2f7fbf">' + minLbl + '</text>';
+        marks += '<text x="' + ix.toFixed(1) + '" y="' + iy.toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#0b1f36">' + i + '</text>';
+        marks += '<text x="' + ox.toFixed(1) + '" y="' + oy.toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#1d63b8">' + minLbl + '</text>';
       }
       return '<svg width="210" height="210" viewBox="0 0 220 220" role="img" aria-label="Dual-ring clock">' +
-        '<circle cx="110" cy="110" r="102" fill="#eef6fd" stroke="#9cccf0" stroke-width="2"/>' +
-        '<circle cx="110" cy="110" r="80" fill="#ffffff" stroke="#143a57" stroke-width="3"/>' + marks +
-        '<line x1="110" y1="110" x2="' + (110 + Math.sin(hAngle * Math.PI / 180) * 44).toFixed(1) + '" y2="' + (110 - Math.cos(hAngle * Math.PI / 180) * 44).toFixed(1) + '" stroke="#143a57" stroke-width="6" stroke-linecap="round"/>' +
-        '<line x1="110" y1="110" x2="' + (110 + Math.sin(mAngle * Math.PI / 180) * 68).toFixed(1) + '" y2="' + (110 - Math.cos(mAngle * Math.PI / 180) * 68).toFixed(1) + '" stroke="#e53935" stroke-width="4" stroke-linecap="round"/>' +
-        '<circle cx="110" cy="110" r="5" fill="#ffd54f" stroke="#143a57" stroke-width="2"/></svg>';
+        '<circle cx="110" cy="110" r="102" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>' +
+        '<circle cx="110" cy="110" r="80" fill="#ffffff" stroke="#0b1f36" stroke-width="3"/>' + marks +
+        '<line x1="110" y1="110" x2="' + (110 + Math.sin(hAngle * Math.PI / 180) * 44).toFixed(1) + '" y2="' + (110 - Math.cos(hAngle * Math.PI / 180) * 44).toFixed(1) + '" stroke="#0b1f36" stroke-width="6" stroke-linecap="round"/>' +
+        '<line x1="110" y1="110" x2="' + (110 + Math.sin(mAngle * Math.PI / 180) * 68).toFixed(1) + '" y2="' + (110 - Math.cos(mAngle * Math.PI / 180) * 68).toFixed(1) + '" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>' +
+        '<circle cx="110" cy="110" r="5" fill="#ffd449" stroke="#0b1f36" stroke-width="2"/></svg>';
     }
     function paint() {
       var mmStr = m < 10 ? '0' + m : String(m), ok = (h === preset.targetH && m === preset.targetM);
       var zhTime = h + ' 時 ' + (m === 0 ? '正' : (mmStr + ' 分'));
       box.innerHTML =
         '<div class="ks1-demo-box" data-testid="try-clock-lab">' +
-          '<div style="font-size:0.95rem;font-weight:900;color:#0d2137;margin-bottom:6px">' + T('目標時間：撥出 ' + preset.label, 'Target: Set clock to ' + preset.labelEn) + '</div>' +
+          '<div style="font-size:0.95rem;font-weight:900;color:#0b1f36;margin-bottom:6px">' + T('目標時間：撥出 ' + preset.label, 'Target: Set clock to ' + preset.labelEn) + '</div>' +
           clockSvg(h, m) +
-          '<div style="font-size:1.25rem;font-weight:900;color:' + (ok ? '#1b5e20' : '#143a57') + ';margin-top:4px">' + h + ':' + mmStr + '　·　' + (isEN() ? (ok ? 'Matched!' : 'Outer blue ring = minutes') : zhTime) + '</div>' +
+          '<div class="sb-num" style="font-size:1.25rem;font-weight:900;color:' + (ok ? '#047857' : '#0b1f36') + ';margin-top:4px">' + h + ':' + mmStr + '　·　' + (isEN() ? (ok ? 'Matched!' : 'Outer blue ring = minutes') : zhTime) + '</div>' +
           '<div class="ks1-clock-ctrls">' +
             '<button type="button" class="btn-primary" data-add-h="1">' + T('+1 小時', '+1 Hour') + '</button>' +
             '<button type="button" class="btn-secondary" data-add-m="15">' + T('+15 分鐘（一刻）', '+15 Mins') + '</button>' +
@@ -1203,6 +1260,13 @@ body{font-family:-apple-system,'PingFang HK','Noto Sans HK','Microsoft YaHei',sa
     document.querySelectorAll('.lab-tab .lt-grade, .lab-tab .lt-name').forEach(function(el){
       el.textContent = isEN() ? el.getAttribute('data-en') : el.getAttribute('data-zh');
     });
+    var ft = document.getElementById('tryFootTxt');
+    if (ft) ft.textContent = T('© 2026 Ryan Yeung Studio · Sobo Math（零廣告、免註冊，所有互動教具均在瀏覽器本機運行）', '© 2026 Ryan Yeung Studio · Sobo Math (Zero ads, zero sign-up — all interactive labs run 100% on-device)');
+    var ftMap = { ftHome:['主頁','Home'], ftCheckup:['2 分鐘弱項速測','2-Min Checkup'], ftWs:['80 單元工作紙','80 Worksheets'], ftCurr:['EDB 課程總覽','EDB Curriculum'], ftTutors:['導師合作','Tutors'], ftPriv:['私隱政策','Privacy'] };
+    for (var fk in ftMap) {
+      var fel = document.getElementById(fk);
+      if (fel) fel.textContent = T(ftMap[fk][0], ftMap[fk][1]);
+    }
   }
 
   function renderPresets(list){

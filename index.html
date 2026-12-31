@@ -1261,11 +1261,59 @@ h1, h2, .sb-section-sub {
   .hero-qr { padding: 10px 12px; gap: 11px; }
   .hero-qr svg { width: 64px; height: 64px; }
 }
+.ckf-ribbon {
+  background: #050C15;
+  border-bottom: 1px solid rgba(215, 180, 110, 0.2);
+  font-size: 11.5px;
+  color: rgba(240, 244, 248, 0.72);
+}
+.ckf-ribbon-in {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 6px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+.ckf-ribbon-brand {
+  color: #E5CAA0;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ckf-ribbon-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.ckf-ribbon-links a {
+  color: rgba(240, 244, 248, 0.78);
+  text-decoration: none;
+}
+.ckf-ribbon-links a:hover,
+.ckf-ribbon-links a[aria-current="page"] {
+  color: #E5CAA0;
+}
+@media print { .ckf-ribbon { display: none; } }
 </style>
 <script src="site-motion.js" defer></script>
 <script src="asc-campaign.js" defer></script>
 </head>
 <body>
+<div class="ckf-ribbon" role="navigation" aria-label="Calm Kids Family ecosystem">
+  <div class="ckf-ribbon-in">
+    <a class="ckf-ribbon-brand" href="https://calmkidsfamily.com/" target="_blank" rel="noopener">Calm Kids Family · Ages 2–12</a>
+    <div class="ckf-ribbon-links">
+      <a href="https://calmkidsfamily.com/tiny-tram/?c=sister_sobo_bar" target="_blank" rel="noopener">Tiny Tram (2–6)</a>
+      <a href="https://chinesegames-quiz.pages.dev/xuexue/" target="_blank" rel="noopener">學學中文樂園 (4–9)</a>
+      <a href="index.html" aria-current="page">Sobo Math (6–12)</a>
+      <a href="https://chinesegames-quiz.pages.dev/" target="_blank" rel="noopener">小學中文大冒險 (9–12)</a>
+    </div>
+  </div>
+</div>
 <header class="sb-topbar sb-topbar-mobile-static home-topbar">
   <div class="sb-topbar-in">
     <a class="sb-brand" href="index.html">

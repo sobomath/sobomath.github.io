@@ -170,6 +170,7 @@ a{color:var(--accent-dark)}
 .ws-trap{margin:6px 0 0 18px;font-size:0.82rem;color:var(--sb-gold-ink,#6E4F18);background:var(--sb-gold-50,#FBF7EE);border:1px solid var(--sb-border-gold);border-left:2.5px solid var(--sb-gold-500);padding:6px 11px;border-radius:7px}
 .print-qr-footer{margin-top:20px;padding-top:14px;border-top:1px dashed rgba(11,21,35,.22);display:flex;align-items:center;justify-content:space-between;gap:14px;page-break-inside:avoid;break-inside:avoid}
 .print-qr-text{font-size:0.79rem;color:var(--muted);line-height:1.5;min-width:0}
+.print-qr-brand{display:inline-flex;align-items:center;gap:6px;font-size:0.74rem;font-weight:800;letter-spacing:0.03em;color:var(--sb-gold-ink,#6E4F18);margin-bottom:3px}
 .print-qr-text b{color:var(--sb-navy-900);display:block;font-size:0.83rem;font-weight:750;margin-bottom:2px}
 .print-qr-box{width:56px;height:56px;flex-shrink:0;border:1px solid rgba(11,21,35,.14);border-radius:8px;padding:3px;background:#FFFFFF}
 .print-qr-box svg{width:100%;height:100%;display:block}
@@ -233,10 +234,12 @@ a{color:var(--accent-dark)}
   @page{size:A4 portrait;margin:11mm 13mm}
   body{background:#fff!important;color:#000;font-size:12px;line-height:1.48;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   .ws-diag-wrap,.ws-diag-wrap *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-  .no-print,.pro-16q-hint,.topbar,.sb-topbar,.breadcrumb,.hero,.builder-card,.toolbar,.ctrl-bar,.app-cta,.footer,.sb-footer{display:none!important}
+  .no-print,.pro-16q-hint,.pro-16q-hint.is-show,.topbar,.sb-topbar,.breadcrumb,.hero,.builder-card,.toolbar,.ctrl-bar,.app-cta,.footer,.sb-footer{display:none!important}
   .wrap{max-width:100%;padding:0}
   .paper{border:none!important;border-top:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;background:#fff!important}
-  .sheet-head{padding-bottom:8px;margin-bottom:8px}
+  .sheet-head{padding-bottom:8px;margin-bottom:8px;border-bottom:1.5px solid #000}
+  .sheet-title{font-size:14px;color:#000}
+  .sheet-sub{font-size:10.5px;color:#334155}
   .ws-item{padding:8px 0}
   .ws-diag-wrap{background:#fff;border:1px solid #cbd5e1;padding:4px 6px;margin:5px 0 3px 20px;max-width:calc(100% - 20px)}
   .ws-svg{max-height:136px;max-width:340px;width:auto;height:auto}
@@ -245,6 +248,11 @@ a{color:var(--accent-dark)}
   .ws-work{min-height:58px;margin:6px 0 2px 20px;padding:6px 10px;background:#fff;max-width:calc(100% - 20px)}
   .ws-work-eq{min-height:94px;gap:18px}
   .ws-mc-draft{min-height:38px;margin:5px 0 2px 20px;background:#fff;max-width:calc(100% - 20px)}
+  .print-qr-footer{display:flex!important;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:8px;border-top:1px solid #000;background:#fff;page-break-inside:avoid;break-inside:avoid}
+  .print-qr-brand{font-size:9.5px;color:#000;font-weight:800;letter-spacing:0.05em}
+  .print-qr-text{font-size:9.5px;color:#1e293b;line-height:1.4}
+  .print-qr-text b{font-size:10.5px;color:#000}
+  .print-qr-box{width:52px;height:52px;border:1px solid #000;border-radius:4px;padding:2px;background:#fff}
   .ans-box{display:block!important;page-break-before:always;break-before:page;border-top:1.5px solid #0B1523;margin-top:0;padding-top:8px}
   body.no-print-ans .ans-box{display:none!important}
 }
@@ -341,7 +349,7 @@ a{color:var(--accent-dark)}
     <label class="ctrl-chk"><input type="checkbox" id="chkDetail" checked><span id="lblDetail">顯示分步與常錯陷阱</span></label>
     <div class="masthead-row">
       <label class="ctrl-lbl" for="customMastheadInput" id="lblMasthead">導師／機構自訂頁眉（選填）：</label>
-      <input type="text" class="masthead-input" id="customMastheadInput" data-testid="exam-custom-masthead-input" maxlength="48" placeholder="例：明德數學教室・小六呈分試衝刺卷（留空即用預設標題）">
+      <input type="text" class="masthead-input" id="customMastheadInput" data-testid="exam-custom-masthead-input" maxlength="64" placeholder="例：明德數學教室・小六呈分試衝刺卷（留空即用預設標題）">
       <button type="button" class="masthead-clear" id="btnClearMasthead" style="display:none">重設預設</button>
     </div>
   </div>
@@ -368,12 +376,13 @@ a{color:var(--accent-dark)}
       <li class="loading-box">正在合拼所選單元題庫與向量圖表…</li>
     </ol>
 
-    <div class="print-qr-footer">
+    <div class="print-qr-footer" id="printQrFooter" data-testid="exam-powered-by-footer">
       <div class="print-qr-text">
+        <div class="print-qr-brand" id="qrBrand" data-testid="exam-powered-by-brand">Powered by Sobo Math · 香港 P1–P6 免費互動數學</div>
         <b id="qrTitle">▶ 這份溫習卷有題目卡關？掃描免費看互動圖解＋不洩底提示</b>
         <span id="qrSub">涵蓋香港 P1–P6 全 80 單元「先列式・再作答」＋ 粵／普／英讀題｜sobomath.github.io</span>
       </div>
-      <div class="print-qr-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" role="img" aria-label="Scan to download Sobo Math (iOS &amp; Android)" shape-rendering="crispEdges"><rect width="39" height="39" rx="2" fill="#ffffff"/><path d="M5 5h7v1h-7zM14 5h4v1h-4zM21 5h4v1h-4zM27 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM20 6h3v1h-3zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h3v1h-3zM33 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM29 8h3v1h-3zM33 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM15 9h3v1h-3zM19 9h1v1h-1zM21 9h5v1h-5zM27 9h1v1h-1zM29 9h3v1h-3zM33 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h3v1h-3zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM33 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h7v1h-7zM14 12h1v1h-1zM20 12h2v1h-2zM23 12h3v1h-3zM5 13h5v1h-5zM11 13h4v1h-4zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM16 14h3v1h-3zM22 14h6v1h-6zM29 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h2v1h-2zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h2v1h-2zM18 17h1v1h-1zM22 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h3v1h-3zM16 18h3v1h-3zM21 18h9v1h-9zM33 18h1v1h-1zM8 19h1v1h-1zM10 19h4v1h-4zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h1v1h-1zM26 19h1v1h-1zM29 19h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM24 20h2v1h-2zM29 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h2v1h-2zM15 22h4v1h-4zM21 22h1v1h-1zM23 22h2v1h-2zM27 22h3v1h-3zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM32 24h1v1h-1zM5 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM18 25h2v1h-2zM22 25h1v1h-1zM25 25h5v1h-5zM31 25h3v1h-3zM13 26h1v1h-1zM15 26h3v1h-3zM21 26h1v1h-1zM25 26h1v1h-1zM29 26h5v1h-5zM5 27h7v1h-7zM13 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h3v1h-3zM5 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM29 28h1v1h-1zM32 28h1v1h-1zM5 29h1v1h-1zM7 29h3v1h-3zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h3v1h-3zM25 29h5v1h-5zM31 29h1v1h-1zM5 30h1v1h-1zM7 30h3v1h-3zM11 30h1v1h-1zM13 30h5v1h-5zM19 30h1v1h-1zM21 30h1v1h-1zM28 30h1v1h-1zM30 30h2v1h-2zM33 30h1v1h-1zM5 31h1v1h-1zM7 31h3v1h-3zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h4v1h-4zM23 31h3v1h-3zM27 31h6v1h-6zM5 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h3v1h-3zM32 32h1v1h-1zM5 33h7v1h-7zM13 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1z" fill="#0d2137"/></svg></div>
+      <div class="print-qr-box" data-testid="exam-powered-by-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" role="img" aria-label="Scan to download Sobo Math (iOS &amp; Android)" shape-rendering="crispEdges"><rect width="39" height="39" rx="2" fill="#ffffff"/><path d="M5 5h7v1h-7zM14 5h4v1h-4zM21 5h4v1h-4zM27 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM20 6h3v1h-3zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h3v1h-3zM33 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM29 8h3v1h-3zM33 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM15 9h3v1h-3zM19 9h1v1h-1zM21 9h5v1h-5zM27 9h1v1h-1zM29 9h3v1h-3zM33 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h3v1h-3zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM33 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h7v1h-7zM14 12h1v1h-1zM20 12h2v1h-2zM23 12h3v1h-3zM5 13h5v1h-5zM11 13h4v1h-4zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM16 14h3v1h-3zM22 14h6v1h-6zM29 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h2v1h-2zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h2v1h-2zM18 17h1v1h-1zM22 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h3v1h-3zM16 18h3v1h-3zM21 18h9v1h-9zM33 18h1v1h-1zM8 19h1v1h-1zM10 19h4v1h-4zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h1v1h-1zM26 19h1v1h-1zM29 19h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM24 20h2v1h-2zM29 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h2v1h-2zM15 22h4v1h-4zM21 22h1v1h-1zM23 22h2v1h-2zM27 22h3v1h-3zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM32 24h1v1h-1zM5 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM18 25h2v1h-2zM22 25h1v1h-1zM25 25h5v1h-5zM31 25h3v1h-3zM13 26h1v1h-1zM15 26h3v1h-3zM21 26h1v1h-1zM25 26h1v1h-1zM29 26h5v1h-5zM5 27h7v1h-7zM13 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h3v1h-3zM5 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM29 28h1v1h-1zM32 28h1v1h-1zM5 29h1v1h-1zM7 29h3v1h-3zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h3v1h-3zM25 29h5v1h-5zM31 29h1v1h-1zM5 30h1v1h-1zM7 30h3v1h-3zM11 30h1v1h-1zM13 30h5v1h-5zM19 30h1v1h-1zM21 30h1v1h-1zM28 30h1v1h-1zM30 30h2v1h-2zM33 30h1v1h-1zM5 31h1v1h-1zM7 31h3v1h-3zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h4v1h-4zM23 31h3v1h-3zM27 31h6v1h-6zM5 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h3v1h-3zM32 32h1v1h-1zM5 33h7v1h-7zM13 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1z" fill="#0d2137"/></svg></div>
     </div>
 
     <section class="ans-box is-hidden" id="wsAnswerBox" data-testid="exam-answer-box">
@@ -480,6 +489,8 @@ a{color:var(--accent-dark)}
       pro16qHtml: '<strong>Sobo Math PRO 全學期操卷升級：</strong>16 題已接近校內限時測考篇幅 — App PRO 支援自動倒數計時、逐題用時分析與全 80 單元錯題自動補底。',
       pro16qCta: 'App Store 免費下載體驗 PRO →',
       poweredBy: 'Powered by Sobo Math',
+      qrBrand: 'Powered by Sobo Math · 香港 P1–P6 免費互動數學',
+      loadErr: '載入題庫失敗：',
       sheetTitle: 'Sobo Math 香港小學數學・跨單元測考溫習卷',
       workEq: '列式：________________________________________',
       workDraft: '計算過程／草稿區',
@@ -538,6 +549,8 @@ a{color:var(--accent-dark)}
       pro16qHtml: '<strong>Sobo Math PRO 全学期刷卷升级：</strong>16 题已接近校内限时测考篇幅 — App PRO 支持自动倒数计时、逐题用时分析与全 80 单元错题自动补底。',
       pro16qCta: 'App Store 免费下载体验 PRO →',
       poweredBy: 'Powered by Sobo Math',
+      qrBrand: 'Powered by Sobo Math · 香港 P1–P6 免费互动数学',
+      loadErr: '载入题库失败：',
       sheetTitle: 'Sobo Math 香港小学数学・跨单元测考复习卷',
       workEq: '列式：________________________________________',
       workDraft: '计算过程／草稿区',
@@ -596,6 +609,8 @@ a{color:var(--accent-dark)}
       pro16qHtml: '<strong>Sobo Math PRO Full-Term Upgrade:</strong> 16 Qs matches full HK test length — unlock automated countdowns, per-question pacing &amp; all 80 EDB weak-spot drills in App PRO.',
       pro16qCta: 'Try Sobo Math PRO on App Store →',
       poweredBy: 'Powered by Sobo Math',
+      qrBrand: 'Powered by Sobo Math · Free HK P1–P6 Interactive Maths',
+      loadErr: 'Failed to load question bank: ',
       sheetTitle: 'Sobo Math HK Primary Maths · Multi-Unit Revision Pack',
       workEq: 'Equation: ____________________________________',
       workDraft: 'Working space',
@@ -848,6 +863,7 @@ a{color:var(--accent-dark)}
     setText('pro16qLink', T.pro16qCta);
     var proHint = document.getElementById('pro16qHint');
     if(proHint) proHint.classList.toggle('is-show', qCount >= 16);
+    setText('qrBrand', T.qrBrand);
     setText('qrTitle', T.qrTitle);
     setText('qrSub', T.qrSub);
     setText('ctaTitle', T.ctaTitle);
@@ -879,7 +895,8 @@ a{color:var(--accent-dark)}
       if(UNIT_MAP[selectedIds[i]]) codes.push(UNIT_MAP[selectedIds[i]].code);
     }
     var baseTitle = customMasthead ? customMasthead : T.sheetTitle;
-    setText('sheetTitle', baseTitle + (codes.length ? ('｜' + codes.join(' · ')) : ''));
+    var titleSep = isEn ? ' | ' : '｜';
+    setText('sheetTitle', baseTitle + (codes.length ? (titleSep + codes.join(' · ')) : ''));
     var subMeta = isEn
       ? (selectedIds.length + ' units merged · ' + curItems.length + ' questions · Set #' + seed)
       : (isSc
@@ -1015,7 +1032,7 @@ a{color:var(--accent-dark)}
       renderPaper();
     }).catch(function(err){
       if(mySeq !== buildSeq) return;
-      setHtml('wsQuestionList', '<li class="loading-box">載入題庫失敗：' + escHtml(String(err)) + '</li>');
+      setHtml('wsQuestionList', '<li class="loading-box">' + escHtml((UI[lang] || UI.tc).loadErr + String(err)) + '</li>');
     });
   }
 
@@ -1106,7 +1123,7 @@ a{color:var(--accent-dark)}
   var mClearEl = document.getElementById('btnClearMasthead');
   if(mInputEl){
     mInputEl.oninput = function(){
-      customMasthead = String(this.value || '').trim().slice(0, 48);
+      customMasthead = String(this.value || '').trim().slice(0, 64);
       try { if(customMasthead) localStorage.setItem('sobo_exam_masthead', customMasthead); else localStorage.removeItem('sobo_exam_masthead'); } catch(e){}
       if(mClearEl) mClearEl.style.display = customMasthead ? '' : 'none';
       renderPaper();
@@ -1126,7 +1143,7 @@ a{color:var(--accent-dark)}
   try {
     var savedMh = localStorage.getItem('sobo_exam_masthead');
     if(savedMh){
-      customMasthead = String(savedMh).trim().slice(0, 48);
+      customMasthead = String(savedMh).trim().slice(0, 64);
       if(mInputEl) mInputEl.value = customMasthead;
     }
   } catch(e){}

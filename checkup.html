@@ -337,7 +337,7 @@
         </button>
       </div>
       <div class="sister-app-strip" data-testid="checkup-chinese-crosspromo">
-        <span id="sisterStripTxt"><strong>同廠中數雙科配搭：</strong>同時強化香港小學中文詞彙、成語與閱讀理解 —《小學中文大冒險》（零廣告 Zero-SDK）</span>
+        <span id="sisterStripTxt"><strong>同廠家庭中數雙科配搭：</strong>同時強化香港小學中文詞彙、成語與閱讀理解 —《小學中文大冒險》（零廣告 Zero-SDK）</span>
         <span class="sister-app-links">
           <a id="sisterIosLink" href="https://apps.apple.com/hk/app/id6761062579?ct=sobo_web_checkup&amp;mt=8" target="_blank" rel="noopener">App Store (iOS) →</a>
           <a id="sisterPlayLink" href="https://play.google.com/store/apps/details?id=com.chinesegames.app&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dcheckup_crosspromo" target="_blank" rel="noopener">Google Play →</a>
@@ -357,7 +357,7 @@
       <a href="worksheets/exam-pack.html" id="ftPack">測考合併組卷</a>
       <a href="curriculum.html" id="ftCurr">EDB 課程總覽</a>
       <a href="privacy.html" id="ftPriv">私隱政策</a>
-      <a href="https://apps.apple.com/app/apple-store/id6814555489?pt=128690758&amp;ct=sister_sobo_checkup&amp;mt=8" target="_blank" rel="noopener" data-tc="家有 2–5 歲？Tiny Tram 叮叮小電車" data-sc="家有 2–5 岁？Tiny Tram 叮叮小电车" data-en="Ages 2–6: Tiny Tram">家有 2–5 歲？Tiny Tram 叮叮小電車</a>
+      <a href="https://calmkidsfamily.com/tiny-tram/?c=sister_sobo_checkup" target="_blank" rel="noopener" data-tc="家有 2–5 歲？Tiny Tram 叮叮小電車" data-sc="家有 2–5 岁？Tiny Tram 叮叮小电车" data-en="Ages 2–6: Tiny Tram">家有 2–5 歲？Tiny Tram 叮叮小電車</a>
     </div>
   </div>
 </footer>
@@ -454,7 +454,7 @@
       syncCopy: '複製同步碼', syncCopied: '已複製',
       resIos: 'App Store (iOS) 免費下載', resPlay: 'Google Play (Android)',
       resPack: '自訂校內測考合併 A4 卷', resWa: 'WhatsApp 分享給家長', retake: '測另一個年級',
-      sisterStripHtml: '<strong>同廠中數雙科配搭：</strong>同時強化香港小學中文詞彙、成語與閱讀理解 —《小學中文大冒險》（零廣告 Zero-SDK）',
+      sisterStripHtml: '<strong>同廠家庭中數雙科配搭：</strong>同時強化香港小學中文詞彙、成語與閱讀理解 —《小學中文大冒險》（零廣告 Zero-SDK）',
       footTxt: '© 2026 Ryan Yeung Studio · Sobo Math（零廣告零追蹤，所有測驗結果只保留在你的裝置瀏覽器內）',
       ftHome: '主頁', ftTry: '互動教具試玩', ftWs: '80 單元工作紙', ftPack: '測考合併組卷', ftCurr: 'EDB 課程總覽', ftPriv: '私隱政策'
     },
@@ -491,7 +491,7 @@
       syncCopy: '复制同步码', syncCopied: '已复制',
       resIos: 'App Store (iOS) 免费下载', resPlay: 'Google Play (Android)',
       resPack: '自订校内测考合并 A4 卷', resWa: 'WhatsApp 分享给家长', retake: '测另一个年级',
-      sisterStripHtml: '<strong>同厂中数双科配搭：</strong>同时强化香港小学中文词汇、成语与阅读理解 —《小学中文大冒险》（零广告 Zero-SDK）',
+      sisterStripHtml: '<strong>同厂家庭中数双科配搭：</strong>同时强化香港小学中文词汇、成语与阅读理解 —《小学中文大冒险》（零广告 Zero-SDK）',
       footTxt: '© 2026 Ryan Yeung Studio · Sobo Math（零广告零追踪，所有测验结果只保留在你的装置浏览器内）',
       ftHome: '主页', ftTry: '互动教具试玩', ftWs: '80 单元工作纸', ftPack: '测考合并组卷', ftCurr: 'EDB 课程总览', ftPriv: '隐私政策'
     },
@@ -528,7 +528,7 @@
       syncCopy: 'Copy Code', syncCopied: 'Copied',
       resIos: 'Download Free on App Store', resPlay: 'Google Play (Android)',
       resPack: 'Build Multi-Unit A4 Exam Pack', resWa: 'Share Checkup on WhatsApp', retake: 'Test Another Grade',
-      sisterStripHtml: '<strong>Dual-Subject Pairing:</strong> Strengthen HK Primary Chinese vocabulary, idioms &amp; comprehension with sister app <strong>Primary Chinese Adventure</strong> (Zero-SDK)',
+      sisterStripHtml: '<strong>Zero-Ad Dual-Subject Family Pairing:</strong> Strengthen HK primary Chinese vocabulary, idioms &amp; comprehension with sister app <strong>Primary Chinese Adventure</strong> (Zero-SDK)',
       footTxt: '© 2026 Ryan Yeung Studio · Sobo Math (Zero ads, zero tracking — all results stay strictly on your device)',
       ftHome: 'Home', ftTry: 'Interactive Labs', ftWs: '80 Worksheets', ftPack: 'Exam Paper Builder', ftCurr: 'EDB Curriculum', ftPriv: 'Privacy'
     }
@@ -538,6 +538,7 @@
 
   function applyChrome(){
     var u = UI[lang] || UI.tc;
+    document.documentElement.lang = lang === 'en' ? 'en-HK' : (lang === 'sc' ? 'zh-Hans' : 'zh-Hant-HK');
     document.getElementById('brandSub').textContent = u.brandSub;
     document.getElementById('navTry').textContent = u.navTry;
     document.getElementById('navWs').textContent = u.navWs;
@@ -577,6 +578,9 @@
     document.getElementById('ftPack').textContent = u.ftPack;
     document.getElementById('ftCurr').textContent = u.ftCurr;
     document.getElementById('ftPriv').textContent = u.ftPriv;
+    Array.prototype.slice.call(document.querySelectorAll('[data-' + lang + ']')).forEach(function(el){
+      el.textContent = el.getAttribute('data-' + lang);
+    });
     renderGradeGrid();
     if (curGrade && document.getElementById('stepQuiz').style.display !== 'none') renderQuestion();
     if (curGrade && document.getElementById('stepResult').style.display !== 'none') renderResult();
@@ -713,6 +717,13 @@
             syncCopyTimer = null;
           }, 2400);
         };
+      }
+      var playBtn = document.getElementById('resPlayBtn');
+      if (playBtn && playBtn.getAttribute('href')) {
+        var basePlayHref = playBtn.getAttribute('data-base-href') || playBtn.getAttribute('href').split('&referrer=')[0];
+        playBtn.setAttribute('data-base-href', basePlayHref);
+        playBtn.href = basePlayHref + '&referrer=' +
+          encodeURIComponent('utm_source=sobomath_web&utm_medium=checkup_result&utm_content=ck_' + syncCode);
       }
     }
     var weakestStrandKey = '';

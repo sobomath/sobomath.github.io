@@ -188,6 +188,9 @@ h1, h2, .sb-section-sub {
   font-size: 0.78rem;
   user-select: none;
 }
+.hero-sublink-dot:first-child {
+  display: none;
+}
 
 /* ── Museum-Grade Dark Glass Showcase Card ── */
 .hero-showcase {
@@ -1297,20 +1300,24 @@ h1, h2, .sb-section-sub {
 .ckf-ribbon-links a[aria-current="page"] {
   color: #E5CAA0;
 }
+@media (max-width: 640px) {
+  .ckf-ribbon-in { padding: 6px 14px; gap: 4px 10px; }
+  .ckf-ribbon-links { gap: 4px 10px; }
+}
 @media print { .ckf-ribbon { display: none; } }
 </style>
 <script src="site-motion.js" defer></script>
 <script src="asc-campaign.js" defer></script>
 </head>
 <body>
-<div class="ckf-ribbon" role="navigation" aria-label="Calm Kids Family ecosystem">
+<div class="ckf-ribbon" data-testid="home-ckf-ribbon" role="navigation" aria-label="Calm Kids Family ecosystem">
   <div class="ckf-ribbon-in">
     <a class="ckf-ribbon-brand" href="https://calmkidsfamily.com/" target="_blank" rel="noopener">Calm Kids Family · Ages 2–12</a>
     <div class="ckf-ribbon-links">
       <a href="https://calmkidsfamily.com/tiny-tram/?c=sister_sobo_bar" target="_blank" rel="noopener">Tiny Tram (2–6)</a>
-      <a href="https://chinesegames-quiz.pages.dev/xuexue/" target="_blank" rel="noopener">學學中文樂園 (4–9)</a>
+      <a href="https://chinesegames-quiz.pages.dev/xuexue/" target="_blank" rel="noopener" data-tc="學學中文樂園 (4–9)" data-sc="学学中文乐园 (4–9)" data-en="XueXue Chinese (4–9)">學學中文樂園 (4–9)</a>
       <a href="index.html" aria-current="page">Sobo Math (6–12)</a>
-      <a href="https://chinesegames-quiz.pages.dev/" target="_blank" rel="noopener">小學中文大冒險 (9–12)</a>
+      <a href="https://chinesegames-quiz.pages.dev/" target="_blank" rel="noopener" data-tc="小學中文大冒險 (9–12)" data-sc="小学中文大冒险 (9–12)" data-en="Primary Chinese (9–12)">小學中文大冒險 (9–12)</a>
     </div>
   </div>
 </div>
@@ -1448,12 +1455,12 @@ h1, h2, .sb-section-sub {
     </div>
 
     <div class="g-tabs" id="gradeHubTabs" role="tablist" aria-label="Primary 1 to 6 grade switcher">
-      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P1" data-testid="home-grade-P1"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span>P1 小一</span></span><small class="sb-num">11 單元</small></button>
-      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P2" data-testid="home-grade-P2"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span>P2 小二</span></span><small class="sb-num">15 單元</small></button>
-      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P3" data-testid="home-grade-P3"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span>P3 小三</span></span><small class="sb-num">13 單元</small></button>
-      <button type="button" class="g-tab active" role="tab" aria-selected="true" data-grade="P4" data-testid="home-grade-P4"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span>P4 小四</span></span><small class="sb-num">14 單元</small></button>
-      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P5" data-testid="home-grade-P5"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span>P5 小五</span></span><small class="sb-num">12 單元</small></button>
-      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P6" data-testid="home-grade-P6"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span>P6 小六</span></span><small class="sb-num">呈分試</small></button>
+      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P1" data-testid="home-grade-P1"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span data-tc="P1 小一" data-sc="P1 小一" data-en="Primary 1">P1 小一</span></span><small class="sb-num" data-tc="11 單元" data-sc="11 单元" data-en="11 Units">11 單元</small></button>
+      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P2" data-testid="home-grade-P2"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span data-tc="P2 小二" data-sc="P2 小二" data-en="Primary 2">P2 小二</span></span><small class="sb-num" data-tc="15 單元" data-sc="15 单元" data-en="15 Units">15 單元</small></button>
+      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P3" data-testid="home-grade-P3"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span data-tc="P3 小三" data-sc="P3 小三" data-en="Primary 3">P3 小三</span></span><small class="sb-num" data-tc="13 單元" data-sc="13 单元" data-en="13 Units">13 單元</small></button>
+      <button type="button" class="g-tab active" role="tab" aria-selected="true" data-grade="P4" data-testid="home-grade-P4"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span data-tc="P4 小四" data-sc="P4 小四" data-en="Primary 4">P4 小四</span></span><small class="sb-num" data-tc="14 單元" data-sc="14 单元" data-en="14 Units">14 單元</small></button>
+      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P5" data-testid="home-grade-P5"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span data-tc="P5 小五" data-sc="P5 小五" data-en="Primary 5">P5 小五</span></span><small class="sb-num" data-tc="12 單元" data-sc="12 单元" data-en="12 Units">12 單元</small></button>
+      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P6" data-testid="home-grade-P6"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span data-tc="P6 小六" data-sc="P6 小六" data-en="Primary 6">P6 小六</span></span><small class="sb-num" data-tc="呈分試" data-sc="呈分试" data-en="SSPA">呈分試</small></button>
     </div>
 
     <div class="g-panel" id="gradeHubPanel"></div>
@@ -1551,7 +1558,7 @@ h1, h2, .sb-section-sub {
     <div class="gvp-bento sb-stagger">
       <article class="gvp-card">
         <div class="gvp-card-top">
-          <span class="sb-pill sb-grade-p6">小六 6N1</span>
+          <span class="sb-pill sb-grade-p6" data-tc="小六 6N1" data-sc="小六 6N1" data-en="P6 · 6N1">小六 6N1</span>
           <span class="gvp-lab-code">LAB 01</span>
         </div>
         <div class="gvp-svg-stage">
@@ -1570,7 +1577,7 @@ h1, h2, .sb-section-sub {
 
       <article class="gvp-card">
         <div class="gvp-card-top">
-          <span class="sb-pill sb-grade-p6">小六 6D4</span>
+          <span class="sb-pill sb-grade-p6" data-tc="小六 6D4" data-sc="小六 6D4" data-en="P6 · 6D4">小六 6D4</span>
           <span class="gvp-lab-code">LAB 02</span>
         </div>
         <div class="gvp-svg-stage">
@@ -1589,7 +1596,7 @@ h1, h2, .sb-section-sub {
 
       <article class="gvp-card">
         <div class="gvp-card-top">
-          <span class="sb-pill sb-grade-p5">小五 5N2</span>
+          <span class="sb-pill sb-grade-p5" data-tc="小五 5N2" data-sc="小五 5N2" data-en="P5 · 5N2">小五 5N2</span>
           <span class="gvp-lab-code">LAB 03</span>
         </div>
         <div class="gvp-svg-stage">
@@ -1608,7 +1615,7 @@ h1, h2, .sb-section-sub {
 
       <article class="gvp-card">
         <div class="gvp-card-top">
-          <span class="sb-pill sb-grade-p3">小三 3S2</span>
+          <span class="sb-pill sb-grade-p3" data-tc="小三 3S2" data-sc="小三 3S2" data-en="P3 · 3S2">小三 3S2</span>
           <span class="gvp-lab-code">LAB 04</span>
         </div>
         <div class="gvp-svg-stage">
@@ -1627,11 +1634,11 @@ h1, h2, .sb-section-sub {
 
       <article class="gvp-card">
         <div class="gvp-card-top">
-          <span class="sb-pill sb-grade-p2">小二 2S3</span>
+          <span class="sb-pill sb-grade-p2" data-tc="小二 2S3" data-sc="小二 2S3" data-en="P2 · 2S3">小二 2S3</span>
           <span class="gvp-lab-code">LAB 05</span>
         </div>
         <div class="gvp-svg-stage">
-          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><circle cx="90" cy="21" r="17" fill="#F2F5F9" stroke="#184A7A" stroke-width="1.6" stroke-dasharray="3,2"/><rect x="112" y="13" width="24" height="16" rx="4" fill="#8E2424"/><text x="124" y="24" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">北N</text><polygon points="90,32 84,14 90,18 96,14" fill="#BD9344" stroke="#6E4F18" stroke-width="1"/></svg>
+          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><circle cx="90" cy="21" r="17" fill="#F2F5F9" stroke="#184A7A" stroke-width="1.6" stroke-dasharray="3,2"/><rect x="112" y="13" width="24" height="16" rx="4" fill="#8E2424"/><text x="124" y="24" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff" data-tc="北N" data-sc="北N" data-en="N">北N</text><polygon points="90,32 84,14 90,18 96,14" fill="#BD9344" stroke="#6E4F18" stroke-width="1"/></svg>
         </div>
         <h3 data-tc="旋北地圖＋小寶轉身" data-sc="旋北地图＋小宝转身" data-en="Rotating Park Compass">旋北地圖＋小寶轉身</h3>
         <div class="gvp-compare">
@@ -1683,12 +1690,12 @@ h1, h2, .sb-section-sub {
           <p data-tc="涵蓋小一至小六五大範疇共 80 個單元、417 個關卡、11,032 題（奇幻草原 → 寶石洞穴 → 彩虹瀑布 → 森林村莊 → 海洋群島 → 天空王國），一站式銜接整個小學。" data-sc="涵盖小一至小六五大范畴共 80 个单元、417 个关卡、11,032 题（奇幻草原 → 宝石洞穴 → 彩虹瀑布 → 森林村庄 → 海洋群岛 → 天空王国），一站式衔接整个小学。" data-en="Covers all 5 strands across 80 units, 417 stages &amp; 11,032 questions from P1 Wonder Meadow to P6 Sky Kingdom.">涵蓋小一至小六五大範疇共 80 個單元、417 個關卡、11,032 題（奇幻草原 → 寶石洞穴 → 彩虹瀑布 → 森林村莊 → 海洋群島 → 天空王國），一站式銜接整個小學。</p>
         </div>
         <div class="worlds-strip">
-          <span class="sb-pill sb-grade-p1">P1 奇幻草原</span>
-          <span class="sb-pill sb-grade-p2">P2 寶石洞穴</span>
-          <span class="sb-pill sb-grade-p3">P3 彩虹瀑布</span>
-          <span class="sb-pill sb-grade-p4">P4 森林村莊</span>
-          <span class="sb-pill sb-grade-p5">P5 海洋群島</span>
-          <span class="sb-pill sb-grade-p6">P6 天空王國</span>
+          <span class="sb-pill sb-grade-p1" data-tc="P1 奇幻草原" data-sc="P1 奇幻草原" data-en="P1 Wonder Meadow">P1 奇幻草原</span>
+          <span class="sb-pill sb-grade-p2" data-tc="P2 寶石洞穴" data-sc="P2 宝石洞穴" data-en="P2 Crystal Caverns">P2 寶石洞穴</span>
+          <span class="sb-pill sb-grade-p3" data-tc="P3 彩虹瀑布" data-sc="P3 彩虹瀑布" data-en="P3 Rainbow Falls">P3 彩虹瀑布</span>
+          <span class="sb-pill sb-grade-p4" data-tc="P4 森林村莊" data-sc="P4 森林村庄" data-en="P4 Forest Village">P4 森林村莊</span>
+          <span class="sb-pill sb-grade-p5" data-tc="P5 海洋群島" data-sc="P5 海洋群岛" data-en="P5 Ocean Islands">P5 海洋群島</span>
+          <span class="sb-pill sb-grade-p6" data-tc="P6 天空王國" data-sc="P6 天空王国" data-en="P6 Sky Kingdom">P6 天空王國</span>
         </div>
       </article>
 
@@ -1699,8 +1706,8 @@ h1, h2, .sb-section-sub {
           <p data-tc="一按切換繁體中文、簡體中文及正宗香港英式 EMI 英文題目（如 H.C.F.、trapezium），獨立選擇廣東話、普通話或英語朗讀，津校、直資及英小同適用。" data-sc="一按切换繁体中文、简体中文及正宗香港英式 EMI 英文题目（如 H.C.F.、trapezium），独立选择广东话、普通话或英语朗读，津校、直资及英小同适用。" data-en="One-tap switching between Traditional Chinese, Simplified Chinese &amp; authentic HK EMI English (H.C.F., trapezium) with full speech audio.">一按切換繁體中文、簡體中文及正宗香港英式 EMI 英文題目（如 H.C.F.、trapezium），獨立選擇廣東話、普通話或英語朗讀，津校、直資及英小同適用。</p>
         </div>
         <div class="bento-kpi-bar">
-          <span class="bento-kpi">粵語讀題</span>
-          <span class="bento-kpi">普通話</span>
+          <span class="bento-kpi" data-tc="粵語讀題" data-sc="粤语读题" data-en="Cantonese Voice">粵語讀題</span>
+          <span class="bento-kpi" data-tc="普通話" data-sc="普通话" data-en="Mandarin">普通話</span>
           <span class="bento-kpi">HK EMI English</span>
         </div>
       </article>
@@ -1734,7 +1741,7 @@ h1, h2, .sb-section-sub {
           </span>
           <span class="sb-pill sb-pill-cobalt">
             <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
-            <span>Zero-SDK · 家長閘</span>
+            <span data-tc="Zero-SDK · 家長閘" data-sc="Zero-SDK · 家长闸" data-en="Zero-SDK · Parental Gate">Zero-SDK · 家長閘</span>
           </span>
         </div>
       </article>
@@ -1881,7 +1888,7 @@ h1, h2, .sb-section-sub {
         <span class="tile-desc" data-tc="免費投影白板教具＋學生批量優惠碼授權（Apple Offer / Play Promo）" data-sc="免费投影白板教具＋学生批量优惠码授权（Apple Offer / Play Promo）" data-en="Free classroom whiteboard labs + bulk student codes &amp; VPP">免費投影白板教具＋學生批量優惠碼授權（Apple Offer / Play Promo）</span>
       </a>
 
-      <a class="sb-card sb-card-hover link-tile" href="https://apps.apple.com/app/apple-store/id6814555489?pt=128690758&amp;ct=sister_sobo_tile&amp;mt=8" target="_blank" rel="noopener">
+      <a class="sb-card sb-card-hover link-tile" href="https://calmkidsfamily.com/tiny-tram/?c=sister_sobo_tile" target="_blank" rel="noopener">
         <div class="link-tile-head">
           <span class="link-tile-title">
             <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="14" rx="3"/><path d="M8 18v2M16 18v2M4 11h16M12 2v2"/></svg>
@@ -1911,7 +1918,7 @@ h1, h2, .sb-section-sub {
       <div>
         <div class="dual-subject-eyebrow" data-tc="RYAN YEUNG STUDIO · 零廣告香港小學中數雙科生態" data-sc="RYAN YEUNG STUDIO · 零广告香港小学中数双科生态" data-en="RYAN YEUNG STUDIO · ZERO-AD HK PRIMARY ECOSYSTEM">RYAN YEUNG STUDIO · 零廣告香港小學中數雙科生態</div>
         <h2 data-tc="中文與數學同步打好根基：同廠出品《小學中文大冒險》" data-sc="中文与数学同步打好根基：同厂出品《小学中文大冒险》" data-en="Pair Maths with Chinese: Sister App — Primary Chinese Adventure">中文與數學同步打好根基：同廠出品《小學中文大冒險》</h2>
-        <p data-html-tc="同由香港三孩爸爸獨立研發、恪守 <strong>Zero-SDK 零廣告零追蹤</strong>。覆蓋香港小學必考字詞辨析、成語運用、語文基礎與閱讀理解闖關，讓孩子每天 15 分鐘把主科中數一次練穩。" data-html-sc="同由香港三孩爸爸独立研发、恪守 <strong>Zero-SDK 零广告零追踪</strong>。覆盖香港小学必考字词辨析、成语运用、语文基础与阅读理解闯关，让孩子每天 15 分钟把主科中数一次练稳。" data-html-en="Crafted by the same HK dad-of-3 studio with the exact same <strong>Zero-SDK, zero-ad privacy pledge</strong>. Master HK primary Chinese vocabulary, idioms, grammar &amp; comprehension alongside Sobo Math.">同由香港三孩爸爸獨立研發、恪守 <strong>Zero-SDK 零廣告零追蹤</strong>。覆蓋香港小學必考字詞辨析、成語運用、語文基礎與閱讀理解闖關，讓孩子每天 15 分鐘把主科中數一次練穩。</p>
+        <p data-html-tc="同由香港三孩爸爸獨立研發、恪守 <strong>Zero-SDK 零廣告零追蹤</strong>。覆蓋香港小學必考字詞辨析、成語運用、語文基礎與閱讀理解闖關，與 Sobo Math 組成家庭中數雙科配搭，每天 15 分鐘把小學兩大主科一次練穩。" data-html-sc="同由香港三孩爸爸独立研发、恪守 <strong>Zero-SDK 零广告零追踪</strong>。覆盖香港小学必考字词辨析、成语运用、语文基础与阅读理解闯关，与 Sobo Math 组成家庭中数双科配搭，每天 15 分钟把小学两大主科一次练稳。" data-html-en="Crafted by the same HK dad-of-3 studio with our strict <strong>Zero-SDK, zero-ad privacy pledge</strong>. Pair Sobo Math with HK primary Chinese vocabulary, idioms, grammar &amp; comprehension for complete dual-subject family value in 15 minutes a day.">同由香港三孩爸爸獨立研發、恪守 <strong>Zero-SDK 零廣告零追蹤</strong>。覆蓋香港小學必考字詞辨析、成語運用、語文基礎與閱讀理解闖關，與 Sobo Math 組成家庭中數雙科配搭，每天 15 分鐘把小學兩大主科一次練穩。</p>
       </div>
       <div class="dual-subject-actions">
         <div class="dual-subject-badges">
@@ -1935,7 +1942,7 @@ h1, h2, .sb-section-sub {
 
 <footer class="sb-footer">
   <div class="sb-footer-in">
-    <p>© 2026 Ryan Yeung Studio · Sobo Math（與同廠《小學中文大冒險》組成零廣告香港小學中數雙科生態，並非香港教育局官方出品）</p>
+    <p data-tc="© 2026 Ryan Yeung Studio · Sobo Math（與同廠《小學中文大冒險》組成零廣告香港小學中數雙科生態，並非香港教育局官方出品）" data-sc="© 2026 Ryan Yeung Studio · Sobo Math（与同厂《小学中文大冒险》组成零广告香港小学中数双科生态，并非香港教育局官方出品）" data-en="© 2026 Ryan Yeung Studio · Sobo Math (Part of our zero-ad HK primary Maths &amp; Chinese family studio; not affiliated with Hong Kong EDB)">© 2026 Ryan Yeung Studio · Sobo Math（與同廠《小學中文大冒險》組成零廣告香港小學中數雙科生態，並非香港教育局官方出品）</p>
     <div class="sb-footer-links">
       <a href="checkup.html" data-tc="2 分鐘弱項速測" data-sc="2 分钟弱项速测" data-en="2-Min Checkup">2 分鐘弱項速測</a>
       <a href="try.html" data-tc="互動教學試玩" data-sc="互动教学试玩" data-en="Interactive Labs">互動教學試玩</a>
@@ -1945,8 +1952,8 @@ h1, h2, .sb-section-sub {
       <a href="tutors.html" data-tc="導師／補習社合作" data-sc="导师／补习社合作" data-en="Tutors">導師／補習社合作</a>
       <a href="support.html" data-tc="支援中心" data-sc="支持中心" data-en="Support">支援中心</a>
       <a href="privacy.html" data-tc="私隱政策" data-sc="隐私政策" data-en="Privacy">私隱政策</a>
-      <a href="https://apps.apple.com/app/apple-store/id6814555489?pt=128690758&amp;ct=sister_sobo&amp;mt=8" target="_blank" rel="noopener" data-tc="幼兒啟蒙：Tiny Tram (2–6歲)" data-sc="幼儿启蒙：Tiny Tram (2–6岁)" data-en="Ages 2–6: Tiny Tram">幼兒啟蒙：Tiny Tram (2–6歲)</a>
-      <a href="https://sisiyeung1126-max.github.io/star-cards-support/next/" target="_blank" rel="noopener" data-tc="2–12 歲全系列路線圖" data-sc="2–12 岁全系列路线图" data-en="Ages 2–12 Family Roadmap">2–12 歲全系列路線圖</a>
+      <a href="https://calmkidsfamily.com/tiny-tram/?c=sister_sobo" target="_blank" rel="noopener" data-tc="幼兒啟蒙：Tiny Tram (2–6歲)" data-sc="幼儿启蒙：Tiny Tram (2–6岁)" data-en="Ages 2–6: Tiny Tram">幼兒啟蒙：Tiny Tram (2–6歲)</a>
+      <a href="https://calmkidsfamily.com/" target="_blank" rel="noopener" data-tc="Calm Kids Family 2–12 歲家族" data-sc="Calm Kids Family 2–12 岁家族" data-en="Calm Kids Family (Ages 2–12)">Calm Kids Family 2–12 歲家族</a>
       <a href="https://apps.apple.com/app/id6785965928?action=write-review" target="_blank" rel="noopener" data-tc="App Store 評分" data-sc="App Store 评分" data-en="Rate on App Store">App Store 評分</a>
     </div>
   </div>
@@ -2033,117 +2040,118 @@ h1, h2, .sb-section-sub {
 
   var ITEMS_BY_GRADE = {
     P1: {
-      tag: '小一 1N2 湊十法（免掰手指）',
-      q: '碟上原本有 8 粒提子，媽媽再放 7 粒，共有多少粒提子？',
-      eqPrompt: '第一步：用「湊十法」先拆 7，應該點拆先可以同 8 湊成 10？',
+      tag: { tc: '小一 1N2 湊十法（免掰手指）', sc: '小一 1N2 凑十法（免掰手指）', en: 'P1 · 1N2 Make-10 Strategy' },
+      q: { tc: '碟上原本有 8 粒提子，媽媽再放 7 粒，共有多少粒提子？', sc: '碟上原本有 8 粒葡萄，妈妈再放 7 粒，共有多少粒葡萄？', en: 'There are 8 grapes on a plate. Mum adds 7 more grapes. How many grapes are there altogether?' },
+      eqPrompt: { tc: '第一步：用「湊十法」先拆 7，應該點拆先可以同 8 湊成 10？', sc: '第一步：用“凑十法”先拆 7，应该怎么拆才能和 8 凑成 10？', en: 'Step 1: Using Make-10, how should we split 7 so part of it makes 10 with 8?' },
       eqOpts: [
-        { text: '把 7 分成 2 和 5（先算 8 + 2 = 10）', ok: true, fb: '正確：8 差 2 就滿 10，把 7 拆成 2 和 5，先湊成 10 再加 5。' },
-        { text: '把 7 分成 1 和 6', ok: false, fb: '提示：8 + 1 只有 9，還差 1 才湊滿十格陣。' },
-        { text: '把 7 分成 3 和 4', ok: false, fb: '提示：8 + 3 會超過 10，看看 8 加幾剛好等於 10？' },
-        { text: '逐隻手指數 7 次', ok: false, fb: '思考建議：數手指又慢又易數漏，試試把 7 拆成哪兩個數先幫 8 湊滿 10。' }
+        { text: { tc: '把 7 分成 2 和 5（先算 8 + 2 = 10）', sc: '把 7 分成 2 和 5（先算 8 + 2 = 10）', en: 'Split 7 into 2 and 5 (8 + 2 = 10 first)' }, ok: true, fb: { tc: '正確：8 差 2 就滿 10，把 7 拆成 2 和 5，先湊成 10 再加 5。', sc: '正确：8 差 2 就满 10，把 7 拆成 2 和 5，先凑成 10 再加 5。', en: 'Correct: 8 needs 2 to reach 10, so split 7 into 2 and 5, then add 5 to 10.' } },
+        { text: { tc: '把 7 分成 1 和 6', sc: '把 7 分成 1 和 6', en: 'Split 7 into 1 and 6' }, ok: false, fb: { tc: '提示：8 + 1 只有 9，還差 1 才湊滿十格陣。', sc: '提示：8 + 1 只有 9，还差 1 才凑满十格阵。', en: 'Hint: 8 + 1 only gives 9 — still 1 short of filling the ten-frame.' } },
+        { text: { tc: '把 7 分成 3 和 4', sc: '把 7 分成 3 和 4', en: 'Split 7 into 3 and 4' }, ok: false, fb: { tc: '提示：8 + 3 會超過 10，看看 8 加幾剛好等於 10？', sc: '提示：8 + 3 会超过 10，看看 8 加几刚好等于 10？', en: 'Hint: 8 + 3 goes past 10. What number added to 8 equals exactly 10?' } },
+        { text: { tc: '逐隻手指數 7 次', sc: '逐根手指顺着数 7 次', en: 'Count 7 times one by one on fingers' }, ok: false, fb: { tc: '思考建議：數手指又慢又易數漏，試試把 7 拆成哪兩個數先幫 8 湊滿 10。', sc: '思考建议：数手指又慢又易数漏，试试把 7 拆成哪两个数先帮 8 凑满 10。', en: 'Tip: Counting on fingers is slow and error-prone. Split 7 to make 10 with 8 first.' } }
       ],
-      ansPrompt: '第二步：10 + 5 等於多少粒提子？',
+      ansPrompt: { tc: '第二步：10 + 5 等於多少粒提子？', sc: '第二步：10 + 5 等于多少粒葡萄？', en: 'Step 2: What is 10 + 5 grapes?' },
       ansOpts: [
-        { text: '15 粒', ok: true, fb: '完全答對：8 + 7 = 10 + 5 = 15。在 App 內用雙十格陣拖動豆豆，小一孩子 30 秒戒掉掰手指。' },
-        { text: '14 粒', ok: false, fb: '提示：10 加 5 是 15，不是 14。' },
-        { text: '16 粒', ok: false, fb: '提示：7 給了 2 幫 8 湊十後，剩下 5，10 + 5 = ？' },
-        { text: '13 粒', ok: false, fb: '提示：再數一數 10 + 5 的結果。' }
+        { text: { tc: '15 粒', sc: '15 粒', en: '15 grapes' }, ok: true, fb: { tc: '完全答對：8 + 7 = 10 + 5 = 15。在 App 內用雙十格陣拖動豆豆，小一孩子 30 秒戒掉掰手指。', sc: '完全答对：8 + 7 = 10 + 5 = 15。在 App 内用双十格阵拖动豆豆，小一孩子 30 秒戒掉掰手指。', en: 'Spot on: 8 + 7 = 10 + 5 = 15. Inside the app, dual ten-frames help P1 kids drop finger-counting in 30 seconds.' } },
+        { text: { tc: '14 粒', sc: '14 粒', en: '14 grapes' }, ok: false, fb: { tc: '提示：10 加 5 是 15，不是 14。', sc: '提示：10 加 5 是 15，不是 14。', en: 'Hint: 10 plus 5 is 15, not 14.' } },
+        { text: { tc: '16 粒', sc: '16 粒', en: '16 grapes' }, ok: false, fb: { tc: '提示：7 給了 2 幫 8 湊十後，剩下 5，10 + 5 = ？', sc: '提示：7 给了 2 帮 8 凑十后，剩下 5，10 + 5 = ？', en: 'Hint: After giving 2 to 8, 5 remains from 7. What is 10 + 5?' } },
+        { text: { tc: '13 粒', sc: '13 粒', en: '13 grapes' }, ok: false, fb: { tc: '提示：再數一數 10 + 5 的結果。', sc: '提示：再数一数 10 + 5 的结果。', en: 'Hint: Check 10 + 5 again carefully.' } }
       ]
     },
     P2: {
-      tag: '小二 2N5 隔零連續退位減法',
-      q: '書局有 403 本故事書，賣出 158 本後，還剩多少本？',
-      eqPrompt: '第一步：個位 3 不夠減 8、十位又是 0，向百位借 1 後，十位剩多少？',
+      tag: { tc: '小二 2N5 隔零連續退位減法', sc: '小二 2N5 隔零连续退位减法', en: 'P2 · 2N5 Borrowing Across Zero' },
+      q: { tc: '書局有 403 本故事書，賣出 158 本後，還剩多少本？', sc: '书店有 403 本故事书，卖出 158 本后，还剩多少本？', en: 'A bookshop has 403 storybooks and sells 158. How many storybooks are left?' },
+      eqPrompt: { tc: '第一步：個位 3 不夠減 8、十位又是 0，向百位借 1 後，十位剩多少？', sc: '第一步：个位 3 不够减 8、十位又是 0，向百位借 1 后，十位剩多少？', en: 'Step 1: Ones 3 cannot subtract 8 and tens is 0. After borrowing across zero, what are the digits?' },
       eqOpts: [
-        { text: '百位變 3、十位變 9、個位變 13', ok: true, fb: '完全正確：百位借 1 到十位變 10，再借 1 給個位，所以十位剩下 9。' },
-        { text: '百位變 3、十位變 10、個位變 13', ok: false, fb: '頭號陷阱：十位借 1 給個位後，自己要減 1 變回 9，不能停留在 10。' },
-        { text: '直接用大數減細數（8 − 3）', ok: false, fb: '錯式拆解：減法不能倒轉用 8 − 3，必須向高位退位借 10。' },
-        { text: '百位變 4、十位變 9、個位變 13', ok: false, fb: '提示：百位已經借出 1 個百了，記得減 1 變成 3。' }
+        { text: { tc: '百位變 3、十位變 9、個位變 13', sc: '百位变 3、十位变 9、个位变 13', en: 'Hundreds → 3, Tens → 9, Ones → 13' }, ok: true, fb: { tc: '完全正確：百位借 1 到十位變 10，再借 1 給個位，所以十位剩下 9。', sc: '完全正确：百位借 1 到十位变 10，再借 1 给个位，所以十位剩下 9。', en: 'Correct: Borrowing 1 hundred makes 10 tens; lending 1 ten to ones leaves 9 tens and 13 ones.' } },
+        { text: { tc: '百位變 3、十位變 10、個位變 13', sc: '百位变 3、十位变 10、个位变 13', en: 'Hundreds → 3, Tens → 10, Ones → 13' }, ok: false, fb: { tc: '頭號陷阱：十位借 1 給個位後，自己要減 1 變回 9，不能停留在 10。', sc: '头号陷阱：十位借 1 给个位后，自己要减 1 变回 9，不能停留在 10。', en: 'Classic trap: After lending 1 ten to the ones column, tens drops from 10 to 9.' } },
+        { text: { tc: '直接用大數減細數（8 − 3）', sc: '直接用大数减小数（8 − 3）', en: 'Just flip and subtract 8 − 3' }, ok: false, fb: { tc: '錯式拆解：減法不能倒轉用 8 − 3，必須向高位退位借 10。', sc: '错式拆解：减法不能倒转用 8 − 3，必须向高位退位借 10。', en: 'Trap breakdown: Subtraction cannot be flipped (8 − 3); borrow from the higher place instead.' } },
+        { text: { tc: '百位變 4、十位變 9、個位變 13', sc: '百位变 4、十位变 9、个位变 13', en: 'Hundreds → 4, Tens → 9, Ones → 13' }, ok: false, fb: { tc: '提示：百位已經借出 1 個百了，記得減 1 變成 3。', sc: '提示：百位已经借出 1 个百了，记得减 1 变成 3。', en: 'Hint: The hundreds column lent 1 hundred, so 4 becomes 3.' } }
       ],
-      ansPrompt: '第二步：計算 403 − 158 的最終答案',
+      ansPrompt: { tc: '第二步：計算 403 − 158 的最終答案', sc: '第二步：计算 403 − 158 的最终答案', en: 'Step 2: Calculate 403 − 158' },
       ansOpts: [
-        { text: '245 本', ok: true, fb: '完全答對：個位 13−8=5、十位 9−5=4、百位 3−1=2 → 245 本。' },
-        { text: '255 本', ok: false, fb: '提示：十位已借 1 給個位變 9，9 − 5 = 4（不是 5）。' },
-        { text: '345 本', ok: false, fb: '提示：百位已借出 1 變成 3，3 − 1 = 2。' },
-        { text: '355 本', ok: false, fb: '提示：檢查百位（3−1）與十位（9−5）再選一次。' }
+        { text: { tc: '245 本', sc: '245 本', en: '245 books' }, ok: true, fb: { tc: '完全答對：個位 13−8=5、十位 9−5=4、百位 3−1=2 → 245 本。', sc: '完全答对：个位 13−8=5、十位 9−5=4、百位 3−1=2 → 245 本。', en: 'Correct: Ones 13−8=5, tens 9−5=4, hundreds 3−1=2 → 245 books.' } },
+        { text: { tc: '255 本', sc: '255 本', en: '255 books' }, ok: false, fb: { tc: '提示：十位已借 1 給個位變 9，9 − 5 = 4（不是 5）。', sc: '提示：十位已借 1 给个位变 9，9 − 5 = 4（不是 5）。', en: 'Hint: Tens is 9 after lending 1, so 9 − 5 = 4 (not 5).' } },
+        { text: { tc: '345 本', sc: '345 本', en: '345 books' }, ok: false, fb: { tc: '提示：百位已借出 1 變成 3，3 − 1 = 2。', sc: '提示：百位已借出 1 变成 3，3 − 1 = 2。', en: 'Hint: Hundreds dropped to 3 after lending 1, so 3 − 1 = 2.' } },
+        { text: { tc: '355 本', sc: '355 本', en: '355 books' }, ok: false, fb: { tc: '提示：檢查百位（3−1）與十位（9−5）再選一次。', sc: '提示：检查百位（3−1）与十位（9−5）再选一次。', en: 'Hint: Re-check hundreds (3 − 1) and tens (9 − 5).' } }
       ]
     },
     P3: {
-      tag: '小三 3N4 括號與四則混合',
-      q: '小美帶了 $420，買書包用了 $150，買筆袋用了 $80，還剩多少元？',
-      eqPrompt: '第一步：先選正確綜合算式（防小三括號頭號失分位）',
+      tag: { tc: '小三 3N4 括號與四則混合', sc: '小三 3N4 括号与四则混合', en: 'P3 · 3N4 Brackets & Mixed Operations' },
+      q: { tc: '小美帶了 $420，買書包用了 $150，買筆袋用了 $80，還剩多少元？', sc: '小美带了 $420，买书包用了 $150，买笔袋用了 $80，还剩多少元？', en: 'May brought $420. She spent $150 on a schoolbag and $80 on a pencil case. How much money is left?' },
+      eqPrompt: { tc: '第一步：先選正確綜合算式（防小三括號頭號失分位）', sc: '第一步：先选正确综合算式（防小三括号头号失分位）', en: 'Step 1: Pick the correct combined expression (top P3 brackets trap)' },
       eqOpts: [
-        { text: '420 − (150 + 80)', ok: true, fb: '列式完全正確：先把兩項支出 150 + 80 用括號合起來，再一起從 420 減去。' },
-        { text: '420 − 150 + 80', ok: false, fb: '錯式拆解：沒有括號會先減 150 再「加回」80，令餘錢越買越多。' },
-        { text: '420 + 150 + 80', ok: false, fb: '錯式拆解：買東西會令帶的錢減少，不是相加。' },
-        { text: '(420 − 150) + 80', ok: false, fb: '錯式拆解：筆袋 $80 也是花掉的錢，不能用加號。' }
+        { text: '420 − (150 + 80)', ok: true, fb: { tc: '列式完全正確：先把兩項支出 150 + 80 用括號合起來，再一起從 420 減去。', sc: '列式完全正确：先把两项支出 150 + 80 用括号合起来，再一起从 420 减去。', en: 'Spot on: Group both expenses (150 + 80) inside brackets first, then subtract the total from 420.' } },
+        { text: '420 − 150 + 80', ok: false, fb: { tc: '錯式拆解：沒有括號會先減 150 再「加回」80，令餘錢越買越多。', sc: '错式拆解：没有括号会先减 150 再“加回”80，令余钱越买越多。', en: 'Trap breakdown: Without brackets, you subtract 150 then ADD $80 back — increasing the money left.' } },
+        { text: '420 + 150 + 80', ok: false, fb: { tc: '錯式拆解：買東西會令帶的錢減少，不是相加。', sc: '错式拆解：买东西会令带的钱减少，不是相加。', en: 'Trap breakdown: Buying items reduces the money remaining, rather than adding to it.' } },
+        { text: '(420 − 150) + 80', ok: false, fb: { tc: '錯式拆解：筆袋 $80 也是花掉的錢，不能用加號。', sc: '错式拆解：笔袋 $80 也是花掉的钱，不能用加号。', en: 'Trap breakdown: The $80 pencil case was spent too, so it cannot be added back.' } }
       ],
-      ansPrompt: '第二步：計算 420 − (150 + 80) 的答案',
+      ansPrompt: { tc: '第二步：計算 420 − (150 + 80) 的答案', sc: '第二步：计算 420 − (150 + 80) 的答案', en: 'Step 2: Calculate 420 − (150 + 80)' },
       ansOpts: [
-        { text: '$190', ok: true, fb: '完全答對：150 + 80 = 230，420 − 230 = $190。' },
-        { text: '$350', ok: false, fb: '提示：$350 是漏括號錯加回 80 的結果，先算 150 + 80 = 230。' },
-        { text: '$270', ok: false, fb: '提示：$270 只減了書包 $150，還未減筆袋 $80。' },
-        { text: '$210', ok: false, fb: '提示：420 − 230，十位記得向百位借 1。' }
+        { text: '$190', ok: true, fb: { tc: '完全答對：150 + 80 = 230，420 − 230 = $190。', sc: '完全答对：150 + 80 = 230，420 − 230 = $190。', en: 'Correct: 150 + 80 = 230, and 420 − 230 = $190.' } },
+        { text: '$350', ok: false, fb: { tc: '提示：$350 是漏括號錯加回 80 的結果，先算 150 + 80 = 230。', sc: '提示：$350 是漏括号错加回 80 的结果，先算 150 + 80 = 230。', en: 'Hint: $350 comes from forgetting brackets and adding 80. Work out 150 + 80 = 230 first.' } },
+        { text: '$270', ok: false, fb: { tc: '提示：$270 只減了書包 $150，還未減筆袋 $80。', sc: '提示：$270 只减了书包 $150，还未减笔袋 $80。', en: 'Hint: $270 only subtracts the $150 schoolbag — remember to subtract $80 too.' } },
+        { text: '$210', ok: false, fb: { tc: '提示：420 − 230，十位記得向百位借 1。', sc: '提示：420 − 230，十位记得向百位借 1。', en: 'Hint: For 420 − 230, remember to borrow 1 hundred when subtracting in the tens.' } }
       ]
     },
     P4: {
-      tag: '小四 4N5 四則混合計算',
-      q: '文具店原有 48 枝原子筆，每盒裝 6 枝，今天賣出了 5 盒，文具店還剩多少盒原子筆？',
-      eqPrompt: '第一步：先選正確算式（錯式會即時拆解盲點）',
+      tag: { tc: '小四 4N5 四則混合計算', sc: '小四 4N5 四则混合计算', en: 'P4 · 4N5 Mixed Four Operations' },
+      q: { tc: '文具店原有 48 枝原子筆，每盒裝 6 枝，今天賣出了 5 盒，文具店還剩多少盒原子筆？', sc: '文具店原有 48 支圆珠笔，每盒装 6 支，今天卖出了 5 盒，文具店还剩多少盒圆珠笔？', en: 'A stationery shop had 48 ballpoint pens packed 6 per box. After selling 5 boxes today, how many boxes of pens remain?' },
+      eqPrompt: { tc: '第一步：先選正確算式（錯式會即時拆解盲點）', sc: '第一步：先选正确算式（错式会即时拆解盲点）', en: 'Step 1: Choose the right equation first (wrong choices explain the trap)' },
       eqOpts: [
-        { text: '48 ÷ 6 − 5', ok: true, fb: '列式完全正確：先用 48 ÷ 6 算出原本共有 8 盒，再減去賣出的 5 盒。下一步請計出最終答案。' },
-        { text: '48 − 6 × 5', ok: false, fb: '錯式拆解：題目問「還剩多少盒」而非「多少枝」—— 48 − 6 × 5 算出的是剩餘枝數，記得先用 48 ÷ 6 轉成盒數。' },
-        { text: '48 ÷ 6 + 5', ok: false, fb: '錯式拆解：「賣出 5 盒」令剩餘盒數減少，要用減法不是加法。' },
-        { text: '48 × 6 − 5', ok: false, fb: '錯式拆解：每 6 枝裝成 1 盒是平均分組，要用除法 48 ÷ 6，不是乘法。' }
+        { text: '48 ÷ 6 − 5', ok: true, fb: { tc: '列式完全正確：先用 48 ÷ 6 算出原本共有 8 盒，再減去賣出的 5 盒。下一步請計出最終答案。', sc: '列式完全正确：先用 48 ÷ 6 算出原本共有 8 盒，再减去卖出的 5 盒。下一步请算出最终答案。', en: 'Equation-first mastery: 48 ÷ 6 finds the original 8 boxes, then subtract the 5 boxes sold. Now calculate the final answer.' } },
+        { text: '48 − 6 × 5', ok: false, fb: { tc: '錯式拆解：題目問「還剩多少盒」而非「多少枝」—— 48 − 6 × 5 算出的是剩餘枝數，記得先用 48 ÷ 6 轉成盒數。', sc: '错式拆解：题目问“还剩多少盒”而非“多少支”—— 48 − 6 × 5 算出的是剩余支数，记得先用 48 ÷ 6 转成盒数。', en: 'Trap breakdown: The question asks for BOXES left, not pens — 48 − 6 × 5 gives leftover pens. Convert 48 pens to boxes with 48 ÷ 6 first.' } },
+        { text: '48 ÷ 6 + 5', ok: false, fb: { tc: '錯式拆解：「賣出 5 盒」令剩餘盒數減少，要用減法不是加法。', sc: '错式拆解：“卖出 5 盒”令剩余盒数减少，要用减法不是加法。', en: 'Trap breakdown: Selling 5 boxes reduces stock, so subtract 5 instead of adding.' } },
+        { text: '48 × 6 − 5', ok: false, fb: { tc: '錯式拆解：每 6 枝裝成 1 盒是平均分組，要用除法 48 ÷ 6，不是乘法。', sc: '错式拆解：每 6 支装成 1 盒是平均分组，要用除法 48 ÷ 6，不是乘法。', en: 'Trap breakdown: Packing 6 pens per box means equal grouping — divide 48 ÷ 6, not multiply.' } }
       ],
-      ansPrompt: '第二步：計算 48 ÷ 6 − 5 的答案',
+      ansPrompt: { tc: '第二步：計算 48 ÷ 6 − 5 的答案', sc: '第二步：计算 48 ÷ 6 − 5 的答案', en: 'Step 2: Calculate 48 ÷ 6 − 5' },
       ansOpts: [
-        { text: '3 盒', ok: true, fb: '完全答對：8 − 5 = 3 盒。Sobo Math 高小內置 2,897 題「先列式・再作答」，徹底戒掉亂撞加減乘除。' },
-        { text: '18 盒', ok: false, fb: '提示：先算 48 ÷ 6 = 8（盒），再用 8 − 5 試試看。' },
-        { text: '8 盒', ok: false, fb: '提示：8 盒是原本的總盒數，別忘記減去賣出的 5 盒。' },
-        { text: '13 盒', ok: false, fb: '提示：賣出要減去 5 盒，8 − 5 等於多少？' }
+        { text: { tc: '3 盒', sc: '3 盒', en: '3 boxes' }, ok: true, fb: { tc: '完全答對：8 − 5 = 3 盒。Sobo Math 高小內置 2,897 題「先列式・再作答」，徹底戒掉亂撞加減乘除。', sc: '完全答对：8 − 5 = 3 盒。Sobo Math 高小内置 2,897 题“先列式・再作答”，彻底戒掉乱撞加减乘除。', en: 'Correct: 8 − 5 = 3 boxes. Sobo Math includes 2,897 guided Equation-First word problems to end random operation guessing.' } },
+        { text: { tc: '18 盒', sc: '18 盒', en: '18 boxes' }, ok: false, fb: { tc: '提示：先算 48 ÷ 6 = 8（盒），再用 8 − 5 試試看。', sc: '提示：先算 48 ÷ 6 = 8（盒），再用 8 − 5 试试看。', en: 'Hint: Work out 48 ÷ 6 = 8 boxes first, then subtract 5.' } },
+        { text: { tc: '8 盒', sc: '8 盒', en: '8 boxes' }, ok: false, fb: { tc: '提示：8 盒是原本的總盒數，別忘記減去賣出的 5 盒。', sc: '提示：8 盒是原本的总盒数，别忘记减去卖出的 5 盒。', en: 'Hint: 8 is the original number of boxes — do not forget to subtract the 5 sold.' } },
+        { text: { tc: '13 盒', sc: '13 盒', en: '13 boxes' }, ok: false, fb: { tc: '提示：賣出要減去 5 盒，8 − 5 等於多少？', sc: '提示：卖出要减去 5 盒，8 − 5 等于多少？', en: 'Hint: Selling reduces the count — what is 8 − 5?' } }
       ]
     },
     P5: {
-      tag: '小五 5N2 異分母分數加減',
-      q: '一塊朱古力批，哥哥吃了 1/2 塊，妹妹吃了 1/3 塊，兩人合共吃了多少塊？',
-      eqPrompt: '第一步：異分母不能直接相加，應該先通分成哪一個公分母？',
+      tag: { tc: '小五 5N2 異分母分數加減', sc: '小五 5N2 异分母分数加减', en: 'P5 · 5N2 Unlike Fractions' },
+      q: { tc: '一塊朱古力批，哥哥吃了 1/2 塊，妹妹吃了 1/3 塊，兩人合共吃了多少塊？', sc: '一块巧克力派，哥哥吃了 1/2 块，妹妹吃了 1/3 块，两人合共吃了多少块？', en: 'Brother ate 1/2 of a chocolate pie and sister ate 1/3. How much of the pie did they eat altogether?' },
+      eqPrompt: { tc: '第一步：異分母不能直接相加，應該先通分成哪一個公分母？', sc: '第一步：异分母不能直接相加，应该先通分成哪一个公分母？', en: 'Step 1: Unlike fractions cannot be added directly — convert to which common denominator?' },
       eqOpts: [
-        { text: '通分成 6 份：3/6 + 2/6', ok: true, fb: '精準通分：2 和 3 的 L.C.M. 是 6，1/2 = 3/6、1/3 = 2/6，每份一樣大才能相加。' },
-        { text: '分子加分子、分母加分母：(1+1)/(2+3) = 2/5', ok: false, fb: '頭號陷阱：2/5 連哥哥自己吃的一半（1/2）都未夠，越加越細即穿幫。' },
-        { text: '只加分子保持分母 3：2/3', ok: false, fb: '錯式拆解：1/2 的 1 份比 1/3 的 1 份大，未切齊相同大細前不能把分子相加。' },
-        { text: '通分成 5 份：2/5 + 1/5', ok: false, fb: '提示：5 不是 2 或 3 的倍數，找 2 和 3 的最小公倍數。' }
+        { text: { tc: '通分成 6 份：3/6 + 2/6', sc: '通分成 6 份：3/6 + 2/6', en: 'Convert to 6ths: 3/6 + 2/6' }, ok: true, fb: { tc: '精準通分：2 和 3 的 L.C.M. 是 6，1/2 = 3/6、1/3 = 2/6，每份一樣大才能相加。', sc: '精准通分：2 和 3 的 L.C.M. 是 6，1/2 = 3/6、1/3 = 2/6，每份一样大才能相加。', en: 'Spot on: L.C.M. of 2 and 3 is 6, so 1/2 = 3/6 and 1/3 = 2/6 with equal-sized pieces.' } },
+        { text: { tc: '分子加分子、分母加分母：(1+1)/(2+3) = 2/5', sc: '分子加分子、分母加分母：(1+1)/(2+3) = 2/5', en: 'Add tops and bottoms: (1+1)/(2+3) = 2/5' }, ok: false, fb: { tc: '頭號陷阱：2/5 連哥哥自己吃的一半（1/2）都未夠，越加越細即穿幫。', sc: '头号陷阱：2/5 连哥哥自己吃的一半（1/2）都未够，越加越小即穿帮。', en: 'Classic trap: 2/5 is smaller than brother’s 1/2 alone — adding denominators shrinks the sum.' } },
+        { text: { tc: '只加分子保持分母 3：2/3', sc: '只加分子保持分母 3：2/3', en: 'Add numerators and keep 3: 2/3' }, ok: false, fb: { tc: '錯式拆解：1/2 的 1 份比 1/3 的 1 份大，未切齊相同大細前不能把分子相加。', sc: '错式拆解：1/2 的 1 份比 1/3 的 1 份大，未切齐相同大小前不能把分子相加。', en: 'Trap breakdown: One half is larger than one third — pieces must be the same size before adding.' } },
+        { text: { tc: '通分成 5 份：2/5 + 1/5', sc: '通分成 5 份：2/5 + 1/5', en: 'Convert to 5ths: 2/5 + 1/5' }, ok: false, fb: { tc: '提示：5 不是 2 或 3 的倍數，找 2 和 3 的最小公倍數。', sc: '提示：5 不是 2 或 3 的倍数，找 2 和 3 的最小公倍数。', en: 'Hint: 5 is not a multiple of 2 or 3. Find the L.C.M. of 2 and 3.' } }
       ],
-      ansPrompt: '第二步：計算 3/6 + 2/6 的最簡分數答案',
+      ansPrompt: { tc: '第二步：計算 3/6 + 2/6 的最簡分數答案', sc: '第二步：计算 3/6 + 2/6 的最简分数答案', en: 'Step 2: Calculate 3/6 + 2/6 in simplest form' },
       ansOpts: [
-        { text: '5/6 塊', ok: true, fb: '完全答對：3/6 + 2/6 = 5/6 塊。點下方「保留原切線通分烤盤」親手切 6 格體驗。' },
-        { text: '2/5 塊', ok: false, fb: '提示：分母已通分成 6，保持分母不變只加分子 3 + 2。' },
-        { text: '5/12 塊', ok: false, fb: '提示：同分母分數相加，分母 6 保持不變，不會變成 12。' },
-        { text: '1 塊', ok: false, fb: '提示：3 + 2 = 5，還差 1/6 才是整塊。' }
+        { text: { tc: '5/6 塊', sc: '5/6 块', en: '5/6 of the pie' }, ok: true, fb: { tc: '完全答對：3/6 + 2/6 = 5/6 塊。點下方「保留原切線通分烤盤」親手切 6 格體驗。', sc: '完全答对：3/6 + 2/6 = 5/6 块。点下方“保留原切线通分烤盘”亲手切 6 格体验。', en: 'Correct: 3/6 + 2/6 = 5/6. Try the interactive Cut-Line Common Denom Pan lab below.' } },
+        { text: { tc: '2/5 塊', sc: '2/5 块', en: '2/5 of the pie' }, ok: false, fb: { tc: '提示：分母已通分成 6，保持分母不變只加分子 3 + 2。', sc: '提示：分母已通分成 6，保持分母不变只加分子 3 + 2。', en: 'Hint: Keep the common denominator 6 and add only the numerators 3 + 2.' } },
+        { text: { tc: '5/12 塊', sc: '5/12 块', en: '5/12 of the pie' }, ok: false, fb: { tc: '提示：同分母分數相加，分母 6 保持不變，不會變成 12。', sc: '提示：同分母分数相加，分母 6 保持不变，不会变成 12。', en: 'Hint: When adding like fractions, keep denominator 6 — do not add 6 + 6.' } },
+        { text: { tc: '1 塊', sc: '1 块', en: '1 whole pie' }, ok: false, fb: { tc: '提示：3 + 2 = 5，還差 1/6 才是整塊。', sc: '提示：3 + 2 = 5，还差 1/6 才是整块。', en: 'Hint: 3 + 2 = 5, which is 1/6 short of a whole pie.' } }
       ]
     },
     P6: {
-      tag: '小六 6N4 百分數應用題',
-      q: '一個原價 $240 的書包現以七五折出售，買這個書包便宜了多少元？',
-      eqPrompt: '第一步：先選正確算式（香港呈分試最常中伏題）',
+      tag: { tc: '小六 6N4 百分數應用題', sc: '小六 6N4 百分数应用题', en: 'P6 · 6N4 Percentage Word Problem' },
+      q: { tc: '一個原價 $240 的書包現以七五折出售，買這個書包便宜了多少元？', sc: '一个原价 $240 的书包现以七五折出售，买这个书包便宜了多少元？', en: 'A schoolbag originally priced at $240 is sold at 75% of its price (25% off). How much money is saved?' },
+      eqPrompt: { tc: '第一步：先選正確算式（香港呈分試最常中伏題）', sc: '第一步：先选正确算式（香港呈分试最常中伏题）', en: 'Step 1: Pick the right equation (classic HK P6 SSPA exam trap)' },
       eqOpts: [
-        { text: '240 × (1 − 75%)', ok: true, fb: '避開頭號陷阱：「七五折」即付原價的 75%，所以「便宜了」是減省了 1 − 75% = 25%。下一步算答案。' },
-        { text: '240 × 75%', ok: false, fb: '錯式拆解：240 × 75% 算出的是「折後售價 ($180)」，但題目問的是「便宜了多少元」。' },
-        { text: '240 ÷ 75%', ok: false, fb: '錯式拆解：已知原價求折扣減省金額要用乘法，不要用除法。' },
-        { text: '240 − 75', ok: false, fb: '錯式拆解：七五折是指原價的 75%（百分比），不是直接減去 $75。' }
+        { text: '240 × (1 − 75%)', ok: true, fb: { tc: '避開頭號陷阱：「七五折」即付原價的 75%，所以「便宜了」是減省了 1 − 75% = 25%。下一步算答案。', sc: '避开头号陷阱：“七五折”即付原价的 75%，所以“便宜了”是节省了 1 − 75% = 25%。下一步算答案。', en: 'Trap dodged: Paying 75% means you SAVE 1 − 75% = 25%. Now work out the saving.' } },
+        { text: '240 × 75%', ok: false, fb: { tc: '錯式拆解：240 × 75% 算出的是「折後售價 ($180)」，但題目問的是「便宜了多少元」。', sc: '错式拆解：240 × 75% 算出的是“折后售价 ($180)”，但题目问的是“便宜了多少元”。', en: 'Trap breakdown: 240 × 75% gives the SALE PRICE ($180), whereas the question asks how much is SAVED.' } },
+        { text: '240 ÷ 75%', ok: false, fb: { tc: '錯式拆解：已知原價求折扣減省金額要用乘法，不要用除法。', sc: '错式拆解：已知原价求折扣节省金额要用乘法，不要用除法。', en: 'Trap breakdown: When the original price is known, multiply by the discount percentage rather than dividing.' } },
+        { text: '240 − 75', ok: false, fb: { tc: '錯式拆解：七五折是指原價的 75%（百分比），不是直接減去 $75。', sc: '错式拆解：七五折是指原价的 75%（百分比），不是直接减去 $75。', en: 'Trap breakdown: 75% is a percentage of $240, not a flat $75 deduction.' } }
       ],
-      ansPrompt: '第二步：計算 240 × 25% 的答案',
+      ansPrompt: { tc: '第二步：計算 240 × 25% 的答案', sc: '第二步：计算 240 × 25% 的答案', en: 'Step 2: Calculate 240 × 25%' },
       ansOpts: [
-        { text: '$60', ok: true, fb: '完全答對：240 × 25% = 240 × 1/4 = $60。在 App 內每次答錯都即時拆解盲點，且重試與提示永遠 0 扣能量。' },
-        { text: '$180', ok: false, fb: '提示：$180 是折後價，題目問便宜了多少元（240 × 25%）。' },
-        { text: '$165', ok: false, fb: '提示：25% 等於 1/4，把 240 除以 4 便得出答案。' },
-        { text: '$48', ok: false, fb: '提示：240 ÷ 4 = ？再算一次。' }
+        { text: '$60', ok: true, fb: { tc: '完全答對：240 × 25% = 240 × 1/4 = $60。在 App 內每次答錯都即時拆解盲點，且重試與提示永遠 0 扣能量。', sc: '完全答对：240 × 25% = 240 × 1/4 = $60。在 App 内每次答错都即时拆解盲点，且重试与提示永远 0 扣能量。', en: 'Spot on: 240 × 25% = 240 × 1/4 = $60. Inside Sobo Math, every mistake explains the trap with zero energy penalty on retries or hints.' } },
+        { text: '$180', ok: false, fb: { tc: '提示：$180 是折後價，題目問便宜了多少元（240 × 25%）。', sc: '提示：$180 是折后价，题目问便宜了多少元（240 × 25%）。', en: 'Hint: $180 is the discounted price — calculate the saving (240 × 25%).' } },
+        { text: '$165', ok: false, fb: { tc: '提示：25% 等於 1/4，把 240 除以 4 便得出答案。', sc: '提示：25% 等于 1/4，把 240 除以 4 便得出答案。', en: 'Hint: 25% equals 1/4 — divide 240 by 4.' } },
+        { text: '$48', ok: false, fb: { tc: '提示：240 ÷ 4 = ？再算一次。', sc: '提示：240 ÷ 4 = ？再算一次。', en: 'Hint: What is 240 ÷ 4? Try again.' } }
       ]
     }
   };
   var GRADE_ORDER = ['P1','P2','P3','P4','P5','P6'];
   var LETTERS = ['A', 'B', 'C', 'D'];
   var PAIN_NUMS = ['01', '02', '03'];
+  function pickL(v){ return (v && typeof v === 'object') ? (v[curLang] || v.tc || '') : (v || ''); }
 
   function renderGradeHub(animate){
     var m = GRADE_META[curGrade] || GRADE_META.P4;
@@ -2199,8 +2207,8 @@ h1, h2, .sb-section-sub {
     if (sw) sw.textContent = curLang === 'en' ? ('Next grade (' + nextG + ') →') : (curLang === 'sc' ? ('换下一题（' + nextG + '）→') : ('換下一題（' + nextG + '）→'));
     if (pill1) pill1.className = 'inline-step-chip is-active';
     if (pill2) pill2.className = 'inline-step-chip';
-    qEl.innerHTML = '<span class="sb-pill ' + acc.cls + '" style="margin-right:10px">' + item.tag + '</span><span>' + item.q + '</span>';
-    s1.textContent = item.eqPrompt;
+    qEl.innerHTML = '<span class="sb-pill ' + acc.cls + '" style="margin-right:10px">' + pickL(item.tag) + '</span><span>' + pickL(item.q) + '</span>';
+    s1.textContent = pickL(item.eqPrompt);
     fb1.className = 'inline-try-fb';
     fb1.innerHTML = '';
     step2.style.display = 'none';
@@ -2213,39 +2221,42 @@ h1, h2, .sb-section-sub {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'inline-try-opt';
-        b.innerHTML = '<span class="opt-letter">' + LETTERS[idx] + '</span><span>' + opt.text + '</span>';
+        b.innerHTML = '<span class="opt-letter">' + LETTERS[idx] + '</span><span>' + pickL(opt.text) + '</span>';
         b.onclick = function(){
           if (opt.ok) {
             b.classList.add('is-right');
             if (pill1) pill1.className = 'inline-step-chip is-done';
             if (pill2) pill2.className = 'inline-step-chip is-active';
             fb1.className = 'inline-try-fb show fb-right';
-            fb1.textContent = opt.fb;
+            fb1.textContent = pickL(opt.fb);
             step2.style.display = '';
             if (window.SoboMotion && SoboMotion.animateIn) SoboMotion.animateIn(step2);
-            s2.textContent = item.ansPrompt;
+            s2.textContent = pickL(item.ansPrompt);
             o2.innerHTML = '';
             for (var j = 0; j < item.ansOpts.length; j++) {
               (function(aopt, jdx){
                 var ab = document.createElement('button');
                 ab.type = 'button';
                 ab.className = 'inline-try-opt';
-                ab.innerHTML = '<span class="opt-letter">' + LETTERS[jdx] + '</span><span>' + aopt.text + '</span>';
+                ab.innerHTML = '<span class="opt-letter">' + LETTERS[jdx] + '</span><span>' + pickL(aopt.text) + '</span>';
                 ab.onclick = function(){
                   if (aopt.ok) {
                     ab.classList.add('is-right');
                     if (pill2) pill2.className = 'inline-step-chip is-done';
                     fb2.className = 'inline-try-fb show fb-right';
-                    fb2.innerHTML = '<div>' + aopt.fb + '</div>' +
+                    var langQ2 = curLang !== 'tc' ? ('&lang=' + curLang) : '';
+                    var ckWinLbl = curLang === 'en' ? ('Continue ' + curGrade + ' 2-Min Checkup') : (curLang === 'sc' ? ('继续做 ' + curGrade + ' 2 分钟速测') : ('繼續做 ' + curGrade + ' 2 分鐘速測'));
+                    var iosWinLbl = curLang === 'en' ? 'App Store (iOS) Free' : (curLang === 'sc' ? 'App Store (iOS) 免费下载' : 'App Store (iOS) 免費下載');
+                    fb2.innerHTML = '<div>' + pickL(aopt.fb) + '</div>' +
                       '<div class="inline-try-cta">' +
-                        '<a class="sb-btn-emerald sb-btn-sm" href="checkup.html?g=' + curGrade + '"><span>繼續做 ' + curGrade + ' 2 分鐘速測</span>' + ICO_ARROW + '</a>' +
-                        '<a class="sb-btn-gold sb-btn-sm" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_home_try_win&amp;mt=8" target="_blank" rel="noopener"><span>App Store (iOS) 免費下載</span></a>' +
+                        '<a class="sb-btn-emerald sb-btn-sm" href="checkup.html?g=' + curGrade + langQ2 + '"><span>' + ckWinLbl + '</span>' + ICO_ARROW + '</a>' +
+                        '<a class="sb-btn-gold sb-btn-sm" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_home_try_win&amp;mt=8" target="_blank" rel="noopener"><span>' + iosWinLbl + '</span></a>' +
                       '</div>';
                     if (window.SoboAscCampaign && SoboAscCampaign.decorateLinks) SoboAscCampaign.decorateLinks();
                   } else {
                     ab.classList.add('is-wrong');
                     fb2.className = 'inline-try-fb show fb-wrong';
-                    fb2.textContent = aopt.fb;
+                    fb2.textContent = pickL(aopt.fb);
                   }
                 };
                 o2.appendChild(ab);
@@ -2254,7 +2265,7 @@ h1, h2, .sb-section-sub {
           } else {
             b.classList.add('is-wrong');
             fb1.className = 'inline-try-fb show fb-wrong';
-            fb1.textContent = opt.fb;
+            fb1.textContent = pickL(opt.fb);
           }
         };
         o1.appendChild(b);
@@ -2263,12 +2274,13 @@ h1, h2, .sb-section-sub {
   }
 
   function applyLang(l){
-    curLang = l;
-    Array.prototype.slice.call(document.querySelectorAll('[data-' + l + ']')).forEach(function(el){
-      el.textContent = el.getAttribute('data-' + l);
+    curLang = l || 'tc';
+    document.documentElement.lang = curLang === 'en' ? 'en-HK' : (curLang === 'sc' ? 'zh-Hans' : 'zh-Hant-HK');
+    Array.prototype.slice.call(document.querySelectorAll('[data-' + curLang + ']')).forEach(function(el){
+      el.textContent = el.getAttribute('data-' + curLang);
     });
-    Array.prototype.slice.call(document.querySelectorAll('[data-html-' + l + ']')).forEach(function(el){
-      el.innerHTML = el.getAttribute('data-html-' + l);
+    Array.prototype.slice.call(document.querySelectorAll('[data-html-' + curLang + ']')).forEach(function(el){
+      el.innerHTML = el.getAttribute('data-html-' + curLang);
     });
     renderGradeHub(false);
     renderInlineTry(false);
@@ -2295,8 +2307,21 @@ h1, h2, .sb-section-sub {
       applyLang(b.getAttribute('data-lang') || 'tc');
     };
   });
-  renderGradeHub(false);
-  renderInlineTry(false);
+  try {
+    var spLang = (new URLSearchParams(window.location.search || '').get('lang') || '').toLowerCase();
+    if (spLang === 'sc' || spLang === 'en') {
+      Array.prototype.slice.call(document.querySelectorAll('.lang-seg button')).forEach(function(x){
+        x.classList.toggle('active', x.getAttribute('data-lang') === spLang);
+      });
+      applyLang(spLang);
+    } else {
+      renderGradeHub(false);
+      renderInlineTry(false);
+    }
+  } catch (eInit) {
+    renderGradeHub(false);
+    renderInlineTry(false);
+  }
 })();
 </script>
 </body>

@@ -8,7 +8,14 @@
 <meta name="apple-itunes-app" content="app-id=6785965928">
 <title>免費試玩 Top 5 王牌互動數學教具｜小數除法餘數・統計0軸・異分母通分・三棒三角形・旋北方向｜Sobo Math</title>
 <meta name="description" content="免下載、免註冊！30 秒親試香港 P1–P6 最強 Top 5「比紙本更易明」互動數學教具：小數除法餘數放大鏡、統計誤導拉回 0 軸、保留原切線通分烤盤、餘弦三棒三角形、旋北地圖＋小寶轉身，並附更多免費教具與 A4 工作紙。">
+<meta name="keywords" content="香港小學數學教具,免費互動數學,小數除法餘數,異分母通分,三角形三邊關係,統計圖0軸,EDB 2017,Sobo Math">
 <link rel="canonical" href="https://sobomath.github.io/try.html">
+<link rel="alternate" hreflang="zh-Hant-HK" href="https://sobomath.github.io/try.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://sobomath.github.io/try.html?lang=sc">
+<link rel="alternate" hreflang="en-HK" href="https://sobomath.github.io/try.html?lang=en">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Sobo Math Top 5 免費互動數學教具試玩（香港 P1–P6）","url":"https://sobomath.github.io/try.html","inLanguage":["zh-Hant-HK","zh-Hans","en-HK"],"educationalLevel":"Primary 1 to Primary 6 (HK EDB 2017)","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","provider":{"@type":"Organization","name":"Sobo Math","url":"https://sobomath.github.io/"}}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_HK">
 <meta property="og:site_name" content="Sobo Math">
@@ -320,6 +327,7 @@ window.UnitCommon = {
       <p id="hero5MileSub">App 內免費收錄 P1–P6 全 80 單元互動教具、11,032 題練習、廣東話／英文讀題與 3 秒家長交機卡，零廣告、免註冊。</p>
       <div class="celebrate-cta-row">
         <a class="celebrate-cta" id="hero5MileIos" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_top5_mile&amp;mt=8" target="_blank" rel="noopener">App Store (iOS) 免費下載 →</a>
+        <a class="celebrate-cta android" id="hero5MilePlay" href="android-beta.html" target="_blank" rel="noopener">Google Play (Android) 免費下載 →</a>
       </div>
     </div>
   </section>
@@ -392,6 +400,9 @@ window.UnitCommon = {
         <a class="sb-btn-ivory sb-btn-sm" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_cta&amp;mt=8" target="_blank" rel="noopener" id="ctaAppBtn">
           <span class="t-lbl">App Store (iOS) 免費下載</span>
           <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a class="sb-btn-ghost is-inverse sb-btn-sm" href="android-beta.html" target="_blank" rel="noopener" id="ctaPlayBtn" data-testid="try-android-cta">
+          <span class="t-lbl">Google Play (Android) 免費下載</span>
         </a>
         <a class="sb-btn-emerald sb-btn-sm" href="checkup.html" id="ctaCheckupBtn">
           <span class="t-lbl">免費做 2 分鐘 P1–P6 弱項速測</span>
@@ -1303,7 +1314,38 @@ window.UnitCommon = {
       'Well done! You mastered this concept hands-on — all 80 HK P1–P6 visual lessons await inside Sobo Math.');
     bar.innerHTML = '<div>' + msg + '</div><div class="celebrate-cta-row">' +
       '<a class="celebrate-cta" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_celebrate&amp;mt=8" target="_blank" rel="noopener">' + T('App Store (iOS) 免費下載 →', 'Download on App Store (iOS) →') + '</a>' +
-,
+      '<a class="celebrate-cta android" href="android-beta.html" target="_blank" rel="noopener">' + T('Google Play (Android) 免費下載 →', 'Get it on Google Play (Android) →') + '</a></div>';
+    bar.classList.add('show');
+    if (window.SoboAscCampaign && SoboAscCampaign.decorateLinks) SoboAscCampaign.decorateLinks();
+  };
+
+  function syncChrome(){
+    document.getElementById('btnLabLang').textContent = isEN() ? '繁中' : 'EN';
+    var bSub = document.getElementById('brandSub');
+    if (bSub) bSub.textContent = T(' · 互動教具館', ' · Interactive Studio');
+    document.getElementById('navWsLink').textContent = T('免費工作紙', 'Worksheets');
+    var chkLink = document.getElementById('navCheckupLink');
+    if (chkLink) chkLink.textContent = T('2 分鐘速測', '2-Min Checkup');
+    var tutLink = document.getElementById('navTutorsLink');
+    if (tutLink) tutLink.textContent = T('導師合作', 'Tutors');
+    document.getElementById('navAppLink').textContent = T('下載 App', 'Get App');
+    document.getElementById('heroTag').textContent = T('香港 P1–P6 · 80 單元精選互動教具', 'HK P1–P6 · TOP 5 OF 80 INTERACTIVE LABS');
+    document.getElementById('heroTitle').innerHTML = T('紙本講十次未明？30 秒親試 <span class="sb-gold">Top 5</span> <span style="white-space:nowrap">互動圖解</span>', 'Stuck on Paper? Try <span class="sb-gold">Top 5</span> Interactive Labs');
+    document.getElementById('heroSub').textContent = T(
+      '嚴選香港小一至小六全 80 單元最具代表性的 5 個動態教具：親手還原小數餘數、拉回 0 軸拆穿誤導統計圖、鎖定原切線通分、餘弦三棒實測三角形與旋北公園地圖，免下載即時體驗。',
+      'Handpicked Top 5 of 80 HK P1–P6 units: Decimal Remainder Zoom, Zero-Axis Chart Fix, Cut-Line LCD, 3-Stick Cosine Triangles & Rotating North Compass — free in your browser.'
+    );
+    document.getElementById('moreLabsTitle').textContent = T('更多免費互動教具（雙十格陣・天平解方程・分數牆・百格百分數・香港硬幣・雙環時鐘）', 'More Free Labs (Ten-Frame · Balance Equations · Fraction Wall · 100-Grid · HK Coins · Clock)');
+    document.getElementById('moreLabsSub').textContent = T('App 內真實引擎直接運行', 'POWERED BY REAL IN-APP ENGINES');
+    document.getElementById('ctaTitle').textContent = T('喜歡這種「親手玩明」的學法？', 'Love learning by touching & seeing?');
+    document.getElementById('ctaDesc').textContent = T(
+      'Sobo Math（iOS / Android・無廣告）收錄小一至小六（P1–P6）全 80 單元的專屬互動圖解與教具 ＋ 11,032 題練習 ＋ 高小 2,897 題「先列式・再作答」拆步引導 ＋ 3 秒家長交機卡與 A4 弱項紙，免費即可循序學完全部單元。',
+      'Sobo Math (iOS & Android, ad-free) packs interactive visual lessons across all 80 HK P1–P6 units + 11,032 items + 2,897 equation-first word problems + 3-second parent receipts & A4 sheets — free to finish in order.'
+    );
+    var offerTip = document.getElementById('ctaOfferTip');
+    if (offerTip) {
+      offerTip.innerHTML = T(
+        '彈性方案：年費含合資格新用戶 7 日免費試用，另提供 3 個月學期衝刺包及「P1–P6 終身買斷（零自動續費）」· <a href="tutors.html">導師／補習社合作 →</a>',
         'Flexible plans: Yearly 7-day free trial, 3-month Term Sprint &amp; one-time P1–P6 Lifetime Pass (zero auto-renewal) · <a href="tutors.html">Tutors &amp; Centres →</a>'
       );
     }

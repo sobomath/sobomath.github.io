@@ -8,7 +8,17 @@
 (function () {
   'use strict';
   var ASC_PROVIDER_TOKEN = '128690758'; // App Store Connect Provider Token (pt) — 100% cookie-free, zero PII.
+  // Flip to true the day com.kwokwaiyeung.mathgames graduates Google Play 14-day closed testing to Production.
+  var ANDROID_PLAY_LIVE = false;
   var MAX_CT_LEN = 40;
+
+  function androidBetaRelativeUrl() {
+    try {
+      var p = window.location.pathname || '';
+      if (/\/(worksheets|gift)\//i.test(p)) return '../android-beta.html';
+    } catch (e) {}
+    return 'android-beta.html';
+  }
 
   function resolveProviderToken() {
     var tok = String(ASC_PROVIDER_TOKEN || '').trim();
@@ -78,11 +88,23 @@
     var utmSrc = sanitizeCt((sp && sp.get('utm_source')) || (incoming ? 'sobo_campaign' : 'sobomath_web'));
     var utmMed = sanitizeCt((sp && sp.get('utm_medium')) || 'web');
     var utmCmp = sanitizeCt((sp && (sp.get('utm_campaign') || sp.get('ct'))) || incoming || '');
+    var _routedBetaCount = 0;
     for (var pi = 0; pi < playLinks.length; pi++) {
       var pa = playLinks[pi];
       var phref = pa.getAttribute('href') || '';
       try {
         var pu = new URL(phref, window.location.origin);
+        var playPkg = pu.searchParams.get('id') || '';
+        // While Sobo Math Android is in Google Play Closed Testing, convert unpublished 404 Play buttons
+        // into Android Early-Access Beta Opt-In links (preserving live sister apps like com.chinesegames.app).
+        if (!ANDROID_PLAY_LIVE && playPkg === 'com.kwokwaiyeung.mathgames') {
+          var betaUrl = androidBetaRelativeUrl() + (utmCmp ? ('?ct=' + encodeURIComponent(utmCmp)) : '');
+          pa.setAttribute('href', betaUrl);
+          pa.removeAttribute('target');
+          pa.setAttribute('data-android-beta-routed', '1');
+          _routedBetaCount++;
+          continue;
+        }
         var existingRef = pu.searchParams.get('referrer') || '';
         var refParams = new URLSearchParams(existingRef);
         if (!refParams.get('utm_source')) refParams.set('utm_source', utmSrc);
@@ -96,14 +118,22 @@
         _decoratedPlayCount++;
       } catch (ePlay) {}
     }
+    window.__soboAndroidBetaRouted = _routedBetaCount;
   }
 
   window.SoboAscCampaign = {
     providerToken: resolveProviderToken(),
+    androidPlayLive: ANDROID_PLAY_LIVE,
     decorateLinks: decorateLinks,
     status: function () {
       var pt = resolveProviderToken();
-      return { providerTokenSet: !!pt, decoratedLinks: _decoratedCount, decoratedPlayLinks: _decoratedPlayCount };
+      return {
+        providerTokenSet: !!pt,
+        androidPlayLive: ANDROID_PLAY_LIVE,
+        decoratedLinks: _decoratedCount,
+        decoratedPlayLinks: _decoratedPlayCount,
+        androidBetaRouted: window.__soboAndroidBetaRouted || 0
+      };
     }
   };
 

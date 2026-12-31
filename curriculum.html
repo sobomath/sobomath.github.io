@@ -8,7 +8,14 @@
 <meta name="apple-itunes-app" content="app-id=6785965928">
 <title>香港教育局 EDB 2017 小一至小六數學全 80 單元課程總覽與搜尋｜Sobo Math</title>
 <meta name="description" content="完整對照香港教育局（EDB 2017）小一至小六五大範疇全部 80 個數學單元。支援按課本課題關鍵字搜尋（如通分、方程、餘數、行程圖、硬幣、三角形），一按直達免費 A4 工作紙與互動教具。">
+<meta name="keywords" content="香港小學數學課程,EDB 2017 小學數學,小一至小六數學單元,現代小學數學,朗文數學,新亞洲數學,教圖數學,免費小學數學工作紙">
 <link rel="canonical" href="https://sobomath.github.io/curriculum.html">
+<link rel="alternate" hreflang="zh-Hant-HK" href="https://sobomath.github.io/curriculum.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://sobomath.github.io/curriculum.html?lang=sc">
+<link rel="alternate" hreflang="en-HK" href="https://sobomath.github.io/curriculum.html?lang=en">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","name":"香港教育局 EDB 2017 小一至小六數學全 80 單元課程總覽","description":"完整對照香港教育局 2017 小學數學五大範疇 80 個單元，支援香港四大教科書出版社課次搜尋，並附免費 A4 工作紙與互動教具。","url":"https://sobomath.github.io/curriculum.html","inLanguage":["zh-Hant-HK","zh-Hans","en-HK"],"isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Sobo Math","url":"https://sobomath.github.io/"}}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_HK">
 <meta property="og:site_name" content="Sobo Math">
@@ -182,6 +189,15 @@
       <button type="button" class="tab" data-g="P5"><span class="tab-dot p5" aria-hidden="true"></span><span data-tc="P5 小五（12）" data-sc="P5 小五（12）" data-en="P5 (12)">P5 小五（12）</span></button>
       <button type="button" class="tab" data-g="P6"><span class="tab-dot p6" aria-hidden="true"></span><span data-tc="P6 小六（15）" data-sc="P6 小六（15）" data-en="P6 (15)">P6 小六（15）</span></button>
     </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--sb-border-strong)" id="pubTabs" data-testid="curriculum-publisher-bar">
+      <span style="font-size:.76rem;font-weight:750;color:var(--sb-muted);margin-right:2px" data-tc="📚 教科書出版社對照：" data-sc="📚 教科书出版社对照：" data-en="📚 HK Textbook Publisher:">📚 教科書出版社對照：</span>
+      <button type="button" class="tab active" data-pub="" data-tc="全部 EDB" data-sc="全部 EDB" data-en="All EDB">全部 EDB</button>
+      <button type="button" class="tab" data-pub="modern" data-tc="現代小學數學" data-sc="现代小学数学" data-en="Modern">現代小學數學</button>
+      <button type="button" class="tab" data-pub="longman" data-tc="朗文（培生）" data-sc="朗文（培生）" data-en="Longman">朗文（培生）</button>
+      <button type="button" class="tab" data-pub="newasia" data-tc="新亞洲" data-sc="新亚洲" data-en="New Asia">新亞洲</button>
+      <button type="button" class="tab" data-pub="ephk" data-tc="教圖新思維" data-sc="教图新思维" data-en="EPH">教圖新思維</button>
+    </div>
+    <div id="pubChapterMount" data-testid="curriculum-publisher-chapters" style="display:none;margin-top:10px;padding:12px;border-radius:12px;background:#F7F5F0;border:1px solid var(--sb-border-strong)"></div>
   </section>
 
   <section class="grid" id="currGrid" data-testid="curriculum-grid">
@@ -217,6 +233,50 @@
   var emptyEl = document.getElementById('currEmpty');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.c-card'));
   var countEl = document.getElementById('currCount');
+  var pubMount = document.getElementById('pubChapterMount');
+  var curPub = '';
+  var textbookMap = null;
+
+  function renderPublisherPanel(){
+    if (!pubMount) return;
+    if (!curPub || !textbookMap || !textbookMap.grades) {
+      pubMount.style.display = 'none';
+      pubMount.innerHTML = '';
+      return;
+    }
+    var gradesToShow = (curG && curG !== 'ALL') ? [curG] : ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'];
+    var pubMeta = (textbookMap.publishers || []).filter(function(p){ return p.id === curPub; })[0];
+    var pubLabel = pubMeta ? (pubMeta[curLang] || pubMeta.tc) : curPub;
+    var html = '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">' +
+      '<b style="font-size:.86rem;color:#0B1523">' + pubLabel + (curLang === 'en' ? ' · Chapter → EDB Unit Map' : (curLang === 'sc' ? ' · 课次对照 Sobo 单元（点按直印测考卷）' : ' · 課次對照 Sobo 單元（點按直印測考卷）')) + '</b>' +
+      '</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px">';
+    gradesToShow.forEach(function(g){
+      var rows = textbookMap.grades[g] || [];
+      rows.forEach(function(r){
+        var chStr = (r.ch && r.ch[curPub]) ? r.ch[curPub] : '';
+        var title = r[curLang] || r.tc;
+        var termLbl = r.term === 'T1' ? (curLang === 'en' ? 'Term 1' : '上學期') : (curLang === 'en' ? 'Term 2' : '下學期');
+        var uList = (r.units || []).join(',');
+        var wsHref = r.units && r.units.length === 1
+          ? ('worksheets/unit-' + String(r.units[0]).padStart(2, '0') + '.html')
+          : ('worksheets/exam-pack.html?g=' + g + '&u=' + encodeURIComponent(uList));
+        html += '<a href="' + wsHref + '" style="display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid rgba(11,21,35,.12);text-decoration:none;color:#0B1523">' +
+          '<span style="font-size:.74rem;font-weight:800;color:#184A7A">' + g + ' · ' + termLbl + ' · ' + chStr + '</span>' +
+          '<span style="font-size:.84rem;font-weight:750">' + title + '</span>' +
+          '<span style="font-size:.74rem;color:#526173">' + (curLang === 'en' ? 'Open A4 Worksheet / Exam Pack →' : (curLang === 'sc' ? '直达对应 A4 工作纸／组卷 →' : '直達對應 A4 工作紙／組卷 →')) + '</span>' +
+        '</a>';
+      });
+    });
+    html += '</div>';
+    pubMount.innerHTML = html;
+    pubMount.style.display = 'block';
+  }
+
+  try {
+    fetch('data/hk-textbook-map.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if (d && d.grades) { textbookMap = d; renderPublisherPanel(); }
+    }).catch(function(){});
+  } catch (eTb) {}
 
   function filter(){
     var q = String(searchEl.value || '').trim().toLowerCase();
@@ -231,7 +291,16 @@
     });
     countEl.textContent = shown + ' / 80';
     if (emptyEl) emptyEl.classList.toggle('show', shown === 0);
+    renderPublisherPanel();
   }
+
+  Array.prototype.slice.call(document.querySelectorAll('#pubTabs .tab')).forEach(function(b){
+    b.onclick = function(){
+      curPub = b.getAttribute('data-pub') || '';
+      Array.prototype.slice.call(document.querySelectorAll('#pubTabs .tab')).forEach(function(x){ x.classList.toggle('active', x === b); });
+      renderPublisherPanel();
+    };
+  });
 
   function applyLang(l){
     curLang = l;

@@ -404,6 +404,26 @@ body {
   min-width: 0;
 }
 
+.sb-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sb-nav a {
+  color: rgba(250, 249, 246, 0.88);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: color 0.16s ease;
+}
+
+.sb-nav a:hover,
+.sb-nav a:focus-visible {
+  color: #DFC183;
+}
+
 .sb-brand img,
 .sb-brand-avatar {
   width: 30px;

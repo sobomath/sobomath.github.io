@@ -984,10 +984,10 @@ h1, h2, .sb-section-sub {
     </div>
 
     <div class="tutors-btn-row">
-      <a class="sb-btn-wa-dark" id="tutorsWaBtn" data-testid="tutors-whatsapp-btn" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text=%E4%BD%A0%E5%A5%BD%20Ryan%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%20Sobo%20Math%20%E5%B0%8E%E5%B8%AB%EF%BC%8F%E8%A3%9C%E7%BF%92%E7%A4%BE%E5%9C%98%E8%B3%BC%E6%96%B9%E6%A1%88%EF%BC%88%E9%A0%90%E8%A8%88%2030%20%E4%BD%8D%E5%AD%B8%E7%94%9F%EF%BC%8C%E5%8F%83%E8%80%83%E5%83%B9%20HK%24248%2F%E7%94%9F%2F%E5%B9%B4%EF%BC%89%E3%80%82">
+      <button type="button" class="sb-btn-wa-dark" id="tutorsWaBtn" data-testid="tutors-whatsapp-btn">
         <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
-        <span id="tutorsWaLbl">WhatsApp 一鍵索取此方案報價</span>
-      </a>
+        <span id="tutorsWaLbl">20 秒提交 30 人即時報價（零 Cookie）</span>
+      </button>
       <a class="sb-btn-ivory sb-btn-lg" id="tutorsMailtoBtn" data-testid="tutors-mailto-btn" href="mailto:ryan6698@gmail.com?subject=Sobo%20Math%20%E5%B0%8E%E5%B8%AB%EF%BC%8F%E8%A3%9C%E7%BF%92%E7%A4%BE%E5%90%88%E4%BD%9C%E6%9F%A5%E8%A9%A2&amp;body=%E4%BD%A0%E5%A5%BD%20Ryan%EF%BC%8C%0A%0A%E6%88%91%E6%98%AF%E9%A6%99%E6%B8%AF%E5%B0%8F%E5%AD%B8%E6%95%B8%E5%AD%B8%E5%B0%8E%E5%B8%AB%EF%BC%8F%E8%A3%9C%E7%BF%92%E7%A4%BE%EF%BC%8C%E6%83%B3%E6%9F%A5%E8%A9%A2%20Sobo%20Math%20%E5%90%88%E4%BD%9C%E6%96%B9%E6%A1%88%EF%BC%9A%0A-%20%E6%A9%9F%E6%A7%8B%EF%BC%8F%E7%A8%B1%E5%91%BC%EF%BC%9A%0A-%20%E4%BB%BB%E6%95%99%E5%B9%B4%E7%B4%9A%EF%BC%88P1%E2%80%93P6%EF%BC%89%EF%BC%9A%0A-%20%E9%A0%90%E8%A8%88%E5%AD%B8%E7%94%9F%E4%BA%BA%E6%95%B8%EF%BC%9A30%20%E4%BD%8D%0A-%20%E6%9F%A5%E8%A9%A2%E9%A0%85%E7%9B%AE%EF%BC%88%E5%B0%8E%E5%B8%AB%E5%85%8D%E8%B2%BB%E8%A9%A6%E7%94%A8%20%2F%20%E5%AD%B8%E7%94%9F%E5%9C%98%E8%B3%BC%E5%84%AA%E6%83%A0%E7%A2%BC%20%2F%20%E5%AD%B8%E6%A0%A1%20VPP%EF%BC%89%EF%BC%9A">
         <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         <span data-tc="電郵索取正式報價（ryan6698@gmail.com）" data-sc="电邮索取正式报价（ryan6698@gmail.com）" data-en="Email Formal Quote (ryan6698@gmail.com)">電郵索取正式報價（ryan6698@gmail.com）</span>
@@ -995,7 +995,23 @@ h1, h2, .sb-section-sub {
       <a class="sb-btn-gold sb-btn-lg" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_tutors_cta&amp;mt=8" target="_blank" rel="noopener">
         <span data-tc="先免費下載 iOS App 體驗" data-sc="先免费下载 iOS App 体验" data-en="Try iOS App Free">先免費下載 iOS App 體驗</span>
       </a>
+      <a class="sb-btn-ghost sb-btn-lg" href="android-beta.html?ct=tutors_cta">
+        <span data-tc="Android 封測優先體驗" data-sc="Android 封测优先体验" data-en="Android Early Access">Android 封測優先體驗</span>
+      </a>
     </div>
+
+    <form id="tutorsQuoteForm" data-testid="tutors-quote-form" style="display:none;margin-top:16px;padding:18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(223,193,131,.28)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+        <input type="text" id="tqCentre" required maxlength="80" placeholder="補習社／學校／導師稱呼" style="min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(6,13,23,.7);color:#fff;font-family:inherit;font-size:.92rem">
+        <input type="text" id="tqContact" required maxlength="120" placeholder="聯絡電郵或 WhatsApp 號碼" style="min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(6,13,23,.7);color:#fff;font-family:inherit;font-size:.92rem">
+      </div>
+      <input type="text" id="tqNote" maxlength="240" placeholder="備註（例如：任教 P4–P6 呈分試班、需要導師免費試用碼）" style="width:100%;margin-top:10px;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(6,13,23,.7);color:#fff;font-family:inherit;font-size:.92rem">
+      <input type="text" id="tqHp" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px">
+        <button type="submit" class="sb-btn-gold" id="tqSubmitBtn" data-testid="tutors-quote-submit" data-tc="送出正式報價申請" data-sc="提交正式报价申请" data-en="Submit Quote Request">送出正式報價申請</button>
+        <span id="tqStatus" role="status" aria-live="polite" style="font-size:.86rem;color:#DFC183;font-weight:700"></span>
+      </div>
+    </form>
     <p class="partner-note-line" data-tc="English inquiries welcome: email ryan6698@gmail.com for HK EMI primary maths tutor &amp; school bulk licensing." data-sc="欢迎中文或英文查询：电邮 ryan6698@gmail.com 获取香港 EMI 英数导师及学校批量授权报价。" data-en="Also available in Traditional &amp; Simplified Chinese — email ryan6698@gmail.com for HK Aided, DSS &amp; EMI school bulk licensing.">English inquiries welcome: email ryan6698@gmail.com for HK EMI primary maths tutor &amp; school bulk licensing.</p>
   </section>
 </main>
@@ -1060,8 +1076,8 @@ h1, h2, .sb-section-sub {
     if (unitEl) unitEl.textContent = 'HK$' + cfg.unit + (curLang === 'en' ? ' / student / yr' : (curLang === 'sc' ? ' / 学生 / 年' : ' / 學生 / 年'));
     if (perkEl) perkEl.textContent = cfg.perk[curLang] || cfg.perk.tc;
     if (waLbl) waLbl.textContent = curLang === 'en'
-      ? ('WhatsApp Quote (' + curTier + ' Students)')
-      : (curLang === 'sc' ? ('WhatsApp 一键索取 ' + curTier + ' 人报价') : ('WhatsApp 一鍵索取 ' + curTier + ' 人報價'));
+      ? ('Request ' + curTier + '-Seat Quote (20s · Zero Cookies)')
+      : (curLang === 'sc' ? ('20 秒提交 ' + curTier + ' 人即时报价（零 Cookie）') : ('20 秒提交 ' + curTier + ' 人即時報價（零 Cookie）'));
     Array.prototype.slice.call(document.querySelectorAll('.tier-btn')).forEach(function(btn){
       var t = Number(btn.getAttribute('data-tier'));
       var isAct = t === curTier;
@@ -1070,14 +1086,12 @@ h1, h2, .sb-section-sub {
       var bEl = btn.querySelector('b');
       if (bEl) bEl.textContent = curLang === 'en' ? (t + ' Students') : (curLang === 'sc' ? (t + ' 位学生') : (t + ' 位學生'));
     });
-    if (waBtn) {
-      var waText = curLang === 'en'
-        ? ('Hi Ryan, I would like to inquire about Sobo Math bulk licensing for ~' + curTier + ' students (est. HK$' + cfg.unit + '/student/yr, total HK$' + fmtNum(total) + '/yr).')
-        : (curLang === 'sc'
-          ? ('你好 Ryan，我想查询 Sobo Math 导师／补习社团购方案（预计 ' + curTier + ' 位学生，参考价 HK$' + cfg.unit + '/生/年，合计约 HK$' + fmtNum(total) + '/年）。')
-          : ('你好 Ryan，我想查詢 Sobo Math 導師／補習社團購方案（預計 ' + curTier + ' 位學生，參考價 HK$' + cfg.unit + '/生/年，合計約 HK$' + fmtNum(total) + '/年）。'));
-      waBtn.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(waText);
-    }
+    var qCentre = document.getElementById('tqCentre');
+    var qContact = document.getElementById('tqContact');
+    var qNote = document.getElementById('tqNote');
+    if (qCentre) qCentre.placeholder = curLang === 'en' ? 'Centre / School / Tutor Name' : (curLang === 'sc' ? '补习社／学校／导师称呼' : '補習社／學校／導師稱呼');
+    if (qContact) qContact.placeholder = curLang === 'en' ? 'Contact Email or WhatsApp Number' : (curLang === 'sc' ? '联络电邮或 WhatsApp 号码' : '聯絡電郵或 WhatsApp 號碼');
+    if (qNote) qNote.placeholder = curLang === 'en' ? 'Optional note (grades taught, free tutor code, etc.)' : (curLang === 'sc' ? '备注（例如：任教 P4–P6 呈分试班、需要导师免费试用码）' : '備註（例如：任教 P4–P6 呈分試班、需要導師免費試用碼）');
     if (mailBtn) {
       var subj = curLang === 'en'
         ? ('Sobo Math Bulk Tutor / School Quote (' + curTier + ' students)')
@@ -1102,6 +1116,61 @@ h1, h2, .sb-section-sub {
       el.innerHTML = el.getAttribute('data-html-' + curLang);
     });
     renderTierCalc();
+  }
+  var quoteToggleBtn = document.getElementById('tutorsWaBtn');
+  var quoteForm = document.getElementById('tutorsQuoteForm');
+  var quoteStatus = document.getElementById('tqStatus');
+  var quoteSubmitBtn = document.getElementById('tqSubmitBtn');
+  if (quoteToggleBtn && quoteForm) {
+    quoteToggleBtn.onclick = function(){
+      var open = quoteForm.style.display === 'none' || !quoteForm.style.display;
+      quoteForm.style.display = open ? 'block' : 'none';
+      if (open) {
+        var inp = document.getElementById('tqCentre');
+        if (inp) inp.focus();
+      }
+    };
+    quoteForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var centreName = (document.getElementById('tqCentre').value || '').trim();
+      var contact = (document.getElementById('tqContact').value || '').trim();
+      var note = (document.getElementById('tqNote').value || '').trim();
+      var hp = (document.getElementById('tqHp').value || '').trim();
+      if (!centreName || !contact) return;
+      if (quoteSubmitBtn) quoteSubmitBtn.disabled = true;
+      if (quoteStatus) quoteStatus.textContent = curLang === 'en' ? 'Sending quote request…' : (curLang === 'sc' ? '正在提交报价申请…' : '正在提交報價申請…');
+      var channel = contact.indexOf('@') !== -1 ? 'email' : 'whatsapp';
+      fetch('https://sobo-telemetry.ryanyeung.workers.dev/tutors/quote', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          seats: curTier,
+          centreName: centreName,
+          channel: channel,
+          contact: contact,
+          lang: curLang,
+          note: note,
+          website: hp
+        })
+      }).then(function(r){ return r.json(); }).then(function(d){
+        if (d && d.ok) {
+          quoteStatus.textContent = curLang === 'en'
+            ? ('Sent! Reference: ' + d.ref + ' · Ryan will reply within 1–2 business days.')
+            : (curLang === 'sc'
+              ? ('已收到申请（编号：' + d.ref + '）！Ryan 将于 1–2 个工作日内亲自回复报价与试用码。')
+              : ('已收到申請（編號：' + d.ref + '）！Ryan 將於 1–2 個工作天內親自回覆報價與試用碼。'));
+          quoteForm.reset();
+        } else {
+          throw new Error('quote_failed');
+        }
+      }).catch(function(){
+        quoteStatus.textContent = curLang === 'en'
+          ? 'Could not submit right now — please tap "Email Formal Quote" above.'
+          : (curLang === 'sc' ? '暂时无法提交，请按上方「电邮索取正式报价」。' : '暫時無法提交，請按上方「電郵索取正式報價」。');
+      }).finally(function(){
+        if (quoteSubmitBtn) quoteSubmitBtn.disabled = false;
+      });
+    });
   }
   Array.prototype.slice.call(document.querySelectorAll('.tier-btn')).forEach(function(btn){
     btn.onclick = function(){

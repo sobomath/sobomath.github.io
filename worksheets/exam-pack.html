@@ -87,23 +87,27 @@
     return rem;
   }
 
-  // ECC-L tables for Versions 1..8: [totalCodewords, ecPerBlock, numBlocks, alignCenters]
+  // ECC-L tables for Versions 1..12: [totalCodewords, ecPerBlock, g1Blocks, g1DataCW, g2Blocks, g2DataCW, alignCenters]
   var VER_TABLE = [
     null,
-    [26,   7,  1, []],
-    [44,   10, 1, [6, 18]],
-    [70,   15, 1, [6, 22]],
-    [100,  20, 1, [6, 26]],
-    [134,  26, 1, [6, 30]],
-    [172,  18, 2, [6, 34]],
-    [196,  20, 2, [6, 22, 38]],
-    [242,  24, 2, [6, 24, 42]]
+    [26,   7,  1, 19,  0, 0,  []],
+    [44,   10, 1, 34,  0, 0,  [6, 18]],
+    [70,   15, 1, 55,  0, 0,  [6, 22]],
+    [100,  20, 1, 80,  0, 0,  [6, 26]],
+    [134,  26, 1, 108, 0, 0,  [6, 30]],
+    [172,  18, 2, 68,  0, 0,  [6, 34]],
+    [196,  20, 2, 78,  0, 0,  [6, 22, 38]],
+    [242,  24, 2, 97,  0, 0,  [6, 24, 42]],
+    [292,  30, 2, 116, 0, 0,  [6, 26, 46]],
+    [346,  18, 2, 68,  2, 69, [6, 28, 50]],
+    [404,  20, 4, 81,  0, 0,  [6, 30, 54]],
+    [466,  24, 2, 92,  2, 93, [6, 32, 58]]
   ];
 
   // Format info strings for ECC-L (01) and masks 0..7 (15-bit BCH + XOR 0x5412)
   var FORMAT_L = [0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976];
-  // Version info 18-bit BCH for V7..V8
-  var VER_INFO = { 7: 0x07c94, 8: 0x085bc };
+  // Version info 18-bit BCH for V7..V12
+  var VER_INFO = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3, 11: 0x0bbf6, 12: 0x0c762 };
 
   function toUtf8Bytes(str) {
     var out = [];
@@ -121,15 +125,16 @@
     var ver = 0;
     for (var v = 1; v < VER_TABLE.length; v++) {
       var info = VER_TABLE[v];
-      var dataCap = info[0] - info[1] * info[2];
-      // Byte mode header: 4 bits mode + 8 bits len (versions 1..9) + 4 bits terminator
-      if (bytes.length + 2 <= dataCap) { ver = v; break; }
+      var dataCap = info[2] * info[3] + info[4] * info[5];
+      // Byte mode header: 4 bits mode + (8 bits len for V1..9, 16 bits for V10+) + 4 bits terminator
+      var hdrBytes = v >= 10 ? 3 : 2;
+      if (bytes.length + hdrBytes <= dataCap) { ver = v; break; }
     }
     if (!ver) return null;
 
     var spec = VER_TABLE[ver];
-    var totalCW = spec[0], ecPerBlock = spec[1], numBlocks = spec[2], aligns = spec[3];
-    var dataCW = totalCW - ecPerBlock * numBlocks;
+    var ecPerBlock = spec[1], g1Blocks = spec[2], g1Data = spec[3], g2Blocks = spec[4], g2Data = spec[5], aligns = spec[6];
+    var dataCW = g1Blocks * g1Data + g2Blocks * g2Data;
 
     // Build bit stream
     var bits = [];
@@ -137,7 +142,7 @@
       for (var b = len - 1; b >= 0; b--) bits.push((val >>> b) & 1);
     }
     pushBits(0x4, 4); // Byte mode
-    pushBits(bytes.length, 8);
+    pushBits(bytes.length, ver >= 10 ? 16 : 8);
     for (var bi = 0; bi < bytes.length; bi++) pushBits(bytes[bi], 8);
     var maxBits = dataCW * 8;
     var termLen = Math.min(4, maxBits - bits.length);
@@ -153,21 +158,30 @@
       codewords.push(bval);
     }
 
-    // Split into blocks & interleave
-    var blockSize = Math.floor(dataCW / numBlocks);
-    var blocks = [], ecs = [], off = 0;
-    for (var blk = 0; blk < numBlocks; blk++) {
-      var slice = codewords.slice(off, off + blockSize);
-      off += blockSize;
-      blocks.push(slice);
-      ecs.push(rsEncode(slice, ecPerBlock));
+    // Split into group 1 & group 2 blocks & interleave per ISO/IEC 18004
+    var blocks = [], ecs = [], off = 0, b;
+    for (b = 0; b < g1Blocks; b++) {
+      var s1 = codewords.slice(off, off + g1Data);
+      off += g1Data;
+      blocks.push(s1);
+      ecs.push(rsEncode(s1, ecPerBlock));
     }
+    for (b = 0; b < g2Blocks; b++) {
+      var s2 = codewords.slice(off, off + g2Data);
+      off += g2Data;
+      blocks.push(s2);
+      ecs.push(rsEncode(s2, ecPerBlock));
+    }
+    var maxBlockData = Math.max(g1Data, g2Data);
+    var totalBlocks = blocks.length;
     var finalCW = [];
-    for (var idx = 0; idx < blockSize; idx++) {
-      for (var b1 = 0; b1 < numBlocks; b1++) finalCW.push(blocks[b1][idx]);
+    for (var idx = 0; idx < maxBlockData; idx++) {
+      for (var b1 = 0; b1 < totalBlocks; b1++) {
+        if (idx < blocks[b1].length) finalCW.push(blocks[b1][idx]);
+      }
     }
     for (var eidx = 0; eidx < ecPerBlock; eidx++) {
-      for (var b2 = 0; b2 < numBlocks; b2++) finalCW.push(ecs[b2][eidx]);
+      for (var b2 = 0; b2 < totalBlocks; b2++) finalCW.push(ecs[b2][eidx]);
     }
 
     var size = ver * 4 + 17;
@@ -456,7 +470,7 @@ a{color:var(--accent-dark)}
 .ws-exp{color:var(--sb-ink-2)}
 .ws-steps{margin:5px 0 0 20px;padding:0;font-size:0.83rem;color:var(--sb-ink-2)}
 .ws-steps li{margin:3px 0}
-.ws-trap{margin:6px 0 0 18px;font-size:0.82rem;color:var(--sb-gold-ink,#6E4F18);background:var(--sb-gold-50,#FBF7EE);border:1px solid var(--sb-border-gold);border-left:2.5px solid var(--sb-gold-500);padding:6px 11px;border-radius:7px}
+.ws-trap{margin:6px 0 0 18px;font-size:0.82rem;color:var(--sb-gold-ink,#6E4F18);background:var(--sb-gold-50,#FBF7EE);border:1px solid var(--sb-border-gold);box-shadow:inset 3px 0 0 var(--sb-gold-500);padding:6px 11px;border-radius:7px}
 .print-qr-footer{margin-top:20px;padding-top:14px;border-top:1px dashed rgba(11,21,35,.22);display:flex;align-items:center;justify-content:space-between;gap:14px;page-break-inside:avoid;break-inside:avoid}
 .print-qr-text{font-size:0.79rem;color:var(--muted);line-height:1.5;min-width:0}
 .print-qr-brand{display:inline-flex;align-items:center;gap:6px;font-size:0.74rem;font-weight:800;letter-spacing:0.03em;color:var(--sb-gold-ink,#6E4F18);margin-bottom:3px}
@@ -519,8 +533,15 @@ a{color:var(--accent-dark)}
   .preset-grid{grid-template-columns:1fr}
   .unit-picker{grid-template-columns:1fr}
 }
+.print-brand-mark{display:none}
 @media print{
-  @page{size:A4 portrait;margin:11mm 13mm}
+  @page{
+    size:A4 portrait;
+    margin:12mm 13mm 15mm;
+    @bottom-left{content:"Sobo Math · sobomath.github.io";font-size:8.5pt;color:#475569;font-family:-apple-system,"PingFang HK",sans-serif}
+    @bottom-right{content:"Page " counter(page) " / " counter(pages);font-size:8.5pt;color:#475569;font-family:-apple-system,"PingFang HK",sans-serif}
+  }
+  .print-brand-mark{display:flex!important;align-items:center;justify-content:space-between;font-size:8.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#475569;margin-bottom:5px;padding-bottom:4px;border-bottom:0.75px solid #cbd5e1}
   body{background:#fff!important;color:#000;font-size:12px;line-height:1.48;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   .ws-diag-wrap,.ws-diag-wrap *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   .no-print,.pro-16q-hint,.pro-16q-hint.is-show,.topbar,.sb-topbar,.breadcrumb,.hero,.builder-card,.toolbar,.ctrl-bar,.app-cta,.footer,.sb-footer{display:none!important}
@@ -654,6 +675,10 @@ a{color:var(--accent-dark)}
   </div>
 
   <article class="paper sb-paper-desk" id="examPaper" data-testid="exam-paper">
+    <div class="print-brand-mark" aria-hidden="true">
+      <span>SOBO MATH · HK EDB P1–P6 REVISION SHEET</span>
+      <span>sobomath.github.io · ZERO ADS</span>
+    </div>
     <div class="sheet-head">
       <div>
         <div class="sheet-title" id="sheetTitle">Sobo Math 校內測考綜合溫習卷</div>

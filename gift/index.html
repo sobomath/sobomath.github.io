@@ -16,6 +16,12 @@
 <meta property="og:description" content="一按透過 App Store 官方介面安全兌換 PRO 體驗碼，解鎖小一至小六全部 80 個香港 EDB 數學單元。">
 <meta property="og:url" content="https://sobomath.github.io/gift/">
 <meta property="og:image" content="https://sobomath.github.io/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="兌換 Sobo Math PRO 專屬優惠碼｜香港 P1–P6 數學 App">
+<meta name="twitter:description" content="一按透過 App Store 官方介面安全兌換 PRO 體驗碼，解鎖小一至小六全部 80 個香港 EDB 數學單元。">
+<meta name="twitter:image" content="https://sobomath.github.io/og-cover.png">
 <link rel="stylesheet" href="../site-theme.css">
 <script src="../site-motion.js" defer></script>
 <script src="../asc-campaign.js" defer></script>
@@ -23,8 +29,16 @@
 .gift-wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
 .wv-escape{display:none;background:#FFF7E0;border:1.5px solid #D9A74A;color:#5B3D08;border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:.9rem;line-height:1.6}
 .wv-escape.show{display:block}
-.gift-hero{padding:clamp(26px,4vw,40px);margin-bottom:18px}
+.gift-hero{padding:clamp(26px,4vw,40px);margin-bottom:18px;border-radius:var(--sb-radius-xl,24px)}
 .gift-hero h1{font-size:clamp(1.42rem,3vw,2.02rem);margin:12px 0 10px;line-height:1.25}
+.gift-topbar-in{max-width:760px;flex-wrap:nowrap}
+@media(max-width:640px){
+  .gift-topbar-in{flex-wrap:wrap;gap:8px}
+  .gift-topbar-in .sb-nav{order:3;width:100%;justify-content:space-between;padding-top:6px;border-top:1px solid rgba(255,255,255,.08);gap:8px}
+  .gift-topbar-in .sb-nav a{font-size:.78rem}
+  .gift-hero{border-radius:var(--sb-radius-lg,18px);padding:22px 16px}
+  .gift-actions a{width:100%}
+}
 .gift-code-box{background:rgba(255,255,255,.06);border:1px solid rgba(223,193,131,.32);border-radius:16px;padding:18px;margin:18px 0}
 .gift-code-label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#DFC183;font-weight:700;margin-bottom:8px;display:block}
 .gift-code-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -38,8 +52,8 @@
 </style>
 </head>
 <body>
-<header class="sb-topbar">
-  <div class="sb-topbar-in" style="max-width:760px">
+<header class="sb-topbar sb-topbar-mobile-static">
+  <div class="sb-topbar-in gift-topbar-in">
     <a class="sb-brand" href="../index.html">
       <img src="../sobo-baby.png" width="28" height="28" alt="Sobo Math">
       <span>Sobo Math</span>
@@ -49,7 +63,7 @@
       <a href="../try.html" data-tc="互動教具" data-sc="互动教具" data-en="Labs">互動教具</a>
       <a href="../tutors.html" data-tc="導師專區" data-sc="导师专区" data-en="Tutors">導師專區</a>
     </nav>
-    <div class="lang-seg" role="group" aria-label="Language">
+    <div class="sb-lang-seg lang-seg" role="group" aria-label="Language">
       <button type="button" class="active" data-lang="tc">繁</button>
       <button type="button" data-lang="sc">简</button>
       <button type="button" data-lang="en">EN</button>
@@ -96,6 +110,21 @@
     </p>
   </section>
 </main>
+
+<footer class="sb-footer">
+  <div class="sb-footer-in">
+    <p data-tc="© 2026 Ryan Yeung Studio · Sobo Math（零廣告、零 Cookie，所有優惠碼直接經 Apple / Google 官方兌換）" data-sc="© 2026 Ryan Yeung Studio · Sobo Math（零广告、零 Cookie，所有优惠码直接经 Apple / Google 官方兑换）" data-en="© 2026 Ryan Yeung Studio · Sobo Math (Zero ads, zero cookies — all codes redeem directly through Apple / Google)">© 2026 Ryan Yeung Studio · Sobo Math（零廣告、零 Cookie，所有優惠碼直接經 Apple / Google 官方兌換）</p>
+    <div class="sb-footer-links">
+      <a href="../index.html" data-tc="主頁" data-sc="主页" data-en="Home">主頁</a>
+      <a href="../checkup.html" data-tc="2 分鐘速測" data-sc="2 分钟速测" data-en="2-Min Checkup">2 分鐘速測</a>
+      <a href="../try.html" data-tc="互動教具" data-sc="互动教具" data-en="Labs">互動教具</a>
+      <a href="../worksheets/index.html" data-tc="80 單元工作紙" data-sc="80 单元工作纸" data-en="Worksheets">80 單元工作紙</a>
+      <a href="../tutors.html" data-tc="導師合作" data-sc="导师合作" data-en="Tutors">導師合作</a>
+      <a href="../support.html" data-tc="支援中心" data-sc="支持中心" data-en="Support">支援中心</a>
+      <a href="../privacy.html" data-tc="私隱政策" data-sc="隐私政策" data-en="Privacy">私隱政策</a>
+    </div>
+  </div>
+</footer>
 
 <script>
 (function(){

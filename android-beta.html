@@ -16,14 +16,30 @@
 <meta property="og:description" content="Google Play 14 日封閉測試進行中！免費報名搶先試玩 Android 全 80 單元，或免下載先做 2 分鐘弱項速測。">
 <meta property="og:url" content="https://sobomath.github.io/android-beta.html">
 <meta property="og:image" content="https://sobomath.github.io/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sobo Math Android 封測優先體驗｜香港 P1–P6 零廣告數學 App">
+<meta name="twitter:description" content="Google Play 14 日封閉測試進行中！免費報名搶先試玩 Android 全 80 單元，或免下載先做 2 分鐘弱項速測。">
+<meta name="twitter:image" content="https://sobomath.github.io/og-cover.png">
 <link rel="stylesheet" href="site-theme.css">
 <script src="site-motion.js" defer></script>
 <script src="asc-campaign.js" defer></script>
 <style>
 .beta-wrap{max-width:860px;margin:0 auto;padding:28px 16px 64px}
-.beta-hero{padding:clamp(26px,4vw,42px);margin-bottom:22px}
+.beta-hero{padding:clamp(26px,4vw,42px);margin-bottom:22px;border-radius:var(--sb-radius-xl,24px)}
 .beta-hero h1{font-size:clamp(1.48rem,3vw,2.08rem);margin:12px 0 10px;line-height:1.25}
 .beta-hero p{max-width:640px;font-size:.96rem;line-height:1.7}
+.beta-topbar-in{max-width:860px;flex-wrap:nowrap}
+.beta-tile b{display:inline-flex;align-items:center;gap:7px;font-size:.96rem}
+.beta-tile b .sb-ico{color:var(--sb-gold-ink,#6E4F18)}
+@media(max-width:640px){
+  .beta-topbar-in{flex-wrap:wrap;gap:8px}
+  .beta-topbar-in .sb-nav{order:3;width:100%;justify-content:space-between;padding-top:6px;border-top:1px solid rgba(255,255,255,.08);gap:8px}
+  .beta-topbar-in .sb-nav a{font-size:.78rem}
+  .beta-hero{border-radius:var(--sb-radius-lg,18px);padding:22px 16px}
+  .beta-actions a,.beta-actions button{width:100%}
+}
 .beta-card{background:var(--sb-surface,#fff);border:1px solid var(--sb-border-strong,rgba(11,21,35,.12));border-radius:18px;padding:clamp(20px,3vw,28px);margin-bottom:18px;box-shadow:var(--sb-shadow-sm)}
 .beta-card h2{font-size:1.12rem;color:var(--sb-navy-900,#0B1523);margin-bottom:10px}
 .beta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
@@ -39,8 +55,8 @@
 </style>
 </head>
 <body>
-<header class="sb-topbar">
-  <div class="sb-topbar-in" style="max-width:860px">
+<header class="sb-topbar sb-topbar-mobile-static">
+  <div class="sb-topbar-in beta-topbar-in">
     <a class="sb-brand" href="index.html">
       <img src="sobo-baby.png" width="28" height="28" alt="Sobo Math">
       <span>Sobo Math</span>
@@ -50,7 +66,7 @@
       <a href="try.html" data-tc="互動教具" data-sc="互动教具" data-en="Labs">互動教具</a>
       <a href="worksheets/index.html" data-tc="免費工作紙" data-sc="免费工作纸" data-en="Worksheets">免費工作紙</a>
     </nav>
-    <div class="lang-seg" role="group" aria-label="Language">
+    <div class="sb-lang-seg lang-seg" role="group" aria-label="Language">
       <button type="button" class="active" data-lang="tc">繁</button>
       <button type="button" data-lang="sc">简</button>
       <button type="button" data-lang="en">EN</button>
@@ -92,20 +108,35 @@
     <h2 data-tc="等開通期間，免下載立即在 Android 瀏覽器免費使用：" data-sc="等开通期间，免下载立即在 Android 浏览器免费使用：" data-en="While You Wait — Start Free Right in Your Android Browser:">等開通期間，免下載立即在 Android 瀏覽器免費使用：</h2>
     <div class="beta-grid">
       <a class="beta-tile" href="checkup.html">
-        <b data-tc="🎯 2 分鐘 P1–P6 弱項速測" data-sc="🎯 2 分钟 P1–P6 弱项速测" data-en="🎯 2-Min P1–P6 Math Checkup">🎯 2 分鐘 P1–P6 弱項速測</b>
+        <b><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/></svg><span data-tc="2 分鐘 P1–P6 弱項速測" data-sc="2 分钟 P1–P6 弱项速测" data-en="2-Min P1–P6 Math Checkup">2 分鐘 P1–P6 弱項速測</span></b>
         <span data-tc="即時找出孩子失分位，附 4 位數同步碼日後帶入 App。" data-sc="即时找出孩子失分位，附 4 位数同步码日后带入 App。" data-en="Pinpoint weak spots instantly with a 4-char sync code.">即時找出孩子失分位，附 4 位數同步碼日後帶入 App。</span>
       </a>
       <a class="beta-tile" href="try.html">
-        <b data-tc="🧩 Top 5 王牌互動數學教具" data-sc="🧩 Top 5 王牌互动数学教具" data-en="🧩 Top 5 Interactive Math Labs">🧩 Top 5 王牌互動數學教具</b>
+        <b><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span data-tc="Top 5 王牌互動數學教具" data-sc="Top 5 王牌互动数学教具" data-en="Top 5 Interactive Math Labs">Top 5 王牌互動數學教具</span></b>
         <span data-tc="小數餘數、通分烤盤、三角形三邊、統計誤導直接上手玩。" data-sc="小数余数、通分烤盘、三角形三边、统计误导直接上手玩。" data-en="Hands-on decimal remainders, fractions, triangles &amp; charts.">小數餘數、通分烤盤、三角形三邊、統計誤導直接上手玩。</span>
       </a>
       <a class="beta-tile" href="worksheets/exam-pack.html">
-        <b data-tc="🖨️ 免費印 A4 測考溫習卷" data-sc="🖨️ 免费印 A4 测考温习卷" data-en="🖨️ Free Printable A4 Exam Packs">🖨️ 免費印 A4 測考溫習卷</b>
+        <b><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V4h12v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="6"/></svg><span data-tc="免費印 A4 測考溫習卷" data-sc="免费印 A4 测考温习卷" data-en="Free Printable A4 Exam Packs">免費印 A4 測考溫習卷</span></b>
         <span data-tc="自選 2–6 單元合併列印，連高清圖表及分步答案頁。" data-sc="自选 2–6 单元合并打印，连高清图表及分步答案页。" data-en="Combine 2–6 EDB units with crisp diagrams &amp; answer key.">自選 2–6 單元合併列印，連高清圖表及分步答案頁。</span>
       </a>
     </div>
   </section>
 </main>
+
+<footer class="sb-footer">
+  <div class="sb-footer-in">
+    <p data-tc="© 2026 Ryan Yeung Studio · Sobo Math（零廣告零追蹤，Android 封測名單僅供發送 Google Play 官方測試連結）" data-sc="© 2026 Ryan Yeung Studio · Sobo Math（零广告零追踪，Android 封测名单仅供发送 Google Play 官方测试链接）" data-en="© 2026 Ryan Yeung Studio · Sobo Math (Zero ads, zero tracking — emails are used strictly for Google Play closed testing invites)">© 2026 Ryan Yeung Studio · Sobo Math（零廣告零追蹤，Android 封測名單僅供發送 Google Play 官方測試連結）</p>
+    <div class="sb-footer-links">
+      <a href="index.html" data-tc="主頁" data-sc="主页" data-en="Home">主頁</a>
+      <a href="checkup.html" data-tc="2 分鐘速測" data-sc="2 分钟速测" data-en="2-Min Checkup">2 分鐘速測</a>
+      <a href="try.html" data-tc="互動教具" data-sc="互动教具" data-en="Labs">互動教具</a>
+      <a href="worksheets/index.html" data-tc="80 單元工作紙" data-sc="80 单元工作纸" data-en="Worksheets">80 單元工作紙</a>
+      <a href="tutors.html" data-tc="導師合作" data-sc="导师合作" data-en="Tutors">導師合作</a>
+      <a href="support.html" data-tc="支援中心" data-sc="支持中心" data-en="Support">支援中心</a>
+      <a href="privacy.html" data-tc="私隱政策" data-sc="隐私政策" data-en="Privacy">私隱政策</a>
+    </div>
+  </div>
+</footer>
 
 <script>
 (function(){

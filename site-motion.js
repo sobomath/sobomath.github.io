@@ -50,6 +50,18 @@
     nodes.forEach(revealElement);
   }
 
+  function revealVisible() {
+    var vh = window.innerHeight || docEl.clientHeight || 800;
+    var waiting = toArray(document.querySelectorAll('.sb-reveal-wait'));
+    for (var i = 0; i < waiting.length; i++) {
+      var el = waiting[i];
+      var rect = el.getBoundingClientRect();
+      if (rect.top <= vh + 80) {
+        revealElement(el);
+      }
+    }
+  }
+
   function ensureObserver() {
     if (observer || reducedMotion || !('IntersectionObserver' in window)) {
       return observer;
@@ -93,6 +105,18 @@
         el.classList.add('is-visible');
       }
     }
+
+    // Fast-scroll / anchor-jump safety sweep so below-fold sections never stay stuck at opacity 0
+    var sweepTicking = false;
+    window.addEventListener('scroll', function () {
+      if (sweepTicking) return;
+      sweepTicking = true;
+      window.requestAnimationFrame(function () {
+        sweepTicking = false;
+        revealVisible();
+      });
+    }, { passive: true });
+    window.setTimeout(revealVisible, 420);
   }
 
   function initScrollReveal() {
@@ -261,8 +285,10 @@
     refresh: function (root) {
       applyStaggerDelays(root || document);
       if (reducedMotion) revealAll();
+      else revealVisible();
     },
     revealAll: revealAll,
+    revealVisible: revealVisible,
     animateIn: animateIn,
     setRing: setRing
   };

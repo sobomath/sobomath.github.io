@@ -60,9 +60,9 @@ window.UnitCommon = {
 .nav-lang-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#FFFFFF}
 
 /* ── CALM OBSIDIAN EDITORIAL HERO (FIRST-FOLD PAVILION) ── */
-.try-hero{padding:clamp(22px,3.2vw,32px) clamp(22px,3.4vw,36px);margin-bottom:20px;border-radius:var(--sb-radius-xl)}
-.try-hero h1{font-size:clamp(1.38rem,2.6vw,1.92rem);margin:10px 0 8px;line-height:1.24;text-wrap:balance}
-.try-hero p{font-size:.9rem;max-width:700px;margin:0;line-height:1.6;text-wrap:pretty}
+.try-hero{padding:clamp(16px,2.2vw,24px) clamp(20px,3vw,32px);margin-bottom:14px;border-radius:var(--sb-radius-xl)}
+.try-hero h1{font-size:clamp(1.32rem,2.4vw,1.82rem);margin:8px 0 6px;line-height:1.22;text-wrap:balance}
+.try-hero p{font-size:.88rem;max-width:700px;margin:0;line-height:1.55;text-wrap:pretty}
 
 /* ── MUSEUM-GRADE TOP 5 FLAGSHIP PAVILION ── */
 .hero5-card{position:relative;overflow:hidden;background:var(--sb-surface);border:1px solid var(--sb-border-strong);border-radius:var(--sb-radius-xl);padding:clamp(20px,3vw,28px) clamp(18px,2.8vw,26px);margin-bottom:32px;box-shadow:var(--sb-shadow-lg);scroll-margin-top:76px}
@@ -95,8 +95,8 @@ window.UnitCommon = {
 
 .hero5-stage{background:var(--sb-surface-tinted);border:1px solid var(--sb-border);border-radius:var(--sb-radius-lg);padding:18px 16px}
 .hero5-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.hero5-paper{background:var(--sb-coral-50);border:1px solid var(--sb-border-coral);border-left:2.5px solid var(--sb-coral-600);border-radius:var(--sb-radius-sm);padding:11px 13px;font-size:.82rem;color:var(--sb-coral-ink);font-weight:660;line-height:1.54}
-.hero5-sobo{background:var(--sb-emerald-50);border:1px solid var(--sb-border-emerald);border-left:2.5px solid var(--sb-emerald-600);border-radius:var(--sb-radius-sm);padding:11px 13px;font-size:.82rem;color:var(--sb-emerald-ink);font-weight:660;line-height:1.54}
+.hero5-paper{background:var(--sb-coral-50);border:1px solid var(--sb-border-coral);box-shadow:inset 3px 0 0 var(--sb-coral-600);border-radius:var(--sb-radius-sm);padding:11px 13px;font-size:.82rem;color:var(--sb-coral-ink);font-weight:660;line-height:1.54}
+.hero5-sobo{background:var(--sb-emerald-50);border:1px solid var(--sb-border-emerald);box-shadow:inset 3px 0 0 var(--sb-emerald-600);border-radius:var(--sb-radius-sm);padding:11px 13px;font-size:.82rem;color:var(--sb-emerald-ink);font-weight:660;line-height:1.54}
 .cmp-kicker{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
 
 .hero5-canvas-well{background:#FFFFFF;background-image:radial-gradient(rgba(11,21,35,.045) 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--sb-border);border-radius:var(--sb-radius-md);padding:14px 12px;margin:10px 0}
@@ -227,7 +227,7 @@ window.UnitCommon = {
   .sb-brand img{width:26px;height:26px}
   .nav-r{gap:4px;flex-wrap:nowrap;justify-content:flex-end}
   #navWsLink,#navTutorsLink{display:none!important}
-  .nav-lang-btn{min-height:32px;min-width:34px;padding:4px 8px;font-size:.73rem;flex:0 0 auto}
+  .sb-lang-seg button{padding:3px 7px;min-height:26px;font-size:.71rem}
   #navCheckupLink{padding:5px 7px;font-size:.74rem;min-height:32px;white-space:nowrap}
   .sb-glass-nav a.sb-nav-cta{padding:5px 10px;font-size:.74rem;min-height:32px;white-space:nowrap;margin-left:2px}
   .try-hero{padding:18px 16px;margin-bottom:14px;border-radius:var(--sb-radius-lg)}
@@ -264,10 +264,14 @@ window.UnitCommon = {
       <span>Sobo Math<span class="try-brand-sub" id="brandSub"> · 互動教具館</span></span>
     </a>
     <nav class="sb-glass-nav nav-r" aria-label="Main navigation">
-      <button type="button" class="nav-lang-btn" id="btnLabLang">EN</button>
       <a id="navCheckupLink" href="checkup.html">2 分鐘速測</a>
       <a id="navWsLink" href="worksheets/index.html">免費工作紙</a>
       <a id="navTutorsLink" href="tutors.html">導師合作</a>
+      <div class="sb-lang-seg lang-seg" id="tryLangSeg" role="group" aria-label="Language">
+        <button type="button" data-lang="tc" class="active">繁</button>
+        <button type="button" data-lang="sc">简</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
       <a class="sb-nav-cta" id="navAppLink" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_nav&amp;mt=8" target="_blank" rel="noopener">下載 App</a>
     </nav>
   </div>
@@ -324,7 +328,7 @@ window.UnitCommon = {
 
     <div class="hero5-milestone" id="hero5Milestone" data-testid="hero5-milestone-cta">
       <h3 id="hero5MileTitle">太棒了，你已親身開竅 3+ 個王牌教具</h3>
-      <p id="hero5MileSub">App 內免費收錄 P1–P6 全 80 單元互動教具、11,032 題練習、廣東話／英文讀題與 3 秒家長交機卡，零廣告、免註冊。</p>
+      <p id="hero5MileSub">App 內免費收錄 P1–P6 全 80 單元互動教具、11,068 題練習、廣東話／英文讀題與 3 秒家長交機卡，零廣告、免註冊。</p>
       <div class="celebrate-cta-row">
         <a class="celebrate-cta" id="hero5MileIos" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_top5_mile&amp;mt=8" target="_blank" rel="noopener">App Store (iOS) 免費下載 →</a>
         <a class="celebrate-cta android" id="hero5MilePlay" href="android-beta.html" target="_blank" rel="noopener">Google Play (Android) 免費下載 →</a>
@@ -391,7 +395,7 @@ window.UnitCommon = {
     <div class="cta-copy">
       <div class="cta-eyebrow" id="ctaEyebrow">SOBO MATH · P1–P6 FULL SUITE</div>
       <h3 id="ctaTitle">喜歡這種「親手玩明」的學法？</h3>
-      <p id="ctaDesc">Sobo Math（iOS / Android・無廣告）收錄小一至小六（P1–P6）全 80 單元的專屬互動圖解與教具 ＋ 11,032 題練習 ＋ 高小 2,897 題「先列式・再作答」拆步引導 ＋ 3 秒家長交機卡與 A4 弱項紙，免費即可循序學完全部單元。</p>
+      <p id="ctaDesc">Sobo Math（iOS / Android・無廣告）收錄小一至小六（P1–P6）全 80 單元的專屬互動圖解與教具 ＋ 11,068 題練習 ＋ 高小 2,897 題「先列式・再作答」拆步引導 ＋ 3 秒家長交機卡與 A4 弱項紙，免費即可循序學完全部單元。</p>
       <p id="ctaOfferTip" class="cta-offer-tip">彈性方案：年費含合資格新用戶 7 日免費試用，另提供 3 個月學期衝刺包及「P1–P6 終身買斷（零自動續費）」· <a href="tutors.html">導師／補習社合作 →</a></p>
     </div>
     <div class="cta-right">
@@ -582,8 +586,8 @@ window.UnitCommon = {
     var ms = document.getElementById('hero5MileSub');
     if (mt) mt.textContent = T('太棒了，你已親身開竅 ' + cnt + ' / 5 個王牌教具', 'Well done — you unlocked ' + cnt + ' / 5 flagship labs');
     if (ms) ms.textContent = T(
-      'App 內免費收錄 P1–P6 全 80 單元互動教具、11,032 題練習、廣東話／英文讀題與 3 秒家長交機卡，零廣告、免註冊。',
-      'Sobo Math packs all 80 HK P1–P6 interactive labs, 11,032 questions, Cantonese/EMI audio & 3-second parent receipts — 100% ad-free.'
+      'App 內免費收錄 P1–P6 全 80 單元互動教具、11,068 題練習、廣東話／英文讀題與 3 秒家長交機卡，零廣告、免註冊。',
+      'Sobo Math packs all 80 HK P1–P6 interactive labs, 11,068 questions, Cantonese/EMI audio & 3-second parent receipts — 100% ad-free.'
     );
     var mi = document.getElementById('hero5MileIos');
     var mp = document.getElementById('hero5MilePlay');
@@ -1320,7 +1324,11 @@ window.UnitCommon = {
   };
 
   function syncChrome(){
-    document.getElementById('btnLabLang').textContent = isEN() ? '繁中' : 'EN';
+    var curCode = isEN() ? 'en' : ((window.HKCi18n && HKCi18n.isSC && HKCi18n.isSC()) ? 'sc' : 'tc');
+    document.documentElement.lang = curCode === 'en' ? 'en-HK' : (curCode === 'sc' ? 'zh-Hans' : 'zh-Hant-HK');
+    document.querySelectorAll('#tryLangSeg button').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-lang') === curCode);
+    });
     var bSub = document.getElementById('brandSub');
     if (bSub) bSub.textContent = T(' · 互動教具館', ' · Interactive Studio');
     document.getElementById('navWsLink').textContent = T('免費工作紙', 'Worksheets');
@@ -1339,8 +1347,8 @@ window.UnitCommon = {
     document.getElementById('moreLabsSub').textContent = T('App 內真實引擎直接運行', 'POWERED BY REAL IN-APP ENGINES');
     document.getElementById('ctaTitle').textContent = T('喜歡這種「親手玩明」的學法？', 'Love learning by touching & seeing?');
     document.getElementById('ctaDesc').textContent = T(
-      'Sobo Math（iOS / Android・無廣告）收錄小一至小六（P1–P6）全 80 單元的專屬互動圖解與教具 ＋ 11,032 題練習 ＋ 高小 2,897 題「先列式・再作答」拆步引導 ＋ 3 秒家長交機卡與 A4 弱項紙，免費即可循序學完全部單元。',
-      'Sobo Math (iOS & Android, ad-free) packs interactive visual lessons across all 80 HK P1–P6 units + 11,032 items + 2,897 equation-first word problems + 3-second parent receipts & A4 sheets — free to finish in order.'
+      'Sobo Math（iOS / Android・無廣告）收錄小一至小六（P1–P6）全 80 單元的專屬互動圖解與教具 ＋ 11,068 題練習 ＋ 高小 2,897 題「先列式・再作答」拆步引導 ＋ 3 秒家長交機卡與 A4 弱項紙，免費即可循序學完全部單元。',
+      'Sobo Math (iOS & Android, ad-free) packs interactive visual lessons across all 80 HK P1–P6 units + 11,068 items + 2,897 equation-first word problems + 3-second parent receipts & A4 sheets — free to finish in order.'
     );
     var offerTip = document.getElementById('ctaOfferTip');
     if (offerTip) {
@@ -1462,14 +1470,16 @@ window.UnitCommon = {
     };
   });
 
-  document.getElementById('btnLabLang').onclick = function(){
-    var next = isEN() ? 'tc' : 'en';
-    try { localStorage.setItem('lang', next); } catch(e){}
-    if (window.HKCi18n && HKCi18n.setLang) HKCi18n.setLang(next);
-    syncChrome();
-    renderHero();
-    mountLab();
-  };
+  document.querySelectorAll('#tryLangSeg button').forEach(function(b){
+    b.onclick = function(){
+      var next = b.getAttribute('data-lang') || 'tc';
+      try { localStorage.setItem('lang', next); } catch(e){}
+      if (window.HKCi18n && HKCi18n.setLang) HKCi18n.setLang(next);
+      syncChrome();
+      renderHero();
+      mountLab();
+    };
+  });
 
   function applyHash(){
     var h = (location.hash || '').replace('#', '');
@@ -1500,8 +1510,10 @@ window.UnitCommon = {
   }
 
   try {
-    var cur = localStorage.getItem('lang');
-    if (cur !== 'en' && window.HKCi18n && HKCi18n.setLang) HKCi18n.setLang('tc');
+    var spL = (new URLSearchParams(location.search || '').get('lang') || '').toLowerCase();
+    var cur = (spL === 'tc' || spL === 'sc' || spL === 'en') ? spL : (localStorage.getItem('lang') || 'tc');
+    if (cur !== 'en' && cur !== 'sc') cur = 'tc';
+    if (window.HKCi18n && HKCi18n.setLang) HKCi18n.setLang(cur);
   } catch(e){}
   syncChrome();
   renderHero();

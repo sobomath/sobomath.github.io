@@ -23,6 +23,12 @@
 <meta property="og:description" content="輸入學校課本課題即搜即用：全 80 單元免費 A4 工作紙、互動教具與 2 分鐘弱項速測。">
 <meta property="og:url" content="https://sobomath.github.io/curriculum.html">
 <meta property="og:image" content="https://sobomath.github.io/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="香港小一至小六數學全 80 單元 EDB 課程對照總覽｜Sobo Math">
+<meta name="twitter:description" content="輸入學校課本課題即搜即用：全 80 單元免費 A4 工作紙、互動教具與 2 分鐘弱項速測。">
+<meta name="twitter:image" content="https://sobomath.github.io/og-cover.png">
 <link rel="stylesheet" href="site-theme.css">
 <style>
 .curr-wrap{--sb-container:1080px}
@@ -190,7 +196,7 @@
       <button type="button" class="tab" data-g="P6"><span class="tab-dot p6" aria-hidden="true"></span><span data-tc="P6 小六（15）" data-sc="P6 小六（15）" data-en="P6 (15)">P6 小六（15）</span></button>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--sb-border-strong)" id="pubTabs" data-testid="curriculum-publisher-bar">
-      <span style="font-size:.76rem;font-weight:750;color:var(--sb-muted);margin-right:2px" data-tc="📚 教科書出版社對照：" data-sc="📚 教科书出版社对照：" data-en="📚 HK Textbook Publisher:">📚 教科書出版社對照：</span>
+      <span style="display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:750;color:var(--sb-muted);margin-right:2px"><svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span data-tc="教科書出版社對照：" data-sc="教科书出版社对照：" data-en="HK Textbook Publisher:">教科書出版社對照：</span></span>
       <button type="button" class="tab active" data-pub="" data-tc="全部 EDB" data-sc="全部 EDB" data-en="All EDB">全部 EDB</button>
       <button type="button" class="tab" data-pub="modern" data-tc="現代小學數學" data-sc="现代小学数学" data-en="Modern">現代小學數學</button>
       <button type="button" class="tab" data-pub="longman" data-tc="朗文（培生）" data-sc="朗文（培生）" data-en="Longman">朗文（培生）</button>
@@ -237,6 +243,17 @@
   var curPub = '';
   var textbookMap = null;
 
+  var unitCodeMap = {};
+  cards.forEach(function(c){
+    var link = c.querySelector('a[href*="worksheets/unit-"]');
+    var badge = c.querySelector('.c-badge');
+    if (link && badge) {
+      var m = (link.getAttribute('href') || '').match(/unit-0*(\d+)\.html/);
+      var codeTxt = (badge.textContent || '').split('·').pop().trim();
+      if (m && codeTxt) unitCodeMap[String(Number(m[1]))] = codeTxt;
+    }
+  });
+
   function renderPublisherPanel(){
     if (!pubMount) return;
     if (!curPub || !textbookMap || !textbookMap.grades) {
@@ -257,13 +274,18 @@
         var title = r[curLang] || r.tc;
         var termLbl = r.term === 'T1' ? (curLang === 'en' ? 'Term 1' : '上學期') : (curLang === 'en' ? 'Term 2' : '下學期');
         var uList = (r.units || []).join(',');
+        var edbChips = (r.units || []).map(function(uid){
+          var c = unitCodeMap[String(uid)] || ('U' + uid);
+          return '<span style="font-family:var(--sb-font-mono);font-size:.69rem;font-weight:750;padding:1px 6px;border-radius:999px;background:#F3F1EC;border:1px solid rgba(11,21,35,.12);color:#0B1523">' + c + '</span>';
+        }).join('');
         var wsHref = r.units && r.units.length === 1
           ? ('worksheets/unit-' + String(r.units[0]).padStart(2, '0') + '.html')
           : ('worksheets/exam-pack.html?g=' + g + '&u=' + encodeURIComponent(uList));
-        html += '<a href="' + wsHref + '" style="display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid rgba(11,21,35,.12);text-decoration:none;color:#0B1523">' +
+        html += '<a href="' + wsHref + '" style="display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid rgba(11,21,35,.12);text-decoration:none;color:#0B1523">' +
           '<span style="font-size:.74rem;font-weight:800;color:#184A7A">' + g + ' · ' + termLbl + ' · ' + chStr + '</span>' +
           '<span style="font-size:.84rem;font-weight:750">' + title + '</span>' +
-          '<span style="font-size:.74rem;color:#526173">' + (curLang === 'en' ? 'Open A4 Worksheet / Exam Pack →' : (curLang === 'sc' ? '直达对应 A4 工作纸／组卷 →' : '直達對應 A4 工作紙／組卷 →')) + '</span>' +
+          (edbChips ? '<span style="display:flex;flex-wrap:wrap;gap:4px;margin-top:2px">' + edbChips + '</span>' : '') +
+          '<span style="font-size:.74rem;color:#526173;margin-top:2px">' + (curLang === 'en' ? 'Open A4 Worksheet / Exam Pack →' : (curLang === 'sc' ? '直达对应 A4 工作纸／组卷 →' : '直達對應 A4 工作紙／組卷 →')) + '</span>' +
         '</a>';
       });
     });

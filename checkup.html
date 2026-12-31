@@ -33,6 +33,7 @@
 
 /* ── VELVETY OBSIDIAN CONCIERGE HERO ── */
 .ck-hero{margin-bottom:26px;padding:clamp(30px,4.4vw,46px) clamp(24px,4vw,42px)}
+body.ck-in-progress .ck-hero{display:none}
 .ck-hero h1{margin:14px 0 12px;font-size:clamp(1.6rem,3.2vw,2.28rem);max-width:660px;text-wrap:balance}
 .ck-hero-lead{max-width:600px;margin:0;font-size:clamp(.92rem,1.2vw,1.02rem);text-wrap:pretty}
 .ck-trust-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:18px;font-size:.8rem;font-weight:540;color:var(--sb-ink-inverse-muted)}
@@ -76,7 +77,7 @@
 .quiz-dot.cur{width:22px;border-radius:999px;background:var(--sb-navy-900)}
 .q-prog-txt{font-size:.82rem;font-weight:750;color:var(--sb-ink-2);letter-spacing:.01em}
 .prog-bar{height:4px;margin-bottom:22px}
-.q-stem{font-size:clamp(1.06rem,1.8vw,1.22rem);font-weight:760;color:var(--sb-navy-900);background:var(--sb-bg);border:1px solid var(--sb-border-strong);border-left:2.5px solid var(--sb-navy-900);border-radius:var(--sb-radius-md);padding:20px 22px;margin-bottom:18px;line-height:1.62;letter-spacing:-.01em}
+.q-stem{font-size:clamp(1.06rem,1.8vw,1.22rem);font-weight:760;color:var(--sb-navy-900);background:var(--sb-bg);border:1px solid var(--sb-border-strong);box-shadow:inset 3px 0 0 var(--sb-navy-900);border-radius:var(--sb-radius-md);padding:20px 22px;margin-bottom:18px;line-height:1.62;letter-spacing:-.01em}
 .opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .opt-btn{min-height:62px;padding:14px 16px;border-radius:var(--sb-radius-md);border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900);font-size:.96rem;font-weight:700;cursor:pointer;font-family:inherit;text-align:left;display:flex;align-items:center;gap:13px;box-shadow:var(--sb-shadow-xs);transition:transform var(--sb-dur-fast) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-fast) var(--sb-ease-out)}
 .opt-btn:hover{border-color:rgba(11,21,35,.42);background:var(--sb-surface-tinted);transform:translateY(-1px);box-shadow:var(--sb-shadow-sm)}
@@ -122,8 +123,8 @@
 .strand-fill.weak{background:var(--sb-coral-600)}
 
 /* Priority Weak-Unit & Mastered Cards */
-.weak-item{background:var(--sb-surface);border:1px solid var(--sb-border-strong);border-left:2.5px solid var(--sb-coral-600);border-radius:var(--sb-radius-md);padding:18px 20px;margin-bottom:14px;box-shadow:var(--sb-shadow-xs)}
-.weak-item.ok-item{border-color:var(--sb-border);border-left-color:var(--sb-emerald-600);background:linear-gradient(180deg,#FFFFFF 0%,#FAFCFB 100%)}
+.weak-item{background:var(--sb-surface);border:1px solid var(--sb-border-strong);box-shadow:inset 3px 0 0 var(--sb-coral-600),var(--sb-shadow-xs);border-radius:var(--sb-radius-md);padding:18px 20px;margin-bottom:14px}
+.weak-item.ok-item{border-color:var(--sb-border);box-shadow:inset 3px 0 0 var(--sb-emerald-600),var(--sb-shadow-xs);background:linear-gradient(180deg,#FFFFFF 0%,#FAFCFB 100%)}
 .weak-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
 .weak-code{font-family:var(--sb-font-mono);font-size:.73rem;font-weight:750;padding:3px 9px;border-radius:var(--sb-radius-pill);background:var(--sb-navy-900);color:#E3C992;letter-spacing:.03em}
 .weak-title{font-size:1rem;font-weight:800;color:var(--sb-navy-900);letter-spacing:var(--sb-track-tight)}
@@ -133,7 +134,7 @@
 .ans-chip.wrong{background:var(--sb-coral-50);color:var(--sb-coral-ink);border:1px solid var(--sb-border-coral)}
 .ans-chip.right{background:var(--sb-emerald-50);color:var(--sb-emerald-ink);border:1px solid var(--sb-border-emerald)}
 .weak-exp{font-size:.88rem;color:var(--sb-ink-2);margin:12px 0 13px;line-height:1.66}
-.dinner-box{background:var(--sb-gold-50);border:1px solid var(--sb-border-gold);border-left:2px solid var(--sb-gold-500);border-radius:var(--sb-radius-sm);padding:12px 15px;margin-bottom:14px;color:var(--sb-ink-2);font-size:.86rem;line-height:1.6}
+.dinner-box{background:var(--sb-gold-50);border:1px solid var(--sb-border-gold);box-shadow:inset 3px 0 0 var(--sb-gold-500);border-radius:var(--sb-radius-sm);padding:12px 15px;margin-bottom:14px;color:var(--sb-ink-2);font-size:.86rem;line-height:1.6}
 .dinner-head{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:760;letter-spacing:.06em;text-transform:uppercase;color:var(--sb-gold-ink);margin-bottom:4px}
 .dinner-body{color:var(--sb-ink);font-weight:580}
 .weak-acts{display:flex;flex-wrap:wrap;gap:9px}
@@ -621,13 +622,14 @@
     curIdx = 0;
     answers = [];
     pickedOpt = -1;
+    document.body.classList.add('ck-in-progress');
     var quizEl = document.getElementById('stepQuiz');
     document.getElementById('stepPick').style.display = 'none';
     document.getElementById('stepResult').style.display = 'none';
     quizEl.style.display = '';
     if (window.SoboMotion && SoboMotion.animateIn) SoboMotion.animateIn(quizEl);
     renderQuestion();
-    if (quizEl.scrollIntoView) quizEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function renderQuestion(){
@@ -787,8 +789,17 @@
 
     var sg = document.getElementById('strandGrid');
     sg.innerHTML = '';
-    ['N','M','S','D','A'].forEach(function(st){
-      if (!byStrand[st]) return;
+    var activeStrands = ['N','M','S','D','A'].filter(function(st){ return !!byStrand[st]; });
+    var strandTitleEl = document.getElementById('strandTitle');
+    if (strandTitleEl) {
+      var nSt = activeStrands.length;
+      var zhNums = { 1:'一', 2:'二', 3:'三', 4:'四', 5:'五' };
+      var enNums = { 1:'One', 2:'Two', 3:'Three', 4:'Four', 5:'Five' };
+      strandTitleEl.textContent = lang === 'en'
+        ? ((enNums[nSt] || String(nSt)) + '-Strand Breakdown')
+        : (lang === 'sc' ? ((zhNums[nSt] || String(nSt)) + '大范畴即时分析') : ((zhNums[nSt] || String(nSt)) + '大範疇即時分析'));
+    }
+    activeStrands.forEach(function(st){
       var s = byStrand[st];
       var pct = Math.round((s.ok / s.tot) * 100);
       var cls = pct >= 100 ? 'ok' : (pct >= 50 ? 'mid' : 'weak');
@@ -858,12 +869,14 @@
     }
   };
   document.getElementById('btnBackPick').onclick = function(){
+    document.body.classList.remove('ck-in-progress');
     var pickEl = document.getElementById('stepPick');
     document.getElementById('stepQuiz').style.display = 'none';
     pickEl.style.display = '';
     if (window.SoboMotion && SoboMotion.animateIn) SoboMotion.animateIn(pickEl);
   };
   document.getElementById('btnRetake').onclick = function(){
+    document.body.classList.remove('ck-in-progress');
     var pickEl = document.getElementById('stepPick');
     document.getElementById('stepResult').style.display = 'none';
     pickEl.style.display = '';

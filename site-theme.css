@@ -14,8 +14,8 @@
   --sb-surface: #FFFFFF;
   --sb-surface-tinted: #FCFBF9;
   --sb-surface-glass: rgba(250, 249, 246, 0.84);
-  --sb-topbar-glass: rgba(8, 16, 28, 0.80);
-  --sb-topbar-glass-scrolled: rgba(6, 13, 23, 0.92);
+  --sb-topbar-glass: rgba(7, 16, 28, 0.94);
+  --sb-topbar-glass-scrolled: rgba(6, 13, 23, 0.97);
 
   /* ── Obsidian Midnight (Hero, Navigation & Prestige Spotlights) ── */
   --sb-navy-950: #060D17;
@@ -142,9 +142,9 @@
   /* ── Calm Apple-Style Motion Choreography (Zero Bounces) ── */
   --sb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --sb-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --sb-dur-fast: 180ms;
-  --sb-dur-base: 280ms;
-  --sb-dur-slow: 640ms;
+  --sb-dur-fast: 160ms;
+  --sb-dur-base: 240ms;
+  --sb-dur-slow: 380ms;
 }
 
 /* ==========================================================================
@@ -298,6 +298,10 @@ body {
 
 .sb-section {
   margin-bottom: var(--sb-space-section);
+}
+
+.sb-section:last-child {
+  margin-bottom: 0;
 }
 
 .sb-section-head {
@@ -1054,28 +1058,28 @@ a.sb-card:hover {
 .sb-callout-gold {
   background: var(--sb-gold-50);
   border-color: var(--sb-border-gold);
-  border-left: 2.5px solid var(--sb-gold-500);
+  box-shadow: inset 3px 0 0 var(--sb-gold-500);
   color: var(--sb-gold-ink);
 }
 
 .sb-callout-emerald {
   background: var(--sb-emerald-50);
   border-color: var(--sb-border-emerald);
-  border-left: 2.5px solid var(--sb-emerald-500);
+  box-shadow: inset 3px 0 0 var(--sb-emerald-500);
   color: var(--sb-emerald-ink);
 }
 
 .sb-callout-coral {
   background: var(--sb-coral-50);
   border-color: var(--sb-border-coral);
-  border-left: 2.5px solid var(--sb-coral-600);
+  box-shadow: inset 3px 0 0 var(--sb-coral-600);
   color: var(--sb-coral-ink);
 }
 
 .sb-callout-cobalt {
   background: var(--sb-cobalt-50);
   border-color: var(--sb-border-cobalt);
-  border-left: 2.5px solid var(--sb-cobalt-600);
+  box-shadow: inset 3px 0 0 var(--sb-cobalt-600);
   color: var(--sb-cobalt-ink);
 }
 
@@ -1203,7 +1207,7 @@ a.sb-card:hover {
    Minimalist Architectural Footer
    ========================================================================== */
 .sb-footer {
-  margin-top: clamp(44px, 6vw, 76px);
+  margin-top: 0;
   padding: 32px 20px 42px;
   border-top: 1px solid var(--sb-border);
   background: var(--sb-bg-subtle);

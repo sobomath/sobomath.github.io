@@ -1,10 +1,10 @@
 /**
  * parent-gate.js — adult verification before parent-only and purchase UI.
  * Passcode / Face ID is used when the device can evaluate it. If that check
- * cannot run or times out, a multi-step adult task (not a simple sum) plus
- * press-and-hold is the fallback. A successful check is remembered in this
- * web session long enough to cover open-paywall → StoreKit purchase
- * (Wave Energy-P0: 12 min, was 2 min).
+ * cannot run or is unavailable, a crisp 2-second adult mental-math or
+ * birth-year age prompt plus a short press-and-hold is the fallback.
+ * A successful check is remembered in this web session long enough to cover
+ * open-paywall → StoreKit purchase (Wave Energy-P0: 12 min, was 2 min).
  */
 var ParentGate = (function(){
  'use strict';
@@ -135,22 +135,24 @@ var ParentGate = (function(){
  options = options || {};
  removeGate();
  ensureGateStyle();
- // Hardened adult-only challenge used ONLY when device has no passcode/biometrics:
- // Traditional/Simplified Chinese bank-cheque numerals (壹貳叁肆伍陸柒捌玖) that
- // P1–P3 children cannot read yet Hong Kong adults solve effortlessly in 1 second,
- // paired with a crisp 0.65s deliberate press-and-hold (streamlined from legacy 1.5s hold).
+ // Kids Category 1.3 & Google Play Families compliant adult-only fallback
+ // (used ONLY when device has no passcode/biometrics): clean Arabic-digit
+ // 2-digit mental addition/subtraction with carry/borrow & birth-year age
+ // prompts that P1–P3 children cannot randomly guess yet Hong Kong parents
+ // solve in 1–2 seconds, paired with a crisp 0.65s deliberate press-and-hold.
  var ADULT_PROMPTS = [
- { zh: '請輸入阿拉伯數字：「貳佰零捌」減「捌」＝？', sc: '请输入阿拉伯数字：“贰佰零捌”减“捌”＝？', en: 'Enter in digits: Twelve times ten plus five = ?', ansZh: 200, ansEn: 125 },
- { zh: '請輸入阿拉伯數字：「叁佰肆拾」減「肆拾」＝？', sc: '请输入阿拉伯数字：“叁佰肆拾”减“肆拾”＝？', en: 'Enter in digits: Seventeen times nine = ?', ansZh: 300, ansEn: 153 },
- { zh: '請輸入阿拉伯數字：「肆佰壹拾伍」減「壹拾伍」＝？', sc: '请输入阿拉伯数字：“肆佰壹拾伍”减“壹拾伍”＝？', en: 'Enter in digits: Fifteen times ten plus six = ?', ansZh: 400, ansEn: 156 },
- { zh: '請輸入阿拉伯數字：「伍佰零叁」減「叁」＝？', sc: '请输入阿拉伯数字：“伍佰零叁”减“叁”＝？', en: 'Enter in digits: Eighteen times ten minus twenty = ?', ansZh: 500, ansEn: 160 },
- { zh: '請輸入阿拉伯數字：「陸佰貳拾」減「貳拾」＝？', sc: '请输入阿拉伯数字：“陆佰贰拾”减“贰拾”＝？', en: 'Enter in digits: Twenty times nine plus twelve = ?', ansZh: 600, ansEn: 192 },
- { zh: '請輸入阿拉伯數字：「柒佰伍拾」減「伍拾」＝？', sc: '请输入阿拉伯数字：“柒佰伍拾”减“伍拾”＝？', en: 'Enter in digits: Sixteen times ten plus four = ?', ansZh: 700, ansEn: 164 }
+ { zh: '請問：36 ＋ 27 ＝？', sc: '请问：36 ＋ 27 ＝？', en: 'What is 36 + 27?', ans: 63 },
+ { zh: '請問：84 − 29 ＝？', sc: '请问：84 − 29 ＝？', en: 'What is 84 − 29?', ans: 55 },
+ { zh: '請問：48 ＋ 35 ＝？', sc: '请问：48 ＋ 35 ＝？', en: 'What is 48 + 35?', ans: 83 },
+ { zh: '請問：73 − 28 ＝？', sc: '请问：73 − 28 ＝？', en: 'What is 73 − 28?', ans: 45 },
+ { zh: '請問：57 ＋ 28 ＝？', sc: '请问：57 ＋ 28 ＝？', en: 'What is 57 + 28?', ans: 85 },
+ { zh: '請問：91 − 34 ＝？', sc: '请问：91 − 34 ＝？', en: 'What is 91 − 34?', ans: 57 },
+ { zh: '今年 2026 年，若家長生於 1986 年，今年幾歲？', sc: '今年 2026 年，若家长生于 1986 年，今年几岁？', en: 'If a parent was born in 1986, how old are they in 2026?', ans: 40 },
+ { zh: '今年 2026 年，若家長生於 1982 年，今年幾歲？', sc: '今年 2026 年，若家长生于 1982 年，今年几岁？', en: 'If a parent was born in 1982, how old are they in 2026?', ans: 44 }
  ];
  var pickedPrompt = ADULT_PROMPTS[Math.floor(Math.random() * ADULT_PROMPTS.length)];
- var isEnGate = (window.HKCi18n && HKCi18n.isEN && HKCi18n.isEN());
  var promptText = t(pickedPrompt.zh, pickedPrompt.sc, pickedPrompt.en);
- var answer = isEnGate ? pickedPrompt.ansEn : pickedPrompt.ansZh;
+ var answer = pickedPrompt.ans;
  var attempts = 0;
  var lockedUntil = 0;
  try {
@@ -187,7 +189,8 @@ var ParentGate = (function(){
  '🔒 This check will never charge you — it only confirms a grown-up is viewing parent info or plans.') + '</p>' +
  '<label for="parentGateAnswer" style="display:block;font-weight:900;color:#143a57;margin-bottom:8px;line-height:1.45">' +
  promptText + '</label>' +
- '<input id="parentGateAnswer" type="number" inputmode="numeric" autocomplete="off" ' +
+ '<input id="parentGateAnswer" type="number" inputmode="numeric" autocomplete="off" placeholder="' +
+ t('請輸入數字答案', '请输入数字答案', 'Enter numeric answer') + '" ' +
  'style="width:100%;min-height:52px;border:2px solid #bfe0f5;border-radius:14px;text-align:center;font-size:1.4rem;font-weight:900">' +
  '<p id="parentGateError" role="alert" aria-live="polite" style="min-height:22px;color:#b71c1c;margin:8px 0 0"></p>' +
  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">' +
@@ -211,6 +214,7 @@ var ParentGate = (function(){
  var error = document.getElementById('parentGateError');
  var confirmBtn = document.getElementById('parentGateConfirm');
  function applyTemporaryLock(){
+ error.style.color = '#b71c1c';
  error.textContent = t(
  '嘗試次數過多，30 秒後可再試。',
  '尝试次数过多，30 秒后可再试。',
@@ -241,7 +245,8 @@ var ParentGate = (function(){
  }
  function confirm(){
  if (Date.now() < lockedUntil) return;
- if (Number(input.value) !== answer) {
+ var rawVal = String(input.value || '').trim();
+ if (!rawVal || Number(rawVal) !== answer) {
  try { if (window.EventTracker) EventTracker.log('parent_gate_attempt', { method:'web', ok:0 }); } catch(eLog){}
  attempts++;
  try { sessionStorage.setItem(ATTEMPTS_KEY, String(attempts)); } catch(e){}
@@ -251,6 +256,7 @@ var ParentGate = (function(){
  applyTemporaryLock();
  return;
  }
+ error.style.color = '#b71c1c';
  error.textContent = t('答案不正確，請成年人再試一次。', '答案不正确，请成年人再试一次。', 'Incorrect answer. Please ask an adult to try again.');
  input.select();
  return;
@@ -309,6 +315,9 @@ var ParentGate = (function(){
  errEl.textContent = t('👆 請輕按確認掣半秒不放開', '👆 请轻按确认键半秒不放开', '👆 Press and hold Confirm briefly without releasing');
  }
  };
+ input.oninput = function(){
+ if (error && error.textContent) error.textContent = '';
+ };
  input.onkeydown = function(e){
  if (e && e.key === 'Enter') {
  e.preventDefault();
@@ -318,6 +327,7 @@ var ParentGate = (function(){
  confirmBtn.onpointerdown = beginHold;
  confirmBtn.onpointerup = cancelHold;
  confirmBtn.onpointerleave = cancelHold;
+ confirmBtn.onpointercancel = cancelHold;
  confirmBtn.onkeydown = function(e){
  if (e.key === 'Enter' || e.key === ' ') beginHold(e);
  };

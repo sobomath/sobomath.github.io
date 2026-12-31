@@ -122,11 +122,11 @@ a{color:var(--accent-dark)}
 .masthead-input:focus{outline:none;border-color:var(--sb-navy-900);box-shadow:0 0 0 2px rgba(11,21,35,.10);background:#FFFFFF}
 .masthead-clear{min-height:34px;padding:5px 10px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--muted);font-family:inherit;font-size:0.76rem;font-weight:700;cursor:pointer}
 .masthead-clear:hover{border-color:var(--sb-navy-900);color:var(--sb-navy-900)}
-.pro-16q-hint{display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;background:linear-gradient(135deg,#0B1523 0%,#13243A 100%);color:rgba(248,250,252,.90);border:1px solid rgba(210,174,104,.32);border-radius:12px;padding:11px 16px;margin:-10px 0 18px;font-size:0.82rem;line-height:1.5}
+.pro-16q-hint{display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;background:linear-gradient(135deg,#060D17 0%,#12263F 100%);color:rgba(248,250,252,.92);border:1px solid rgba(210,174,104,.42);border-radius:14px;padding:13px 18px;margin:-10px 0 18px;font-size:0.83rem;line-height:1.54;box-shadow:0 10px 26px -12px rgba(6,13,23,.42)}
 .pro-16q-hint.is-show{display:flex}
-.pro-16q-hint strong{color:#DFC183;font-weight:760}
-.pro-16q-hint a{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:#DFC183;color:#0B1523;font-weight:800;font-size:0.78rem;text-decoration:none;white-space:nowrap}
-.pro-16q-hint a:hover{background:#EBD29B}
+.pro-16q-hint strong{color:#DFC183;font-weight:780}
+.pro-16q-hint a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:7px 14px;border-radius:999px;background:linear-gradient(135deg,#E8CE95 0%,#C69A4B 100%);color:#060D17;font-weight:800;font-size:0.79rem;text-decoration:none;white-space:nowrap;box-shadow:0 4px 12px rgba(189,147,68,.26)}
+.pro-16q-hint a:hover{filter:brightness(1.04)}
 
 /* Museum A4 Paper Desk Presentation (Screen) */
 .paper,.sb-paper-desk,#examPaper{scroll-margin-top:76px}
@@ -222,6 +222,8 @@ a{color:var(--accent-dark)}
   .app-cta-right{width:100%;gap:12px}
   .app-cta-btns{flex:1 1 190px}
   .app-cta-btns .btn{font-size:0.79rem;padding:9px 11px;min-height:40px}
+  .pro-16q-hint{padding:12px 14px}
+  .pro-16q-hint a{width:100%}
 }
 @media(max-width:460px){
   .preset-grid{grid-template-columns:1fr}
@@ -231,7 +233,7 @@ a{color:var(--accent-dark)}
   @page{size:A4 portrait;margin:11mm 13mm}
   body{background:#fff!important;color:#000;font-size:12px;line-height:1.48;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   .ws-diag-wrap,.ws-diag-wrap *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-  .no-print,.topbar,.sb-topbar,.breadcrumb,.hero,.builder-card,.toolbar,.ctrl-bar,.app-cta,.footer,.sb-footer{display:none!important}
+  .no-print,.pro-16q-hint,.topbar,.sb-topbar,.breadcrumb,.hero,.builder-card,.toolbar,.ctrl-bar,.app-cta,.footer,.sb-footer{display:none!important}
   .wrap{max-width:100%;padding:0}
   .paper{border:none!important;border-top:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;background:#fff!important}
   .sheet-head{padding-bottom:8px;margin-bottom:8px}
@@ -345,8 +347,8 @@ a{color:var(--accent-dark)}
   </div>
 
   <div class="pro-16q-hint no-print" id="pro16qHint" data-testid="exam-16q-pro-hint">
-    <span id="pro16qText"><strong>16 題已接近校內限時測考篇幅：</strong>想由 App 自動倒數計時、追蹤每題用時並按弱項生成專屬補底訓練？</span>
-    <a id="pro16qLink" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=ws_exam_pack_16q&amp;mt=8" target="_blank" rel="noopener">免費下載 Sobo Math App →</a>
+    <span id="pro16qText"><strong>Sobo Math PRO 全學期操卷升級：</strong>16 題已接近校內限時測考篇幅 — App PRO 支援自動倒數計時、逐題用時分析與全 80 單元錯題自動補底。</span>
+    <a id="pro16qLink" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=ws_exam_pack_16q&amp;mt=8" target="_blank" rel="noopener">App Store 免費下載體驗 PRO →</a>
   </div>
 
   <article class="paper sb-paper-desk" id="examPaper" data-testid="exam-paper">
@@ -475,8 +477,8 @@ a{color:var(--accent-dark)}
       lblMasthead: '導師／機構自訂頁眉（選填）：',
       mastheadPh: '例：明德數學教室・小六呈分試衝刺卷（留空即用預設標題）',
       mastheadClear: '重設預設',
-      pro16qHtml: '<strong>16 題已接近校內限時測考篇幅：</strong>想由 App 自動倒數計時、追蹤每題用時並按弱項生成專屬補底訓練？',
-      pro16qCta: '免費下載 Sobo Math App →',
+      pro16qHtml: '<strong>Sobo Math PRO 全學期操卷升級：</strong>16 題已接近校內限時測考篇幅 — App PRO 支援自動倒數計時、逐題用時分析與全 80 單元錯題自動補底。',
+      pro16qCta: 'App Store 免費下載體驗 PRO →',
       poweredBy: 'Powered by Sobo Math',
       sheetTitle: 'Sobo Math 香港小學數學・跨單元測考溫習卷',
       workEq: '列式：________________________________________',
@@ -533,8 +535,8 @@ a{color:var(--accent-dark)}
       lblMasthead: '导师／机构自订页眉（选填）：',
       mastheadPh: '例：明德数学教室・小六呈分试冲刺卷（留空即用预设标题）',
       mastheadClear: '重设预设',
-      pro16qHtml: '<strong>16 题已接近校内限时测考篇幅：</strong>想由 App 自动倒数计时、追踪每题用时并按弱项生成专属补底训练？',
-      pro16qCta: '免费下载 Sobo Math App →',
+      pro16qHtml: '<strong>Sobo Math PRO 全学期刷卷升级：</strong>16 题已接近校内限时测考篇幅 — App PRO 支持自动倒数计时、逐题用时分析与全 80 单元错题自动补底。',
+      pro16qCta: 'App Store 免费下载体验 PRO →',
       poweredBy: 'Powered by Sobo Math',
       sheetTitle: 'Sobo Math 香港小学数学・跨单元测考复习卷',
       workEq: '列式：________________________________________',
@@ -591,8 +593,8 @@ a{color:var(--accent-dark)}
       lblMasthead: 'School / Tutor Masthead (optional):',
       mastheadPh: 'e.g. St. Mary Maths Tutorial · P6 Term Mock Pack',
       mastheadClear: 'Reset',
-      pro16qHtml: '<strong>16 Qs matches full HK school test length:</strong> Want automated exam countdown, per-question pacing &amp; AI weak-spot tracking?',
-      pro16qCta: 'Try Sobo Math App Free →',
+      pro16qHtml: '<strong>Sobo Math PRO Full-Term Upgrade:</strong> 16 Qs matches full HK test length — unlock automated countdowns, per-question pacing &amp; all 80 EDB weak-spot drills in App PRO.',
+      pro16qCta: 'Try Sobo Math PRO on App Store →',
       poweredBy: 'Powered by Sobo Math',
       sheetTitle: 'Sobo Math HK Primary Maths · Multi-Unit Revision Pack',
       workEq: 'Equation: ____________________________________',
@@ -998,7 +1000,8 @@ a{color:var(--accent-dark)}
             var key = b.uid + ':' + cand.id;
             if(!seenIds[key]){
               seenIds[key] = true;
-              var copy = Object.assign({}, cand, { _uid: b.uid });
+              var copy = { _uid: b.uid };
+              for (var ck in cand) if (Object.prototype.hasOwnProperty.call(cand, ck)) copy[ck] = cand[ck];
               picked.push(copy);
               progressed = true;
               break;

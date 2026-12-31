@@ -152,9 +152,10 @@
 .sync-code-desc{font-size:.82rem;color:rgba(248,250,252,.78);margin:0;line-height:1.52}
 .sync-code-pill-wrap{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .sync-code-val{font-family:var(--sb-font-mono);font-size:1.55rem;font-weight:850;letter-spacing:.22em;padding:9px 16px 9px 20px;border-radius:var(--sb-radius-sm);background:rgba(255,255,255,.08);border:1px solid rgba(223,193,131,.55);color:#F3DFB4}
-.sync-code-btn{min-height:44px;padding:8px 14px;border-radius:var(--sb-radius-sm);border:1px solid rgba(223,193,131,.65);background:#DFC183;color:#0B1523;font-size:.82rem;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;transition:transform var(--sb-dur-fast) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out)}
+.sync-code-btn{min-height:44px;padding:8px 14px;border-radius:var(--sb-radius-sm);border:1px solid rgba(223,193,131,.65);background:#DFC183;color:#0B1523;font-size:.82rem;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;transition:transform var(--sb-dur-fast) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out),color var(--sb-dur-fast) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out)}
 .sync-code-btn:hover{background:#EBD29B}
 .sync-code-btn:active{transform:scale(.98)}
+.sync-code-btn.is-copied{background:#14634C;border-color:#4ADE80;color:#FFFFFF}
 
 /* Obsidian Conversion Footer Card */
 .app-box{border-radius:var(--sb-radius-lg);padding:clamp(24px,3.6vw,32px) clamp(22px,3.4vw,30px);margin-top:26px}
@@ -186,11 +187,13 @@
   .score-gauge{width:100%;flex-direction:row;gap:18px;justify-content:center;padding:14px 16px}
   .nav-hide-mob{display:none!important}
   .app-box{padding:20px 16px}
+  .sync-code-card{padding:16px}
+  .sync-code-pill-wrap{width:100%;justify-content:space-between}
   .cta-row .sb-btn-ivory,.cta-row .sb-btn-ghost{width:100%}
 }
 </style>
 <script src="asc-campaign.js" defer></script>
-<script src="checkup-code.js" defer></script>
+<script src="checkup-code.js"></script>
 <script src="site-motion.js" defer></script>
 </head>
 <body>
@@ -367,6 +370,34 @@
   var curIdx = 0;
   var answers = [];
   var pickedOpt = -1;
+  var syncCopyTimer = null;
+
+  function copyTextSafe(text, onDone){
+    var done = false;
+    function finish(){ if (done) return; done = true; if (onDone) onDone(); }
+    function fallback(){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (eFb) {}
+      finish();
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish, fallback);
+        return;
+      }
+    } catch (eClip) {}
+    fallback();
+  }
 
   var SVG_ICO = {
     arrowR: '<svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
@@ -668,13 +699,19 @@
       syncVal.textContent = syncCode;
       syncCard.style.display = 'flex';
       if (syncBtn) {
+        if (syncCopyTimer) { clearTimeout(syncCopyTimer); syncCopyTimer = null; }
+        syncBtn.classList.remove('is-copied');
         syncBtn.textContent = u.syncCopy;
         syncBtn.onclick = function(){
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(syncCode);
-          } catch (eCp) {}
-          syncBtn.textContent = u.syncCopied + ' ' + syncCode;
-          setTimeout(function(){ syncBtn.textContent = u.syncCopy; }, 2200);
+          if (syncCopyTimer) clearTimeout(syncCopyTimer);
+          syncBtn.classList.add('is-copied');
+          syncBtn.textContent = '✓ ' + u.syncCopied + ' ' + syncCode;
+          copyTextSafe(syncCode);
+          syncCopyTimer = setTimeout(function(){
+            syncBtn.classList.remove('is-copied');
+            syncBtn.textContent = u.syncCopy;
+            syncCopyTimer = null;
+          }, 2400);
         };
       }
       var playBtn = document.getElementById('resPlayBtn');
@@ -683,14 +720,31 @@
           encodeURIComponent('utm_source=sobomath_web&utm_medium=checkup_result&utm_content=ck_' + syncCode);
       }
     }
+    var weakestStrandKey = '';
+    var worstRatio = 2;
+    var worstMisses = 0;
+    ['N','M','S','D','A'].forEach(function(stKey){
+      if (!byStrand[stKey]) return;
+      var stRec = byStrand[stKey];
+      var stMiss = stRec.tot - stRec.ok;
+      if (stMiss <= 0) return;
+      var ratio = stRec.ok / stRec.tot;
+      if (ratio < worstRatio || (ratio === worstRatio && stMiss > worstMisses)) {
+        worstRatio = ratio;
+        worstMisses = stMiss;
+        weakestStrandKey = stKey;
+      }
+    });
+    var weakestStrandLbl = weakestStrandKey ? L(STRAND_NAMES[weakestStrandKey]) : '';
     var waBtn = document.getElementById('resWaBtn');
     if (waBtn) {
       var gradeLbl = L(gd.label);
+      var shareUrl = 'https://sobomath.github.io/checkup.html?g=' + curGrade + (lang !== 'tc' ? ('&lang=' + lang) : '');
       var waMsg = lang === 'en'
-        ? ('Just tried Sobo Math’s free 2-min HK maths checkup (' + gradeLbl + '): ' + okCount + '/6 cleared' + (missedCodes.length ? (' · focus units: ' + missedCodes.join(', ')) : '') + ' + instant free A4 sheets! Try it here: https://sobomath.github.io/checkup.html?g=' + curGrade + '&lang=en')
+        ? ('Just tried Sobo Math’s free 2-min HK maths checkup (' + gradeLbl + '): ' + okCount + '/6 cleared' + (missedCodes.length ? (' · weakest strand: ' + weakestStrandLbl + ' (' + missedCodes.join(', ') + ')') : ' · all 6 traps mastered') + ' + instant free A4 worksheets! Try it here: ' + shareUrl)
         : (lang === 'sc'
-          ? ('刚用了 Sobo Math 2 分钟香港小学数学速测（' + gradeLbl + '）：答对 ' + okCount + '/6 题' + (missedCodes.length ? ('，找到重点补底单元 ' + missedCodes.join('、')) : '，全数过关') + '，免费即印 A4 补底工作纸！分享给各位家长：https://sobomath.github.io/checkup.html?g=' + curGrade + '&lang=sc')
-          : ('啱啱用咗 Sobo Math 2 分鐘香港小學數學速測（' + gradeLbl + '）：答對 ' + okCount + '/6 題' + (missedCodes.length ? ('，搵到重點補底單元 ' + missedCodes.join('、')) : '，全數過關') + '，仲免費即印 A4 補底工作紙！分享畀各位家長：https://sobomath.github.io/checkup.html?g=' + curGrade));
+          ? ('刚用了 Sobo Math 2 分钟香港小学数学速测（' + gradeLbl + '）：答对 ' + okCount + '/6 题' + (missedCodes.length ? ('，最弱范畴为「' + weakestStrandLbl + '」（补底单元 ' + missedCodes.join('、') + '）') : '，全数 6 题过关') + '，免费即印 A4 补底工作纸！分享给各位家长：' + shareUrl)
+          : ('啱啱用咗 Sobo Math 2 分鐘香港小學數學速測（' + gradeLbl + '）：答對 ' + okCount + '/6 題' + (missedCodes.length ? ('，最弱範疇為「' + weakestStrandLbl + '」（補底單元 ' + missedCodes.join('、') + '）') : '，全數 6 題過關') + '，仲免費即印 A4 補底工作紙！分享畀各位家長：' + shareUrl));
       waBtn.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(waMsg);
     }
     var missCount = items.length - okCount;

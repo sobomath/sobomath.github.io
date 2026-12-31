@@ -45,175 +45,202 @@ window.UnitCommon = {
 <script src="visuals/ten-frame-lab.js"></script>
 <link rel="stylesheet" href="site-theme.css">
 <style>
-.try-wrap{--sb-container:920px}
-.try-topbar-in{max-width:920px}
-.nav-r{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.nav-lang-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;min-width:44px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:6px 11px;font-weight:850;font-size:.8rem;cursor:pointer;font-family:inherit;transition:background-color var(--sb-dur-fast) var(--sb-ease-out)}
-.nav-lang-btn:hover{background:rgba(255,255,255,.2)}
+.try-wrap{--sb-container:940px}
+.try-topbar-in{max-width:940px;flex-wrap:nowrap}
+.try-brand-sub{font-weight:500;color:var(--sb-ink-inverse-muted)}
+.nav-r{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
+.nav-lang-btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:40px;background:rgba(255,255,255,.05);color:rgba(240,244,248,.86);border:1px solid rgba(255,255,255,.15);border-radius:var(--sb-radius-pill);padding:4px 11px;font-weight:660;font-size:.75rem;cursor:pointer;font-family:inherit;transition:background-color var(--sb-dur-fast) var(--sb-ease-out),color var(--sb-dur-fast) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out)}
+.nav-lang-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#FFFFFF}
 
-/* ── COMPACT EDITORIAL HERO (KEEPS TOP 5 FIRST-FOLD) ── */
-.try-hero{padding:18px 22px;margin-bottom:16px;border-radius:22px}
-.try-hero h1{font-size:clamp(1.24rem,2.4vw,1.62rem);margin:7px 0 6px;line-height:1.28}
-.try-hero p{font-size:.88rem;max-width:760px;margin:0;line-height:1.52}
+/* ── CALM OBSIDIAN EDITORIAL HERO (FIRST-FOLD PAVILION) ── */
+.try-hero{padding:clamp(22px,3.2vw,32px) clamp(22px,3.4vw,36px);margin-bottom:20px;border-radius:var(--sb-radius-xl)}
+.try-hero h1{font-size:clamp(1.38rem,2.6vw,1.92rem);margin:10px 0 8px;line-height:1.24;text-wrap:balance}
+.try-hero p{font-size:.9rem;max-width:700px;margin:0;line-height:1.6;text-wrap:pretty}
 
-/* ── MUSEUM-GRADE TOP 5 FLAGSHIP SHOWCASE ── */
-.hero5-card{position:relative;overflow:hidden;background:var(--sb-surface);border:1px solid var(--sb-border-strong);border-radius:24px;padding:20px 18px;margin-bottom:24px;box-shadow:var(--sb-shadow-lg);scroll-margin-top:78px}
-.hero5-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--sb-navy-900) 0%,var(--sb-cobalt-600) 48%,var(--sb-gold-500) 100%)}
-.hero5-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
-.hero5-head h2{font-size:clamp(1.12rem,2vw,1.34rem);font-weight:900;color:var(--sb-navy-900);letter-spacing:var(--sb-track-tight);margin:6px 0 3px;line-height:1.28}
-.hero5-head p{font-size:.86rem;color:var(--sb-muted);margin:0;line-height:1.48}
+/* ── MUSEUM-GRADE TOP 5 FLAGSHIP PAVILION ── */
+.hero5-card{position:relative;overflow:hidden;background:var(--sb-surface);border:1px solid var(--sb-border-strong);border-radius:var(--sb-radius-xl);padding:clamp(20px,3vw,28px) clamp(18px,2.8vw,26px);margin-bottom:32px;box-shadow:var(--sb-shadow-lg);scroll-margin-top:76px}
+.hero5-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--sb-gold-600) 0%,var(--sb-gold-300) 50%,var(--sb-gold-600) 100%)}
+.hero5-head{margin-bottom:16px}
+.hero5-eyebrow-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.hero5-eyebrow-lbl{font-size:.72rem;font-weight:700;letter-spacing:var(--sb-track-eyebrow);text-transform:uppercase;color:var(--sb-gold-ink)}
+.hero5-head h2{font-size:clamp(1.18rem,2.1vw,1.44rem);font-weight:800;color:var(--sb-navy-900);letter-spacing:var(--sb-track-display);margin:0 0 5px;line-height:1.25;text-wrap:balance}
+.hero5-head p{font-size:.88rem;color:var(--sb-muted);margin:0;line-height:1.54}
 
-.hero5-prog{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:14px;background:var(--sb-bg-subtle);border:1px solid var(--sb-border);margin-bottom:12px;flex-wrap:wrap}
-.hero5-prog-txt{font-size:.82rem;font-weight:900;color:var(--sb-navy-900)}
-.hero5-prog-bar{flex:1;min-width:110px;height:9px;border-radius:999px;background:rgba(15,35,60,.09);overflow:hidden}
-.hero5-prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--sb-cobalt-600),var(--sb-emerald-500));border-radius:999px;transition:width .38s var(--sb-ease-out)}
-.hero5-stars{display:inline-flex;gap:3px;font-size:.98rem;letter-spacing:1px}
+.hero5-prog{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:var(--sb-radius-md);background:var(--sb-bg);border:1px solid var(--sb-border);margin-bottom:16px;flex-wrap:wrap}
+.hero5-prog-txt{font-size:.81rem;font-weight:740;color:var(--sb-navy-900)}
+.hero5-prog-bar{flex:1;min-width:110px;height:5px;border-radius:999px;background:rgba(11,21,35,.08);overflow:hidden}
+.hero5-prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--sb-navy-800),var(--sb-emerald-600));border-radius:999px;transition:width 420ms var(--sb-ease-out)}
+.hero5-stars{display:inline-flex;align-items:center;gap:4px}
+.hero5-star{width:14px;height:14px;display:block}
 
-.hero5-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.hero5-tab{position:relative;min-height:62px;padding:8px 6px;border-radius:14px;border:1px solid var(--sb-border-strong);background:var(--sb-surface-tinted);color:var(--sb-navy-900);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-weight:850;font-size:.8rem;line-height:1.2;box-shadow:var(--sb-shadow-xs);transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-base) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out)}
-.hero5-tab:hover:not(.active){transform:translateY(-2px);border-color:var(--sb-cobalt-600);background:#ffffff;box-shadow:var(--sb-shadow-sm)}
-.hero5-tab:active{transform:scale(.97)}
-.hero5-tab .h5-g{font-size:.69rem;font-weight:900;padding:2px 7px;border-radius:999px;background:var(--sb-cobalt-50);color:var(--sb-cobalt-ink);letter-spacing:.02em}
-.hero5-tab.active{background:var(--sb-hero-grad);color:#ffffff;border-color:var(--sb-navy-900);box-shadow:var(--sb-shadow-navy)}
-.hero5-tab.active .h5-g{background:rgba(255,212,73,.2);color:#ffe074}
-.hero5-tab.done::after{content:"✓";position:absolute;top:5px;right:5px;width:17px;height:17px;border-radius:50%;background:var(--sb-emerald-600);color:#fff;font-size:.66rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(5,150,105,.35)}
+.hero5-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:16px}
+.hero5-tab{position:relative;min-height:64px;padding:10px 8px;border-radius:var(--sb-radius-md);border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;font-weight:740;font-size:.8rem;line-height:1.22;box-shadow:var(--sb-shadow-xs);transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-base) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out)}
+.hero5-tab:hover:not(.active){transform:translateY(-1px);border-color:var(--sb-navy-900);background:var(--sb-surface-tinted);box-shadow:var(--sb-shadow-sm)}
+.hero5-tab:active{transform:scale(.985)}
+.hero5-tab .h5-g{font-family:var(--sb-font-mono);font-size:.67rem;font-weight:750;padding:2px 8px;border-radius:var(--sb-radius-pill);background:var(--sb-bg-subtle);color:var(--sb-muted);letter-spacing:.03em}
+.hero5-tab .h5-lbl{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.hero5-tab .sb-ico{width:13px;height:13px;opacity:.76}
+.hero5-tab.active{background:var(--sb-navy-900);color:#FFFFFF;border-color:var(--sb-navy-900);box-shadow:var(--sb-shadow-navy)}
+.hero5-tab.active .h5-g{background:rgba(210,174,104,.18);color:#E5CAA0}
+.hero5-tab.active .sb-ico{color:#DFC183;opacity:1}
+.hero5-tab.done::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--sb-emerald-500);box-shadow:0 0 0 2px #FFFFFF}
+.hero5-tab.active.done::after{background:#DFC183;box-shadow:0 0 0 2px var(--sb-navy-900)}
 
-.hero5-stage{background:linear-gradient(180deg,#fcfbf8 0%,#ffffff 100%);border:1px solid var(--sb-border-strong);border-radius:18px;padding:16px 15px}
-.hero5-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.hero5-paper{background:var(--sb-coral-50);border:1px solid var(--sb-border-coral);border-left:4px solid var(--sb-coral-600);border-radius:12px;padding:9px 12px;font-size:.81rem;color:var(--sb-coral-ink);font-weight:800;line-height:1.48}
-.hero5-sobo{background:var(--sb-emerald-50);border:1px solid var(--sb-border-emerald);border-left:4px solid var(--sb-emerald-600);border-radius:12px;padding:9px 12px;font-size:.81rem;color:var(--sb-emerald-ink);font-weight:800;line-height:1.48}
-.hero5-canvas-well{background:#ffffff;background-image:radial-gradient(rgba(15,35,60,.065) 1px,transparent 1px);background-size:18px 18px;border:1px solid var(--sb-border);border-radius:14px;padding:12px 10px;margin:8px 0}
+.hero5-stage{background:var(--sb-surface-tinted);border:1px solid var(--sb-border);border-radius:var(--sb-radius-lg);padding:18px 16px}
+.hero5-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.hero5-paper{background:var(--sb-coral-50);border:1px solid var(--sb-border-coral);border-left:2.5px solid var(--sb-coral-600);border-radius:var(--sb-radius-sm);padding:11px 13px;font-size:.82rem;color:var(--sb-coral-ink);font-weight:660;line-height:1.54}
+.hero5-sobo{background:var(--sb-emerald-50);border:1px solid var(--sb-border-emerald);border-left:2.5px solid var(--sb-emerald-600);border-radius:var(--sb-radius-sm);padding:11px 13px;font-size:.82rem;color:var(--sb-emerald-ink);font-weight:660;line-height:1.54}
+.cmp-kicker{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
 
-.hero5-presets{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:10px}
-.hero5-preset{min-height:36px;padding:5px 12px;border-radius:999px;border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900);font-size:.79rem;font-weight:850;cursor:pointer;font-family:inherit;transition:all var(--sb-dur-fast) var(--sb-ease-out)}
-.hero5-preset:hover:not(.active){border-color:var(--sb-cobalt-600);background:var(--sb-cobalt-50)}
-.hero5-preset.active{background:var(--sb-cobalt-600);border-color:var(--sb-cobalt-700);color:#fff;box-shadow:0 3px 10px -2px rgba(29,99,184,.36)}
+.hero5-canvas-well{background:#FFFFFF;background-image:radial-gradient(rgba(11,21,35,.045) 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--sb-border);border-radius:var(--sb-radius-md);padding:14px 12px;margin:10px 0}
 
-.hero5-ctrl-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:11px 0 8px}
-.hero5-btn{min-height:42px;padding:8px 13px;border-radius:12px;border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900);font-weight:850;font-size:.82rem;cursor:pointer;font-family:inherit;box-shadow:var(--sb-shadow-xs);transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-fast) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out)}
-.hero5-btn:hover{transform:translateY(-1px);box-shadow:var(--sb-shadow-sm);border-color:var(--sb-cobalt-600)}
-.hero5-btn:active{transform:scale(.97)}
-.hero5-btn.primary{background:var(--sb-cobalt-grad);color:#fff;border-color:var(--sb-cobalt-700);box-shadow:var(--sb-shadow-cobalt)}
-.hero5-btn.success{background:var(--sb-emerald-grad);color:#fff;border-color:var(--sb-emerald-700);box-shadow:var(--sb-shadow-emerald)}
+.hero5-presets{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:11px}
+.hero5-preset{min-height:36px;padding:5px 13px;border-radius:var(--sb-radius-pill);border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-ink-2);font-size:.79rem;font-weight:720;cursor:pointer;font-family:inherit;transition:all var(--sb-dur-fast) var(--sb-ease-out)}
+.hero5-preset:hover:not(.active){border-color:var(--sb-navy-900);color:var(--sb-navy-900)}
+.hero5-preset.active{background:var(--sb-navy-900);border-color:var(--sb-navy-900);color:#FFFFFF}
+
+.hero5-ctrl-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 9px}
+.hero5-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:var(--sb-radius-sm);border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900);font-weight:720;font-size:.82rem;cursor:pointer;font-family:inherit;box-shadow:var(--sb-shadow-xs);transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-fast) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out)}
+.hero5-btn:hover{transform:translateY(-1px);box-shadow:var(--sb-shadow-sm);border-color:var(--sb-navy-900)}
+.hero5-btn:active{transform:scale(.98)}
+.hero5-btn.primary{background:var(--sb-cobalt-grad);color:#FFFFFF;border-color:var(--sb-cobalt-700);box-shadow:var(--sb-shadow-cobalt)}
+.hero5-btn.success{background:var(--sb-emerald-grad);color:#FFFFFF;border-color:var(--sb-emerald-700);box-shadow:var(--sb-shadow-emerald)}
 .hero5-btn.warn{background:var(--sb-gold-50);border-color:var(--sb-border-gold);color:var(--sb-gold-ink)}
-.hero5-btn.active{background:var(--sb-navy-900);color:#ffd449;border-color:var(--sb-navy-900)}
+.hero5-btn.active{background:var(--sb-navy-900);color:#E5CAA0;border-color:var(--sb-navy-900)}
 
-.hero5-readout{margin-top:9px;padding:10px 13px;border-radius:12px;background:var(--sb-cobalt-50);border:1px solid var(--sb-border-cobalt);font-size:.84rem;font-weight:850;color:var(--sb-cobalt-ink);line-height:1.5;text-align:center}
+.hero5-readout{margin-top:10px;padding:11px 14px;border-radius:var(--sb-radius-sm);background:var(--sb-cobalt-50);border:1px solid var(--sb-border-cobalt);font-size:.84rem;font-weight:700;color:var(--sb-cobalt-ink);line-height:1.54;text-align:center}
 .hero5-readout.ok{background:var(--sb-emerald-50);border-color:var(--sb-border-emerald);color:var(--sb-emerald-ink)}
 .hero5-readout.bad{background:var(--sb-coral-50);border-color:var(--sb-border-coral);color:var(--sb-coral-ink)}
 
-.hero5-slider-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:.83rem;font-weight:850;color:var(--sb-navy-900);flex-wrap:wrap;justify-content:center}
-.hero5-slider-row input[type="range"]{flex:1;min-width:110px;min-height:36px;accent-color:var(--sb-cobalt-600);cursor:pointer}
-.hero5-meter{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-radius:11px;margin-bottom:8px;font-size:.8rem;font-weight:900;flex-wrap:wrap}
+.hero5-slider-row{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:.83rem;font-weight:740;color:var(--sb-navy-900);flex-wrap:wrap;justify-content:center}
+.hero5-slider-row input[type="range"]{flex:1;min-width:110px;min-height:36px;accent-color:var(--sb-navy-900);cursor:pointer}
+.hero5-meter{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 13px;border-radius:var(--sb-radius-sm);margin-bottom:9px;font-size:.8rem;font-weight:760;flex-wrap:wrap}
 .hero5-meter.bad{background:var(--sb-coral-50);border:1px solid var(--sb-border-coral);color:var(--sb-coral-ink)}
 .hero5-meter.ok{background:var(--sb-emerald-50);border:1px solid var(--sb-border-emerald);color:var(--sb-emerald-ink)}
+.meter-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.hero5-meter.bad .meter-dot{background:var(--sb-coral-600)}
+.hero5-meter.ok .meter-dot{background:var(--sb-emerald-600)}
 
-.hero5-foot{margin-top:13px;padding-top:12px;border-top:1px dashed var(--sb-border-strong);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-.hero5-act{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:8px 13px;border-radius:11px;font-size:.81rem;font-weight:850;text-decoration:none;cursor:pointer;font-family:inherit;border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900);transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-fast) var(--sb-ease-out)}
-.hero5-act:hover{transform:translateY(-1px);box-shadow:var(--sb-shadow-xs)}
-.hero5-act.ws{border-color:var(--sb-border-cobalt);background:var(--sb-cobalt-50);color:var(--sb-cobalt-ink)}
+.hero5-foot{margin-top:15px;padding-top:14px;border-top:1px solid var(--sb-border);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.hero5-act{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:var(--sb-radius-sm);font-size:.81rem;font-weight:720;text-decoration:none;cursor:pointer;font-family:inherit;border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900);transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-fast) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out)}
+.hero5-act:hover{transform:translateY(-1px);box-shadow:var(--sb-shadow-xs);border-color:var(--sb-navy-900)}
+.hero5-act.ws{border-color:var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900)}
 .hero5-act.wa{border-color:var(--sb-border-emerald);background:var(--sb-emerald-50);color:var(--sb-emerald-ink)}
-.hero5-act.dl{border-color:rgba(255,232,148,.7);background:var(--sb-gold-grad);color:var(--sb-navy-900);font-weight:900;box-shadow:0 4px 12px -2px rgba(245,158,11,.35)}
+.hero5-act.dl{border-color:rgba(229,211,173,.6);background:var(--sb-gold-grad);color:var(--sb-navy-900);font-weight:760;box-shadow:var(--sb-shadow-glow)}
 
-.hero5-milestone{display:none;margin-top:14px;padding:16px 16px;border-radius:16px;background:linear-gradient(145deg,#ecfdf5 0%,#fffbeb 100%);border:1.5px solid var(--sb-emerald-500);text-align:center;box-shadow:var(--sb-shadow-sm)}
-.hero5-milestone.show{display:block;animation:sb-panel-in 320ms var(--sb-ease-out) both}
-.hero5-milestone h3{font-size:1rem;font-weight:900;color:var(--sb-emerald-ink);margin:0 0 5px}
-.hero5-milestone p{font-size:.84rem;color:var(--sb-ink-2);font-weight:700;margin:0 0 11px;line-height:1.5}
+.hero5-milestone{display:none;margin-top:16px;padding:20px 18px;border-radius:var(--sb-radius-md);background:linear-gradient(160deg,#F5FAF7 0%,#FCF9F2 100%);border:1px solid var(--sb-border-gold);text-align:center;box-shadow:var(--sb-shadow-sm)}
+.hero5-milestone.show{display:block;animation:sb-panel-in 360ms var(--sb-ease-out) both}
+.hero5-milestone h3{font-size:1.05rem;font-weight:800;color:var(--sb-navy-900);letter-spacing:var(--sb-track-tight);margin:0 0 6px}
+.hero5-milestone p{font-size:.86rem;color:var(--sb-ink-2);font-weight:560;margin:0 0 14px;line-height:1.58}
 
 .h133-compass-wrap{position:relative;width:236px;height:236px;margin:6px auto;user-select:none}
-.h133-ring{position:absolute;inset:0;transition:transform .38s var(--sb-ease-out)}
-.h133-sobo{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;transition:transform .35s var(--sb-ease-out);pointer-events:none}
-.h133-node{position:absolute;width:72px;padding:5px 4px;border-radius:11px;border:1.5px solid var(--sb-cobalt-600);background:#f0f9ff;color:var(--sb-navy-900);font-size:.72rem;font-weight:900;text-align:center;cursor:pointer;transform:translate(-50%,-50%);transition:transform .38s var(--sb-ease-out),background .15s}
-.h133-node.north{background:#dc2626;border-color:#991b1b;color:#fff}
-.h133-node.quiz-hit{background:#16a34a;border-color:#15803d;color:#fff}
-.h133-node.quiz-miss{background:#fee2e2;border-color:#dc2626;color:#991b1b}
-.h133-quiz-bar{margin:6px 0 8px;padding:9px 12px;border-radius:12px;background:var(--sb-gold-50);border:1px solid var(--sb-border-gold);font-size:.83rem;font-weight:850;color:var(--sb-gold-ink);text-align:center}
+.h133-ring{position:absolute;inset:0;transition:transform 420ms var(--sb-ease-out)}
+.h133-sobo{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;transition:transform 380ms var(--sb-ease-out);pointer-events:none}
+.h133-node{position:absolute;width:74px;padding:6px 5px;border-radius:10px;border:1px solid var(--sb-border-cobalt);background:#FFFFFF;color:var(--sb-navy-900);font-size:.72rem;font-weight:760;text-align:center;cursor:pointer;transform:translate(-50%,-50%);box-shadow:var(--sb-shadow-xs);transition:transform 420ms var(--sb-ease-out),background .16s,border-color .16s}
+.h133-node.north{background:#8E2424;border-color:#721C1C;color:#FFFFFF}
+.h133-node.quiz-hit{background:#0E4D3B;border-color:#0A3B2D;color:#FFFFFF}
+.h133-node.quiz-miss{background:#FDF4F4;border-color:#8E2424;color:#8E2424}
+.h133-quiz-bar{margin:6px 0 9px;padding:10px 14px;border-radius:var(--sb-radius-sm);background:var(--sb-gold-50);border:1px solid var(--sb-border-gold);font-size:.83rem;font-weight:740;color:var(--sb-gold-ink);text-align:center}
 
-/* ── SECONDARY GALLERY ("MORE FREE LABS" — 7 LABS, GATE 53/72 PRESERVED) ── */
-.more-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:26px 0 12px}
-.more-head h2{font-size:clamp(1.06rem,1.9vw,1.24rem);font-weight:900;color:var(--sb-navy-900);letter-spacing:var(--sb-track-tight);margin:4px 0 0;line-height:1.3}
-.more-head-sub{font-size:.78rem;font-weight:800;color:var(--sb-muted)}
+/* ── SECONDARY 7-LAB GALLERY ── */
+.more-head{margin:34px 0 16px}
+.more-eyebrow-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.more-eyebrow-lbl{font-size:.72rem;font-weight:700;letter-spacing:var(--sb-track-eyebrow);text-transform:uppercase;color:var(--sb-muted)}
+.more-head h2{font-size:clamp(1.12rem,1.9vw,1.34rem);font-weight:800;color:var(--sb-navy-900);letter-spacing:var(--sb-track-display);margin:0;line-height:1.28}
 
-.lab-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
-.lab-tab{flex:1 1 180px;max-width:222px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;padding:9px 10px;border-radius:14px;border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900);font-family:inherit;cursor:pointer;text-align:center;box-shadow:var(--sb-shadow-xs);transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-base) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out)}
-.lab-tab:hover:not(.active){transform:translateY(-2px);border-color:var(--sb-cobalt-600);box-shadow:var(--sb-shadow-sm)}
-.lab-tab .lt-grade{font-size:.71rem;font-weight:850;padding:2px 8px;border-radius:999px;background:var(--sb-bg-subtle);color:var(--sb-cobalt-ink)}
-.lab-tab .lt-name{font-size:.84rem;font-weight:900;line-height:1.25}
-.lab-tab.active{background:var(--sb-hero-grad);color:#fff;border-color:var(--sb-navy-900);box-shadow:var(--sb-shadow-navy)}
-.lab-tab.active .lt-grade{background:rgba(255,212,73,.2);color:#ffe074}
+.lab-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
+.lab-tab{flex:1 1 178px;max-width:222px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:9px 10px;border-radius:var(--sb-radius-md);border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-navy-900);font-family:inherit;cursor:pointer;text-align:center;box-shadow:var(--sb-shadow-xs);transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-base) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out)}
+.lab-tab:hover:not(.active){transform:translateY(-1px);border-color:var(--sb-navy-900);box-shadow:var(--sb-shadow-sm)}
+.lab-tab .lt-grade{font-family:var(--sb-font-mono);font-size:.69rem;font-weight:740;padding:2px 8px;border-radius:var(--sb-radius-pill);background:var(--sb-bg-subtle);color:var(--sb-muted)}
+.lab-tab .lt-name{font-size:.83rem;font-weight:760;line-height:1.25}
+.lab-tab.active{background:var(--sb-navy-900);color:#FFFFFF;border-color:var(--sb-navy-900);box-shadow:var(--sb-shadow-navy)}
+.lab-tab.active .lt-grade{background:rgba(210,174,104,.18);color:#E5CAA0}
 
-.stage-card{margin-bottom:22px;border:1px solid var(--sb-border-strong)}
-.stage-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--sb-border-strong)}
-.stage-head h2{font-size:clamp(1.04rem,1.7vw,1.2rem);font-weight:900;color:var(--sb-navy-900);letter-spacing:var(--sb-track-tight);margin:0}
-#stageWsLink{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:6px 12px;border-radius:10px;background:var(--sb-cobalt-50);border:1px solid var(--sb-border-cobalt);color:var(--sb-cobalt-ink);font-size:.81rem;font-weight:850;text-decoration:none;transition:background-color var(--sb-dur-fast) var(--sb-ease-out)}
-#stageWsLink:hover{background:var(--sb-cobalt-100)}
-.stage-desc{font-size:.88rem;color:var(--sb-ink-2);margin:0 0 12px;line-height:1.55}
-.preset-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
-.preset-btn{min-height:40px;padding:7px 13px;border-radius:10px;border:1px solid var(--sb-border-strong);background:var(--sb-surface-tinted);color:var(--sb-navy-900);font-weight:800;font-size:.83rem;cursor:pointer;font-family:inherit;transition:all var(--sb-dur-fast) var(--sb-ease-out)}
-.preset-btn:hover:not(.active){border-color:var(--sb-cobalt-600);background:var(--sb-cobalt-50)}
-.preset-btn.active{background:var(--sb-cobalt-600);color:#fff;border-color:var(--sb-cobalt-700)}
+.stage-card{margin-bottom:28px;border:1px solid var(--sb-border-strong);scroll-margin-top:76px}
+.stage-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding-bottom:14px;border-bottom:1px solid var(--sb-border)}
+.stage-head h2{font-size:clamp(1.06rem,1.8vw,1.24rem);font-weight:800;color:var(--sb-navy-900);letter-spacing:var(--sb-track-tight);margin:0}
+#stageWsLink{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 13px;border-radius:var(--sb-radius-sm);background:var(--sb-surface);border:1px solid var(--sb-border-strong);color:var(--sb-navy-900);font-size:.81rem;font-weight:720;text-decoration:none;transition:border-color var(--sb-dur-fast) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out)}
+#stageWsLink:hover{border-color:var(--sb-navy-900);background:var(--sb-bg)}
+.stage-desc{font-size:.9rem;color:var(--sb-ink-2);margin:0 0 14px;line-height:1.6}
+.preset-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.preset-btn{min-height:38px;padding:6px 13px;border-radius:var(--sb-radius-pill);border:1px solid var(--sb-border-strong);background:var(--sb-surface);color:var(--sb-ink-2);font-weight:700;font-size:.81rem;cursor:pointer;font-family:inherit;transition:all var(--sb-dur-fast) var(--sb-ease-out)}
+.preset-btn:hover:not(.active){border-color:var(--sb-navy-900);color:var(--sb-navy-900)}
+.preset-btn.active{background:var(--sb-navy-900);color:#FFFFFF;border-color:var(--sb-navy-900)}
 
-/* Preserved visual-engine mount styles (zero class collision) */
-.lab-mount{min-height:220px;overflow-x:hidden}
-.lab-mount .btn-primary{min-height:44px;padding:10px 16px;border-radius:12px;border:none;background:var(--sb-cobalt-grad);color:#fff;font-weight:900;font-size:.88rem;cursor:pointer;font-family:inherit}
-.lab-mount .btn-secondary{min-height:44px;padding:9px 14px;border-radius:12px;border:1px solid var(--sb-border-strong);background:#fff;color:var(--sb-navy-900);font-weight:800;font-size:.85rem;cursor:pointer;font-family:inherit}
-.lab-mount .ks1-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:9px 14px;border-radius:12px;border:1.5px solid #cbd9e6;background:#fff;color:var(--sb-navy-900);font-family:inherit;font-size:.85rem;font-weight:900;cursor:pointer}
-.lab-mount .ks1-btn-primary{background:var(--sb-emerald-600);border-color:var(--sb-emerald-700);color:#fff}
+/* Elevated Alabaster Lab Frame (in-app visual engine mount — zero collision) */
+.lab-mount{min-height:220px;overflow-x:hidden;padding:12px;border-radius:var(--sb-radius-md);background:var(--sb-bg);border:1px solid var(--sb-border)}
+.lab-mount .btn-primary{min-height:44px;padding:10px 16px;border-radius:var(--sb-radius-sm);border:none;background:var(--sb-navy-900);color:#FFFFFF;font-weight:740;font-size:.86rem;cursor:pointer;font-family:inherit}
+.lab-mount .btn-secondary{min-height:44px;padding:9px 14px;border-radius:var(--sb-radius-sm);border:1px solid var(--sb-border-strong);background:#FFFFFF;color:var(--sb-navy-900);font-weight:700;font-size:.84rem;cursor:pointer;font-family:inherit}
+.lab-mount .ks1-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:9px 14px;border-radius:var(--sb-radius-sm);border:1px solid var(--sb-border-strong);background:#FFFFFF;color:var(--sb-navy-900);font-family:inherit;font-size:.84rem;font-weight:740;cursor:pointer}
+.lab-mount .ks1-btn-primary{background:var(--sb-emerald-600);border-color:var(--sb-emerald-700);color:#FFFFFF}
 .lab-mount .ks1-btn-gold{background:var(--sb-gold-grad);border-color:var(--sb-gold-500);color:var(--sb-navy-900)}
 .lab-mount .ks1-btn-sky{background:var(--sb-cobalt-50);border-color:var(--sb-border-cobalt);color:var(--sb-cobalt-ink)}
 .lab-mount .ks1-btn-soft{background:var(--sb-bg-subtle);border-color:var(--sb-border-strong);color:var(--sb-ink-2)}
-.lab-mount .mbs-wrap{margin:0;padding:14px;border-radius:16px;background:linear-gradient(160deg,#fcfbf8,#f4f8fc);border:1px solid var(--sb-border-strong)}
+.lab-mount .mbs-wrap{margin:0;padding:14px;border-radius:var(--sb-radius-md);background:#FFFFFF;border:1px solid var(--sb-border)}
 .lab-mount .mbs-btns{display:flex;flex-direction:column;gap:8px;max-width:340px;margin:10px auto 0}
 
-.pedagogy-note{margin-top:14px;font-size:.85rem;line-height:1.6}
+.pedagogy-note{margin-top:16px;font-size:.86rem;line-height:1.64}
 .pedagogy-note b{color:var(--sb-navy-900)}
 
-.celebrate-bar{display:none;margin-top:14px;padding:14px 16px;border-radius:15px;background:linear-gradient(145deg,#ecfdf5 0%,#fffbeb 100%);border:1.5px solid var(--sb-emerald-500);color:var(--sb-emerald-ink);font-size:.88rem;font-weight:850;text-align:center}
-.celebrate-bar.show{display:block;animation:sb-panel-in 300ms var(--sb-ease-out) both}
-.celebrate-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:12px;background:var(--sb-gold-grad);color:var(--sb-navy-900);font-weight:900;font-size:.86rem;text-decoration:none;box-shadow:var(--sb-shadow-glow)}
-.celebrate-cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
-.celebrate-cta.android{background:#fff;color:var(--sb-navy-900);border:1px solid var(--sb-border-emerald);box-shadow:var(--sb-shadow-xs)}
+.celebrate-bar{display:none;margin-top:15px;padding:16px 18px;border-radius:var(--sb-radius-md);background:linear-gradient(155deg,#F0F6F3 0%,#FBF7EE 100%);border:1px solid var(--sb-border-emerald);color:var(--sb-emerald-ink);font-size:.88rem;font-weight:720;text-align:center}
+.celebrate-bar.show{display:block;animation:sb-panel-in 340ms var(--sb-ease-out) both}
+.celebrate-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 18px;border-radius:var(--sb-radius-sm);background:var(--sb-navy-900);color:#FFFFFF;font-weight:740;font-size:.84rem;text-decoration:none;box-shadow:var(--sb-shadow-sm)}
+.celebrate-cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:12px}
+.celebrate-cta.android{background:#FFFFFF;color:var(--sb-navy-900);border:1px solid var(--sb-border-strong);box-shadow:var(--sb-shadow-xs)}
 
-.ks1-demo-box{padding:16px 14px;border-radius:16px;background:linear-gradient(165deg,#fcfbf8 0%,#f4f8fc 100%);border:1px solid var(--sb-border-strong);text-align:center}
-.ks1-coin-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0}
-.ks1-coin-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;min-height:62px;padding:6px;border-radius:14px;border:1px solid var(--sb-border-strong);background:#fff;cursor:pointer;font-family:inherit;font-weight:900;color:var(--sb-navy-900);box-shadow:var(--sb-shadow-xs);transition:transform var(--sb-dur-fast) var(--sb-ease-out)}
-.ks1-coin-btn:hover{transform:translateY(-2px);border-color:var(--sb-cobalt-600)}
-.ks1-coin-tray{min-height:64px;padding:10px;border-radius:14px;background:#fff;border:2px dashed rgba(29,99,184,.3);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:10px 0}
-.ks1-clock-ctrls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.ks1-demo-box{padding:18px 14px;border-radius:var(--sb-radius-md);background:#FFFFFF;border:1px solid var(--sb-border);text-align:center}
+.ks1-coin-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+.ks1-coin-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;min-height:62px;padding:6px;border-radius:var(--sb-radius-sm);border:1px solid var(--sb-border-strong);background:#FFFFFF;cursor:pointer;font-family:inherit;font-weight:760;color:var(--sb-navy-900);box-shadow:var(--sb-shadow-xs);transition:transform var(--sb-dur-fast) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out)}
+.ks1-coin-btn:hover{transform:translateY(-2px);border-color:var(--sb-navy-900)}
+.ks1-coin-tray{min-height:64px;padding:10px;border-radius:var(--sb-radius-sm);background:var(--sb-bg);border:1.5px dashed rgba(11,21,35,.22);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:12px 0}
+.ks1-clock-ctrls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
 
-/* ── HIGH-CONTRAST CONVERSION CARD ── */
-.cta-card{border-radius:22px;padding:24px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+/* ── OBSIDIAN APP CONVERSION CARD ── */
+.cta-card{border-radius:var(--sb-radius-xl);padding:clamp(24px,3.6vw,34px) clamp(22px,3.4vw,32px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px}
 .cta-copy{flex:1 1 360px;min-width:0}
-.cta-card h3{font-size:1.14rem;font-weight:900;color:#ffd449;letter-spacing:var(--sb-track-tight);margin:0 0 6px}
-.cta-card p{font-size:.87rem;color:var(--sb-ink-inverse-soft);line-height:1.58;margin:0}
-.cta-offer-tip{margin-top:10px!important;padding:9px 12px;border-radius:12px;background:rgba(255,212,73,.14);border:1px solid rgba(255,212,73,.4);color:#ffe074!important;font-size:.82rem!important;font-weight:800;line-height:1.48}
-.cta-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.cta-qr{padding:8px;border-radius:14px;background:#fff;box-shadow:var(--sb-shadow-sm);flex-shrink:0}
-.cta-qr svg{width:76px;height:76px;display:block}
-.cta-btns{display:flex;flex-direction:column;gap:8px;min-width:225px}
+.cta-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:var(--sb-track-eyebrow);text-transform:uppercase;color:#DFC183;margin-bottom:8px}
+.cta-card h3{font-size:clamp(1.18rem,2.1vw,1.42rem);font-weight:800;color:#FFFFFF;letter-spacing:var(--sb-track-tight);margin:0 0 8px}
+.cta-card p{font-size:.89rem;color:var(--sb-ink-inverse-soft);line-height:1.64;margin:0}
+.cta-offer-tip{margin-top:13px!important;padding:10px 14px;border-radius:var(--sb-radius-sm);background:rgba(210,174,104,.10);border:1px solid rgba(210,174,104,.30);color:#E5CAA0!important;font-size:.82rem!important;font-weight:620;line-height:1.52}
+.cta-offer-tip a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px;font-weight:740}
+.cta-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cta-qr{padding:9px;border-radius:var(--sb-radius-md);background:#FFFFFF;box-shadow:var(--sb-shadow-sm);flex-shrink:0}
+.cta-qr svg{width:78px;height:78px;display:block}
+.cta-btns{display:flex;flex-direction:column;gap:8px;min-width:236px}
 
+@media(max-width:860px){
+  .try-brand-sub{display:none}
+}
+@media(max-width:780px) and (min-width:641px){
+  #navTutorsLink{display:none!important}
+}
 @media(max-width:640px){
-  .try-topbar-in{gap:7px}
-  .sb-brand{width:100%;font-size:.94rem;justify-content:flex-start}
-  .nav-r{width:100%;justify-content:space-between;gap:6px;flex-wrap:nowrap}
+  .try-topbar-in{gap:6px;flex-wrap:nowrap}
+  .sb-brand{font-size:.88rem;gap:7px;flex-shrink:0}
+  .sb-brand img{width:26px;height:26px}
+  .nav-r{gap:4px;flex-wrap:nowrap;justify-content:flex-end}
   #navWsLink,#navTutorsLink{display:none!important}
-  .nav-r a{flex:1 1 auto;font-size:.77rem;padding:6px 8px;min-height:38px;white-space:nowrap}
-  .nav-lang-btn{min-height:38px;padding:6px 10px;font-size:.77rem;flex:0 0 auto}
-  .try-hero{padding:13px 15px;margin-bottom:12px;border-radius:16px}
+  .nav-lang-btn{min-height:32px;min-width:34px;padding:4px 8px;font-size:.73rem;flex:0 0 auto}
+  #navCheckupLink{padding:5px 7px;font-size:.74rem;min-height:32px;white-space:nowrap}
+  .sb-glass-nav a.sb-nav-cta{padding:5px 10px;font-size:.74rem;min-height:32px;white-space:nowrap;margin-left:2px}
+  .try-hero{padding:18px 16px;margin-bottom:14px;border-radius:var(--sb-radius-lg)}
   .try-hero p{display:none}
-  .try-hero h1{font-size:1.08rem;margin:6px 0 0}
-  .hero5-card{padding:15px 12px;border-radius:18px}
-  .hero5-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding-bottom:0}
-  .hero5-tab{flex:1 1 calc(33.333% - 6px);min-width:94px;padding:6px 5px;min-height:52px;font-size:.75rem}
-  .hero5-cmp{grid-template-columns:1fr;gap:7px}
-  .hero5-stage{padding:12px 10px}
+  .try-hero h1{font-size:1.12rem;margin:8px 0 0;line-height:1.32}
+  .hero5-card{padding:16px 13px;border-radius:var(--sb-radius-lg);scroll-margin-top:14px}
+  .hero5-head h2{font-size:1.06rem}
+  .stage-card{scroll-margin-top:14px}
+  .hero5-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+  .hero5-tab{flex:1 1 calc(33.333% - 6px);min-width:94px;padding:7px 5px;min-height:54px;font-size:.74rem}
+  .hero5-cmp{grid-template-columns:1fr;gap:8px}
+  .hero5-stage{padding:13px 11px}
   .hero5-foot{justify-content:stretch}
   .hero5-act{flex:1 1 100%}
   .lab-tabs{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:7px;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:3px}
   .lab-tabs::-webkit-scrollbar{display:none}
-  .lab-tab{flex:0 0 auto;max-width:none;flex-direction:row;min-height:44px;padding:7px 12px;gap:6px;white-space:nowrap}
+  .lab-tab{flex:0 0 auto;max-width:none;flex-direction:row;min-height:42px;padding:7px 13px;gap:6px;white-space:nowrap}
   .lab-tab .lt-grade{display:none}
-  .cta-card{padding:18px 15px}
+  .lab-mount{padding:8px}
+  .cta-card{padding:20px 16px}
   .cta-right{width:100%;justify-content:center}
   .cta-btns{width:100%;min-width:0}
   .cta-qr{display:none}
@@ -226,14 +253,14 @@ window.UnitCommon = {
 <header class="sb-topbar sb-topbar-mobile-static">
   <div class="sb-topbar-in try-topbar-in">
     <a class="sb-brand" href="index.html">
-      <img src="sobo-baby.png" alt="Sobo" width="32" height="32">
-      <span id="brandTitle">Sobo Math · Top 5 王牌教具</span>
+      <img src="sobo-baby.png" alt="Sobo Math" width="30" height="30">
+      <span>Sobo Math<span class="try-brand-sub" id="brandSub"> · 互動教具館</span></span>
     </a>
     <nav class="sb-glass-nav nav-r" aria-label="Main navigation">
       <button type="button" class="nav-lang-btn" id="btnLabLang">EN</button>
-      <a id="navCheckupLink" href="checkup.html">🎯 2 分鐘速測</a>
+      <a id="navCheckupLink" href="checkup.html">2 分鐘速測</a>
       <a id="navWsLink" href="worksheets/index.html">免費工作紙</a>
-      <a id="navTutorsLink" href="tutors.html">🏫 導師合作</a>
+      <a id="navTutorsLink" href="tutors.html">導師合作</a>
       <a class="sb-nav-cta" id="navAppLink" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_nav&amp;mt=8" target="_blank" rel="noopener">下載 App</a>
     </nav>
   </div>
@@ -241,90 +268,110 @@ window.UnitCommon = {
 
 <main class="sb-wrap try-wrap">
   <section class="sb-hero sb-hero-card-band try-hero">
-    <span class="sb-pill sb-pill-glass-gold" id="heroTag">🏆 家長必試 · 免下載 30 秒體驗香港 P1–P6 最強教具</span>
-    <h1 id="heroTitle">紙本講十次唔明？親試 5 個一玩開竅王牌數學教具！</h1>
-    <p class="sb-hero-lead" id="heroSub">嚴選香港小一至小六全 80 單元中最令家長驚歎的 5 個「動態圖解」：親手還原小數餘數、拉回 0 軸拆穿誤導圖、鎖定原切線通分、餘弦三棒實測三角形與旋北地圖，免費在瀏覽器即時試玩。</p>
+    <span class="sb-pill sb-pill-glass-gold" id="heroTag">香港 P1–P6 · 80 單元精選互動教具</span>
+    <h1 id="heroTitle">紙本講十次未明？30 秒親試 <span class="sb-gold">Top 5</span> <span style="white-space:nowrap">互動圖解</span></h1>
+    <p class="sb-hero-lead" id="heroSub">嚴選香港小一至小六全 80 單元最具代表性的 5 個動態教具：親手還原小數餘數、拉回 0 軸拆穿誤導統計圖、鎖定原切線通分、餘弦三棒實測三角形與旋北公園地圖，免下載即時體驗。</p>
   </section>
 
-  <!-- ═══ FIRST-FOLD HERO: TOP 5 "GAME BEATS PAPER" FLAGSHIP LABS ═══ -->
+  <!-- ═══ FIRST-FOLD HERO: TOP 5 "GAME BEATS PAPER" FLAGSHIP PAVILION ═══ -->
   <section class="hero5-card" id="heroTop5Showcase" data-testid="docs-top5-showcase">
     <div class="hero5-head">
-      <div>
-        <span class="sb-pill sb-pill-gold" id="hero5Badge">🏆 80 單元精選 TOP 5 · 對應香港教育局課程</span>
-        <h2 id="hero5Title">Top 5「比紙本更易明」王牌互動實驗室</h2>
-        <p id="hero5Sub">點選下方任一單元並親手操作，即時對比「紙本盲點」vs「Sobo 互動開竅」：</p>
+      <div class="hero5-eyebrow-row">
+        <span class="sb-index-num">01</span>
+        <span class="hero5-eyebrow-lbl" id="hero5Badge">80 單元精選 TOP 5 · 對應香港教育局課程</span>
       </div>
+      <h2 id="hero5Title">Top 5「比紙本更易明」互動實驗室</h2>
+      <p id="hero5Sub">點選下方任一單元並親手操作，即時對比「紙本盲點」與「Sobo 互動開竅」：</p>
     </div>
 
     <div class="hero5-prog" id="hero5ProgBar" data-testid="hero5-progress-bar">
       <span class="hero5-prog-txt sb-num" id="hero5ProgTxt">已親試開竅：0 / 5 個王牌教具</span>
       <div class="hero5-prog-bar"><div class="hero5-prog-fill" id="hero5ProgFill"></div></div>
-      <span class="hero5-stars" id="hero5Stars" aria-hidden="true">☆☆☆☆☆</span>
+      <span class="hero5-stars" id="hero5Stars" aria-hidden="true"></span>
     </div>
 
     <div class="hero5-tabs" role="tablist" id="hero5Tabs">
-      <button type="button" class="hero5-tab active" data-hero="u27" id="hero-u27"><span class="h5-g" data-zh="小六 6N1" data-en="P6 · 6N1">小六 6N1</span><span data-zh="🔬 餘數放大鏡" data-en="🔬 Remainder Zoom">🔬 餘數放大鏡</span></button>
-      <button type="button" class="hero5-tab" data-hero="u41" id="hero-u41"><span class="h5-g" data-zh="小六 6D4" data-en="P6 · 6D4">小六 6D4</span><span data-zh="📊 拉回 0 軸" data-en="📊 Zero-Axis Fix">📊 拉回 0 軸</span></button>
-      <button type="button" class="hero5-tab" data-hero="u16" id="hero-u16"><span class="h5-g" data-zh="小五 5N2" data-en="P5 · 5N2">小五 5N2</span><span data-zh="🍰 原切線通分" data-en="🍰 Cut-Line LCD">🍰 原切線通分</span></button>
-      <button type="button" class="hero5-tab" data-hero="u152" id="hero-u152"><span class="h5-g" data-zh="小三 3S2" data-en="P3 · 3S2">小三 3S2</span><span data-zh="📐 三棒圍三角" data-en="📐 3-Stick Cosine">📐 三棒圍三角</span></button>
-      <button type="button" class="hero5-tab" data-hero="u133" id="hero-u133"><span class="h5-g" data-zh="小二 2S3" data-en="P2 · 2S3">小二 2S3</span><span data-zh="🧭 旋北＋轉身" data-en="🧭 Rotate North">🧭 旋北＋轉身</span></button>
+      <button type="button" class="hero5-tab active" data-hero="u27" id="hero-u27">
+        <span class="h5-g" data-zh="小六 6N1" data-en="P6 · 6N1">小六 6N1</span>
+        <span class="h5-lbl"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-zh="餘數放大鏡" data-en="Remainder Zoom">餘數放大鏡</span></span>
+      </button>
+      <button type="button" class="hero5-tab" data-hero="u41" id="hero-u41">
+        <span class="h5-g" data-zh="小六 6D4" data-en="P6 · 6D4">小六 6D4</span>
+        <span class="h5-lbl"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span data-zh="拉回 0 軸" data-en="Zero-Axis Fix">拉回 0 軸</span></span>
+      </button>
+      <button type="button" class="hero5-tab" data-hero="u16" id="hero-u16">
+        <span class="h5-g" data-zh="小五 5N2" data-en="P5 · 5N2">小五 5N2</span>
+        <span class="h5-lbl"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg><span data-zh="原切線通分" data-en="Cut-Line LCD">原切線通分</span></span>
+      </button>
+      <button type="button" class="hero5-tab" data-hero="u152" id="hero-u152">
+        <span class="h5-g" data-zh="小三 3S2" data-en="P3 · 3S2">小三 3S2</span>
+        <span class="h5-lbl"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 4 3 20 21 20"/></svg><span data-zh="三棒圍三角" data-en="3-Stick Cosine">三棒圍三角</span></span>
+      </button>
+      <button type="button" class="hero5-tab" data-hero="u133" id="hero-u133">
+        <span class="h5-g" data-zh="小二 2S3" data-en="P2 · 2S3">小二 2S3</span>
+        <span class="h5-lbl"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg><span data-zh="旋北＋轉身" data-en="Rotate North">旋北＋轉身</span></span>
+      </button>
     </div>
 
     <div class="hero5-stage" id="hero5Mount"></div>
 
     <div class="hero5-milestone" id="hero5Milestone" data-testid="hero5-milestone-cta">
-      <h3 id="hero5MileTitle">🎉 太棒了！你已親身開竅 3+ 個王牌教具！</h3>
-      <p id="hero5MileSub">App 內免費收錄 P1–P6 全 80 單元互動教具、11,032 題練習、廣東話／英文讀題與 3 秒家長交機卡，零廣告、免註冊！</p>
+      <h3 id="hero5MileTitle">太棒了，你已親身開竅 3+ 個王牌教具</h3>
+      <p id="hero5MileSub">App 內免費收錄 P1–P6 全 80 單元互動教具、11,032 題練習、廣東話／英文讀題與 3 秒家長交機卡，零廣告、免註冊。</p>
       <div class="celebrate-cta-row">
-        <a class="celebrate-cta" id="hero5MileIos" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_top5_mile&amp;mt=8" target="_blank" rel="noopener">📱 App Store (iOS) 免費下載 →</a>
-        <a class="celebrate-cta android" id="hero5MilePlay" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dtry_top5_mile" target="_blank" rel="noopener">🤖 Google Play (Android) 免費下載 →</a>
+        <a class="celebrate-cta" id="hero5MileIos" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_top5_mile&amp;mt=8" target="_blank" rel="noopener">App Store (iOS) 免費下載 →</a>
+        <a class="celebrate-cta android" id="hero5MilePlay" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dtry_top5_mile" target="_blank" rel="noopener">Google Play (Android) 免費下載 →</a>
       </div>
     </div>
   </section>
 
-  <!-- ═══ SECONDARY GALLERY: MORE FREE INTERACTIVE LABS (P1–P6) ═══ -->
+  <!-- ═══ SECONDARY GALLERY: 7 MORE FREE INTERACTIVE LABS (P1–P6) ═══ -->
   <div class="more-head sb-reveal">
-    <div>
-      <span class="sb-section-eyebrow" id="moreLabsSub">App 內真實引擎直接運行</span>
-      <h2 id="moreLabsTitle">🎨 更多免費互動教具（小一雙十格陣・天平解方程・分數牆・百格百分數・香港硬幣・雙環時鐘）</h2>
+    <div class="more-eyebrow-row">
+      <span class="sb-index-num">02</span>
+      <span class="more-eyebrow-lbl" id="moreLabsSub">App 內真實引擎直接運行</span>
     </div>
+    <h2 id="moreLabsTitle">更多免費互動教具（雙十格陣・天平解方程・分數牆・百格百分數・香港硬幣・雙環時鐘）</h2>
   </div>
 
   <div class="lab-tabs sb-reveal" role="tablist">
     <button type="button" class="lab-tab" data-lab="tenframe" data-testid="try-tab-tenframe">
       <span class="lt-grade" data-zh="小一 1N2" data-en="P1 · 1N2">小一 1N2</span>
-      <span class="lt-name" data-zh="🟢 雙十格陣湊十" data-en="🟢 Make-10 Frame">🟢 雙十格陣湊十</span>
+      <span class="lt-name" data-zh="雙十格陣湊十" data-en="Make-10 Frame">雙十格陣湊十</span>
     </button>
     <button type="button" class="lab-tab active" data-lab="balance">
       <span class="lt-grade" data-zh="小五／六" data-en="P5–P6">小五／六</span>
-      <span class="lt-name" data-zh="⚖️ 天平解方程" data-en="⚖️ Balance Equations">⚖️ 天平解方程</span>
+      <span class="lt-name" data-zh="天平解方程" data-en="Balance Equations">天平解方程</span>
     </button>
     <button type="button" class="lab-tab" data-lab="wall">
       <span class="lt-grade" data-zh="小四" data-en="P4">小四</span>
-      <span class="lt-name" data-zh="🧱 分數牆比較" data-en="🧱 Fraction Wall">🧱 分數牆比較</span>
+      <span class="lt-name" data-zh="分數牆比較" data-en="Fraction Wall">分數牆比較</span>
     </button>
     <button type="button" class="lab-tab" data-lab="percent">
       <span class="lt-grade" data-zh="小六" data-en="P6">小六</span>
-      <span class="lt-name" data-zh="🎨 百格百分數" data-en="🎨 100-Grid Percent">🎨 百格百分數</span>
+      <span class="lt-name" data-zh="百格百分數" data-en="100-Grid Percent">百格百分數</span>
     </button>
     <button type="button" class="lab-tab" data-lab="coins" data-testid="try-tab-coins">
       <span class="lt-grade" data-zh="小一" data-en="P1">小一</span>
-      <span class="lt-name" data-zh="🪙 香港硬幣" data-en="🪙 HK Coins">🪙 香港硬幣</span>
+      <span class="lt-name" data-zh="香港硬幣" data-en="HK Coins">香港硬幣</span>
     </button>
     <button type="button" class="lab-tab" data-lab="clock" data-testid="try-tab-clock">
       <span class="lt-grade" data-zh="小二" data-en="P2">小二</span>
-      <span class="lt-name" data-zh="🕒 雙環時鐘" data-en="🕒 Dual-Ring Clock">🕒 雙環時鐘</span>
+      <span class="lt-name" data-zh="雙環時鐘" data-en="Dual-Ring Clock">雙環時鐘</span>
     </button>
     <button type="button" class="lab-tab" data-lab="bakery">
       <span class="lt-grade" data-zh="小五" data-en="P5">小五</span>
-      <span class="lt-name" data-zh="🍰 完整通分工坊" data-en="🍰 Full LCD Workshop">🍰 完整通分工坊</span>
+      <span class="lt-name" data-zh="異分母通分工坊" data-en="Full LCD Workshop">異分母通分工坊</span>
     </button>
   </div>
 
   <section class="sb-card stage-card sb-reveal">
     <div class="stage-head">
-      <h2 id="stageTitle">⚖️ 天平解方程（小五／六 5A2・6A1）</h2>
-      <a id="stageWsLink" href="worksheets/unit-21.html">📄 同單元免費工作紙 →</a>
+      <h2 id="stageTitle">天平解方程（小五／六 5A2・6A1）</h2>
+      <a id="stageWsLink" href="worksheets/unit-21.html">
+        <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+        <span id="stageWsTxt">同單元免費工作紙 →</span>
+      </a>
     </div>
     <p class="stage-desc" id="stageDesc"></p>
     <div class="preset-row" id="presetRow" style="display:none"></div>
@@ -335,17 +382,27 @@ window.UnitCommon = {
 
   <section class="sb-card-dark cta-card sb-reveal" data-testid="try-offer-cta">
     <div class="cta-copy">
-      <h3 id="ctaTitle">📱 喜歡這種「親手玩明」的學法？</h3>
+      <div class="cta-eyebrow" id="ctaEyebrow">SOBO MATH · P1–P6 FULL SUITE</div>
+      <h3 id="ctaTitle">喜歡這種「親手玩明」的學法？</h3>
       <p id="ctaDesc">Sobo Math（iOS / Android・無廣告）收錄小一至小六（P1–P6）全 80 單元的專屬互動圖解與教具 ＋ 11,032 題練習 ＋ 高小 2,897 題「先列式・再作答」拆步引導 ＋ 3 秒家長交機卡與 A4 弱項紙，免費即可循序學完全部單元。</p>
-      <p id="ctaOfferTip" class="cta-offer-tip">🎁 彈性方案：年費含合資格新用戶 7 日免費試用，另提供 3 個月學期衝刺包及「P1–P6 終身買斷（零自動續費）」· <a href="tutors.html" style="color:#fff;text-decoration:underline;font-weight:900">🏫 導師／補習社合作 →</a></p>
+      <p id="ctaOfferTip" class="cta-offer-tip">彈性方案：年費含合資格新用戶 7 日免費試用，另提供 3 個月學期衝刺包及「P1–P6 終身買斷（零自動續費）」· <a href="tutors.html">導師／補習社合作 →</a></p>
     </div>
     <div class="cta-right">
-      <div class="cta-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" role="img" aria-label="Scan to download Sobo Math on the App Store" shape-rendering="crispEdges"><rect width="39" height="39" rx="2" fill="#ffffff"/><path d="M5 5h7v1h-7zM14 5h4v1h-4zM21 5h4v1h-4zM27 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM20 6h3v1h-3zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h3v1h-3zM33 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM29 8h3v1h-3zM33 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM15 9h3v1h-3zM19 9h1v1h-1zM21 9h5v1h-5zM27 9h1v1h-1zM29 9h3v1h-3zM33 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h3v1h-3zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM33 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h7v1h-7zM14 12h1v1h-1zM20 12h2v1h-2zM23 12h3v1h-3zM5 13h5v1h-5zM11 13h4v1h-4zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM16 14h3v1h-3zM22 14h6v1h-6zM29 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h2v1h-2zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h2v1h-2zM18 17h1v1h-1zM22 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h3v1h-3zM16 18h3v1h-3zM21 18h9v1h-9zM33 18h1v1h-1zM8 19h1v1h-1zM10 19h4v1h-4zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h1v1h-1zM26 19h1v1h-1zM29 19h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM24 20h2v1h-2zM29 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h2v1h-2zM15 22h4v1h-4zM21 22h1v1h-1zM23 22h2v1h-2zM27 22h3v1h-3zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM32 24h1v1h-1zM5 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM18 25h2v1h-2zM22 25h1v1h-1zM25 25h5v1h-5zM31 25h3v1h-3zM13 26h1v1h-1zM15 26h3v1h-3zM21 26h1v1h-1zM25 26h1v1h-1zM29 26h5v1h-5zM5 27h7v1h-7zM13 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h3v1h-3zM5 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM29 28h1v1h-1zM32 28h1v1h-1zM5 29h1v1h-1zM7 29h3v1h-3zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h3v1h-3zM25 29h5v1h-5zM31 29h1v1h-1zM5 30h1v1h-1zM7 30h3v1h-3zM11 30h1v1h-1zM13 30h5v1h-5zM19 30h1v1h-1zM21 30h1v1h-1zM28 30h1v1h-1zM30 30h2v1h-2zM33 30h1v1h-1zM5 31h1v1h-1zM7 31h3v1h-3zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h4v1h-4zM23 31h3v1h-3zM27 31h6v1h-6zM5 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h3v1h-3zM32 32h1v1h-1zM5 33h7v1h-7zM13 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1z" fill="#0d2137"/></svg></div>
+      <div class="cta-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" role="img" aria-label="Scan to download Sobo Math on the App Store" shape-rendering="crispEdges"><rect width="39" height="39" rx="2" fill="#ffffff"/><path d="M5 5h7v1h-7zM14 5h4v1h-4zM21 5h4v1h-4zM27 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM20 6h3v1h-3zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h3v1h-3zM33 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM29 8h3v1h-3zM33 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM15 9h3v1h-3zM19 9h1v1h-1zM21 9h5v1h-5zM27 9h1v1h-1zM29 9h3v1h-3zM33 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h3v1h-3zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM33 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h7v1h-7zM14 12h1v1h-1zM20 12h2v1h-2zM23 12h3v1h-3zM5 13h5v1h-5zM11 13h4v1h-4zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM16 14h3v1h-3zM22 14h6v1h-6zM29 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h2v1h-2zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h2v1h-2zM18 17h1v1h-1zM22 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h3v1h-3zM16 18h3v1h-3zM21 18h9v1h-9zM33 18h1v1h-1zM8 19h1v1h-1zM10 19h4v1h-4zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h1v1h-1zM26 19h1v1h-1zM29 19h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM24 20h2v1h-2zM29 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h2v1h-2zM15 22h4v1h-4zM21 22h1v1h-1zM23 22h2v1h-2zM27 22h3v1h-3zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM32 24h1v1h-1zM5 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM18 25h2v1h-2zM22 25h1v1h-1zM25 25h5v1h-5zM31 25h3v1h-3zM13 26h1v1h-1zM15 26h3v1h-3zM21 26h1v1h-1zM25 26h1v1h-1zM29 26h5v1h-5zM5 27h7v1h-7zM13 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h3v1h-3zM5 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM29 28h1v1h-1zM32 28h1v1h-1zM5 29h1v1h-1zM7 29h3v1h-3zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h3v1h-3zM25 29h5v1h-5zM31 29h1v1h-1zM5 30h1v1h-1zM7 30h3v1h-3zM11 30h1v1h-1zM13 30h5v1h-5zM19 30h1v1h-1zM21 30h1v1h-1zM28 30h1v1h-1zM30 30h2v1h-2zM33 30h1v1h-1zM5 31h1v1h-1zM7 31h3v1h-3zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h4v1h-4zM23 31h3v1h-3zM27 31h6v1h-6zM5 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h3v1h-3zM32 32h1v1h-1zM5 33h7v1h-7zM13 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1z" fill="#0b1523"/></svg></div>
       <div class="cta-btns">
-        <a class="sb-btn-gold sb-btn-sm" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_cta&amp;mt=8" target="_blank" rel="noopener" id="ctaAppBtn">📱 App Store (iOS) 免費下載 →</a>
-        <a class="sb-btn-ghost is-inverse sb-btn-sm" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dtry_cta" target="_blank" rel="noopener" id="ctaPlayBtn" data-testid="try-android-cta">🤖 Google Play (Android) 免費下載 →</a>
-        <a class="sb-btn-emerald sb-btn-sm" href="checkup.html" id="ctaCheckupBtn">🎯 免費做 2 分鐘 P1–P6 弱項速測</a>
-        <a class="sb-btn-ghost is-inverse sb-btn-sm" href="worksheets/index.html" id="ctaWsBtn">📄 瀏覽 P1–P6 全 80 單元免費 A4 工作紙</a>
+        <a class="sb-btn-ivory sb-btn-sm" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_cta&amp;mt=8" target="_blank" rel="noopener" id="ctaAppBtn">
+          <span class="t-lbl">App Store (iOS) 免費下載</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a class="sb-btn-ghost is-inverse sb-btn-sm" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dtry_cta" target="_blank" rel="noopener" id="ctaPlayBtn" data-testid="try-android-cta">
+          <span class="t-lbl">Google Play (Android) 免費下載</span>
+        </a>
+        <a class="sb-btn-emerald sb-btn-sm" href="checkup.html" id="ctaCheckupBtn">
+          <span class="t-lbl">免費做 2 分鐘 P1–P6 弱項速測</span>
+        </a>
+        <a class="sb-btn-ghost is-inverse sb-btn-sm" href="worksheets/index.html" id="ctaWsBtn">
+          <span class="t-lbl">瀏覽 P1–P6 全 80 單元免費 A4 工作紙</span>
+        </a>
       </div>
     </div>
   </section>
@@ -393,7 +450,28 @@ window.UnitCommon = {
   function isEN(){ return !!(window.HKCi18n && HKCi18n.isEN && HKCi18n.isEN()); }
   function T(zh, en){ return isEN() ? en : zh; }
 
-  // Safe lightweight SFX shim so upgraded App visual engines (soft_nudge, count notes) run error-free on web
+  var ICO = {
+    x: '<svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    ok: '<svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>',
+    doc: '<svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+    share: '<svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>',
+    arrowR: '<svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+    arrowL: '<svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>',
+    zoom: '<svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    ruler: '<svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3z"/><path d="M7 8v3m4-3v5m4-5v3m4-3v5"/></svg>',
+    compass: '<svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>',
+    rotate: '<svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>'
+  };
+
+  function setBtnLbl(id, text){
+    var el = document.getElementById(id);
+    if (!el) return;
+    var lbl = el.querySelector('.t-lbl');
+    if (lbl) lbl.textContent = text;
+    else el.textContent = text;
+  }
+
+  // Safe lightweight SFX shim so upgraded App visual engines run error-free on web
   window.HKCSFX = window.HKCSFX || {
     play: function(k){
       if (k === 'win' || k === 'correct' || k === 'celebrate' || k === 'success') playTone('win');
@@ -409,11 +487,11 @@ window.UnitCommon = {
      FIRST-FOLD HERO: TOP 5 "GAME BEATS PAPER" INTERACTIVE LABS
      ════════════════════════════════════════════════════════════════ */
   var HERO_META = {
-    u27:  { ws: 'worksheets/unit-27.html',  wsZh: '📄 印 6N1 小數除法 A4 紙', wsEn: '📄 Print 6N1 A4 Sheet', shareZh: '香港小六呈分試最易失分的小數除法餘數，Sobo 呢個放大鏡教具一推即明 👉 https://sobomath.github.io/try.html#hero-u27', shareEn: 'Try this awesome HK P6 Decimal Division Remainder Zoom lab 👉 https://sobomath.github.io/try.html#hero-u27' },
-    u41:  { ws: 'worksheets/unit-41.html',  wsZh: '📄 印 6D4 統計誤用 A4 紙', wsEn: '📄 Print 6D4 A4 Sheet', shareZh: '點解截斷縱軸統計圖會呃人？拉一下滑桿 5 倍即時縮回 1.23 倍 👉 https://sobomath.github.io/try.html#hero-u41', shareEn: 'Watch a truncated Y-axis bar chart shrink from 5x to honest 1.23x 👉 https://sobomath.github.io/try.html#hero-u41' },
-    u16:  { ws: 'worksheets/unit-16.html',  wsZh: '📄 印 5N2 異分母分數 A4 紙', wsEn: '📄 Print 5N2 A4 Sheet', shareZh: '小朋友成日寫 1/2 + 1/3 = 2/5？用 Sobo 原切線通分烤盤一試即明 👉 https://sobomath.github.io/try.html#hero-u16', shareEn: 'Why is 1/2 + 1/3 never 2/5? Try the preserved cut-line fraction tray 👉 https://sobomath.github.io/try.html#hero-u16' },
-    u152: { ws: 'worksheets/unit-152.html', wsZh: '📄 印 3S2 三角形 A4 紙', wsEn: '📄 Print 3S2 A4 Sheet', shareZh: '不用死背兩邊之和＞第三邊！這個三棒三角形教具 3-4-7 啪一聲壓平 👉 https://sobomath.github.io/try.html#hero-u152', shareEn: 'Real 3-stick triangle inequality lab — see 3-4-7 collapse flat live 👉 https://sobomath.github.io/try.html#hero-u152' },
-    u133: { ws: 'worksheets/unit-133.html', wsZh: '📄 印 2S3 方向 A4 紙', wsEn: '📄 Print 2S3 A4 Sheet', shareZh: '試卷一轉北方箭咀就唔識搵左右？用 Sobo 旋北公園地圖即刻開竅 👉 https://sobomath.github.io/try.html#hero-u133', shareEn: 'Rotate North 90° and spin Sobo on this live HK park compass lab 👉 https://sobomath.github.io/try.html#hero-u133' }
+    u27:  { ws: 'worksheets/unit-27.html',  wsZh: '印 6N1 小數除法 A4 紙', wsEn: 'Print 6N1 A4 Sheet', shareZh: '香港小六呈分試最易失分的小數除法餘數，Sobo 這個放大鏡教具一推即明：https://sobomath.github.io/try.html#hero-u27', shareEn: 'Try this HK P6 Decimal Division Remainder Zoom lab: https://sobomath.github.io/try.html#hero-u27' },
+    u41:  { ws: 'worksheets/unit-41.html',  wsZh: '印 6D4 統計誤用 A4 紙', wsEn: 'Print 6D4 A4 Sheet', shareZh: '點解截斷縱軸統計圖會誤導人？拉一下滑桿 5 倍即時縮回 1.23 倍：https://sobomath.github.io/try.html#hero-u41', shareEn: 'Watch a truncated Y-axis bar chart shrink from 5x to honest 1.23x: https://sobomath.github.io/try.html#hero-u41' },
+    u16:  { ws: 'worksheets/unit-16.html',  wsZh: '印 5N2 異分母分數 A4 紙', wsEn: 'Print 5N2 A4 Sheet', shareZh: '小朋友常寫 1/2 + 1/3 = 2/5？用 Sobo 原切線通分烤盤一試即明：https://sobomath.github.io/try.html#hero-u16', shareEn: 'Why is 1/2 + 1/3 never 2/5? Try the preserved cut-line fraction tray: https://sobomath.github.io/try.html#hero-u16' },
+    u152: { ws: 'worksheets/unit-152.html', wsZh: '印 3S2 三角形 A4 紙', wsEn: 'Print 3S2 A4 Sheet', shareZh: '不用死背兩邊之和＞第三邊！這個三棒三角形教具 3-4-7 啪一聲壓平：https://sobomath.github.io/try.html#hero-u152', shareEn: 'Real 3-stick triangle inequality lab — see 3-4-7 collapse flat live: https://sobomath.github.io/try.html#hero-u152' },
+    u133: { ws: 'worksheets/unit-133.html', wsZh: '印 2S3 方向 A4 紙', wsEn: 'Print 2S3 A4 Sheet', shareZh: '試卷一轉北方箭咀就難分左右？用 Sobo 旋北公園地圖即刻開竅：https://sobomath.github.io/try.html#hero-u133', shareEn: 'Rotate North 90° and spin Sobo on this live HK park compass lab: https://sobomath.github.io/try.html#hero-u133' }
   };
 
   var heroDone = {};
@@ -449,12 +527,12 @@ window.UnitCommon = {
   // U133 state (Park Map + Quiz mode)
   var u133North = 0; // 0=Top, 1=Right, 2=Bottom, 3=Left
   var u133Face = 2;  // 0=N, 1=E, 2=S, 3=W
-  var u133QuizOn = false, u133AskRel = 3, u133QuizRes = ''; // 3=Left, 1=Right, 2=Back
+  var u133QuizOn = false, u133AskRel = 3, u133QuizRes = '';
   var U133_PLACES = [
-    { zh:'涼亭', en:'Pavilion', ico:'🏛️' },
-    { zh:'滑梯', en:'Slide', ico:'🛝' },
-    { zh:'魚池', en:'Pond', ico:'🐟' },
-    { zh:'入口', en:'Gate', ico:'🚪' }
+    { zh:'涼亭', en:'Pavilion' },
+    { zh:'滑梯', en:'Slide' },
+    { zh:'魚池', en:'Pond' },
+    { zh:'入口', en:'Gate' }
   ];
 
   function markHeroAha(key){
@@ -479,9 +557,13 @@ window.UnitCommon = {
     if (fill) fill.style.width = (cnt * 20) + '%';
     if (stars) {
       var st = '';
-      for (var s = 0; s < 5; s++) st += s < cnt ? '★' : '☆';
-      stars.textContent = st;
-      stars.style.color = cnt > 0 ? '#f59e0b' : '#94a3b8';
+      for (var s = 0; s < 5; s++) {
+        var filled = s < cnt;
+        st += '<svg class="hero5-star" viewBox="0 0 24 24" aria-hidden="true">' +
+          '<polygon points="12 2.5 14.9 8.5 21.5 9.4 16.7 14 17.9 20.5 12 17.4 6.1 20.5 7.3 14 2.5 9.4 9.1 8.5 12 2.5" ' +
+          'fill="' + (filled ? '#BD9344' : 'none') + '" stroke="' + (filled ? '#9C752E' : 'rgba(11,21,35,0.25)') + '" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+      }
+      stars.innerHTML = st;
     }
     var hTabs = document.querySelectorAll('#hero5Tabs .hero5-tab');
     for (var t = 0; t < hTabs.length; t++) {
@@ -490,24 +572,31 @@ window.UnitCommon = {
     }
     var mt = document.getElementById('hero5MileTitle');
     var ms = document.getElementById('hero5MileSub');
-    if (mt) mt.textContent = T('🎉 太棒了！你已親身開竅 ' + cnt + ' / 5 個王牌教具！', '🎉 Awesome! You unlocked ' + cnt + ' / 5 flagship labs!');
+    if (mt) mt.textContent = T('太棒了，你已親身開竅 ' + cnt + ' / 5 個王牌教具', 'Well done — you unlocked ' + cnt + ' / 5 flagship labs');
     if (ms) ms.textContent = T(
-      'App 內免費收錄 P1–P6 全 80 單元互動教具、11,032 題練習、廣東話／英文讀題與 3 秒家長交機卡，零廣告、免註冊！',
-      'Sobo Math packs all 80 HK P1–P6 interactive labs, 11,032 questions, Cantonese/EMI audio & 3-second parent receipts — 100% ad-free!'
+      'App 內免費收錄 P1–P6 全 80 單元互動教具、11,032 題練習、廣東話／英文讀題與 3 秒家長交機卡，零廣告、免註冊。',
+      'Sobo Math packs all 80 HK P1–P6 interactive labs, 11,032 questions, Cantonese/EMI audio & 3-second parent receipts — 100% ad-free.'
     );
     var mi = document.getElementById('hero5MileIos');
     var mp = document.getElementById('hero5MilePlay');
-    if (mi) mi.textContent = T('📱 App Store (iOS) 免費下載 →', '📱 Download Free on App Store →');
-    if (mp) mp.textContent = T('🤖 Google Play (Android) 免費下載 →', '🤖 Download Free on Google Play →');
+    if (mi) mi.textContent = T('App Store (iOS) 免費下載 →', 'Download Free on App Store →');
+    if (mp) mp.textContent = T('Google Play (Android) 免費下載 →', 'Download Free on Google Play →');
   }
 
   function heroFooterHtml(key){
     var m = HERO_META[key];
     var waUrl = 'https://wa.me/?text=' + encodeURIComponent(isEN() ? m.shareEn : m.shareZh);
     return '<div class="hero5-foot">' +
-      '<a class="hero5-act ws" href="' + m.ws + '">' + (isEN() ? m.wsEn : m.wsZh) + '</a>' +
-      '<a class="hero5-act wa" href="' + waUrl + '" target="_blank" rel="noopener" data-testid="hero5-whatsapp-share">💬 ' + T('WhatsApp 分享家長群', 'Share on WhatsApp') + '</a>' +
-      '<a class="hero5-act dl" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_' + key + '&amp;mt=8" target="_blank" rel="noopener">📱 ' + T('免費下載完整 App →', 'Get Full Free App →') + '</a>' +
+      '<a class="hero5-act ws" href="' + m.ws + '">' + ICO.doc + '<span>' + (isEN() ? m.wsEn : m.wsZh) + '</span></a>' +
+      '<a class="hero5-act wa" href="' + waUrl + '" target="_blank" rel="noopener" data-testid="hero5-whatsapp-share">' + ICO.share + '<span>' + T('WhatsApp 分享家長群', 'Share on WhatsApp') + '</span></a>' +
+      '<a class="hero5-act dl" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_' + key + '&amp;mt=8" target="_blank" rel="noopener"><span>' + T('免費下載完整 App', 'Get Full Free App') + '</span>' + ICO.arrowR + '</a>' +
+    '</div>';
+  }
+
+  function cmpBlockHtml(paperTxt, soboTxt){
+    return '<div class="hero5-cmp">' +
+      '<div class="hero5-paper"><div class="cmp-kicker">' + ICO.x + '<span>' + T('紙本盲點', 'Paper Trap') + '</span></div><div>' + paperTxt + '</div></div>' +
+      '<div class="hero5-sobo"><div class="cmp-kicker">' + ICO.ok + '<span>' + T('Sobo 互動開竅', 'Sobo Breakthrough') + '</span></div><div>' + soboTxt + '</div></div>' +
     '</div>';
   }
 
@@ -521,16 +610,16 @@ window.UnitCommon = {
     var scaledDiv = Math.round(p.div * p.mul);
     var ribbonW = 296;
     var segW = ribbonW * (p.div / p.dvd);
-    var remW = Math.max(16, ribbonW * (parseFloat(p.trueRem) / p.dvd));
+    var remW = Math.max(18, ribbonW * (parseFloat(p.trueRem) / p.dvd));
     var segs = '';
     for (var i = 0; i < p.q; i++) {
       var x = 22 + i * segW;
-      segs += '<rect x="' + x.toFixed(1) + '" y="36" width="' + Math.max(8, segW - 2).toFixed(1) + '" height="30" rx="5" fill="#1d63b8"/>' +
-        '<text x="' + (x + segW / 2).toFixed(1) + '" y="55" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">' + (u27Zoom ? scaledDiv : p.div) + '</text>';
+      segs += '<rect x="' + x.toFixed(1) + '" y="36" width="' + Math.max(8, segW - 2).toFixed(1) + '" height="30" rx="5" fill="#184A7A"/>' +
+        '<text x="' + (x + segW / 2).toFixed(1) + '" y="55" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">' + (u27Zoom ? scaledDiv : p.div) + '</text>';
     }
     var rx = 22 + p.q * segW;
-    segs += '<rect x="' + rx.toFixed(1) + '" y="36" width="' + remW.toFixed(1) + '" height="30" rx="5" fill="' + (solved ? '#059669' : '#c2410c') + '"/>' +
-      '<text x="' + (rx + remW / 2).toFixed(1) + '" y="55" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">' + (u27Zoom ? p.scaledRem : p.trueRem) + '</text>';
+    segs += '<rect x="' + rx.toFixed(1) + '" y="36" width="' + remW.toFixed(1) + '" height="30" rx="5" fill="' + (solved ? '#0E4D3B' : '#9A3412') + '"/>' +
+      '<text x="' + (rx + remW / 2).toFixed(1) + '" y="55" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">' + (u27Zoom ? p.scaledRem : p.trueRem) + '</text>';
 
     var presetsHtml = '<div class="hero5-presets">';
     for (var pi = 0; pi < U27_PRESETS.length; pi++) {
@@ -541,47 +630,47 @@ window.UnitCommon = {
     var stepPills = '';
     for (var si = 0; si < p.steps.length; si++) {
       var activeS = (si === u27Shift);
-      stepPills += '<span class="sb-num" style="display:inline-block;padding:2px 10px;border-radius:999px;margin:0 3px;font-weight:900;font-size:.82rem;' +
-        (activeS ? (solved ? 'background:#059669;color:#fff' : 'background:#c2410c;color:#fff') : 'background:#eae6dc;color:#506378') + '">' + p.steps[si] + '</span>' +
-        (si < p.steps.length - 1 ? '<span style="color:#94a3b8;font-weight:900">→</span>' : '');
+      stepPills += '<span class="sb-num" style="display:inline-block;padding:3px 11px;border-radius:999px;margin:0 3px;font-weight:800;font-size:.82rem;' +
+        (activeS ? (solved ? 'background:#0E4D3B;color:#FFFFFF' : 'background:#9A3412;color:#FFFFFF') : 'background:#F3F1EC;color:#2B3A4E') + '">' + p.steps[si] + '</span>' +
+        (si < p.steps.length - 1 ? '<span style="color:#6E7D8F;font-weight:700">→</span>' : '');
     }
 
     var mount = document.getElementById('hero5Mount');
     mount.innerHTML =
       '<div data-testid="hero-lab-u27">' +
-        '<div class="hero5-cmp">' +
-          '<div class="hero5-paper">' + T('❌ 紙本盲點：算 ' + p.lbl + ' 先同乘 ' + p.mul + ' 變 ' + scaledDvd + ' ÷ ' + scaledDiv + ' = ' + p.q + '…' + p.scaledRem + '，學生常寫錯餘數為 ' + p.scaledRem + ' ' + unit + '！',
-            '❌ Paper Trap: Scaling ' + p.lbl + ' to ' + scaledDvd + ' ÷ ' + scaledDiv + ' = ' + p.q + ' R ' + p.scaledRem + ' tricks kids into writing remainder = ' + p.scaledRem + ' ' + unit + '!') + '</div>' +
-          '<div class="hero5-sobo">' + T('✅ Sobo 互動開竅：切換「×' + p.mul + ' 放大」對比「真實原長」，再親手左移小數點還原 ' + p.trueRem + ' ' + unit + '！',
-            '✅ Sobo Breakthrough: Toggle ×' + p.mul + ' zoom vs true tape, then shift decimal point left to ' + p.trueRem + ' ' + unit + '!') + '</div>' +
-        '</div>' +
+        cmpBlockHtml(
+          T('算 ' + p.lbl + ' 先同乘 ' + p.mul + ' 變 ' + scaledDvd + ' ÷ ' + scaledDiv + ' = ' + p.q + '…' + p.scaledRem + '，學生常寫錯餘數為 ' + p.scaledRem + ' ' + unit + '。',
+            'Scaling ' + p.lbl + ' to ' + scaledDvd + ' ÷ ' + scaledDiv + ' = ' + p.q + ' R ' + p.scaledRem + ' tricks kids into writing remainder = ' + p.scaledRem + ' ' + unit + '.'),
+          T('切換「×' + p.mul + ' 放大」對比「真實原長」，再親手左移小數點還原 ' + p.trueRem + ' ' + unit + '。',
+            'Toggle ×' + p.mul + ' zoom vs true tape, then shift decimal point left to ' + p.trueRem + ' ' + unit + '.')
+        ) +
         presetsHtml +
         '<div class="hero5-canvas-well">' +
           '<svg viewBox="0 0 340 96" width="100%" style="max-width:430px;display:block;margin:0 auto">' +
-            '<text x="170" y="18" text-anchor="middle" font-size="10.2" font-weight="900" fill="#0b1f36">' +
-              (u27Zoom ? T('🔍 ×' + p.mul + ' 放大視角：' + scaledDvd + ' ÷ ' + scaledDiv + ' = ' + p.q + ' 份 … 餘 ' + p.scaledRem + '（已放大 ' + p.mul + ' 倍！）', '🔍 ×' + p.mul + ' Zoom: ' + scaledDvd + ' ÷ ' + scaledDiv + ' = ' + p.q + ' … R ' + p.scaledRem + ' (scaled ×' + p.mul + '!)')
-                       : T('📏 真實原長視角：' + p.dvd + ' ' + unit + ' ÷ ' + p.div + ' ' + unit + ' = ' + p.q + ' 份 … 餘 ' + p.trueRem + ' ' + unit, '📏 True Length: ' + p.dvd + ' ' + unit + ' ÷ ' + p.div + ' ' + unit + ' = ' + p.q + ' … R ' + p.trueRem + ' ' + unit)) +
+            '<text x="170" y="18" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0B1523">' +
+              (u27Zoom ? T('×' + p.mul + ' 放大視角：' + scaledDvd + ' ÷ ' + scaledDiv + ' = ' + p.q + ' 份 … 餘 ' + p.scaledRem + '（已放大 ' + p.mul + ' 倍）', '×' + p.mul + ' Zoom: ' + scaledDvd + ' ÷ ' + scaledDiv + ' = ' + p.q + ' … R ' + p.scaledRem + ' (scaled ×' + p.mul + ')')
+                       : T('真實原長視角：' + p.dvd + ' ' + unit + ' ÷ ' + p.div + ' ' + unit + ' = ' + p.q + ' 份 … 餘 ' + p.trueRem + ' ' + unit, 'True Length: ' + p.dvd + ' ' + unit + ' ÷ ' + p.div + ' ' + unit + ' = ' + p.q + ' … R ' + p.trueRem + ' ' + unit)) +
             '</text>' + segs +
-            '<text x="170" y="86" text-anchor="middle" font-size="10.6" font-weight="900" fill="' + (solved ? '#047857' : '#b45309') + '">' +
-              (solved ? T('✓ 驗算成立：' + p.div + ' × ' + p.q + ' + ' + p.trueRem + ' = ' + p.dvd + ' ' + unit, '✓ Verified: ' + p.div + ' × ' + p.q + ' + ' + p.trueRem + ' = ' + p.dvd + ' ' + unit)
-                      : T('商 ' + p.q + ' 不變，但餘數 ' + curVal + ' 仍未還原小數點！', 'Quotient ' + p.q + ' stays, but remainder ' + curVal + ' is still scaled!')) +
+            '<text x="170" y="86" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + (solved ? '#0D4A38' : '#8A420E') + '">' +
+              (solved ? T('驗算成立：' + p.div + ' × ' + p.q + ' + ' + p.trueRem + ' = ' + p.dvd + ' ' + unit, 'Verified: ' + p.div + ' × ' + p.q + ' + ' + p.trueRem + ' = ' + p.dvd + ' ' + unit)
+                      : T('商 ' + p.q + ' 不變，但餘數 ' + curVal + ' 仍未還原小數點', 'Quotient ' + p.q + ' stays, but remainder ' + curVal + ' is still scaled')) +
             '</text>' +
           '</svg>' +
-          '<div style="text-align:center;margin:6px 0 2px">' + stepPills + '</div>' +
+          '<div style="text-align:center;margin:8px 0 2px">' + stepPills + '</div>' +
         '</div>' +
         '<div class="hero5-ctrl-row">' +
-          '<button type="button" class="hero5-btn ' + (u27Zoom ? 'active' : '') + '" id="h27ZoomBtn">🔍 ×' + p.mul + ' ' + T('放大視角', 'Zoom View') + '</button>' +
-          '<button type="button" class="hero5-btn ' + (!u27Zoom ? 'active' : '') + '" id="h27RealBtn">📏 ' + T('真實原長', 'True Length') + '</button>' +
+          '<button type="button" class="hero5-btn ' + (u27Zoom ? 'active' : '') + '" id="h27ZoomBtn">' + ICO.zoom + '<span>×' + p.mul + ' ' + T('放大視角', 'Zoom View') + '</span></button>' +
+          '<button type="button" class="hero5-btn ' + (!u27Zoom ? 'active' : '') + '" id="h27RealBtn">' + ICO.ruler + '<span>' + T('真實原長', 'True Length') + '</span></button>' +
           '<button type="button" class="hero5-btn ' + (solved ? 'success' : 'primary') + '" id="h27ShiftBtn">' +
-            (solved ? T('✓ 已還原為 ' + p.trueRem + ' ' + unit + '（重玩）', '✓ Restored to ' + p.trueRem + ' ' + unit + ' (Replay)')
-                    : T('⬅️ 小數點左移還原 (' + curVal + ')', '⬅️ Shift Decimal Left (' + curVal + ')')) +
+            (solved ? ICO.ok + '<span>' + T('已還原為 ' + p.trueRem + ' ' + unit + '（重玩）', 'Restored to ' + p.trueRem + ' ' + unit + ' (Replay)') + '</span>'
+                    : ICO.arrowL + '<span>' + T('小數點左移還原 (' + curVal + ')', 'Shift Decimal Left (' + curVal + ')') + '</span>') +
           '</button>' +
         '</div>' +
         '<div class="hero5-readout ' + (solved ? 'ok' : '') + '">' +
           (solved
-            ? T('🎉 徹底看懂！商 ' + p.q + ' 不變，真實餘數必須退回 ' + maxShift + ' 位：' + p.scaledRem + ' ÷ ' + p.mul + ' = ' + p.trueRem + ' ' + unit + '！',
-                '🎉 Crystal clear! Quotient ' + p.q + ' stays, true remainder shifts back ' + maxShift + ' place(s): ' + p.scaledRem + ' ÷ ' + p.mul + ' = ' + p.trueRem + ' ' + unit + '!')
-            : T('點按「小數點左移還原」退回 ' + (maxShift - u27Shift) + ' 位，親眼對齊真實餘數！', 'Tap Shift Decimal Left ' + (maxShift - u27Shift) + ' more time(s) to restore the true remainder!')) +
+            ? T('徹底看懂：商 ' + p.q + ' 不變，真實餘數必須退回 ' + maxShift + ' 位：' + p.scaledRem + ' ÷ ' + p.mul + ' = ' + p.trueRem + ' ' + unit + '。',
+                'Crystal clear: quotient ' + p.q + ' stays, true remainder shifts back ' + maxShift + ' place(s): ' + p.scaledRem + ' ÷ ' + p.mul + ' = ' + p.trueRem + ' ' + unit + '.')
+            : T('點按「小數點左移還原」退回 ' + (maxShift - u27Shift) + ' 位，親眼對齊真實餘數。', 'Tap Shift Decimal Left ' + (maxShift - u27Shift) + ' more time(s) to restore the true remainder.')) +
         '</div>' +
         heroFooterHtml('u27') +
       '</div>';
@@ -618,29 +707,29 @@ window.UnitCommon = {
     var mount = document.getElementById('hero5Mount');
     mount.innerHTML =
       '<div data-testid="hero-lab-u41">' +
-        '<div class="hero5-cmp">' +
-          '<div class="hero5-paper">' + T('❌ 紙本盲點：靜態截斷縱軸令 ' + aLbl + ' 看似比 ' + bLbl + ' 高 ' + ((p.a - p.trapBase) / (p.b - p.trapBase)).toFixed(1) + ' 倍，學生常被視覺假象騙倒！',
-            '❌ Paper Trap: A truncated Y-axis makes ' + aLbl + ' look ' + ((p.a - p.trapBase) / (p.b - p.trapBase)).toFixed(1) + '× taller than ' + bLbl + '!') + '</div>' +
-          '<div class="hero5-sobo">' + T('✅ Sobo 互動開竅：親手把縱軸起點由 ' + p.trapBase + ' 拖回 0，即時看見視覺倍數縮回真實 ' + trueRatio.toFixed(2) + '×！',
-            '✅ Sobo Breakthrough: Drag baseline from ' + p.trapBase + ' down to 0 and watch height shrink to honest ' + trueRatio.toFixed(2) + '×!') + '</div>' +
-        '</div>' +
+        cmpBlockHtml(
+          T('靜態截斷縱軸令 ' + aLbl + ' 看似比 ' + bLbl + ' 高 ' + ((p.a - p.trapBase) / (p.b - p.trapBase)).toFixed(1) + ' 倍，學生常被視覺假象誤導。',
+            'A truncated Y-axis makes ' + aLbl + ' look ' + ((p.a - p.trapBase) / (p.b - p.trapBase)).toFixed(1) + '× taller than ' + bLbl + '.'),
+          T('親手把縱軸起點由 ' + p.trapBase + ' 拖回 0，即時看見視覺倍數縮回真實 ' + trueRatio.toFixed(2) + '×。',
+            'Drag baseline from ' + p.trapBase + ' down to 0 and watch height shrink to honest ' + trueRatio.toFixed(2) + '×.')
+        ) +
         presetsHtml +
         '<div class="hero5-meter ' + (honest ? 'ok' : 'bad') + '">' +
-          '<span>' + (honest ? T('🟢 誠實比例模式（從 0 起跳）', '🟢 Honest Scale (Zero Baseline)') : T('🔴 截斷失真警報（起點 = ' + u41Base + '）', '🔴 Truncated Axis Alert (Start = ' + u41Base + ')')) + '</span>' +
+          '<span><span class="meter-dot"></span>' + (honest ? T('誠實比例模式（從 0 起跳）', 'Honest Scale (Zero Baseline)') : T('截斷失真警報（起點 = ' + u41Base + '）', 'Truncated Axis Alert (Start = ' + u41Base + ')')) + '</span>' +
           '<span class="sb-num">' + T('視覺高度比：', 'Visual ratio: ') + ratio.toFixed(2) + '×</span>' +
         '</div>' +
         '<div class="hero5-canvas-well">' +
           '<svg viewBox="0 0 320 148" width="100%" style="max-width:410px;display:block;margin:0 auto">' +
-            '<line x1="50" y1="18" x2="50" y2="122" stroke="#475569" stroke-width="2.2"/>' +
-            '<line x1="50" y1="122" x2="298" y2="122" stroke="#475569" stroke-width="2.2"/>' +
-            '<text x="43" y="24" text-anchor="end" font-size="11" font-weight="800" fill="#475569">' + p.maxY + '</text>' +
-            '<text x="43" y="125" text-anchor="end" font-size="11.5" font-weight="900" fill="' + (honest ? '#047857' : '#dc2626') + '">' + u41Base + '</text>' +
-            (honest ? '' : '<path d="M 44 111 L 56 106 L 44 101" fill="none" stroke="#dc2626" stroke-width="2.4"/>') +
-            '<rect x="92" y="' + (122 - hA).toFixed(1) + '" width="64" height="' + hA.toFixed(1) + '" rx="7" fill="#1d63b8"/>' +
-            '<text x="124" y="' + (115 - hA).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="900" fill="#154b8c">' + aLbl + ': ' + p.a + '</text>' +
-            '<rect x="192" y="' + (122 - hB).toFixed(1) + '" width="64" height="' + hB.toFixed(1) + '" rx="7" fill="#f59e0b"/>' +
-            '<text x="224" y="' + (115 - hB).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="900" fill="#92400e">' + bLbl + ': ' + p.b + '</text>' +
-            '<text x="174" y="141" text-anchor="middle" font-size="11" font-weight="900" fill="' + (honest ? '#047857' : '#dc2626') + '">' +
+            '<line x1="50" y1="18" x2="50" y2="122" stroke="#526173" stroke-width="1.8"/>' +
+            '<line x1="50" y1="122" x2="298" y2="122" stroke="#526173" stroke-width="1.8"/>' +
+            '<text x="43" y="24" text-anchor="end" font-size="11" font-weight="700" fill="#526173">' + p.maxY + '</text>' +
+            '<text x="43" y="125" text-anchor="end" font-size="11.5" font-weight="800" fill="' + (honest ? '#0D4A38' : '#8E2424') + '">' + u41Base + '</text>' +
+            (honest ? '' : '<path d="M 44 111 L 56 106 L 44 101" fill="none" stroke="#8E2424" stroke-width="2.2"/>') +
+            '<rect x="92" y="' + (122 - hA).toFixed(1) + '" width="64" height="' + hA.toFixed(1) + '" rx="6" fill="#184A7A"/>' +
+            '<text x="124" y="' + (115 - hA).toFixed(1) + '" text-anchor="middle" font-size="11.8" font-weight="800" fill="#133B63">' + aLbl + ': ' + p.a + '</text>' +
+            '<rect x="192" y="' + (122 - hB).toFixed(1) + '" width="64" height="' + hB.toFixed(1) + '" rx="6" fill="#BD9344"/>' +
+            '<text x="224" y="' + (115 - hB).toFixed(1) + '" text-anchor="middle" font-size="11.8" font-weight="800" fill="#6E4F18">' + bLbl + ': ' + p.b + '</text>' +
+            '<text x="174" y="141" text-anchor="middle" font-size="10.8" font-weight="800" fill="' + (honest ? '#0D4A38' : '#8E2424') + '">' +
               T('真實數值比 ' + trueRatio.toFixed(2) + '×　｜　目前視覺高度比 ' + ratio.toFixed(2) + '×', 'True ratio ' + trueRatio.toFixed(2) + '×  |  Visual bar height ' + ratio.toFixed(2) + '×') +
             '</text>' +
           '</svg>' +
@@ -650,15 +739,15 @@ window.UnitCommon = {
           '<input type="range" id="heroU41Slider" min="0" max="' + p.trapBase + '" step="5" value="' + u41Base + '">' +
         '</div>' +
         '<div class="hero5-ctrl-row">' +
-          '<button type="button" class="hero5-btn ' + (honest ? 'success' : 'primary') + '" id="h41FixBtn">' + T('🎯 一鍵拉回 0 軸還原真相', '🎯 Snap Baseline to 0') + '</button>' +
-          '<button type="button" class="hero5-btn warn" id="h41TrapBtn">' + T('⚠️ 切回誤導圖（起點 ' + p.trapBase + '）', '⚠️ Truncated Trap (Start ' + p.trapBase + ')') + '</button>' +
+          '<button type="button" class="hero5-btn ' + (honest ? 'success' : 'primary') + '" id="h41FixBtn">' + T('一鍵拉回 0 軸還原真相', 'Snap Baseline to 0') + '</button>' +
+          '<button type="button" class="hero5-btn warn" id="h41TrapBtn">' + T('切回誤導圖（起點 ' + p.trapBase + '）', 'Truncated Trap (Start ' + p.trapBase + ')') + '</button>' +
         '</div>' +
         '<div class="hero5-readout ' + (honest ? 'ok' : 'bad') + '">' +
           (honest
-            ? T('✅ 真相大白！從 0 開始畫，' + p.a + ' 與 ' + p.b + ' 其實只差 ' + trueRatio.toFixed(2) + ' 倍——一眼看穿所有誤導統計圖！',
-                '✅ Truth revealed! Starting at 0 shows ' + p.a + ' vs ' + p.b + ' is only ' + trueRatio.toFixed(2) + '× — never fooled again!')
-            : T('⚠️ 截斷誤導警報：縱軸從 ' + u41Base + ' 起跳，令 ' + aLbl + ' 看起來高出 ' + ratio.toFixed(2) + ' 倍！試把滑桿拉到 0！',
-                '⚠️ Misleading chart: starting at ' + u41Base + ' exaggerates height to ' + ratio.toFixed(2) + '×! Slide down to 0!')) +
+            ? T('真相大白：從 0 開始畫，' + p.a + ' 與 ' + p.b + ' 其實只差 ' + trueRatio.toFixed(2) + ' 倍——一眼看穿所有誤導統計圖。',
+                'Truth revealed: starting at 0 shows ' + p.a + ' vs ' + p.b + ' is only ' + trueRatio.toFixed(2) + '× — never fooled again.')
+            : T('截斷誤導警報：縱軸從 ' + u41Base + ' 起跳，令 ' + aLbl + ' 看起來高出 ' + ratio.toFixed(2) + ' 倍。試把滑桿拉回 0。',
+                'Misleading chart: starting at ' + u41Base + ' exaggerates height to ' + ratio.toFixed(2) + '×. Slide baseline down to 0.')) +
         '</div>' +
         heroFooterHtml('u41') +
       '</div>';
@@ -684,23 +773,23 @@ window.UnitCommon = {
 
     function traySvg(x0, label, num, den, fillCol, cutN){
       var W = 122, H = 46;
-      var out = '<text x="' + (x0 + W / 2) + '" y="17" text-anchor="middle" font-size="12" font-weight="900" fill="#0b1f36">' + label + '</text>';
+      var out = '<text x="' + (x0 + W / 2) + '" y="17" text-anchor="middle" font-size="12" font-weight="800" fill="#0B1523">' + label + '</text>';
       var fillW = (num / den) * W;
-      out += '<rect x="' + x0 + '" y="24" width="' + W + '" height="' + H + '" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>' +
-        '<rect x="' + x0 + '" y="24" width="' + fillW.toFixed(1) + '" height="' + H + '" rx="4" fill="' + fillCol + '" fill-opacity="0.86"/>';
+      out += '<rect x="' + x0 + '" y="24" width="' + W + '" height="' + H + '" rx="5" fill="#F3F1EC" stroke="#2B3A4E" stroke-width="1.8"/>' +
+        '<rect x="' + x0 + '" y="24" width="' + fillW.toFixed(1) + '" height="' + H + '" rx="4" fill="' + fillCol + '" fill-opacity="0.88"/>';
       if (cutN > 0) {
         var aligned = (cutN % den === 0);
         for (var c = 1; c < cutN; c++) {
           var cx = x0 + (c / cutN) * W;
-          out += '<line x1="' + cx.toFixed(1) + '" y1="24" x2="' + cx.toFixed(1) + '" y2="' + (24 + H) + '" stroke="' + (aligned ? '#1d63b8' : '#dc2626') + '" stroke-width="1.8" stroke-dasharray="4,3"/>';
+          out += '<line x1="' + cx.toFixed(1) + '" y1="24" x2="' + cx.toFixed(1) + '" y2="' + (24 + H) + '" stroke="' + (aligned ? '#184A7A' : '#8E2424') + '" stroke-width="1.7" stroke-dasharray="4,3"/>';
         }
       }
       for (var k = 1; k < den; k++) {
         var ox = x0 + (k / den) * W;
-        out += '<line x1="' + ox.toFixed(1) + '" y1="22" x2="' + ox.toFixed(1) + '" y2="' + (26 + H) + '" stroke="#0f172a" stroke-width="3.5"/>';
+        out += '<line x1="' + ox.toFixed(1) + '" y1="22" x2="' + ox.toFixed(1) + '" y2="' + (26 + H) + '" stroke="#0B1523" stroke-width="3.2"/>';
       }
       if (cutN === p.lcm) {
-        out += '<text x="' + (x0 + W / 2) + '" y="87" text-anchor="middle" font-size="11.5" font-weight="900" fill="#047857">= ' + (num * (p.lcm / den)) + '/' + p.lcm + '</text>';
+        out += '<text x="' + (x0 + W / 2) + '" y="87" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0D4A38">= ' + (num * (p.lcm / den)) + '/' + p.lcm + '</text>';
       }
       return out;
     }
@@ -709,20 +798,20 @@ window.UnitCommon = {
     if (u16Merged && u16Cut === p.lcm) {
       var MW = 264, MH = 32, mx0 = 28, my0 = 104;
       var cellW = MW / p.lcm;
-      mergedSvg += '<text x="160" y="99" text-anchor="middle" font-size="10.5" font-weight="900" fill="#047857">' +
-        T('✨ 合併結果：' + aScaled + '/' + p.lcm + ' ' + p.op + ' ' + bScaled + '/' + p.lcm + ' = ' + p.resN + '/' + p.lcm,
-          '✨ Combined: ' + aScaled + '/' + p.lcm + ' ' + p.op + ' ' + bScaled + '/' + p.lcm + ' = ' + p.resN + '/' + p.lcm) + '</text>';
-      mergedSvg += '<rect x="' + mx0 + '" y="' + my0 + '" width="' + MW + '" height="' + MH + '" rx="6" fill="#f1f5f9" stroke="#047857" stroke-width="2.2"/>';
+      mergedSvg += '<text x="160" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0D4A38">' +
+        T('合併結果：' + aScaled + '/' + p.lcm + ' ' + p.op + ' ' + bScaled + '/' + p.lcm + ' = ' + p.resN + '/' + p.lcm,
+          'Combined: ' + aScaled + '/' + p.lcm + ' ' + p.op + ' ' + bScaled + '/' + p.lcm + ' = ' + p.resN + '/' + p.lcm) + '</text>';
+      mergedSvg += '<rect x="' + mx0 + '" y="' + my0 + '" width="' + MW + '" height="' + MH + '" rx="5" fill="#F3F1EC" stroke="#0E4D3B" stroke-width="1.8"/>';
       if (isAdd) {
-        mergedSvg += '<rect x="' + mx0 + '" y="' + my0 + '" width="' + (aScaled * cellW).toFixed(1) + '" height="' + MH + '" rx="4" fill="#f59e0b" fill-opacity="0.9"/>';
-        mergedSvg += '<rect x="' + (mx0 + aScaled * cellW).toFixed(1) + '" y="' + my0 + '" width="' + (bScaled * cellW).toFixed(1) + '" height="' + MH + '" rx="4" fill="#38bdf8" fill-opacity="0.9"/>';
+        mergedSvg += '<rect x="' + mx0 + '" y="' + my0 + '" width="' + (aScaled * cellW).toFixed(1) + '" height="' + MH + '" rx="4" fill="#C9973E" fill-opacity="0.92"/>';
+        mergedSvg += '<rect x="' + (mx0 + aScaled * cellW).toFixed(1) + '" y="' + my0 + '" width="' + (bScaled * cellW).toFixed(1) + '" height="' + MH + '" rx="4" fill="#3B6E9C" fill-opacity="0.92"/>';
       } else {
-        mergedSvg += '<rect x="' + mx0 + '" y="' + my0 + '" width="' + (p.resN * cellW).toFixed(1) + '" height="' + MH + '" rx="4" fill="#f59e0b" fill-opacity="0.9"/>';
-        mergedSvg += '<rect x="' + (mx0 + p.resN * cellW).toFixed(1) + '" y="' + my0 + '" width="' + (bScaled * cellW).toFixed(1) + '" height="' + MH + '" rx="4" fill="#fecaca" stroke="#dc2626" stroke-dasharray="3,2"/>';
+        mergedSvg += '<rect x="' + mx0 + '" y="' + my0 + '" width="' + (p.resN * cellW).toFixed(1) + '" height="' + MH + '" rx="4" fill="#C9973E" fill-opacity="0.92"/>';
+        mergedSvg += '<rect x="' + (mx0 + p.resN * cellW).toFixed(1) + '" y="' + my0 + '" width="' + (bScaled * cellW).toFixed(1) + '" height="' + MH + '" rx="4" fill="#F9E6E6" stroke="#8E2424" stroke-dasharray="3,2"/>';
       }
       for (var mc = 1; mc < p.lcm; mc++) {
         var mcx = mx0 + mc * cellW;
-        mergedSvg += '<line x1="' + mcx.toFixed(1) + '" y1="' + my0 + '" x2="' + mcx.toFixed(1) + '" y2="' + (my0 + MH) + '" stroke="#0f172a" stroke-width="1.4" stroke-opacity="0.55"/>';
+        mergedSvg += '<line x1="' + mcx.toFixed(1) + '" y1="' + my0 + '" x2="' + mcx.toFixed(1) + '" y2="' + (my0 + MH) + '" stroke="#0B1523" stroke-width="1.3" stroke-opacity="0.5"/>';
       }
     }
 
@@ -734,43 +823,43 @@ window.UnitCommon = {
 
     var statusCls = u16Cut === p.lcm ? 'ok' : (u16Cut > 0 ? 'bad' : '');
     var statusTxt = u16Merged && u16Cut === p.lcm
-      ? T('🎉 徹底開竅！每小格同樣是 1/' + p.lcm + '，直接計算分子：' + aScaled + '/' + p.lcm + ' ' + p.op + ' ' + bScaled + '/' + p.lcm + ' = ' + p.resN + '/' + p.lcm + '！',
-          '🎉 Breakthrough! Every slice is 1/' + p.lcm + ', so numerators combine cleanly: ' + aScaled + '/' + p.lcm + ' ' + p.op + ' ' + bScaled + '/' + p.lcm + ' = ' + p.resN + '/' + p.lcm + '!')
+      ? T('徹底開竅：每小格同樣是 1/' + p.lcm + '，直接計算分子：' + aScaled + '/' + p.lcm + ' ' + p.op + ' ' + bScaled + '/' + p.lcm + ' = ' + p.resN + '/' + p.lcm + '。',
+          'Breakthrough: every slice is 1/' + p.lcm + ', so numerators combine cleanly: ' + aScaled + '/' + p.lcm + ' ' + p.op + ' ' + bScaled + '/' + p.lcm + ' = ' + p.resN + '/' + p.lcm + '.')
       : u16Cut === p.lcm
-        ? T('✅ 完美對齊粗黑原切線！' + p.aN + '/' + p.aD + ' = ' + aScaled + '/' + p.lcm + '，' + p.bN + '/' + p.bD + ' = ' + bScaled + '/' + p.lcm + '！按「合併計算」看結果！',
-            '✅ Cuts snap to dark original lines! ' + p.aN + '/' + p.aD + ' = ' + aScaled + '/' + p.lcm + ', ' + p.bN + '/' + p.bD + ' = ' + bScaled + '/' + p.lcm + '! Tap Combine Bar!')
+        ? T('完美對齊粗黑原切線：' + p.aN + '/' + p.aD + ' = ' + aScaled + '/' + p.lcm + '，' + p.bN + '/' + p.bD + ' = ' + bScaled + '/' + p.lcm + '。點按「合併計算」看結果。',
+            'Cuts align with dark original lines: ' + p.aN + '/' + p.aD + ' = ' + aScaled + '/' + p.lcm + ', ' + p.bN + '/' + p.bD + ' = ' + bScaled + '/' + p.lcm + '. Tap Combine Bar.')
         : u16Cut === p.trapN
-          ? T('❌ 破案！切成 ' + p.trapN + ' 格（分母直接相加陷阱）紅虛線與兩邊粗黑原切線完全錯位，不能直接相加分母！',
-              '❌ Trap busted! Cutting into ' + p.trapN + ' misses BOTH dark original lines — you can never add denominators!')
+          ? T('破案：切成 ' + p.trapN + ' 格（分母直接相加陷阱）紅虛線與兩邊粗黑原切線完全錯位，不能直接相加分母。',
+              'Trap exposed: cutting into ' + p.trapN + ' misses BOTH dark original lines — denominators cannot be added directly.')
           : u16Cut === p.altN
-            ? T('❌ 切成 ' + p.altN + ' 格只對齊其中一邊，對不齊另一邊的粗黑切線！試找 ' + p.aD + ' 和 ' + p.bD + ' 的公倍數！',
-                '❌ ' + p.altN + ' aligns with only one tray! Pick a common multiple of ' + p.aD + ' and ' + p.bD + '!')
-            : T('先試點「切 ' + p.trapN + ' 格（陷阱）」親眼看錯位紅線，再點「切成 ' + p.lcm + ' 格（通分）」！',
-                'Try "Cut ' + p.trapN + ' (Trap)" to spot misaligned red lines, then tap "Cut ' + p.lcm + ' (LCD)"!');
+            ? T('切成 ' + p.altN + ' 格只對齊其中一邊，對不齊另一邊的粗黑切線。試找 ' + p.aD + ' 和 ' + p.bD + ' 的公倍數。',
+                p.altN + ' aligns with only one tray. Pick a common multiple of ' + p.aD + ' and ' + p.bD + '.')
+            : T('先點「試切 ' + p.trapN + ' 格（陷阱）」觀察錯位紅線，再點「切成 ' + p.lcm + ' 格（通分）」。',
+                'Try "Cut ' + p.trapN + ' (Trap)" to spot misaligned lines, then tap "Cut ' + p.lcm + ' (LCD)".');
 
     var mount = document.getElementById('hero5Mount');
     mount.innerHTML =
       '<div data-testid="hero-lab-u16">' +
-        '<div class="hero5-cmp">' +
-          '<div class="hero5-paper">' + T('❌ 紙本盲點：只背口訣通分，孩子總偷懶寫 ' + p.aN + '/' + p.aD + ' ' + p.op + ' ' + p.bN + '/' + p.bD + ' 成「分母相加」卻不知為何錯！',
-            '❌ Paper Trap: Symbolic drills leave kids adding denominators straight across without knowing why it breaks!') + '</div>' +
-          '<div class="hero5-sobo">' + T('✅ Sobo 互動開竅：鎖住粗黑原切線，切錯立即浮現紅線破綻，切 ' + p.lcm + ' 格對齊並合體得出 ' + p.resN + '/' + p.lcm + '！',
-            '✅ Sobo Breakthrough: Preserved dark cut lines expose bad splits immediately and merge cleanly into ' + p.resN + '/' + p.lcm + '!') + '</div>' +
-        '</div>' +
+        cmpBlockHtml(
+          T('只背口訣通分，孩子常直接將 ' + p.aN + '/' + p.aD + ' ' + p.op + ' ' + p.bN + '/' + p.bD + ' 的分母相加卻不知為何出錯。',
+            'Symbolic drills leave kids adding denominators straight across without seeing why it breaks.'),
+          T('鎖住粗黑原切線，切錯立即浮現紅線破綻，切 ' + p.lcm + ' 格對齊並合體得出 ' + p.resN + '/' + p.lcm + '。',
+            'Preserved dark cut lines expose bad splits immediately and merge cleanly into ' + p.resN + '/' + p.lcm + '.')
+        ) +
         presetsHtml +
         '<div class="hero5-canvas-well">' +
           '<svg viewBox="0 0 320 ' + (u16Merged ? '144' : '98') + '" width="100%" style="max-width:410px;display:block;margin:0 auto">' +
-            traySvg(16, p.aN + '/' + p.aD, p.aN, p.aD, '#f59e0b', u16Cut) +
-            '<text x="160" y="53" text-anchor="middle" font-size="18" font-weight="900" fill="#0b1f36">' + p.op + '</text>' +
-            traySvg(182, p.bN + '/' + p.bD, p.bN, p.bD, '#38bdf8', u16Cut) +
+            traySvg(16, p.aN + '/' + p.aD, p.aN, p.aD, '#C9973E', u16Cut) +
+            '<text x="160" y="53" text-anchor="middle" font-size="18" font-weight="800" fill="#0B1523">' + p.op + '</text>' +
+            traySvg(182, p.bN + '/' + p.bD, p.bN, p.bD, '#3B6E9C', u16Cut) +
             mergedSvg +
           '</svg>' +
         '</div>' +
         '<div class="hero5-ctrl-row">' +
           '<button type="button" class="hero5-btn warn ' + (u16Cut === p.trapN ? 'active' : '') + '" id="h16CutTrap">' + T('試切 ' + p.trapN + ' 格（陷阱）', 'Cut ' + p.trapN + ' (Trap)') + '</button>' +
           '<button type="button" class="hero5-btn ' + (u16Cut === p.altN ? 'active' : '') + '" id="h16CutAlt">' + T('試切 ' + p.altN + ' 格', 'Cut ' + p.altN) + '</button>' +
-          '<button type="button" class="hero5-btn primary ' + (u16Cut === p.lcm && !u16Merged ? 'active' : '') + '" id="h16CutLcm">' + T('✨ 切成 ' + p.lcm + ' 格（通分）', '✨ Cut ' + p.lcm + ' (LCD)') + '</button>' +
-          (u16Cut === p.lcm ? '<button type="button" class="hero5-btn success" id="h16MergeBtn">' + T('🧩 合併算出 ' + p.resN + '/' + p.lcm, '🧩 Combine → ' + p.resN + '/' + p.lcm) + '</button>' : '') +
+          '<button type="button" class="hero5-btn primary ' + (u16Cut === p.lcm && !u16Merged ? 'active' : '') + '" id="h16CutLcm">' + T('切成 ' + p.lcm + ' 格（通分）', 'Cut ' + p.lcm + ' (LCD)') + '</button>' +
+          (u16Cut === p.lcm ? '<button type="button" class="hero5-btn success" id="h16MergeBtn">' + T('合併算出 ' + p.resN + '/' + p.lcm, 'Combine → ' + p.resN + '/' + p.lcm) + '</button>' : '') +
         '</div>' +
         '<div class="hero5-readout ' + statusCls + '">' + statusTxt + '</div>' +
         heroFooterHtml('u16') +
@@ -794,75 +883,75 @@ window.UnitCommon = {
     var isRight = (state === 'closed' && (s1 * s1 + s2 * s2 === base * base));
     var isEqui = (state === 'closed' && s1 === s2 && s2 === base);
     var isIso = (state === 'closed' && !isEqui && (s1 === s2 || s2 === base));
-    var clsBadgeZh = state !== 'closed' ? (state === 'flat' ? '⚠️ 壓成直線（不是三角形）' : '❌ 空中斷開（不是三角形）')
-      : (isEqui ? '📐 等邊三角形' : (isRight && isIso ? '📐 等腰直角三角形' : (isRight ? '📐 直角三角形（含 90° 直角 ∟）' : (isIso ? '📐 等腰三角形' : '📐 不等邊三角形'))));
-    var clsBadgeEn = state !== 'closed' ? (state === 'flat' ? '⚠️ Collapsed Flat (Not a triangle)' : '❌ Red Gap (Not a triangle)')
-      : (isEqui ? '📐 Equilateral triangle' : (isRight && isIso ? '📐 Isosceles right-angled triangle' : (isRight ? '📐 Right-angled triangle (90° ∟)' : (isIso ? '📐 Isosceles triangle' : '📐 Scalene triangle'))));
+    var clsBadgeZh = state !== 'closed' ? (state === 'flat' ? '壓成直線（不是三角形）' : '空中斷開（不是三角形）')
+      : (isEqui ? '等邊三角形' : (isRight && isIso ? '等腰直角三角形' : (isRight ? '直角三角形（含 90° 直角 ∟）' : (isIso ? '等腰三角形' : '不等邊三角形'))));
+    var clsBadgeEn = state !== 'closed' ? (state === 'flat' ? 'Collapsed Flat (Not a triangle)' : 'Open Gap (Not a triangle)')
+      : (isEqui ? 'Equilateral triangle' : (isRight && isIso ? 'Isosceles right-angled triangle' : (isRight ? 'Right-angled triangle (90° ∟)' : (isIso ? 'Isosceles triangle' : 'Scalene triangle'))));
 
     var scale = 24;
     var xL = 160 - (base * scale) / 2, xR = 160 + (base * scale) / 2, yB = 114;
-    var svgBody = '<line x1="' + xL.toFixed(1) + '" y1="' + yB + '" x2="' + xR.toFixed(1) + '" y2="' + yB + '" stroke="#0f172a" stroke-width="6.5" stroke-linecap="round"/>' +
-      '<text x="160" y="133" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">' + T('最長棒 = ', 'Longest = ') + base + ' cm</text>';
+    var svgBody = '<line x1="' + xL.toFixed(1) + '" y1="' + yB + '" x2="' + xR.toFixed(1) + '" y2="' + yB + '" stroke="#0B1523" stroke-width="6" stroke-linecap="round"/>' +
+      '<text x="160" y="133" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0B1523">' + T('最長棒 = ', 'Longest = ') + base + ' cm</text>';
 
     if (state === 'closed') {
       var cosA = (s1 * s1 + base * base - s2 * s2) / (2 * s1 * base);
       var sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
       var px = xL + s1 * scale * cosA;
       var py = yB - s1 * scale * sinA;
-      var fillPoly = '<polygon points="' + xL.toFixed(1) + ',' + yB + ' ' + xR.toFixed(1) + ',' + yB + ' ' + px.toFixed(1) + ',' + py.toFixed(1) + '" fill="#d1fae5" fill-opacity="0.7"/>';
+      var fillPoly = '<polygon points="' + xL.toFixed(1) + ',' + yB + ' ' + xR.toFixed(1) + ',' + yB + ' ' + px.toFixed(1) + ',' + py.toFixed(1) + '" fill="#DFECE6" fill-opacity="0.72"/>';
       var rightMark = '';
       if (isRight) {
         var ux1 = (xL - px) / (s1 * scale) * 12, uy1 = (yB - py) / (s1 * scale) * 12;
         var ux2 = (xR - px) / (s2 * scale) * 12, uy2 = (yB - py) / (s2 * scale) * 12;
-        rightMark = '<path d="M ' + (px + ux1).toFixed(1) + ' ' + (py + uy1).toFixed(1) + ' L ' + (px + ux1 + ux2).toFixed(1) + ' ' + (py + uy1 + uy2).toFixed(1) + ' L ' + (px + ux2).toFixed(1) + ' ' + (py + uy2).toFixed(1) + '" fill="none" stroke="#dc2626" stroke-width="2.2"/>';
+        rightMark = '<path d="M ' + (px + ux1).toFixed(1) + ' ' + (py + uy1).toFixed(1) + ' L ' + (px + ux1 + ux2).toFixed(1) + ' ' + (py + uy1 + uy2).toFixed(1) + ' L ' + (px + ux2).toFixed(1) + ' ' + (py + uy2).toFixed(1) + '" fill="none" stroke="#8E2424" stroke-width="2"/>';
       }
       svgBody = fillPoly + svgBody + rightMark +
-        '<line x1="' + xL.toFixed(1) + '" y1="' + yB + '" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#059669" stroke-width="6.5" stroke-linecap="round"/>' +
-        '<line x1="' + xR.toFixed(1) + '" y1="' + yB + '" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#1d63b8" stroke-width="6.5" stroke-linecap="round"/>' +
-        '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="5.5" fill="#047857"/>' +
-        '<text x="' + ((xL + px) / 2 - 14).toFixed(1) + '" y="' + ((yB + py) / 2 - 4).toFixed(1) + '" font-size="11.5" font-weight="900" fill="#047857">' + s1 + '</text>' +
-        '<text x="' + ((xR + px) / 2 + 14).toFixed(1) + '" y="' + ((yB + py) / 2 - 4).toFixed(1) + '" font-size="11.5" font-weight="900" fill="#154b8c">' + s2 + '</text>';
+        '<line x1="' + xL.toFixed(1) + '" y1="' + yB + '" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#0E4D3B" stroke-width="6" stroke-linecap="round"/>' +
+        '<line x1="' + xR.toFixed(1) + '" y1="' + yB + '" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#184A7A" stroke-width="6" stroke-linecap="round"/>' +
+        '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="5" fill="#0B1523"/>' +
+        '<text x="' + ((xL + px) / 2 - 14).toFixed(1) + '" y="' + ((yB + py) / 2 - 4).toFixed(1) + '" font-size="11.5" font-weight="800" fill="#0D4A38">' + s1 + '</text>' +
+        '<text x="' + ((xR + px) / 2 + 14).toFixed(1) + '" y="' + ((yB + py) / 2 - 4).toFixed(1) + '" font-size="11.5" font-weight="800" fill="#133B63">' + s2 + '</text>';
     } else if (state === 'flat') {
       var mx = xL + s1 * scale;
-      svgBody += '<line x1="' + xL.toFixed(1) + '" y1="' + (yB - 9) + '" x2="' + mx.toFixed(1) + '" y2="' + (yB - 9) + '" stroke="#d97706" stroke-width="6.5" stroke-linecap="round"/>' +
-        '<line x1="' + mx.toFixed(1) + '" y1="' + (yB - 9) + '" x2="' + xR.toFixed(1) + '" y2="' + (yB - 9) + '" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round"/>' +
-        '<text x="160" y="64" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">' + s1 + ' + ' + s2 + ' = ' + base + T('（啪一聲壓平成直線！）', ' (Collapsed flat!)') + '</text>';
+      svgBody += '<line x1="' + xL.toFixed(1) + '" y1="' + (yB - 9) + '" x2="' + mx.toFixed(1) + '" y2="' + (yB - 9) + '" stroke="#9C752E" stroke-width="6" stroke-linecap="round"/>' +
+        '<line x1="' + mx.toFixed(1) + '" y1="' + (yB - 9) + '" x2="' + xR.toFixed(1) + '" y2="' + (yB - 9) + '" stroke="#C9973E" stroke-width="6" stroke-linecap="round"/>' +
+        '<text x="160" y="64" text-anchor="middle" font-size="11.8" font-weight="800" fill="#6E4F18">' + s1 + ' + ' + s2 + ' = ' + base + T('（壓平成直線）', ' (Collapsed flat)') + '</text>';
     } else {
       var x1End = xL + s1 * scale * 0.92;
       var x2End = xR - s2 * scale * 0.92;
-      svgBody += '<line x1="' + xL.toFixed(1) + '" y1="' + yB + '" x2="' + x1End.toFixed(1) + '" y2="' + (yB - 24) + '" stroke="#dc2626" stroke-width="6.5" stroke-linecap="round"/>' +
-        '<line x1="' + xR.toFixed(1) + '" y1="' + yB + '" x2="' + x2End.toFixed(1) + '" y2="' + (yB - 24) + '" stroke="#dc2626" stroke-width="6.5" stroke-linecap="round"/>' +
-        '<line x1="' + x1End.toFixed(1) + '" y1="' + (yB - 24) + '" x2="' + x2End.toFixed(1) + '" y2="' + (yB - 24) + '" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="4,4"/>' +
-        '<text x="160" y="60" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">' + s1 + ' + ' + s2 + ' = ' + sum + ' < ' + base + T('（空中斷開差 ' + (base - sum) + ' cm！）', ' (Gap of ' + (base - sum) + ' cm!)') + '</text>';
+      svgBody += '<line x1="' + xL.toFixed(1) + '" y1="' + yB + '" x2="' + x1End.toFixed(1) + '" y2="' + (yB - 24) + '" stroke="#8E2424" stroke-width="6" stroke-linecap="round"/>' +
+        '<line x1="' + xR.toFixed(1) + '" y1="' + yB + '" x2="' + x2End.toFixed(1) + '" y2="' + (yB - 24) + '" stroke="#8E2424" stroke-width="6" stroke-linecap="round"/>' +
+        '<line x1="' + x1End.toFixed(1) + '" y1="' + (yB - 24) + '" x2="' + x2End.toFixed(1) + '" y2="' + (yB - 24) + '" stroke="#8E2424" stroke-width="2.4" stroke-dasharray="4,4"/>' +
+        '<text x="160" y="60" text-anchor="middle" font-size="11.8" font-weight="800" fill="#8E2424">' + s1 + ' + ' + s2 + ' = ' + sum + ' < ' + base + T('（空中斷開差 ' + (base - sum) + ' cm）', ' (Gap of ' + (base - sum) + ' cm)') + '</text>';
     }
 
     var mount = document.getElementById('hero5Mount');
     mount.innerHTML =
       '<div data-testid="hero-lab-u152">' +
-        '<div class="hero5-cmp">' +
-          '<div class="hero5-paper">' + T('❌ 紙本盲點：死背「兩邊之和＞第三邊」，孩子永遠不明白為何 3-4-7 拼不成三角形！', '❌ Paper Trap: Memorizing "a+b>c" never shows kids WHY 3-4-7 collapses flat!') + '</div>' +
-          '<div class="hero5-sobo">' + T('✅ Sobo 互動開竅：以真實幾何算角並即時顯示香港 EDB 分類，3-4-7 一按啪平、2-3-6 空中斷開！', '✅ Sobo Breakthrough: Real trigonometry classifies HK EDB triangles live — 3-4-7 collapses flat and 2-3-6 snaps open!') + '</div>' +
-        '</div>' +
-        '<div class="hero5-meter ' + (state === 'closed' ? 'ok' : 'bad') + '" style="justify-content:center">' + T(clsBadgeZh, clsBadgeEn) + '</div>' +
+        cmpBlockHtml(
+          T('死背「兩邊之和＞第三邊」，孩子難以想像為何 3-4-7 拼不成三角形。', 'Memorizing "a+b>c" never shows kids why 3-4-7 collapses flat.'),
+          T('以真實幾何算角並即時顯示香港 EDB 分類，3-4-7 一按壓平、2-3-6 空中斷開。', 'Real trigonometry classifies HK EDB triangles live — 3-4-7 collapses flat and 2-3-6 snaps open.')
+        ) +
+        '<div class="hero5-meter ' + (state === 'closed' ? 'ok' : 'bad') + '" style="justify-content:center"><span class="meter-dot"></span><span>' + T(clsBadgeZh, clsBadgeEn) + '</span></div>' +
         '<div class="hero5-canvas-well">' +
           '<svg viewBox="0 0 320 142" width="100%" style="max-width:410px;display:block;margin:0 auto">' + svgBody + '</svg>' +
         '</div>' +
         '<div class="hero5-ctrl-row">' +
           '<button type="button" class="hero5-btn primary" id="h152Right">' + T('∟ 3-4-5 直角', '∟ 3-4-5 Right-angled') + '</button>' +
           '<button type="button" class="hero5-btn" id="h152Iso">' + T('△ 5-5-6 等腰', '△ 5-5-6 Isosceles') + '</button>' +
-          '<button type="button" class="hero5-btn warn" id="h152Flat">' + T('⚠️ 3-4-7 壓平陷阱', '⚠️ 3-4-7 Flat Trap') + '</button>' +
-          '<button type="button" class="hero5-btn warn" id="h152Gap">' + T('❌ 2-3-6 空中斷開', '❌ 2-3-6 Red Gap') + '</button>' +
+          '<button type="button" class="hero5-btn warn" id="h152Flat">' + T('3-4-7 壓平陷阱', '3-4-7 Flat Trap') + '</button>' +
+          '<button type="button" class="hero5-btn warn" id="h152Gap">' + T('2-3-6 空中斷開', '2-3-6 Open Gap') + '</button>' +
         '</div>' +
         '<div class="hero5-slider-row sb-num"><span>a=' + u152A + '</span><input type="range" id="h152Ra" min="2" max="9" value="' + u152A + '"><span>b=' + u152B + '</span><input type="range" id="h152Rb" min="2" max="9" value="' + u152B + '"><span>c=' + u152C + '</span><input type="range" id="h152Rc" min="2" max="9" value="' + u152C + '"></div>' +
         '<div class="hero5-readout ' + (state === 'closed' ? 'ok' : 'bad') + '">' +
           (state === 'closed'
-            ? T('✅ 圍成「' + clsBadgeZh.replace('📐 ','') + '」！較短兩棒 ' + s1 + ' + ' + s2 + ' = ' + sum + ' > ' + base + '！試按「3-4-7 壓平陷阱」看看！',
-                '✅ Forms a ' + clsBadgeEn.replace('📐 ','') + '! ' + s1 + ' + ' + s2 + ' = ' + sum + ' > ' + base + '! Now try 3-4-7 Flat Trap!')
+            ? T('圍成「' + clsBadgeZh + '」：較短兩棒 ' + s1 + ' + ' + s2 + ' = ' + sum + ' > ' + base + '。試按「3-4-7 壓平陷阱」觀察變化。',
+                'Forms a ' + clsBadgeEn + ': ' + s1 + ' + ' + s2 + ' = ' + sum + ' > ' + base + '. Now try 3-4-7 Flat Trap.')
             : state === 'flat'
-              ? T('⚠️ 破案！' + s1 + ' + ' + s2 + ' 剛好等於 ' + base + '，兩條棒完全壓貼底棒，撐不起三角形！',
-                  '⚠️ Busted! ' + s1 + ' + ' + s2 + ' = ' + base + ' collapses completely flat — cannot form a triangle!')
-              : T('❌ 碰不到！' + s1 + ' + ' + s2 + ' = ' + sum + ' 比最長棒 ' + base + ' 短 ' + (base - sum) + ' cm，空中斷開！',
-                  '❌ Won’t meet! ' + s1 + ' + ' + s2 + ' = ' + sum + ' < ' + base + ', leaving a ' + (base - sum) + ' cm red gap!')) +
+              ? T('破案：' + s1 + ' + ' + s2 + ' 剛好等於 ' + base + '，兩條棒完全壓貼底棒，撐不起三角形。',
+                  'Busted: ' + s1 + ' + ' + s2 + ' = ' + base + ' collapses completely flat — cannot form a triangle.')
+              : T('碰不到：' + s1 + ' + ' + s2 + ' = ' + sum + ' 比最長棒 ' + base + ' 短 ' + (base - sum) + ' cm，空中斷開。',
+                  'Won’t meet: ' + s1 + ' + ' + s2 + ' = ' + sum + ' < ' + base + ', leaving a ' + (base - sum) + ' cm gap.')) +
         '</div>' +
         heroFooterHtml('u152') +
       '</div>';
@@ -897,59 +986,59 @@ window.UnitCommon = {
       if (u133QuizRes === 'ok:' + d) extraCls += ' quiz-hit';
       else if (u133QuizRes === 'no:' + d) extraCls += ' quiz-miss';
       nodesHtml += '<button type="button" class="h133-node' + extraCls + '" data-h133-dir="' + d + '" style="left:' + pos[d][0] + '%;top:' + pos[d][1] + '%;transform:translate(-50%,-50%) rotate(' + (-ringDeg) + 'deg)">' +
-        '<div>' + pl.ico + ' ' + (isEN() ? pl.en : pl.zh) + '</div><div style="font-size:.66rem;opacity:.92">' + dName(d) + '</div></button>';
+        '<div>' + (isEN() ? pl.en : pl.zh) + '</div><div style="font-size:.66rem;opacity:.88">' + dName(d) + '</div></button>';
     }
 
     var quizBar = u133QuizOn
-      ? '<div class="h133-quiz-bar">🎯 ' +
-          T('10 秒親子考一考：小寶面向【' + dName(u133Face) + '】，請直接點擊地圖上在牠【' + relZh + '】的公園設施！',
-            '10s Parent-Kid Quiz: Sobo faces ' + dName(u133Face) + '. Tap the park landmark ' + relEn + '!') + '</div>'
+      ? '<div class="h133-quiz-bar">' +
+          T('10 秒親子考一考：小寶面向【' + dName(u133Face) + '】，請點擊地圖上在牠【' + relZh + '】的公園設施。',
+            '10s Parent-Kid Quiz: Sobo faces ' + dName(u133Face) + '. Tap the park landmark ' + relEn + '.') + '</div>'
       : '';
 
     var mount = document.getElementById('hero5Mount');
     mount.innerHTML =
       '<div data-testid="hero-lab-u133">' +
-        '<div class="hero5-cmp">' +
-          '<div class="hero5-paper">' + T('❌ 紙本盲點：地圖永遠「上北下南」，試卷一轉北方箭咀或問「面向南左面係邊」，全班失分！', '❌ Paper Trap: Fixed "North = Up" maps break kids when exams rotate North or ask "facing South, what is on your left?"') + '</div>' +
-          '<div class="hero5-sobo">' + T('✅ Sobo 互動開竅：整幅香港公園地圖連北方箭咀一齊轉 90°，再轉動小寶，左右前後即時鎖定！', '✅ Sobo Breakthrough: Entire HK park map rotates 90° with North as Sobo turns — Left/Right/Back click instantly!') + '</div>' +
-        '</div>' +
+        cmpBlockHtml(
+          T('地圖永遠「上北下南」，試卷一轉北方箭咀或問「面向南左面在哪」，學生容易混淆。', 'Fixed "North = Up" maps break kids when exams rotate North or ask "facing South, what is on your left?"'),
+          T('整幅香港公園地圖連北方箭咀一齊轉 90°，再轉動小寶，左右前後即時鎖定。', 'Entire HK park map rotates 90° with North as Sobo turns — Left, Right & Back click instantly.')
+        ) +
         quizBar +
         '<div class="hero5-canvas-well">' +
           '<div class="h133-compass-wrap">' +
             '<div class="h133-ring" style="transform:rotate(' + ringDeg + 'deg)">' +
               '<svg viewBox="0 0 236 236" width="236" height="236" style="position:absolute;inset:0;pointer-events:none">' +
-                '<circle cx="118" cy="118" r="82" fill="#fcfbf8" stroke="#bfdbfe" stroke-width="2" stroke-dasharray="5,4"/>' +
-                '<line x1="118" y1="42" x2="118" y2="194" stroke="#e2e8f0" stroke-width="1.5"/>' +
-                '<line x1="42" y1="118" x2="194" y2="118" stroke="#e2e8f0" stroke-width="1.5"/>' +
+                '<circle cx="118" cy="118" r="82" fill="#FAF9F6" stroke="#C6D5E5" stroke-width="1.8" stroke-dasharray="5,4"/>' +
+                '<line x1="118" y1="42" x2="118" y2="194" stroke="rgba(11,21,35,0.10)" stroke-width="1.3"/>' +
+                '<line x1="42" y1="118" x2="194" y2="118" stroke="rgba(11,21,35,0.10)" stroke-width="1.3"/>' +
               '</svg>' +
               nodesHtml +
             '</div>' +
             '<div class="h133-sobo" style="transform:rotate(' + soboDeg + 'deg)">' +
               '<svg viewBox="0 0 68 68" width="68" height="68">' +
-                '<polygon points="34,4 22,42 34,34 46,42" fill="#f59e0b" stroke="#b45309" stroke-width="2.2"/>' +
-                '<circle cx="34" cy="36" r="14" fill="#0b1f36"/>' +
-                '<text x="34" y="40" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffd449">Sobo</text>' +
+                '<polygon points="34,4 22,42 34,34 46,42" fill="#BD9344" stroke="#6E4F18" stroke-width="1.8"/>' +
+                '<circle cx="34" cy="36" r="14" fill="#0B1523"/>' +
+                '<text x="34" y="40" text-anchor="middle" font-size="9.5" font-weight="800" fill="#E5CAA0">Sobo</text>' +
               '</svg>' +
             '</div>' +
           '</div>' +
         '</div>' +
         '<div class="hero5-ctrl-row">' +
-          '<button type="button" class="hero5-btn primary" id="h133RotN">' + T('🧭 旋轉北方 90°', '🧭 Rotate North 90°') + '</button>' +
+          '<button type="button" class="hero5-btn primary" id="h133RotN">' + ICO.rotate + '<span>' + T('旋轉北方 90°', 'Rotate North 90°') + '</span></button>' +
           '<button type="button" class="hero5-btn ' + (u133Face === 0 ? 'active' : '') + '" data-hface="0">' + T('面向北', 'Face N') + '</button>' +
           '<button type="button" class="hero5-btn ' + (u133Face === 1 ? 'active' : '') + '" data-hface="1">' + T('面向東', 'Face E') + '</button>' +
           '<button type="button" class="hero5-btn ' + (u133Face === 2 ? 'active' : '') + '" data-hface="2">' + T('面向南', 'Face S') + '</button>' +
           '<button type="button" class="hero5-btn ' + (u133Face === 3 ? 'active' : '') + '" data-hface="3">' + T('面向西', 'Face W') + '</button>' +
-          '<button type="button" class="hero5-btn ' + (u133QuizOn ? 'success' : 'warn') + '" id="h133QuizBtn">' + T('🎯 10 秒考一考', '🎯 10s Quiz Me') + '</button>' +
+          '<button type="button" class="hero5-btn ' + (u133QuizOn ? 'success' : 'warn') + '" id="h133QuizBtn">' + ICO.compass + '<span>' + T('10 秒考一考', '10s Quiz Me') + '</span></button>' +
         '</div>' +
         '<div class="hero5-readout ' + (u133QuizRes.indexOf('no:') === 0 ? 'bad' : 'ok') + '">' +
           (u133QuizRes.indexOf('ok:') === 0
-            ? T('🎉 答對了！小寶面向 ' + dName(u133Face) + ' 時，' + relZh + '正是【' + U133_PLACES[targetDir].zh + '（' + dName(targetDir) + '）】！',
-                '🎉 Spot on! Facing ' + dName(u133Face) + ', ' + U133_PLACES[targetDir].en + ' (' + dName(targetDir) + ') is ' + relEn + '!')
+            ? T('答對了：小寶面向 ' + dName(u133Face) + ' 時，' + relZh + '正是【' + U133_PLACES[targetDir].zh + '（' + dName(targetDir) + '）】。',
+                'Spot on: facing ' + dName(u133Face) + ', ' + U133_PLACES[targetDir].en + ' (' + dName(targetDir) + ') is ' + relEn + '.')
             : u133QuizRes.indexOf('no:') === 0
-              ? T('💡 差一點！想像自己站在中心面向黃色箭咀（' + dName(u133Face) + '），再看哪個設施在你的' + relZh + '！',
-                  '💡 Almost! Imagine standing at the centre facing the yellow arrow (' + dName(u133Face) + '), then check ' + relEn + '!')
-              : T('🐾 小寶面向「' + dName(u133Face) + '」→ 左手邊：【' + U133_PLACES[leftDir].zh + '・' + dName(leftDir) + '】 · 右手邊：【' + U133_PLACES[rightDir].zh + '・' + dName(rightDir) + '】 · 身後：【' + dName(backDir) + '】',
-                  '🐾 Facing ' + dName(u133Face) + ' → Left: ' + U133_PLACES[leftDir].en + ' (' + dName(leftDir) + ') · Right: ' + U133_PLACES[rightDir].en + ' (' + dName(rightDir) + ')')) +
+              ? T('差一點：想像站在中心面向金色箭咀（' + dName(u133Face) + '），再看哪個設施在你的' + relZh + '。',
+                  'Almost: imagine standing at the centre facing the gold arrow (' + dName(u133Face) + '), then check ' + relEn + '.')
+              : T('小寶面向「' + dName(u133Face) + '」→ 左手邊：【' + U133_PLACES[leftDir].zh + '・' + dName(leftDir) + '】 · 右手邊：【' + U133_PLACES[rightDir].zh + '・' + dName(rightDir) + '】 · 身後：【' + dName(backDir) + '】',
+                  'Facing ' + dName(u133Face) + ' → Left: ' + U133_PLACES[leftDir].en + ' (' + dName(leftDir) + ') · Right: ' + U133_PLACES[rightDir].en + ' (' + dName(rightDir) + ')')) +
         '</div>' +
         heroFooterHtml('u133') +
       '</div>';
@@ -989,9 +1078,9 @@ window.UnitCommon = {
     var b = document.getElementById('hero5Badge');
     var h = document.getElementById('hero5Title');
     var s = document.getElementById('hero5Sub');
-    if (b) b.textContent = T('🏆 80 單元精選 TOP 5 · 對應香港教育局課程', '🏆 Top 5 of 80 Units · HK EDB Aligned');
-    if (h) h.textContent = T('Top 5「比紙本更易明」王牌互動實驗室', 'Top 5 Labs Where Interactive Beats Paper');
-    if (s) s.textContent = T('點選下方任一單元並親手操作，即時對比「紙本盲點」vs「Sobo 互動開竅」：', 'Tap any flagship unit below and try it yourself — Paper Trap vs Sobo Breakthrough:');
+    if (b) b.textContent = T('80 單元精選 TOP 5 · 對應香港教育局課程', 'TOP 5 OF 80 UNITS · HK EDB ALIGNED');
+    if (h) h.textContent = T('Top 5「比紙本更易明」互動實驗室', 'Top 5 Labs Where Interactive Beats Paper');
+    if (s) s.textContent = T('點選下方任一單元並親手操作，即時對比「紙本盲點」與「Sobo 互動開竅」：', 'Select any flagship unit below and test it yourself — Paper Trap vs Sobo Breakthrough:');
     var hTabs = document.querySelectorAll('#hero5Tabs .hero5-tab');
     for (var i = 0; i < hTabs.length; i++) {
       var spans = hTabs[i].querySelectorAll('span[data-zh]');
@@ -1027,7 +1116,7 @@ window.UnitCommon = {
   }
 
   /* ════════════════════════════════════════════════════════════════
-     SECONDARY GALLERY: MORE FREE INTERACTIVE LABS (GATE 53 PRESERVED)
+     SECONDARY GALLERY: 7 MORE FREE INTERACTIVE LABS (GATES 51/53/72)
      ════════════════════════════════════════════════════════════════ */
   var activeLab = 'balance';
   var activePreset = 0;
@@ -1059,22 +1148,22 @@ window.UnitCommon = {
     { label:'10 時 30 分 (10:30)', labelEn:'10:30 (Half past 10)', targetH:10, targetM:30 }
   ];
   var HK_COINS = [
-    { cents:1000, label:'$10', zh:'10元', fill:'#f6d365', ring:'#cfd8dc', r:24 },
-    { cents:500,  label:'$5',  zh:'5元',  fill:'#e3e9ef', ring:'#90a4ae', r:22 },
-    { cents:200,  label:'$2',  zh:'2元',  fill:'#e8eef4', ring:'#78909c', r:20, wavy:true },
-    { cents:100,  label:'$1',  zh:'1元',  fill:'#eceff1', ring:'#90a4ae', r:19 },
-    { cents:50,   label:'50¢', zh:'5毫',  fill:'#f3d37c', ring:'#b8860b', r:18 },
-    { cents:20,   label:'20¢', zh:'2毫',  fill:'#f5da88', ring:'#b8860b', r:17, wavy:true },
-    { cents:10,   label:'10¢', zh:'1毫',  fill:'#f7e09a', ring:'#b8860b', r:16 }
+    { cents:1000, label:'$10', zh:'10元', fill:'#E5D3AD', ring:'#B9C3CE', r:24 },
+    { cents:500,  label:'$5',  zh:'5元',  fill:'#E5EAEF', ring:'#8C99A8', r:22 },
+    { cents:200,  label:'$2',  zh:'2元',  fill:'#EAEFF4', ring:'#7A8999', r:20, wavy:true },
+    { cents:100,  label:'$1',  zh:'1元',  fill:'#EDF1F5', ring:'#8C99A8', r:19 },
+    { cents:50,   label:'50¢', zh:'5毫',  fill:'#E7D3A4', ring:'#9C752E', r:18 },
+    { cents:20,   label:'20¢', zh:'2毫',  fill:'#EAD8AC', ring:'#9C752E', r:17, wavy:true },
+    { cents:10,   label:'10¢', zh:'1毫',  fill:'#EEE0BA', ring:'#9C752E', r:16 }
   ];
 
   function coinSvgHtml(c) {
     var shape = c.wavy
-      ? '<circle cx="24" cy="24" r="' + c.r + '" fill="' + c.fill + '" stroke="' + c.ring + '" stroke-width="2.5" stroke-dasharray="4 2"/>'
-      : '<circle cx="24" cy="24" r="' + c.r + '" fill="' + c.fill + '" stroke="' + c.ring + '" stroke-width="3"/>';
-    var inner = c.cents === 1000 ? '<circle cx="24" cy="24" r="15" fill="#f7c948" stroke="#c79b22" stroke-width="1"/>' : '';
+      ? '<circle cx="24" cy="24" r="' + c.r + '" fill="' + c.fill + '" stroke="' + c.ring + '" stroke-width="2.4" stroke-dasharray="4 2"/>'
+      : '<circle cx="24" cy="24" r="' + c.r + '" fill="' + c.fill + '" stroke="' + c.ring + '" stroke-width="2.8"/>';
+    var inner = c.cents === 1000 ? '<circle cx="24" cy="24" r="15" fill="#D7B46E" stroke="#9C752E" stroke-width="1"/>' : '';
     return '<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">' + shape + inner +
-      '<text x="24" y="28" text-anchor="middle" font-size="11" font-weight="900" fill="#0b1f36">' + c.label + '</text></svg>';
+      '<text x="24" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#0B1523">' + c.label + '</text></svg>';
   }
 
   function renderCoinsLab(box, preset) {
@@ -1083,10 +1172,10 @@ window.UnitCommon = {
     function fmtMoney(c) { var d = Math.floor(c / 100), r = c % 100; return '$' + d + '.' + (r < 10 ? '0' + r : String(r)); }
     function paint() {
       var cur = sumCents(), diff = preset.targetCents - cur;
-      var status = diff === 0 ? T('🎉 剛剛好湊出 ' + fmtMoney(cur) + '！付款成功！', '🎉 Exact match: ' + fmtMoney(cur) + '! Paid!')
+      var status = diff === 0 ? T('剛剛好湊出 ' + fmtMoney(cur) + '，付款成功。', 'Exact match: ' + fmtMoney(cur) + ' — Paid.')
         : diff > 0 ? T('還欠 ' + fmtMoney(diff) + ' · 點擊下方香港硬幣加入錢盤', 'Need ' + fmtMoney(diff) + ' more · tap HK coins below')
         : T('多出了 ' + fmtMoney(-diff) + ' · 點擊錢盤上的硬幣取走', 'Over by ' + fmtMoney(-diff) + ' · tap a tray coin to remove');
-      var trayHtml = tray.length ? '' : '<span style="color:#506378;font-size:0.84rem;font-weight:700">' + T('點擊下方硬幣放入錢盤', 'Tap coins below to add to tray') + '</span>';
+      var trayHtml = tray.length ? '' : '<span style="color:#526173;font-size:0.84rem;font-weight:650">' + T('點擊下方硬幣放入錢盤', 'Tap coins below to add to tray') + '</span>';
       for (var ti = 0; ti < tray.length; ti++) trayHtml += '<button type="button" data-tray-idx="' + ti + '" style="border:none;background:none;cursor:pointer;padding:2px">' + coinSvgHtml(tray[ti]) + '</button>';
       var btnsHtml = '';
       for (var ci = 0; ci < HK_COINS.length; ci++) {
@@ -1095,9 +1184,9 @@ window.UnitCommon = {
       }
       box.innerHTML =
         '<div class="ks1-demo-box" data-testid="try-coins-lab">' +
-          '<div style="font-size:0.95rem;font-weight:900;color:#0b1f36;margin-bottom:4px">' + T('目標：買 ' + preset.itemZh, 'Goal: Buy ' + preset.itemEn) + '</div>' +
-          '<div class="sb-num" style="font-size:1.38rem;font-weight:900;color:' + (diff === 0 ? '#047857' : diff < 0 ? '#dc2626' : '#1d63b8') + '">' + T('錢盤總額：', 'Tray total: ') + fmtMoney(cur) + '</div>' +
-          '<div style="font-size:0.84rem;color:#2b425b;margin-top:2px;font-weight:700">' + status + '</div>' +
+          '<div style="font-size:0.95rem;font-weight:800;color:#0B1523;margin-bottom:4px">' + T('目標：買 ' + preset.itemZh, 'Goal: Buy ' + preset.itemEn) + '</div>' +
+          '<div class="sb-num" style="font-size:1.38rem;font-weight:800;color:' + (diff === 0 ? '#0D4A38' : diff < 0 ? '#8E2424' : '#184A7A') + '">' + T('錢盤總額：', 'Tray total: ') + fmtMoney(cur) + '</div>' +
+          '<div style="font-size:0.84rem;color:#2B3A4E;margin-top:3px;font-weight:640">' + status + '</div>' +
           '<div class="ks1-coin-tray">' + trayHtml + '</div>' +
           '<div class="ks1-coin-grid">' + btnsHtml + '</div>' +
           '<button type="button" class="btn-secondary" id="ks1CoinClear">' + T('清空錢盤', 'Clear tray') + '</button>' +
@@ -1119,24 +1208,24 @@ window.UnitCommon = {
         var ix = 110 + Math.cos(rad) * 66, iy = 110 + Math.sin(rad) * 66 + 4;
         var ox = 110 + Math.cos(rad) * 91, oy = 110 + Math.sin(rad) * 91 + 3;
         var minLbl = i === 12 ? '00' : (i * 5 < 10 ? '0' + (i * 5) : String(i * 5));
-        marks += '<text x="' + ix.toFixed(1) + '" y="' + iy.toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#0b1f36">' + i + '</text>';
-        marks += '<text x="' + ox.toFixed(1) + '" y="' + oy.toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#1d63b8">' + minLbl + '</text>';
+        marks += '<text x="' + ix.toFixed(1) + '" y="' + iy.toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#0B1523">' + i + '</text>';
+        marks += '<text x="' + ox.toFixed(1) + '" y="' + oy.toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#184A7A">' + minLbl + '</text>';
       }
       return '<svg width="210" height="210" viewBox="0 0 220 220" role="img" aria-label="Dual-ring clock">' +
-        '<circle cx="110" cy="110" r="102" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>' +
-        '<circle cx="110" cy="110" r="80" fill="#ffffff" stroke="#0b1f36" stroke-width="3"/>' + marks +
-        '<line x1="110" y1="110" x2="' + (110 + Math.sin(hAngle * Math.PI / 180) * 44).toFixed(1) + '" y2="' + (110 - Math.cos(hAngle * Math.PI / 180) * 44).toFixed(1) + '" stroke="#0b1f36" stroke-width="6" stroke-linecap="round"/>' +
-        '<line x1="110" y1="110" x2="' + (110 + Math.sin(mAngle * Math.PI / 180) * 68).toFixed(1) + '" y2="' + (110 - Math.cos(mAngle * Math.PI / 180) * 68).toFixed(1) + '" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>' +
-        '<circle cx="110" cy="110" r="5" fill="#ffd449" stroke="#0b1f36" stroke-width="2"/></svg>';
+        '<circle cx="110" cy="110" r="102" fill="#F2F5F9" stroke="#C6D5E5" stroke-width="1.8"/>' +
+        '<circle cx="110" cy="110" r="80" fill="#FFFFFF" stroke="#0B1523" stroke-width="2.5"/>' + marks +
+        '<line x1="110" y1="110" x2="' + (110 + Math.sin(hAngle * Math.PI / 180) * 44).toFixed(1) + '" y2="' + (110 - Math.cos(hAngle * Math.PI / 180) * 44).toFixed(1) + '" stroke="#0B1523" stroke-width="5.5" stroke-linecap="round"/>' +
+        '<line x1="110" y1="110" x2="' + (110 + Math.sin(mAngle * Math.PI / 180) * 68).toFixed(1) + '" y2="' + (110 - Math.cos(mAngle * Math.PI / 180) * 68).toFixed(1) + '" stroke="#8E2424" stroke-width="3.6" stroke-linecap="round"/>' +
+        '<circle cx="110" cy="110" r="5" fill="#BD9344" stroke="#0B1523" stroke-width="1.8"/></svg>';
     }
     function paint() {
       var mmStr = m < 10 ? '0' + m : String(m), ok = (h === preset.targetH && m === preset.targetM);
       var zhTime = h + ' 時 ' + (m === 0 ? '正' : (mmStr + ' 分'));
       box.innerHTML =
         '<div class="ks1-demo-box" data-testid="try-clock-lab">' +
-          '<div style="font-size:0.95rem;font-weight:900;color:#0b1f36;margin-bottom:6px">' + T('目標時間：撥出 ' + preset.label, 'Target: Set clock to ' + preset.labelEn) + '</div>' +
+          '<div style="font-size:0.95rem;font-weight:800;color:#0B1523;margin-bottom:6px">' + T('目標時間：撥出 ' + preset.label, 'Target: Set clock to ' + preset.labelEn) + '</div>' +
           clockSvg(h, m) +
-          '<div class="sb-num" style="font-size:1.25rem;font-weight:900;color:' + (ok ? '#047857' : '#0b1f36') + ';margin-top:4px">' + h + ':' + mmStr + '　·　' + (isEN() ? (ok ? 'Matched!' : 'Outer blue ring = minutes') : zhTime) + '</div>' +
+          '<div class="sb-num" style="font-size:1.25rem;font-weight:800;color:' + (ok ? '#0D4A38' : '#0B1523') + ';margin-top:4px">' + h + ':' + mmStr + '　·　' + (isEN() ? (ok ? 'Matched' : 'Outer ring = minutes') : zhTime) + '</div>' +
           '<div class="ks1-clock-ctrls">' +
             '<button type="button" class="btn-primary" data-add-h="1">' + T('+1 小時', '+1 Hour') + '</button>' +
             '<button type="button" class="btn-secondary" data-add-m="15">' + T('+15 分鐘（一刻）', '+15 Mins') + '</button>' +
@@ -1159,53 +1248,53 @@ window.UnitCommon = {
 
   var LABS = {
     tenframe: {
-      titleZh: '🟢 雙十格陣湊十・破十・四兄弟（小一 1N2）', titleEn: '🟢 Dual Ten-Frame Make-10 & Break-10 (P1 · 1N2)',
-      descZh: '直接點右框金豆搬進左框湊滿 10，一眼看懂 8 + 5 = 10 + 3，不再掰手指數數！支援自訂功課算式。', descEn: 'Tap gold beans to bridge to 10 — see 8 + 5 turn into 10 + 3 instantly without finger counting! Includes custom homework mode.',
-      noteZh: '<b>💡 家長小貼士：</b>切換「一鍵湊十」「破十減法」「加減四兄弟」三個模式，或按「✏️ 自訂」直接輸入孩子今晚功課的加減題即場示範！',
-      noteEn: '<b>💡 For parents:</b> Switch between Make-10, Break-10 &amp; Fact Families, or tap Custom to enter tonight’s homework problem live!',
-      wsHref: 'worksheets/unit-102.html', wsZh: '📄 列印 1N2 20 以內加減免費工作紙 →', wsEn: '📄 Print P1 1N2 Addition/Subtraction worksheet →'
+      titleZh: '雙十格陣湊十・破十・四兄弟（小一 1N2）', titleEn: 'Dual Ten-Frame Make-10 & Break-10 (P1 · 1N2)',
+      descZh: '直接點右框金豆搬進左框湊滿 10，一眼看懂 8 + 5 = 10 + 3，不再掰手指數數；支援自訂功課算式。', descEn: 'Tap gold beans to bridge to 10 — see 8 + 5 turn into 10 + 3 instantly without finger counting; includes custom homework mode.',
+      noteZh: '<b>家長小貼士：</b>切換「一鍵湊十」「破十減法」「加減四兄弟」三個模式，或按自訂直接輸入孩子今晚功課的加減題即場示範。',
+      noteEn: '<b>For parents:</b> Switch between Make-10, Break-10 &amp; Fact Families, or tap Custom to enter tonight’s homework problem live.',
+      wsHref: 'worksheets/unit-102.html', wsZh: '列印 1N2 20 以內加減免費工作紙 →', wsEn: 'Print P1 1N2 Addition/Subtraction worksheet →'
     },
     balance: {
-      titleZh: '⚖️ 天平解方程（小五／六 5A2・6A1）', titleEn: '⚖️ Balance Scale Equations (P5–P6 Algebra)',
-      descZh: 'x 藏著哪個數？兩邊做一樣的事找出來！', descEn: 'What number is x? Do the same to both pans to find out!',
-      noteZh: '<b>💡 家長小貼士：</b>天平搭配下方「即時橫式步驟紀錄」，把具體操作直接連上學校功課的解方程寫法。',
-      noteEn: '<b>💡 For parents:</b> Pairing physical balance moves with live algebraic steps bridges intuition directly to written working.',
-      wsHref: 'worksheets/unit-21.html', wsZh: '📄 列印 5A2 簡易方程免費工作紙 →', wsEn: '📄 Print Simple Equations worksheet →'
+      titleZh: '天平解方程（小五／六 5A2・6A1）', titleEn: 'Balance Scale Equations (P5–P6 Algebra)',
+      descZh: 'x 藏著哪個數？兩邊做一樣的操作找出來。', descEn: 'What number is x? Perform the same operation on both pans to find out.',
+      noteZh: '<b>家長小貼士：</b>天平搭配下方「即時橫式步驟紀錄」，把具體操作直接連上學校功課的解方程寫法。',
+      noteEn: '<b>For parents:</b> Pairing physical balance moves with live algebraic steps bridges intuition directly to written working.',
+      wsHref: 'worksheets/unit-21.html', wsZh: '列印 5A2 簡易方程免費工作紙 →', wsEn: 'Print Simple Equations worksheet →'
     },
     wall: {
-      titleZh: '🧱 分數牆比較（小四 4N6）', titleEn: '🧱 Fraction Wall Comparison (P4 Fractions)',
-      descZh: '把格子切多一倍，分數會變大嗎？按按看！', descEn: 'Does cutting a bar into more pieces make it bigger? Try it!',
-      noteZh: '<b>💡 家長小貼士：</b>上下疊層同時標出 1/2 ＝ 2/4 ＝ 4/8，讓孩子親眼確認「份數切細、總長度絲毫不變」。',
-      noteEn: '<b>💡 For parents:</b> Stacking 1/2, 2/4, and 4/8 visually proves why multiplying top and bottom keeps the same value.',
-      wsHref: 'worksheets/unit-06.html', wsZh: '📄 列印 4N6 分數(二) 免費工作紙 →', wsEn: '📄 Print P4 Fractions worksheet →'
+      titleZh: '分數牆比較（小四 4N6）', titleEn: 'Fraction Wall Comparison (P4 Fractions)',
+      descZh: '把格子切多一倍，分數會變大嗎？親手操作看看。', descEn: 'Does cutting a bar into more pieces make it bigger? Try it directly.',
+      noteZh: '<b>家長小貼士：</b>上下疊層同時標出 1/2 ＝ 2/4 ＝ 4/8，讓孩子親眼確認「份數切細、總長度絲毫不變」。',
+      noteEn: '<b>For parents:</b> Stacking 1/2, 2/4, and 4/8 visually proves why multiplying top and bottom keeps the same value.',
+      wsHref: 'worksheets/unit-06.html', wsZh: '列印 4N6 分數(二) 免費工作紙 →', wsEn: 'Print P4 Fractions worksheet →'
     },
     percent: {
-      titleZh: '🎨 百格百分數（小六 6N3 / 6N4）', titleEn: '🎨 100-Grid Percentages (P6 Percentages)',
-      descZh: '拖動滑桿或按「+10 格」塗滿方格，一眼看懂 %、小數和分數！', descEn: 'Drag the slider or tap "+10" to watch %, decimals & fractions sync!',
-      noteZh: '<b>💡 家長小貼士：</b>對比 40 格（40% = 0.4）與 4 格（4% = 0.04），一次釐清小六最常見百分數位值混淆。',
-      noteEn: '<b>💡 For parents:</b> Comparing 40 cells (40% = 0.4) vs 4 cells (4% = 0.04) clears up classic place-value confusion.',
-      wsHref: 'worksheets/unit-29.html', wsZh: '📄 列印 6N3 百分數免費工作紙 →', wsEn: '📄 Print P6 Percentages worksheet →'
+      titleZh: '百格百分數（小六 6N3 / 6N4）', titleEn: '100-Grid Percentages (P6 Percentages)',
+      descZh: '拖動滑桿或按「+10 格」塗滿方格，一眼看懂 %、小數和分數的對應關係。', descEn: 'Drag the slider or tap "+10" to watch %, decimals & fractions stay in sync.',
+      noteZh: '<b>家長小貼士：</b>對比 40 格（40% = 0.4）與 4 格（4% = 0.04），一次釐清小六最常見百分數位值混淆。',
+      noteEn: '<b>For parents:</b> Comparing 40 cells (40% = 0.4) vs 4 cells (4% = 0.04) clears up classic place-value confusion.',
+      wsHref: 'worksheets/unit-29.html', wsZh: '列印 6N3 百分數免費工作紙 →', wsEn: 'Print P6 Percentages worksheet →'
     },
     coins: {
-      titleZh: '🪙 香港硬幣湊金額（小一 1M2）', titleEn: '🪙 Hong Kong Coins Tray (P1 Money)',
-      descZh: '點擊 $10 至 1 毫真實港幣硬幣，親手湊出剛好付款的金額！', descEn: 'Tap realistic HK$10 to 10¢ coins to build the exact payment amount!',
-      noteZh: '<b>💡 家長小貼士：</b>直接動手放硬幣看總額即時跳動，比單看紙本圖片快 3 倍建立港幣換算數感。',
-      noteEn: '<b>💡 For parents:</b> Handling scalloped $2 vs 20¢ coins and watching 100¢ roll over into $1 builds real-life HK money fluency fast.',
-      wsHref: 'worksheets/unit-106.html', wsZh: '📄 列印 1M2 香港的硬幣免費工作紙 →', wsEn: '📄 Print P1 HK Coins worksheet →'
+      titleZh: '香港硬幣湊金額（小一 1M2）', titleEn: 'Hong Kong Coins Tray (P1 Money)',
+      descZh: '點擊 $10 至 1 毫港幣硬幣，親手湊出剛好付款的金額。', descEn: 'Tap realistic HK$10 to 10¢ coins to build the exact payment amount.',
+      noteZh: '<b>家長小貼士：</b>直接動手放硬幣看總額即時跳動，比單看紙本圖片快 3 倍建立港幣換算數感。',
+      noteEn: '<b>For parents:</b> Handling scalloped $2 vs 20¢ coins and watching 100¢ roll over into $1 builds real-life HK money fluency fast.',
+      wsHref: 'worksheets/unit-106.html', wsZh: '列印 1M2 香港的硬幣免費工作紙 →', wsEn: 'Print P1 HK Coins worksheet →'
     },
     clock: {
-      titleZh: '🕒 雙環報時時鐘（小二 2M2）', titleEn: '🕒 Dual-Ring Time Clock (P2 Time)',
-      descZh: '內圈睇小時、外圈藍字睇分鐘，親手撥針理解「1 個字 = 5 分鐘」！', descEn: 'Inner ring shows hours, outer blue ring shows minutes — move the hands!',
-      noteZh: '<b>💡 家長小貼士：</b>親手按 +15 分鐘觀察時針緩慢滑向下一格，徹底解決 7:45 誤讀成 8:45 的痛點。',
-      noteEn: '<b>💡 For parents:</b> Stepping +15 mins shows the hour hand gliding smoothly between 7 and 8, eliminating 7:45 vs 8:45 mistakes.',
-      wsHref: 'worksheets/unit-128.html', wsZh: '📄 列印 2M2 時間免費工作紙 →', wsEn: '📄 Print P2 Time worksheet →'
+      titleZh: '雙環報時時鐘（小二 2M2）', titleEn: 'Dual-Ring Time Clock (P2 Time)',
+      descZh: '內圈看小時、外圈看分鐘，親手撥針理解「1 個字 = 5 分鐘」。', descEn: 'Inner ring shows hours, outer ring shows minutes — step the hands forward.',
+      noteZh: '<b>家長小貼士：</b>親手按 +15 分鐘觀察時針緩慢滑向下一格，徹底解決 7:45 誤讀成 8:45 的痛點。',
+      noteEn: '<b>For parents:</b> Stepping +15 mins shows the hour hand gliding smoothly between 7 and 8, eliminating 7:45 vs 8:45 mistakes.',
+      wsHref: 'worksheets/unit-128.html', wsZh: '列印 2M2 時間免費工作紙 →', wsEn: 'Print P2 Time worksheet →'
     },
     bakery: {
-      titleZh: '🍰 完整異分母通分工坊（小五 5N2）', titleEn: '🍰 Full Common Denominator Workshop (P5)',
-      descZh: '使用 App 內完整多步通分引擎，親手切塊並輸入分子分母！', descEn: 'Try the full in-app multi-step common denominator engine!',
-      noteZh: '<b>💡 家長小貼士：</b>透過保留原切線的細分與雙色合併長條，孩子一眼就看懂 1/2 = 3/6、1/3 = 2/6，拼起來自然是 5/6。',
-      noteEn: '<b>💡 For parents:</b> Keeping original cut lines visible and merging both bars proves visually why 1/2 + 1/3 = 5/6.',
-      wsHref: 'worksheets/unit-16.html', wsZh: '📄 列印 5N2 分數(三) 免費工作紙 →', wsEn: '📄 Print P5 Fractions worksheet →'
+      titleZh: '異分母通分完整工坊（小五 5N2）', titleEn: 'Full Common Denominator Workshop (P5)',
+      descZh: '使用 App 內完整多步通分引擎，親手切塊並輸入分子分母。', descEn: 'Try the full in-app multi-step common denominator engine.',
+      noteZh: '<b>家長小貼士：</b>透過保留原切線的細分與雙色合併長條，孩子一眼就看懂 1/2 = 3/6、1/3 = 2/6，拼起來自然是 5/6。',
+      noteEn: '<b>For parents:</b> Keeping original cut lines visible and merging both bars proves visually why 1/2 + 1/3 = 5/6.',
+      wsHref: 'worksheets/unit-16.html', wsZh: '列印 5N2 分數(三) 免費工作紙 →', wsEn: 'Print P5 Fractions worksheet →'
     }
   };
 
@@ -1213,33 +1302,34 @@ window.UnitCommon = {
     playTone('win');
     var bar = document.getElementById('celebrateBar');
     if (!bar) return;
-    var msg = T('🎉 太棒了！你剛剛親手操作並掌握了這個概念——App 內還有 P1–P6 全 80 單元的互動教具與數學圖解！',
-      '🎉 Awesome! You mastered this concept hands-on — all 80 HK P1–P6 visual lessons await inside Sobo Math!');
+    var msg = T('做得好！你剛剛親手操作並掌握了這個概念——App 內還有 P1–P6 全 80 單元的互動教具與數學圖解。',
+      'Well done! You mastered this concept hands-on — all 80 HK P1–P6 visual lessons await inside Sobo Math.');
     bar.innerHTML = '<div>' + msg + '</div><div class="celebrate-cta-row">' +
-      '<a class="celebrate-cta" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_celebrate&amp;mt=8" target="_blank" rel="noopener">' + T('📱 App Store (iOS) 免費下載 →', '📱 Download on App Store (iOS) →') + '</a>' +
-      '<a class="celebrate-cta android" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dtry_celebrate" target="_blank" rel="noopener">' + T('🤖 Google Play (Android) 免費下載 →', '🤖 Get it on Google Play (Android) →') + '</a></div>';
+      '<a class="celebrate-cta" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_try_celebrate&amp;mt=8" target="_blank" rel="noopener">' + T('App Store (iOS) 免費下載 →', 'Download on App Store (iOS) →') + '</a>' +
+      '<a class="celebrate-cta android" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dtry_celebrate" target="_blank" rel="noopener">' + T('Google Play (Android) 免費下載 →', 'Get it on Google Play (Android) →') + '</a></div>';
     bar.classList.add('show');
     if (window.SoboAscCampaign && SoboAscCampaign.decorateLinks) SoboAscCampaign.decorateLinks();
   };
 
   function syncChrome(){
     document.getElementById('btnLabLang').textContent = isEN() ? '繁中' : 'EN';
-    document.getElementById('brandTitle').textContent = T('Sobo Math · Top 5 王牌教具', 'Sobo Math · Top 5 Interactive Labs');
-    document.getElementById('navWsLink').textContent = T('免費工作紙', 'Free Worksheets');
+    var bSub = document.getElementById('brandSub');
+    if (bSub) bSub.textContent = T(' · 互動教具館', ' · Interactive Studio');
+    document.getElementById('navWsLink').textContent = T('免費工作紙', 'Worksheets');
     var chkLink = document.getElementById('navCheckupLink');
-    if (chkLink) chkLink.textContent = T('🎯 2 分鐘速測', '🎯 2-Min Checkup');
+    if (chkLink) chkLink.textContent = T('2 分鐘速測', '2-Min Checkup');
     var tutLink = document.getElementById('navTutorsLink');
-    if (tutLink) tutLink.textContent = T('🏫 導師合作', '🏫 Tutors');
-    document.getElementById('navAppLink').textContent = T('下載 App', 'Download App');
-    document.getElementById('heroTag').textContent = T('🏆 家長必試 · 免下載 30 秒體驗香港 P1–P6 最強教具', '🏆 Parent Must-Try · Play HK P1–P6 Top 5 Labs Free');
-    document.getElementById('heroTitle').textContent = T('紙本講十次唔明？親試 5 個一玩開竅王牌數學教具！', 'Stuck on Paper? Try 5 Instant-Aha Interactive Maths Labs!');
+    if (tutLink) tutLink.textContent = T('導師合作', 'Tutors');
+    document.getElementById('navAppLink').textContent = T('下載 App', 'Get App');
+    document.getElementById('heroTag').textContent = T('香港 P1–P6 · 80 單元精選互動教具', 'HK P1–P6 · TOP 5 OF 80 INTERACTIVE LABS');
+    document.getElementById('heroTitle').innerHTML = T('紙本講十次未明？30 秒親試 <span class="sb-gold">Top 5</span> <span style="white-space:nowrap">互動圖解</span>', 'Stuck on Paper? Try <span class="sb-gold">Top 5</span> Interactive Labs');
     document.getElementById('heroSub').textContent = T(
-      '嚴選香港小一至小六全 80 單元中最令家長驚歎的 5 個「動態圖解」：親手還原小數餘數、拉回 0 軸拆穿誤導圖、鎖定原切線通分、餘弦三棒實測三角形與旋北地圖，免費在瀏覽器即時試玩。',
+      '嚴選香港小一至小六全 80 單元最具代表性的 5 個動態教具：親手還原小數餘數、拉回 0 軸拆穿誤導統計圖、鎖定原切線通分、餘弦三棒實測三角形與旋北公園地圖，免下載即時體驗。',
       'Handpicked Top 5 of 80 HK P1–P6 units: Decimal Remainder Zoom, Zero-Axis Chart Fix, Cut-Line LCD, 3-Stick Cosine Triangles & Rotating North Compass — free in your browser.'
     );
-    document.getElementById('moreLabsTitle').textContent = T('🎨 更多免費互動教具（小一雙十格陣・天平解方程・分數牆・百格百分數・香港硬幣・雙環時鐘）', '🎨 More Free Labs (P1 Ten-Frame · Balance Equations · Fraction Wall · 100-Grid · HK Coins · Clock)');
-    document.getElementById('moreLabsSub').textContent = T('App 內真實引擎直接運行', 'Powered by real in-app engines');
-    document.getElementById('ctaTitle').textContent = T('📱 喜歡這種「親手玩明」的學法？', '📱 Love learning by touching & seeing?');
+    document.getElementById('moreLabsTitle').textContent = T('更多免費互動教具（雙十格陣・天平解方程・分數牆・百格百分數・香港硬幣・雙環時鐘）', 'More Free Labs (Ten-Frame · Balance Equations · Fraction Wall · 100-Grid · HK Coins · Clock)');
+    document.getElementById('moreLabsSub').textContent = T('App 內真實引擎直接運行', 'POWERED BY REAL IN-APP ENGINES');
+    document.getElementById('ctaTitle').textContent = T('喜歡這種「親手玩明」的學法？', 'Love learning by touching & seeing?');
     document.getElementById('ctaDesc').textContent = T(
       'Sobo Math（iOS / Android・無廣告）收錄小一至小六（P1–P6）全 80 單元的專屬互動圖解與教具 ＋ 11,032 題練習 ＋ 高小 2,897 題「先列式・再作答」拆步引導 ＋ 3 秒家長交機卡與 A4 弱項紙，免費即可循序學完全部單元。',
       'Sobo Math (iOS & Android, ad-free) packs interactive visual lessons across all 80 HK P1–P6 units + 11,032 items + 2,897 equation-first word problems + 3-second parent receipts & A4 sheets — free to finish in order.'
@@ -1247,16 +1337,14 @@ window.UnitCommon = {
     var offerTip = document.getElementById('ctaOfferTip');
     if (offerTip) {
       offerTip.innerHTML = T(
-        '🎁 彈性方案：年費含合資格新用戶 7 日免費試用，另提供 3 個月學期衝刺包及「P1–P6 終身買斷（零自動續費）」· <a href="tutors.html" style="color:#fff;text-decoration:underline;font-weight:900">🏫 導師／補習社合作 →</a>',
-        '🎁 Flexible plans: Yearly 7-day free trial, 3-month Term Sprint &amp; one-time P1–P6 Lifetime Pass (zero auto-renewal) · <a href="tutors.html" style="color:#fff;text-decoration:underline;font-weight:900">🏫 Tutors &amp; Centres →</a>'
+        '彈性方案：年費含合資格新用戶 7 日免費試用，另提供 3 個月學期衝刺包及「P1–P6 終身買斷（零自動續費）」· <a href="tutors.html">導師／補習社合作 →</a>',
+        'Flexible plans: Yearly 7-day free trial, 3-month Term Sprint &amp; one-time P1–P6 Lifetime Pass (zero auto-renewal) · <a href="tutors.html">Tutors &amp; Centres →</a>'
       );
     }
-    document.getElementById('ctaAppBtn').textContent = T('📱 App Store (iOS) 免費下載 →', '📱 Download Free on App Store →');
-    var playBtn = document.getElementById('ctaPlayBtn');
-    if (playBtn) playBtn.textContent = T('🤖 Google Play (Android) 免費下載 →', '🤖 Download Free on Google Play →');
-    var ctaChk = document.getElementById('ctaCheckupBtn');
-    if (ctaChk) ctaChk.textContent = T('🎯 免費做 2 分鐘 P1–P6 弱項速測', '🎯 Take Free 2-Min P1–P6 Checkup');
-    document.getElementById('ctaWsBtn').textContent = T('📄 瀏覽 P1–P6 全 80 單元免費 A4 工作紙', '📄 Browse 80 Free P1–P6 A4 Worksheets');
+    setBtnLbl('ctaAppBtn', T('App Store (iOS) 免費下載', 'Download Free on App Store'));
+    setBtnLbl('ctaPlayBtn', T('Google Play (Android) 免費下載', 'Download Free on Google Play'));
+    setBtnLbl('ctaCheckupBtn', T('免費做 2 分鐘 P1–P6 弱項速測', 'Take Free 2-Min P1–P6 Checkup'));
+    setBtnLbl('ctaWsBtn', T('瀏覽 P1–P6 全 80 單元免費 A4 工作紙', 'Browse 80 Free P1–P6 A4 Worksheets'));
     document.querySelectorAll('.lab-tab .lt-grade, .lab-tab .lt-name').forEach(function(el){
       el.textContent = isEN() ? el.getAttribute('data-en') : el.getAttribute('data-zh');
     });
@@ -1293,7 +1381,9 @@ window.UnitCommon = {
     document.getElementById('stageDesc').textContent = isEN() ? meta.descEn : meta.descZh;
     document.getElementById('pedagogyNote').innerHTML = isEN() ? meta.noteEn : meta.noteZh;
     var ws = document.getElementById('stageWsLink');
-    ws.href = meta.wsHref; ws.textContent = isEN() ? meta.wsEn : meta.wsZh;
+    ws.href = meta.wsHref;
+    var wsTxt = document.getElementById('stageWsTxt');
+    if (wsTxt) wsTxt.textContent = isEN() ? meta.wsEn : meta.wsZh;
     mount.innerHTML = '';
     var box = document.createElement('div');
     box.className = 'lab-stage';

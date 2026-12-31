@@ -1,10 +1,12 @@
 /* ==========================================================================
-   Sobo Math Flagship Motion & Micro-Interactions — site-motion.js
+   Sobo Math Quiet Luxury Motion Choreography — site-motion.js
+   Calm Apple-style cubic-bezier(0.16, 1, 0.3, 1) glides · Zero bounces
    100% Zero-SDK · Zero-Cookie · Zero External Requests · Print & A11y Safe
    ========================================================================== */
 (function () {
   'use strict';
 
+  var LUXURY_EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
   var docEl = document.documentElement;
   var reduceMotionQuery = window.matchMedia
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -27,8 +29,8 @@
     groups.forEach(function (group) {
       var children = toArray(group.children);
       for (var i = 0; i < children.length; i++) {
-        // Cap stagger at 330ms so long lists (e.g. 80-unit grid) feel instant
-        var delay = Math.min(i * 55, 330);
+        // Calm unhurried cascade capped at 270ms so long catalogs stay responsive
+        var delay = Math.min(i * 45, 270);
         children[i].style.setProperty('--sb-stagger-delay', delay + 'ms');
       }
     });
@@ -60,7 +62,7 @@
         }
       }
     }, {
-      rootMargin: '0px 0px -5% 0px',
+      rootMargin: '0px 0px -6% 0px',
       threshold: 0.04
     });
     return observer;
@@ -84,7 +86,7 @@
       var rect = el.getBoundingClientRect();
       // Skip hidden containers (display:none -> width=0 & height=0) so dynamic panels never stay stuck
       if (rect.width === 0 && rect.height === 0) continue;
-      if (rect.top > vh + 12) {
+      if (rect.top > vh + 16) {
         el.classList.add('sb-reveal-wait');
         io.observe(el);
       } else {
@@ -101,7 +103,6 @@
       return;
     }
 
-    // If restored mid-page, arm strictly below-the-fold items right away
     if ((window.scrollY || window.pageYOffset || 0) > 40) {
       armBelowFold();
       return;
@@ -128,7 +129,7 @@
     window.addEventListener('keydown', onNavKey, { passive: true });
   }
 
-  // Frosted sticky topbar elevation state
+  // Frosted sticky obsidian topbar elevation state
   function initTopbarScroll() {
     var topbar = document.querySelector('.sb-topbar, header.topbar');
     if (!topbar) return;
@@ -136,7 +137,7 @@
 
     function sync() {
       ticking = false;
-      var scrolled = (window.scrollY || window.pageYOffset || 0) > 12;
+      var scrolled = (window.scrollY || window.pageYOffset || 0) > 10;
       if (scrolled) {
         topbar.setAttribute('data-sb-scrolled', 'true');
       } else {
@@ -153,7 +154,7 @@
     }, { passive: true });
   }
 
-  // Whisper-soft specular spotlight on hero/spotlight containers (desktop fine pointer only)
+  // Whisper-soft ambient champagne sheen on dark hero/spotlight surfaces (desktop fine pointer only)
   function initPointerSpotlight() {
     if (reducedMotion) return;
     if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -171,8 +172,11 @@
           if (!lastEvt) return;
           var r = el.getBoundingClientRect();
           if (!r.width || !r.height) return;
-          var x = Math.max(0, Math.min(100, ((lastEvt.clientX - r.left) / r.width) * 100));
-          var y = Math.max(0, Math.min(100, ((lastEvt.clientY - r.top) / r.height) * 100));
+          // Gently dampen travel range (12%-88%) so ambient glow stays poised
+          var rawX = ((lastEvt.clientX - r.left) / r.width) * 100;
+          var rawY = ((lastEvt.clientY - r.top) / r.height) * 100;
+          var x = Math.max(12, Math.min(88, rawX));
+          var y = Math.max(8, Math.min(72, rawY));
           el.style.setProperty('--sb-mx', x.toFixed(1) + '%');
           el.style.setProperty('--sb-my', y.toFixed(1) + '%');
         });
@@ -180,10 +184,10 @@
     });
   }
 
-  // Crisp tactile press state for touch buttons & segmented controls
+  // Subtle restrained press feedback for luxury buttons
   function initTactilePress() {
     if (reducedMotion) return;
-    var selector = '.sb-btn, .sb-btn-gold, .sb-btn-emerald, .sb-btn-navy, .sb-btn-cobalt, .sb-btn-ghost, .sb-btn-surface, .sb-btn-wa';
+    var selector = '.sb-btn, .sb-btn-ivory, .sb-btn-gold, .sb-btn-emerald, .sb-btn-navy, .sb-btn-cobalt, .sb-btn-ghost, .sb-btn-surface, .sb-btn-wa';
 
     function clearPressed() {
       var active = document.querySelectorAll('[data-sb-pressed="true"]');
@@ -203,7 +207,7 @@
     window.addEventListener('pointercancel', clearPressed, { passive: true });
   }
 
-  // Helper for animating dynamically shown panels or SVG circular mastery rings
+  // Calm panel entrance glide
   function animateIn(el) {
     if (!el || reducedMotion) return;
     el.classList.remove('sb-panel-enter');
@@ -211,6 +215,7 @@
     el.classList.add('sb-panel-enter');
   }
 
+  // Poised circular mastery ring glide (zero overshoot)
   function setRing(circleEl, percent) {
     if (!circleEl) return;
     var r = parseFloat(circleEl.getAttribute('r') || '40');
@@ -221,7 +226,7 @@
       circleEl.style.strokeDashoffset = (c * (1 - pct / 100)).toFixed(2);
       return;
     }
-    circleEl.style.transition = 'stroke-dashoffset 680ms cubic-bezier(0.22, 1, 0.36, 1)';
+    circleEl.style.transition = 'stroke-dashoffset 780ms ' + LUXURY_EASE;
     circleEl.style.strokeDashoffset = c.toFixed(2);
     window.requestAnimationFrame(function () {
       window.requestAnimationFrame(function () {
@@ -252,6 +257,7 @@
   }
 
   window.SoboMotion = {
+    ease: LUXURY_EASE,
     refresh: function (root) {
       applyStaggerDelays(root || document);
       if (reducedMotion) revealAll();

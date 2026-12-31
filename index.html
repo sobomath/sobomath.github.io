@@ -27,261 +27,370 @@
 <link rel="stylesheet" href="site-theme.css">
 <style>
 /* ==========================================================================
-   index.html — Flagship Landing Page Styles (Built on site-theme.css)
+   index.html — Quiet Luxury Flagship Landing (Built on site-theme.css)
+   Obsidian Midnight × Gallery Alabaster × Brushed Champagne Gold
    ========================================================================== */
-.home-topbar .sb-brand-sub {
-  padding: 2px 8px;
-  border-radius: var(--sb-radius-pill);
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 0.7rem;
-  color: #cfe4f7;
+h1, h2, .sb-section-sub {
+  text-wrap: balance;
+}
+.sb-index-num {
+  color: var(--sb-gold-ink);
+}
+.sb-hero .sb-index-num,
+.sb-card-dark .sb-index-num {
+  color: #E3C78C;
+}
+
+/* ── Borderless Frosted Obsidian Navbar (59px Single-Row Discipline) ── */
+.home-topbar:not([data-sb-scrolled="true"]) {
+  background: #07101C;
 }
 .home-topbar .sb-topbar-in {
   flex-wrap: nowrap;
 }
-.home-topbar .topbar-tools {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  flex-shrink: 0;
+.home-topbar .sb-brand-sub {
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.73rem;
+  color: rgba(240, 244, 248, 0.64);
+  letter-spacing: 0.04em;
 }
 .home-topbar .sb-glass-nav {
   justify-content: center;
   flex-wrap: nowrap;
+  gap: 2px;
+}
+.home-topbar .topbar-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 .home-topbar .sb-nav-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  padding: 6px 13px;
-  border-radius: var(--sb-radius-sm);
+  min-height: 34px;
+  padding: 6px 15px;
+  border-radius: var(--sb-radius-pill);
   text-decoration: none;
-  font-size: 0.81rem;
-  font-weight: 900;
-  background: var(--sb-gold-grad);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #FFFFFF;
   color: var(--sb-navy-900);
-  border: 1px solid rgba(255, 232, 148, 0.65);
-  box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 2px rgba(6, 13, 23, 0.24);
   white-space: nowrap;
-  transition: transform var(--sb-dur-fast) var(--sb-ease-out), filter var(--sb-dur-fast) var(--sb-ease-out);
+  transition: background-color var(--sb-dur-fast) var(--sb-ease-out),
+              box-shadow var(--sb-dur-base) var(--sb-ease-out),
+              transform var(--sb-dur-fast) var(--sb-ease-out);
 }
 .home-topbar .sb-nav-cta:hover {
+  background: var(--sb-bg-warm);
   transform: translateY(-1px);
-  filter: brightness(1.03);
-}
-h1, h2 {
-  text-wrap: balance;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
 }
 
-/* ── Magazine-Grade Asymmetric Hero ── */
+/* ── Velvety Obsidian Midnight Flagship Hero ── */
 .home-hero {
-  padding: clamp(32px, 5vw, 56px) 16px clamp(40px, 6vw, 66px);
-}
-.home-hero::after {
-  content: "";
-  position: absolute;
-  right: -120px;
-  top: -140px;
-  width: 460px;
-  height: 460px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 212, 73, 0.14) 0%, rgba(255, 212, 73, 0.02) 55%, transparent 72%);
-  pointer-events: none;
-  z-index: -1;
+  padding: clamp(32px, 4.4vw, 56px) 20px clamp(38px, 5vw, 62px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 .hero-grid {
   max-width: var(--sb-container-lg);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.86fr);
-  gap: clamp(22px, 3.6vw, 40px);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.86fr);
+  gap: clamp(28px, 4.4vw, 56px);
   align-items: center;
 }
-.hero-eyebrow {
-  margin-bottom: 14px;
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.hero-kicker-code {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #DFC183;
+}
+.hero-kicker-sep {
+  width: 18px;
+  height: 1px;
+  background: rgba(223, 193, 131, 0.42);
+  display: inline-block;
+}
+.hero-kicker-meta {
+  font-size: 0.76rem;
+  font-weight: 560;
+  color: rgba(240, 244, 248, 0.76);
+  letter-spacing: 0.02em;
 }
 .hero-h1 {
-  margin: 0 0 14px;
+  margin: 0 0 20px;
+  font-size: clamp(2rem, 4.1vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.032em;
+  color: #FFFFFF;
 }
 .hero-h1 .hero-gold-accent {
-  background: linear-gradient(120deg, #ffe584 0%, #ffd449 52%, #ffb300 100%);
+  background: linear-gradient(118deg, #F5E6C4 0%, #DFC183 48%, #C49B4E 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .hero-lead {
-  margin: 0 0 22px;
-  max-width: 60ch;
+  margin: 0 0 30px;
+  max-width: 52ch;
+  font-size: clamp(0.97rem, 1.25vw, 1.07rem);
+  color: rgba(240, 244, 248, 0.80);
+  line-height: 1.72;
 }
 .hero-cta-primary {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
-.hero-cta-secondary {
+.hero-cta-sublinks {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-.hero-proof-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
+  align-items: center;
+  gap: 6px 16px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
 }
-.hero-proof-row .sb-pill {
-  font-size: 0.74rem;
-  padding: 4px 10px;
+.hero-sublink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  color: rgba(240, 244, 248, 0.80);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  border-bottom: 1px solid transparent;
+  transition: color var(--sb-dur-fast) var(--sb-ease-out),
+              border-color var(--sb-dur-fast) var(--sb-ease-out);
+}
+.hero-sublink:hover {
+  color: #FFFFFF;
+  border-bottom-color: rgba(223, 193, 131, 0.65);
+}
+.hero-sublink-dot {
+  color: rgba(255, 255, 255, 0.26);
+  font-size: 0.78rem;
+  user-select: none;
 }
 
-/* Hero Right-Side Showcase Card */
+/* ── Museum-Grade Dark Glass Showcase Card ── */
 .hero-showcase {
   position: relative;
-  background: linear-gradient(168deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-top-color: rgba(255, 212, 73, 0.42);
-  border-radius: var(--sb-radius-xl);
-  padding: 22px 20px 18px;
-  box-shadow: 0 24px 56px -14px rgba(5, 16, 30, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: linear-gradient(168deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top-color: rgba(215, 180, 110, 0.44);
+  border-radius: 22px;
+  padding: 26px 24px 22px;
+  box-shadow: 0 28px 64px -20px rgba(3, 8, 16, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   text-align: center;
 }
 .hero-mascot-stage {
   position: relative;
-  width: 96px;
-  height: 96px;
-  margin: 0 auto 12px;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 14px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, rgba(255, 224, 116, 0.42), rgba(56, 189, 248, 0.14) 70%, rgba(255, 255, 255, 0.04));
-  border: 2px solid rgba(255, 212, 73, 0.58);
-  box-shadow: 0 10px 28px -6px rgba(255, 179, 0, 0.34), inset 0 2px 6px rgba(255, 255, 255, 0.28);
+  background: radial-gradient(circle at 40% 34%, rgba(215, 180, 110, 0.28) 0%, rgba(215, 180, 110, 0.06) 58%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(215, 180, 110, 0.44);
+  box-shadow: 0 12px 32px -10px rgba(189, 147, 68, 0.28);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .hero-mascot-stage img {
-  width: 76px;
-  height: 76px;
+  width: 68px;
+  height: 68px;
   object-fit: contain;
 }
 .hero-showcase-title {
-  font-weight: 900;
-  font-size: 1.02rem;
-  color: #ffe074;
+  font-weight: 760;
+  font-size: 0.98rem;
+  color: #E8D1A0;
   letter-spacing: var(--sb-track-tight);
-  line-height: 1.35;
+  line-height: 1.38;
 }
 .hero-showcase-sub {
-  font-size: 0.78rem;
-  color: var(--sb-ink-inverse-soft);
+  font-size: 0.76rem;
+  color: rgba(240, 244, 248, 0.68);
   margin-top: 4px;
-  line-height: 1.48;
+  line-height: 1.5;
 }
-.hero-mini-stats {
+.hero-metric-matrix {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 14px 0;
+  margin: 18px 0;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px;
+  background: rgba(6, 13, 23, 0.36);
+  overflow: hidden;
   text-align: left;
 }
-.hero-stat-tile {
-  background: rgba(7, 22, 39, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 13px;
-  padding: 9px 11px;
+.hero-stat-cell {
+  padding: 11px 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   min-width: 0;
 }
-.hero-stat-tile strong {
+.hero-stat-cell:nth-child(2n) { border-right: none; }
+.hero-stat-cell:nth-last-child(-n+2) { border-bottom: none; }
+.hero-stat-cell strong {
   display: block;
-  font-size: 0.96rem;
-  font-weight: 900;
-  color: #ffffff;
-  line-height: 1.2;
+  font-size: 0.98rem;
+  font-weight: 780;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
-.hero-stat-tile.is-gold strong { color: #ffd449; }
-.hero-stat-tile.is-emerald strong { color: #6ee7b7; }
-.hero-stat-tile span {
+.hero-stat-cell.is-champagne strong { color: #E5CAA0; }
+.hero-stat-cell span {
   display: block;
   font-size: 0.7rem;
-  color: #c2d9ee;
+  color: rgba(240, 244, 248, 0.66);
   margin-top: 2px;
   line-height: 1.35;
 }
+.hero-qr {
+  background: var(--sb-bg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 12px 14px;
+}
 .hero-qr svg {
-  width: 74px;
-  height: 74px;
-  border-radius: 8px;
+  width: 72px;
+  height: 72px;
+  border-radius: 6px;
 }
 .hero-qr b {
   display: block;
-  font-size: 0.85rem;
-  font-weight: 900;
+  font-size: 0.84rem;
+  font-weight: 760;
   color: var(--sb-navy-900);
   margin-bottom: 2px;
   line-height: 1.3;
 }
 .hero-qr span {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   color: var(--sb-muted);
-  line-height: 1.42;
+  line-height: 1.44;
 }
 
-/* ── Flagship P1–P6 Tactile Grade Switcher ── */
+/* ── Editorial 4-Column Quantitative Proof Ribbon ── */
+.home-main {
+  padding-top: clamp(20px, 2.8vw, 30px);
+}
+.proof-ribbon-wrap {
+  margin-top: 0;
+  margin-bottom: var(--sb-space-section);
+}
+.proof-cell-num {
+  display: block;
+  font-size: clamp(1.28rem, 2.1vw, 1.62rem);
+  font-weight: 800;
+  color: var(--sb-navy-900);
+  letter-spacing: var(--sb-track-display);
+  line-height: 1.15;
+  margin-bottom: 5px;
+}
+.proof-cell-num.is-gold {
+  color: var(--sb-gold-ink);
+}
+.proof-cell-title {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 740;
+  color: var(--sb-ink);
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.proof-cell-desc {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--sb-muted);
+  line-height: 1.48;
+}
+
+/* ── Chapter Header Utility ── */
+.chapter-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.chapter-eyebrow {
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sb-muted);
+}
+.sb-card-dark .chapter-eyebrow {
+  color: rgba(240, 244, 248, 0.70);
+}
+
+/* ── 01 · Architectural Grade Switcher Deck ── */
 .grade-hub {
-  position: relative;
-  overflow: hidden;
-  border-top: 4px solid var(--grade-accent, var(--sb-p4-accent));
-  transition: border-top-color 280ms var(--sb-ease-out);
+  padding: clamp(24px, 3.4vw, 36px);
 }
 .grade-hub-head {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: 12px;
+  margin-bottom: 22px;
 }
 .grade-hub-head h2 {
-  font-size: clamp(1.16rem, 1.9vw, 1.42rem);
-  font-weight: 900;
+  font-size: clamp(1.26rem, 2.1vw, 1.62rem);
+  font-weight: 800;
   color: var(--sb-navy-900);
   letter-spacing: var(--sb-track-display);
-  line-height: 1.25;
-  margin: 6px 0 0;
+  line-height: 1.22;
+  margin: 0;
 }
 .grade-hub-hint {
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--sb-muted);
 }
 .g-tabs {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  padding: 6px;
+  gap: 6px;
+  padding: 5px;
   border-radius: var(--sb-radius-md);
   background: var(--sb-bg-subtle);
   border: 1px solid var(--sb-border);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 .g-tab {
   position: relative;
-  min-height: 56px;
+  min-height: 58px;
   padding: 8px 6px;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.72);
-  color: var(--sb-ink);
+  background: transparent;
+  color: var(--sb-ink-2);
   font-family: inherit;
-  font-size: 0.86rem;
-  font-weight: 900;
+  font-size: 0.87rem;
+  font-weight: 740;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -289,30 +398,26 @@ h1, h2 {
   justify-content: center;
   gap: 2px;
   min-width: 0;
-  transition: transform var(--sb-dur-fast) var(--sb-ease-out),
-              background-color var(--sb-dur-fast) var(--sb-ease-out),
-              box-shadow var(--sb-dur-base) var(--sb-ease-out),
+  transition: background-color var(--sb-dur-fast) var(--sb-ease-out),
+              color var(--sb-dur-fast) var(--sb-ease-out),
               border-color var(--sb-dur-fast) var(--sb-ease-out),
-              color var(--sb-dur-fast) var(--sb-ease-out);
+              box-shadow var(--sb-dur-base) var(--sb-ease-out);
 }
 .g-tab:hover:not(.active) {
-  background: #ffffff;
-  border-color: var(--sb-border-strong);
-  transform: translateY(-1px);
-  box-shadow: var(--sb-shadow-xs);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--sb-navy-900);
 }
-.g-tab small {
-  font-size: 0.69rem;
-  font-weight: 750;
-  color: var(--sb-muted);
+.g-tab-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 .g-tab-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   display: inline-block;
-  margin-right: 4px;
-  vertical-align: middle;
+  flex-shrink: 0;
 }
 .g-tab[data-grade="P1"] .g-tab-dot { background: var(--sb-p1-accent); }
 .g-tab[data-grade="P2"] .g-tab-dot { background: var(--sb-p2-accent); }
@@ -320,35 +425,50 @@ h1, h2 {
 .g-tab[data-grade="P4"] .g-tab-dot { background: var(--sb-p4-accent); }
 .g-tab[data-grade="P5"] .g-tab-dot { background: var(--sb-p5-accent); }
 .g-tab[data-grade="P6"] .g-tab-dot { background: var(--sb-p6-accent); }
+.g-tab small {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--sb-muted);
+}
 .g-tab.active {
   background: var(--sb-navy-900);
-  color: #ffffff;
+  color: #FFFFFF;
   border-color: var(--sb-navy-900);
-  box-shadow: 0 8px 20px -6px rgba(11, 31, 54, 0.38);
+  box-shadow: 0 8px 20px -10px rgba(6, 13, 23, 0.45);
+}
+.g-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sb-gold-400);
 }
 .g-tab.active small {
-  color: #ffe074;
+  color: #E5CAA0;
 }
 .g-panel {
-  background: var(--sb-surface-tinted);
+  background: var(--sb-bg);
   border: 1px solid var(--sb-border);
   border-radius: var(--sb-radius-md);
-  padding: clamp(16px, 2.4vw, 22px);
+  padding: clamp(18px, 2.8vw, 26px);
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.92fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.88fr);
+  gap: clamp(18px, 3vw, 30px);
   align-items: center;
 }
 .g-panel-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 .g-panel h3 {
-  font-size: 1.04rem;
-  font-weight: 900;
+  font-size: 1.05rem;
+  font-weight: 800;
   color: var(--sb-navy-900);
   letter-spacing: var(--sb-track-tight);
   line-height: 1.32;
@@ -356,118 +476,137 @@ h1, h2 {
 }
 .g-pains {
   list-style: none;
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
 }
 .g-pains li {
-  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #FFFFFF;
   border: 1px solid var(--sb-border);
   border-radius: var(--sb-radius-sm);
-  padding: 8px 11px;
-  font-size: 0.85rem;
+  padding: 10px 14px;
+  font-size: 0.86rem;
   color: var(--sb-ink-2);
-  line-height: 1.5;
+  line-height: 1.54;
+}
+.g-pain-idx {
+  font-family: var(--sb-font-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--sb-gold-ink);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+  flex-shrink: 0;
 }
 .g-free-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
+  gap: 8px;
+  padding: 8px 13px;
   border-radius: var(--sb-radius-sm);
   background: var(--sb-emerald-50);
   border: 1px solid var(--sb-border-emerald);
   color: var(--sb-emerald-ink);
   font-size: 0.8rem;
-  font-weight: 850;
+  font-weight: 700;
   line-height: 1.45;
 }
 .g-acts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+  gap: 10px;
 }
 .g-act {
-  min-height: 52px;
-  padding: 10px 12px;
-  border-radius: 13px;
+  min-height: 54px;
+  padding: 11px 14px;
+  border-radius: 12px;
   font-size: 0.82rem;
-  font-weight: 850;
+  font-weight: 720;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  line-height: 1.3;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  line-height: 1.32;
   border: 1px solid transparent;
   transition: transform var(--sb-dur-fast) var(--sb-ease-out),
               box-shadow var(--sb-dur-base) var(--sb-ease-out),
+              background-color var(--sb-dur-fast) var(--sb-ease-out),
               border-color var(--sb-dur-fast) var(--sb-ease-out);
 }
-.g-act:hover { transform: translateY(-2px); }
-.g-act:active { transform: scale(0.98); }
+.g-act:hover { transform: translateY(-1px); }
+.g-act:active { transform: scale(0.985); }
 .g-act.ck {
   background: var(--sb-emerald-grad);
-  color: #ffffff;
+  color: #FFFFFF;
   box-shadow: var(--sb-shadow-emerald);
 }
 .g-act.ep {
-  background: var(--sb-cobalt-grad);
-  color: #ffffff;
-  box-shadow: var(--sb-shadow-cobalt);
+  background: linear-gradient(180deg, #13243A 0%, #0B1523 100%);
+  color: #FFFFFF;
+  box-shadow: var(--sb-shadow-sm);
 }
 .g-act.ws {
-  background: #ffffff;
-  border-color: var(--sb-border-cobalt);
-  color: var(--sb-cobalt-ink);
+  background: #FFFFFF;
+  border-color: var(--sb-border-strong);
+  color: var(--sb-navy-900);
   box-shadow: var(--sb-shadow-xs);
 }
-.g-act.ws:hover { background: var(--sb-cobalt-50); }
+.g-act.ws:hover {
+  border-color: rgba(11, 21, 35, 0.30);
+  background: #FFFFFF;
+}
 .g-act.lb {
   background: var(--sb-gold-50);
   border-color: var(--sb-border-gold);
   color: var(--sb-gold-ink);
   box-shadow: var(--sb-shadow-xs);
 }
-.g-act.lb:hover { background: var(--sb-gold-100); }
+.g-act.lb:hover {
+  background: var(--sb-gold-100);
+}
 
-/* ── Interactive Inline 1-Question Tryout Studio ── */
+/* ── 02 · Interactive 2-Step Inline Tryout Studio ── */
 .inline-try {
-  position: relative;
-  border-left: 4px solid var(--sb-gold-500);
+  padding: clamp(24px, 3.4vw, 36px);
+  border-top: 2px solid var(--sb-navy-900);
 }
 .inline-try-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 14px;
+  margin-bottom: 18px;
 }
 .inline-try-title {
-  font-size: clamp(1.06rem, 1.8vw, 1.26rem);
-  font-weight: 900;
+  font-size: clamp(1.18rem, 2vw, 1.48rem);
+  font-weight: 800;
   color: var(--sb-navy-900);
-  letter-spacing: var(--sb-track-tight);
-  margin: 7px 0 0;
-  line-height: 1.3;
+  letter-spacing: var(--sb-track-display);
+  margin: 0;
+  line-height: 1.26;
 }
 .inline-try-steps-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin-bottom: 16px;
   font-size: 0.76rem;
-  font-weight: 850;
+  font-weight: 700;
   color: var(--sb-muted);
 }
 .inline-step-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
+  gap: 6px;
+  padding: 5px 12px;
   border-radius: var(--sb-radius-pill);
   background: var(--sb-bg-subtle);
   border: 1px solid var(--sb-border);
@@ -476,29 +615,34 @@ h1, h2 {
 .inline-step-chip.is-active {
   background: var(--sb-navy-900);
   border-color: var(--sb-navy-900);
-  color: #ffe074;
+  color: #E5CAA0;
 }
 .inline-step-chip.is-done {
   background: var(--sb-emerald-50);
   border-color: var(--sb-border-emerald);
   color: var(--sb-emerald-ink);
 }
+.inline-step-rule {
+  width: 24px;
+  height: 1px;
+  background: var(--sb-border-strong);
+}
 .inline-try-q {
-  font-size: 1.04rem;
-  font-weight: 850;
+  font-size: 1.03rem;
+  font-weight: 740;
   color: var(--sb-navy-900);
-  line-height: 1.6;
-  margin-bottom: 14px;
-  padding: 15px 16px;
+  line-height: 1.66;
+  margin-bottom: 16px;
+  padding: 18px 20px;
   border-radius: var(--sb-radius-md);
-  background-color: var(--sb-bg-subtle);
-  border: 1px solid var(--sb-border-strong);
+  background: var(--sb-bg);
+  border: 1px solid var(--sb-border);
 }
 .inline-try-step {
-  font-size: 0.88rem;
-  font-weight: 900;
-  color: var(--sb-cobalt-ink);
-  margin-bottom: 10px;
+  font-size: 0.87rem;
+  font-weight: 760;
+  color: var(--sb-ink-2);
+  margin-bottom: 11px;
 }
 .inline-try-opts {
   display: grid;
@@ -507,29 +651,29 @@ h1, h2 {
   margin-bottom: 10px;
 }
 .inline-try-opt {
-  min-height: 52px;
-  padding: 11px 14px;
-  border-radius: 13px;
-  border: 1.5px solid var(--sb-border-strong);
-  background: #ffffff;
+  min-height: 54px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--sb-border-strong);
+  background: #FFFFFF;
   color: var(--sb-navy-900);
-  font-size: 0.93rem;
-  font-weight: 800;
+  font-size: 0.92rem;
+  font-weight: 680;
   cursor: pointer;
   font-family: inherit;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-align: left;
-  line-height: 1.38;
+  line-height: 1.42;
   transition: transform var(--sb-dur-fast) var(--sb-ease-out),
               border-color var(--sb-dur-fast) var(--sb-ease-out),
               background-color var(--sb-dur-fast) var(--sb-ease-out),
               box-shadow var(--sb-dur-fast) var(--sb-ease-out);
 }
 .inline-try-opt:hover {
-  border-color: var(--sb-cobalt-600);
-  background: var(--sb-cobalt-50);
+  border-color: var(--sb-navy-900);
+  background: var(--sb-bg);
   transform: translateY(-1px);
   box-shadow: var(--sb-shadow-xs);
 }
@@ -537,12 +681,12 @@ h1, h2 {
 .opt-letter {
   width: 26px;
   height: 26px;
-  border-radius: 8px;
+  border-radius: 7px;
   background: var(--sb-bg-subtle);
   border: 1px solid var(--sb-border-strong);
   color: var(--sb-navy-900);
-  font-size: 0.78rem;
-  font-weight: 900;
+  font-size: 0.76rem;
+  font-weight: 780;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -554,9 +698,9 @@ h1, h2 {
   color: var(--sb-coral-ink);
 }
 .inline-try-opt.is-wrong .opt-letter {
-  background: var(--sb-coral-500);
-  border-color: var(--sb-coral-500);
-  color: #ffffff;
+  background: var(--sb-coral-600);
+  border-color: var(--sb-coral-600);
+  color: #FFFFFF;
 }
 .inline-try-opt.is-right {
   border-color: var(--sb-emerald-600);
@@ -566,34 +710,34 @@ h1, h2 {
 .inline-try-opt.is-right .opt-letter {
   background: var(--sb-emerald-600);
   border-color: var(--sb-emerald-600);
-  color: #ffffff;
+  color: #FFFFFF;
 }
 .inline-try-fb {
   display: none;
-  padding: 12px 15px;
+  padding: 13px 16px;
   border-radius: var(--sb-radius-sm);
   font-size: 0.87rem;
-  line-height: 1.58;
-  margin-top: 8px;
-  font-weight: 750;
+  line-height: 1.62;
+  margin-top: 10px;
+  font-weight: 640;
 }
 .inline-try-fb.show { display: block; }
 .inline-try-fb.fb-wrong {
   background: var(--sb-gold-50);
   border: 1px solid var(--sb-border-gold);
-  border-left: 4px solid var(--sb-gold-500);
+  border-left: 2.5px solid var(--sb-gold-500);
   color: var(--sb-gold-ink);
 }
 .inline-try-fb.fb-right {
   background: var(--sb-emerald-50);
   border: 1px solid var(--sb-border-emerald);
-  border-left: 4px solid var(--sb-emerald-600);
+  border-left: 2.5px solid var(--sb-emerald-600);
   color: var(--sb-emerald-ink);
 }
 .inline-try-step2 {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1.5px dashed var(--sb-border-strong);
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--sb-border);
 }
 .inline-try-cta {
   display: flex;
@@ -602,34 +746,34 @@ h1, h2 {
   margin-top: 12px;
 }
 
-/* ── Real App Device Frame Showcase ── */
+/* ── 03 · Museum-Lit Titanium Device Frames & Top 5 Visual Gallery ── */
 .app-shot-card {
   display: flex;
   flex-direction: column;
-  padding: 18px;
+  padding: 20px;
 }
 .app-shot-stage {
-  background: linear-gradient(160deg, var(--sb-bg-subtle) 0%, var(--sb-bg-warm) 100%);
+  background: linear-gradient(180deg, var(--sb-bg-subtle) 0%, var(--sb-bg-warm) 100%);
   border: 1px solid var(--sb-border);
   border-radius: var(--sb-radius-md);
-  padding: 16px 16px 0;
-  margin-bottom: 16px;
+  padding: 20px 18px 0;
+  margin-bottom: 18px;
   display: flex;
   justify-content: center;
   overflow: hidden;
 }
 .app-phone-frame {
   width: 100%;
-  max-width: 232px;
-  background: #0d1d30;
-  border-radius: 26px 26px 12px 12px;
+  max-width: 224px;
+  background: linear-gradient(180deg, #1E2C3E 0%, #0C1524 100%);
+  border-radius: 26px 26px 10px 10px;
   padding: 8px 8px 0;
-  box-shadow: 0 18px 36px -10px rgba(11, 31, 54, 0.36), 0 0 0 1.5px rgba(255, 255, 255, 0.14) inset;
+  box-shadow: 0 22px 44px -16px rgba(6, 13, 23, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.16) inset;
   position: relative;
 }
 .app-phone-notch {
-  width: 56px;
-  height: 5px;
+  width: 52px;
+  height: 4px;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.16);
   margin: 0 auto 7px;
@@ -640,58 +784,42 @@ h1, h2 {
   height: auto;
   border-radius: 18px 18px 4px 4px;
 }
-.app-shot-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.72rem;
-  font-weight: 900;
-  color: var(--sb-cobalt-ink);
-  background: var(--sb-cobalt-50);
-  border: 1px solid var(--sb-border-cobalt);
-  border-radius: var(--sb-radius-pill);
-  padding: 2px 9px;
-  align-self: flex-start;
-  margin-bottom: 8px;
-}
 .app-shot-card h3 {
   font-size: 1rem;
-  font-weight: 900;
+  font-weight: 800;
   color: var(--sb-navy-900);
   letter-spacing: var(--sb-track-tight);
-  margin: 0 0 6px;
-  line-height: 1.32;
+  margin: 10px 0 7px;
+  line-height: 1.34;
 }
 .app-shot-card p {
   font-size: 0.85rem;
   color: var(--sb-muted);
-  line-height: 1.58;
+  line-height: 1.62;
   margin: 0;
 }
 
-/* ── Museum-Grade Top 5 "Game Beats Paper" Visual Gallery ── */
 .gvp-gallery {
-  background: linear-gradient(180deg, #ffffff 0%, #fcfaf4 100%);
-  border: 1px solid var(--sb-border-strong);
+  background: #FFFFFF;
+  border: 1px solid var(--sb-border);
   border-radius: var(--sb-radius-xl);
-  padding: clamp(20px, 3vw, 30px) clamp(16px, 2.8vw, 26px);
+  padding: clamp(26px, 3.8vw, 42px) clamp(20px, 3.2vw, 34px);
   box-shadow: var(--sb-shadow-md);
 }
 .gvp-bento {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 .gvp-card {
   grid-column: span 2;
-  background: #ffffff;
+  background: var(--sb-surface);
   border: 1px solid var(--sb-border);
-  border-radius: 18px;
-  padding: 16px;
+  border-radius: 16px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  box-shadow: var(--sb-shadow-xs);
+  gap: 11px;
   min-width: 0;
   transition: transform var(--sb-dur-base) var(--sb-ease-out),
               box-shadow var(--sb-dur-base) var(--sb-ease-out),
@@ -702,9 +830,9 @@ h1, h2 {
   grid-column: span 3;
 }
 .gvp-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: var(--sb-shadow-md);
-  border-color: rgba(29, 99, 184, 0.24);
+  border-color: rgba(11, 21, 35, 0.18);
 }
 .gvp-card-top {
   display: flex;
@@ -712,11 +840,18 @@ h1, h2 {
   justify-content: space-between;
   gap: 8px;
 }
+.gvp-lab-code {
+  font-family: var(--sb-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--sb-muted);
+  letter-spacing: 0.06em;
+}
 .gvp-svg-stage {
-  background-color: var(--sb-bg);
+  background: var(--sb-bg);
   border: 1px solid var(--sb-border);
-  border-radius: 12px;
-  padding: 10px 12px;
+  border-radius: 11px;
+  padding: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -725,20 +860,20 @@ h1, h2 {
   display: block;
   width: 100%;
   max-width: 240px;
-  height: 48px;
+  height: 46px;
 }
 .gvp-card h3 {
   font-size: 0.98rem;
-  font-weight: 900;
+  font-weight: 780;
   color: var(--sb-navy-900);
   letter-spacing: var(--sb-track-tight);
-  line-height: 1.32;
+  line-height: 1.34;
   margin: 0;
 }
 .gvp-compare {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   flex: 1;
 }
 .gvp-paper {
@@ -746,160 +881,156 @@ h1, h2 {
   color: var(--sb-coral-ink);
   background: var(--sb-coral-50);
   border: 1px solid var(--sb-border-coral);
-  border-radius: 10px;
-  padding: 7px 10px;
-  line-height: 1.45;
-  font-weight: 750;
+  border-radius: 9px;
+  padding: 8px 11px;
+  line-height: 1.48;
+  font-weight: 640;
 }
 .gvp-sobo {
   font-size: 0.79rem;
   color: var(--sb-emerald-ink);
   background: var(--sb-emerald-50);
   border: 1px solid var(--sb-border-emerald);
-  border-radius: 10px;
-  padding: 7px 10px;
-  line-height: 1.45;
-  font-weight: 800;
+  border-radius: 9px;
+  padding: 8px 11px;
+  line-height: 1.48;
+  font-weight: 680;
 }
 .gvp-cta {
   width: 100%;
   margin-top: auto;
 }
 
-/* ── Exam Pack Editorial Banner ── */
+/* ── 04 · Exam Pack Atelier Banner & Asymmetric Parent Trust Bento ── */
 .exam-pack-banner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  border-color: var(--sb-border-gold);
+  gap: 22px;
+  padding: clamp(24px, 3.4vw, 36px);
 }
 .exam-pack-copy {
-  flex: 1 1 420px;
+  flex: 1 1 440px;
   min-width: 0;
 }
 .exam-pack-copy h2 {
-  font-size: clamp(1.1rem, 1.8vw, 1.34rem);
-  font-weight: 900;
+  font-size: clamp(1.18rem, 1.9vw, 1.44rem);
+  font-weight: 800;
   color: var(--sb-navy-900);
-  letter-spacing: var(--sb-track-tight);
-  margin: 8px 0 6px;
-  line-height: 1.3;
+  letter-spacing: var(--sb-track-display);
+  margin: 10px 0 8px;
+  line-height: 1.28;
 }
 .exam-pack-copy p {
   font-size: 0.89rem;
   color: var(--sb-ink-2);
   margin: 0;
-  line-height: 1.62;
+  line-height: 1.66;
 }
 .exam-pack-acts {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 10px;
 }
 
-/* ── Bento Value Showcase ── */
 .bento-feat {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 14px;
 }
 .bento-feat-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.72rem;
-  font-weight: 850;
-  letter-spacing: 0.04em;
-  color: var(--sb-cobalt-ink);
-  background: var(--sb-bg-subtle);
-  border: 1px solid var(--sb-border);
-  border-radius: var(--sb-radius-pill);
-  padding: 3px 10px;
+  font-family: var(--sb-font-mono);
+  font-size: 0.71rem;
+  font-weight: 680;
+  letter-spacing: 0.08em;
+  color: var(--sb-muted);
+  display: inline-block;
 }
 .bento-feat-kicker.is-gold {
-  background: var(--sb-gold-50);
-  border-color: var(--sb-border-gold);
   color: var(--sb-gold-ink);
 }
 .bento-feat h3 {
-  font-size: 1.04rem;
-  font-weight: 900;
+  font-size: 1.06rem;
+  font-weight: 800;
   color: var(--sb-navy-900);
   letter-spacing: var(--sb-track-tight);
-  margin: 0;
-  line-height: 1.32;
+  margin: 8px 0 0;
+  line-height: 1.34;
 }
 .bento-feat p {
   font-size: 0.88rem;
   color: var(--sb-ink-2);
-  margin: 0;
-  line-height: 1.62;
+  margin: 8px 0 0;
+  line-height: 1.66;
 }
 .worlds-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding-top: 6px;
-}
-.worlds-strip .sb-pill {
-  font-size: 0.73rem;
-  padding: 4px 9px;
+  gap: 5px;
+  padding-top: 4px;
 }
 .bento-kpi-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 6px;
+  gap: 7px;
+  padding-top: 4px;
+}
+.worlds-strip .sb-pill {
+  font-size: 0.71rem;
+  padding: 4px 8px;
 }
 .bento-kpi {
-  background: var(--sb-bg-subtle);
+  background: var(--sb-bg);
   border: 1px solid var(--sb-border);
-  border-radius: 10px;
-  padding: 6px 10px;
+  border-radius: 8px;
+  padding: 5px 11px;
   font-size: 0.76rem;
-  font-weight: 850;
+  font-weight: 680;
   color: var(--sb-navy-900);
 }
 
-/* ── Transparent Plans & 3-Kid Dad Trust Spotlight ── */
+/* ── 05 · Obsidian Midnight Plans Spotlight & Directory ── */
 .tier-spotlight {
-  padding: clamp(22px, 3.4vw, 34px) clamp(18px, 3vw, 30px);
+  padding: clamp(28px, 4vw, 44px) clamp(22px, 3.6vw, 38px);
   border-radius: var(--sb-radius-xl);
+  border: 1px solid rgba(215, 180, 110, 0.24);
 }
 .tier-head {
   text-align: center;
   max-width: 680px;
-  margin: 0 auto 20px;
+  margin: 0 auto 28px;
 }
 .tier-head h2 {
-  font-size: clamp(1.2rem, 2.1vw, 1.54rem);
-  font-weight: 900;
-  color: #ffe074;
+  font-size: clamp(1.28rem, 2.2vw, 1.68rem);
+  font-weight: 800;
+  color: #FFFFFF;
   letter-spacing: var(--sb-track-display);
-  margin: 8px 0 6px;
-  line-height: 1.26;
+  margin: 10px 0 8px;
+  line-height: 1.24;
+}
+.tier-head h2 span {
+  color: #E5CAA0;
 }
 .tier-head p {
   font-size: 0.91rem;
-  color: var(--sb-ink-inverse-soft);
+  color: rgba(240, 244, 248, 0.76);
   margin: 0;
 }
 .tier-col {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 18px;
-  padding: 20px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 16px;
+  padding: 24px 22px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 .tier-col.pro {
-  background: linear-gradient(165deg, rgba(255, 212, 73, 0.14) 0%, rgba(255, 255, 255, 0.07) 100%);
-  border-color: rgba(255, 212, 73, 0.52);
-  box-shadow: 0 12px 28px -10px rgba(245, 158, 11, 0.24);
+  background: linear-gradient(168deg, rgba(215, 180, 110, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border-color: rgba(215, 180, 110, 0.46);
+  box-shadow: inset 0 1px 0 rgba(245, 230, 196, 0.18);
 }
 .tier-col-top {
   display: flex;
@@ -907,91 +1038,116 @@ h1, h2 {
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 }
 .tier-col h3 {
   font-size: 1rem;
-  font-weight: 900;
-  color: #ffffff;
+  font-weight: 780;
+  color: #FFFFFF;
   margin: 0;
 }
-.tier-col.pro h3 { color: #ffe074; }
+.tier-col.pro h3 { color: #E8D1A0; }
 .tier-col ul {
+  list-style: none;
   margin: 0;
-  padding-left: 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
   font-size: 0.85rem;
-  line-height: 1.72;
-  color: #e8f3fc;
+  line-height: 1.66;
+  color: rgba(240, 244, 248, 0.86);
 }
-.tier-col li { margin-bottom: 4px; }
+.tier-col li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.tier-col li .sb-ico {
+  color: #DFC183;
+  margin-top: 3px;
+}
 .tier-footer-bar {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 .tier-note {
   font-size: 0.78rem;
-  color: var(--sb-ink-inverse-muted);
+  color: rgba(226, 233, 242, 0.66);
   margin: 0;
 }
 .tier-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
-/* ── Quick-Jump Resource Cards ── */
+/* ── Quick-Jump Architectural Directory Cards ── */
 .link-tile {
   text-decoration: none;
   color: var(--sb-ink);
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 18px;
+  gap: 9px;
+  padding: 20px;
 }
 .link-tile-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
+}
+.link-tile-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.link-tile-title .sb-ico {
+  color: var(--sb-gold-ink);
 }
 .link-tile b {
   display: block;
   font-size: 0.96rem;
-  font-weight: 900;
+  font-weight: 780;
   color: var(--sb-navy-900);
   letter-spacing: var(--sb-track-tight);
   line-height: 1.35;
 }
-.link-tile span {
+.link-tile span.tile-desc {
   display: block;
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   color: var(--sb-muted);
-  line-height: 1.52;
+  line-height: 1.58;
 }
 .link-tile-arrow {
-  font-size: 0.85rem;
-  font-weight: 900;
-  color: var(--sb-cobalt-600);
-  transition: transform var(--sb-dur-fast) var(--sb-ease-out);
+  color: var(--sb-muted);
+  transition: transform var(--sb-dur-fast) var(--sb-ease-out),
+              color var(--sb-dur-fast) var(--sb-ease-out);
   flex-shrink: 0;
 }
 .link-tile:hover .link-tile-arrow {
   transform: translateX(3px);
+  color: var(--sb-navy-900);
 }
 .link-tile.is-featured {
-  background: linear-gradient(165deg, #ffffff 0%, #fffcf2 100%);
+  background: linear-gradient(180deg, #FCF9F2 0%, #F7F1E3 100%);
   border-color: var(--sb-border-gold);
 }
 
-/* ── Responsive Discipline (Zero Overflow 375px / 390px / 768px / 1280px) ── */
+/* ── Responsive Discipline (375px / 390px / 768px / 1280px) ── */
+@media (max-width: 1080px) {
+  .home-topbar .sb-brand-sub { display: none; }
+}
 @media (max-width: 1020px) {
   .nav-hide-md { display: none !important; }
-  .home-topbar .sb-brand-sub { display: none; }
 }
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; }
@@ -1000,7 +1156,7 @@ h1, h2 {
   .gvp-card, .gvp-card:nth-child(4), .gvp-card:nth-child(5) { grid-column: span 1; }
   .gvp-card:nth-child(5) { grid-column: span 2; }
 }
-@media (max-width: 820px) {
+@media (max-width: 860px) {
   .nav-hide-mob { display: none !important; }
 }
 @media (max-width: 760px) {
@@ -1009,24 +1165,34 @@ h1, h2 {
 }
 @media (max-width: 680px) {
   .home-topbar .sb-topbar-in { flex-wrap: wrap; gap: 7px 8px; }
-  .home-topbar .sb-brand { order: 1; min-height: 36px; font-size: 0.94rem; }
+  .home-topbar .sb-brand { order: 1; min-height: 36px; font-size: 0.93rem; }
   .home-topbar .sb-brand img { width: 28px; height: 28px; }
-  .home-topbar .topbar-tools { order: 2; margin-left: auto; gap: 6px; }
-  .home-topbar .sb-lang-seg button { padding: 4px 7px; min-height: 28px; font-size: 0.74rem; }
-  .home-topbar .sb-nav-cta { min-height: 32px; padding: 5px 10px; font-size: 0.75rem; }
-  .home-topbar .sb-glass-nav { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-  .home-topbar .sb-glass-nav a { min-height: 34px; padding: 5px 6px; font-size: 0.75rem; white-space: nowrap; }
+  .home-topbar .topbar-tools { order: 2; margin-left: auto; gap: 7px; }
+  .home-topbar .sb-lang-seg button { padding: 4px 7px; min-height: 26px; font-size: 0.72rem; }
+  .home-topbar .sb-nav-cta { min-height: 31px; padding: 5px 11px; font-size: 0.74rem; }
+  .home-topbar .sb-glass-nav {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .home-topbar .sb-glass-nav a { min-height: 32px; padding: 4px 6px; font-size: 0.76rem; white-space: nowrap; }
 }
 @media (max-width: 640px) {
-  .home-hero { padding: 22px 14px 28px; }
-  .hero-cta-primary .sb-btn,
-  .hero-cta-primary .sb-btn-emerald,
+  .home-hero { padding: 26px 16px 34px; }
+  .hero-kicker { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 16px; }
+  .hero-kicker-sep { display: none; }
+  .hero-cta-primary .sb-btn-ivory,
   .hero-cta-primary .sb-btn-gold { width: 100%; }
-  .hero-cta-secondary .sb-btn-ghost { flex: 1 1 140px; }
+  .hero-cta-sublinks { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .hero-sublink-dot { display: none; }
   .g-acts { grid-template-columns: 1fr; }
   .gvp-bento { grid-template-columns: 1fr; }
   .gvp-card, .gvp-card:nth-child(4), .gvp-card:nth-child(5) { grid-column: span 1; }
-  .hero-qr { padding: 10px 11px; gap: 10px; }
+  .hero-qr { padding: 10px 12px; gap: 11px; }
   .hero-qr svg { width: 64px; height: 64px; }
 }
 </style>
@@ -1037,16 +1203,16 @@ h1, h2 {
 <header class="sb-topbar sb-topbar-mobile-static home-topbar">
   <div class="sb-topbar-in">
     <a class="sb-brand" href="index.html">
-      <img src="sobo-baby.png" alt="Sobo Math" width="32" height="32">
+      <img src="sobo-baby.png" alt="Sobo Math" width="30" height="30">
       <span>Sobo Math</span>
       <span class="sb-brand-sub" data-tc="香港 P1–P6" data-sc="香港 P1–P6" data-en="HK P1–P6">香港 P1–P6</span>
     </a>
     <nav class="sb-glass-nav" aria-label="Main navigation">
-      <a href="checkup.html" data-tc="🎯 2 分鐘速測" data-sc="🎯 2 分钟速测" data-en="🎯 2-Min Checkup">🎯 2 分鐘速測</a>
-      <a href="try.html" data-tc="🎨 互動教具" data-sc="🎨 互动教具" data-en="🎨 Visual Labs">🎨 互動教具</a>
-      <a href="worksheets/index.html" data-tc="📄 工作紙" data-sc="📄 工作纸" data-en="📄 Worksheets">📄 工作紙</a>
-      <a href="curriculum.html" class="nav-hide-md" data-tc="📚 80 單元課程" data-sc="📚 80 单元课程" data-en="📚 80 Units">📚 80 單元課程</a>
-      <a href="tutors.html" class="nav-hide-mob" data-tc="🏫 導師合作" data-sc="🏫 导师合作" data-en="🏫 Tutors">🏫 導師合作</a>
+      <a href="checkup.html" data-tc="2 分鐘速測" data-sc="2 分钟速测" data-en="2-Min Checkup">2 分鐘速測</a>
+      <a href="try.html" data-tc="互動教具" data-sc="互动教具" data-en="Visual Labs">互動教具</a>
+      <a href="worksheets/index.html" data-tc="工作紙" data-sc="工作纸" data-en="Worksheets">工作紙</a>
+      <a href="curriculum.html" class="nav-hide-md" data-tc="80 單元課程" data-sc="80 单元课程" data-en="80 Units">80 單元課程</a>
+      <a href="tutors.html" class="nav-hide-mob" data-tc="導師合作" data-sc="导师合作" data-en="Tutors">導師合作</a>
     </nav>
     <div class="topbar-tools">
       <div class="sb-lang-seg lang-seg" data-testid="home-lang-seg" role="group" aria-label="Language">
@@ -1062,103 +1228,147 @@ h1, h2 {
 <section class="sb-hero home-hero">
   <div class="hero-grid">
     <div>
-      <div class="sb-pill sb-pill-glass-gold hero-eyebrow" data-tc="👨‍👧‍👦 香港三孩爸爸獨立開發 · 零廣告零追蹤 · 香港 P1–P6 全 80 單元" data-sc="👨‍👧‍👦 香港三孩爸爸独立开发 · 零广告零追踪 · 香港 P1–P6 全 80 单元" data-en="👨‍👧‍👦 Built by an HK Dad of 3 · Zero Ads · Zero Tracking · Complete HK P1–P6 (80 Units)">👨‍👧‍👦 香港三孩爸爸獨立開發 · 零廣告零追蹤 · 香港 P1–P6 全 80 單元</div>
-      <h1 class="hero-h1" data-html-tc="<span class=&quot;hero-gold-accent&quot;>小一至小六全 80 單元</span><br>互動教具 ＋ 先列式再作答" data-html-sc="<span class=&quot;hero-gold-accent&quot;>小一至小六全 80 单元</span><br>互动教具 ＋ 先列式再作答" data-html-en="<span class=&quot;hero-gold-accent&quot;>Complete HK P1–P6 (80 Units)</span><br>Visual Labs + Step-by-Step Maths"><span class="hero-gold-accent">小一至小六全 80 單元</span><br>互動教具 ＋ 先列式再作答</h1>
-      <p class="sb-hero-lead hero-lead" data-tc="完整對應香港教育局小一至小六全部 80 個單元、417 關、11,032 題。小一至小三內置雙十格陣、香港硬幣紙幣、時鐘、算柱借位與 634 題「直式小醫生」等互動教具；小四至小六獨創 2,897 題「先列式・再作答」、全小學 1,348 題抓錯專練、48h 防遺忘驗收及「過關 3 秒家長交機卡」，配粵／普／英讀題與正宗香港 EMI 英數。" data-sc="完整对应香港教育局小一至小六全部 80 个单元、417 关、11,032 题。小一至小三内置双十格阵、香港硬币纸币、时钟、算柱借位与 634 题“直式小医生”等互动教具；小四至小六独创 2,897 题“先列式・再作答”、全小学 1,348 题抓错专练、48h 防遗忘验收及“过关 3 秒家长交机卡”，配粤／普／英读题与正宗香港 EMI 英数。" data-en="Aligned with all 80 HK EDB P1–P6 units (417 stages · 11,032 questions). P1–P3 include Ten-Frames, HK Coins, Clocks &amp; Column Doctor; P4–P6 feature 2,897 Equation-First word problems, 1,348 Trap-Hunt drills, 48h retention checks &amp; 3-second Parent Handoff cards with Cantonese, Mandarin &amp; authentic HK EMI English audio.">完整對應香港教育局小一至小六全部 80 個單元、417 關、11,032 題。小一至小三內置雙十格陣、香港硬幣紙幣、時鐘、算柱借位與 634 題「直式小醫生」等互動教具；小四至小六獨創 2,897 題「先列式・再作答」、全小學 1,348 題抓錯專練、48h 防遺忘驗收及「過關 3 秒家長交機卡」，配粵／普／英讀題與正宗香港 EMI 英數。</p>
+      <div class="hero-kicker">
+        <span class="hero-kicker-code">HONG KONG PRIMARY MATHS · P1–P6</span>
+        <span class="hero-kicker-sep" aria-hidden="true"></span>
+        <span class="hero-kicker-meta" data-tc="香港三孩爸爸獨立開發・零廣告零追蹤" data-sc="香港三孩爸爸独立开发・零广告零追踪" data-en="Independent HK Dad of 3 · Zero Ads · Zero Tracking">香港三孩爸爸獨立開發・零廣告零追蹤</span>
+      </div>
+      <h1 class="hero-h1" data-html-tc="<span class=&quot;hero-gold-accent&quot;>小一至小六全 80 單元</span><br>互動教具・先列式再作答" data-html-sc="<span class=&quot;hero-gold-accent&quot;>小一至小六全 80 单元</span><br>互动教具・先列式再作答" data-html-en="<span class=&quot;hero-gold-accent&quot;>Complete HK P1–P6</span><br>Visual Labs · Step-by-Step Maths"><span class="hero-gold-accent">小一至小六全 80 單元</span><br>互動教具・先列式再作答</h1>
+      <p class="sb-hero-lead hero-lead" data-tc="完整對齊香港教育局小學數學課程（P1–P6 全 80 單元・11,032 題）。初小內置互動操作教具，高小獨創「先列式・再作答」拆步引導，配粵／普／英讀題與正宗香港 EMI 英數。" data-sc="完整对齐香港教育局小学数学课程（P1–P6 全 80 单元・11,032 题）。初小内置互动操作教具，高小独创“先列式・再作答”拆步引导，配粤／普／英读题与正宗香港 EMI 英数。" data-en="Aligned with all 80 HK EDB P1–P6 units (11,032 questions). Tactile visual labs for P1–P3 and guided Equation-First mastery for P4–P6, with Cantonese, Mandarin &amp; authentic HK EMI English audio.">完整對齊香港教育局小學數學課程（P1–P6 全 80 單元・11,032 題）。初小內置互動操作教具，高小獨創「先列式・再作答」拆步引導，配粵／普／英讀題與正宗香港 EMI 英數。</p>
 
       <div class="hero-cta-primary">
-        <a class="sb-btn-emerald sb-btn-lg" href="checkup.html" data-testid="home-hero-checkup-cta" data-tc="🎯 2 分鐘免費弱項速測（P1–P6）→" data-sc="🎯 2 分钟免费弱项速测（P1–P6）→" data-en="🎯 Free 2-Min Weak-Spot Checkup (P1–P6) →">🎯 2 分鐘免費弱項速測（P1–P6）→</a>
-        <a class="sb-btn-gold sb-btn-lg" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_home_hero&amp;mt=8" target="_blank" rel="noopener" data-tc="📱 App Store (iOS) 免費下載" data-sc="📱 App Store (iOS) 免费下载" data-en="📱 Free on App Store (iOS)">📱 App Store (iOS) 免費下載</a>
-      </div>
-      <div class="hero-cta-secondary">
-        <a class="sb-btn-ghost sb-btn-sm" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dhome_hero" target="_blank" rel="noopener" data-tc="🤖 Google Play (Android)" data-sc="🤖 Google Play (Android)" data-en="🤖 Google Play (Android)">🤖 Google Play (Android)</a>
-        <a class="sb-btn-ghost sb-btn-sm" href="try.html" data-tc="🎨 免費試玩 Top 5＋12 款互動教具 →" data-sc="🎨 免费试玩 Top 5＋12 款互动教具 →" data-en="🎨 Try Top 5 + 12 Interactive Labs →">🎨 免費試玩 Top 5＋12 款互動教具 →</a>
+        <a class="sb-btn-ivory sb-btn-lg" href="checkup.html" data-testid="home-hero-checkup-cta">
+          <span data-tc="2 分鐘免費弱項速測" data-sc="2 分钟免费弱项速测" data-en="Free 2-Min Weak-Spot Checkup">2 分鐘免費弱項速測</span>
+          <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a class="sb-btn-gold sb-btn-lg" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_home_hero&amp;mt=8" target="_blank" rel="noopener">
+          <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+          <span data-tc="App Store (iOS) 免費下載" data-sc="App Store (iOS) 免费下载" data-en="App Store (iOS) Free">App Store (iOS) 免費下載</span>
+        </a>
       </div>
 
-      <div class="hero-proof-row">
-        <span class="sb-pill sb-pill-glass" data-tc="✓ 2,897 題先列式 ＋ 1,348 題抓錯 ＋ 48h 防遺忘" data-sc="✓ 2,897 题先列式 ＋ 1,348 题抓错 ＋ 48h 防遗忘" data-en="✓ 2,897 Equation-First + 1,348 Trap-Hunt + 48h Check">✓ 2,897 題先列式 ＋ 1,348 題抓錯 ＋ 48h 防遺忘</span>
-        <span class="sb-pill sb-pill-glass" data-tc="✓ 離線 A4 弱項紙 ＋ 4 孩共用（iOS 家人共享）" data-sc="✓ 离线 A4 弱项纸 ＋ 4 孩共用（iOS 家人共享）" data-en="✓ Printable A4 Sheets + 4 Kids (Apple Family Sharing)">✓ 離線 A4 弱項紙 ＋ 4 孩共用（iOS 家人共享）</span>
-        <span class="sb-pill sb-pill-glass" data-tc="✓ 粵／普／英讀題 ＋ 正宗香港 EMI 英數" data-sc="✓ 粤／普／英读题 ＋ 正宗香港 EMI 英数" data-en="✓ Cantonese / Mandarin / Authentic HK EMI English">✓ 粵／普／英讀題 ＋ 正宗香港 EMI 英數</span>
+      <div class="hero-cta-sublinks">
+        <a class="hero-sublink" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dhome_hero" target="_blank" rel="noopener">
+          <span data-tc="Google Play (Android)" data-sc="Google Play (Android)" data-en="Google Play (Android)">Google Play (Android)</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <span class="hero-sublink-dot" aria-hidden="true">·</span>
+        <a class="hero-sublink" href="try.html">
+          <span data-tc="免費試玩 Top 5＋12 款互動教具" data-sc="免费试玩 Top 5＋12 款互动教具" data-en="Try Top 5 + 12 Interactive Visual Labs">免費試玩 Top 5＋12 款互動教具</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
       </div>
     </div>
 
     <aside class="hero-showcase">
       <div class="hero-mascot-stage sb-badge-float">
-        <img src="sobo-baby.png" alt="數寶 Sobo" width="76" height="76">
+        <img src="sobo-baby.png" alt="數寶 Sobo" width="68" height="68">
       </div>
-      <div class="hero-showcase-title" data-tc="數寶陪你由小一練到小六・6 大冒險世界" data-sc="数宝陪你由小一练到小六・6 大冒险世界" data-en="Grow with Sobo from P1 to P6 · 6 Adventure Worlds">數寶陪你由小一練到小六・6 大冒險世界</div>
-      <div class="hero-showcase-sub" data-tc="專為香港津校、直資及英小（EMI）設計 · 各級免費開放王牌第 1 關" data-sc="专为香港津校、直资及英小（EMI）设计 · 各级免费开放王牌第 1 关" data-en="Built for HK Aided, DSS &amp; EMI Primary Schools · Free Flagship Stage-1 Previews">專為香港津校、直資及英小（EMI）設計 · 各級免費開放王牌第 1 關</div>
+      <div class="hero-showcase-title" data-tc="數寶陪你由小一練到小六・6 大冒險世界" data-sc="数宝陪你由小一练到小六・6 大冒险世界" data-en="Grow with Sobo from P1 to P6 · 6 Worlds">數寶陪你由小一練到小六・6 大冒險世界</div>
+      <div class="hero-showcase-sub" data-tc="專為香港津校、直資及英小（EMI）設計 · 各級免費開放王牌第 1 關" data-sc="专为香港津校、直资及英小（EMI）设计 · 各级免费开放王牌第 1 关" data-en="Built for HK Aided, DSS &amp; EMI Primary Schools · Free Stage-1 Previews">專為香港津校、直資及英小（EMI）設計 · 各級免費開放王牌第 1 關</div>
 
-      <div class="hero-mini-stats">
-        <div class="hero-stat-tile is-gold">
+      <div class="hero-metric-matrix">
+        <div class="hero-stat-cell is-champagne">
           <strong class="sb-num" data-tc="80 單元" data-sc="80 单元" data-en="80 Units">80 單元</strong>
-          <span data-tc="EDB P1–P6 全覆蓋" data-sc="EDB P1–P6 全覆盖" data-en="Complete HK EDB P1–P6">EDB P1–P6 全覆蓋</span>
+          <span data-tc="EDB P1–P6 全覆蓋" data-sc="EDB P1–P6 全覆盖" data-en="Complete HK EDB">EDB P1–P6 全覆蓋</span>
         </div>
-        <div class="hero-stat-tile">
+        <div class="hero-stat-cell">
           <strong class="sb-num" data-tc="11,032 題" data-sc="11,032 题" data-en="11,032 Qs">11,032 題</strong>
           <span data-tc="100% 附提示詳解" data-sc="100% 附提示详解" data-en="100% Guided Hints">100% 附提示詳解</span>
         </div>
-        <div class="hero-stat-tile is-emerald">
+        <div class="hero-stat-cell is-champagne">
           <strong class="sb-num" data-tc="2,160+ 圖" data-sc="2,160+ 图" data-en="2,160+ SVGs">2,160+ 圖</strong>
-          <span data-tc="免費 A4 向量工作紙" data-sc="免费 A4 向量工作纸" data-en="Free Printable A4 Sheets">免費 A4 向量工作紙</span>
+          <span data-tc="免費 A4 向量工作紙" data-sc="免费 A4 向量工作纸" data-en="Free Printable A4">免費 A4 向量工作紙</span>
         </div>
-        <div class="hero-stat-tile">
-          <strong class="sb-num" data-tc="零廣告" data-sc="零广告" data-en="Zero Ads">零廣告</strong>
-          <span data-tc="Data Not Collected" data-sc="Data Not Collected" data-en="Data Not Collected">Data Not Collected</span>
+        <div class="hero-stat-cell">
+          <strong class="sb-num" data-tc="0 SDK" data-sc="0 SDK" data-en="0 SDK">0 SDK</strong>
+          <span data-tc="零廣告 · Data Not Collected" data-sc="零广告 · Data Not Collected" data-en="Zero Ads · Private">零廣告 · Data Not Collected</span>
         </div>
       </div>
 
       <div class="sb-qr-card hero-qr">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" role="img" aria-label="Scan to download Sobo Math on iOS App Store" shape-rendering="crispEdges"><rect width="39" height="39" rx="2" fill="#ffffff"/><path d="M5 5h7v1h-7zM14 5h4v1h-4zM21 5h4v1h-4zM27 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM20 6h3v1h-3zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h3v1h-3zM33 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM29 8h3v1h-3zM33 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM15 9h3v1h-3zM19 9h1v1h-1zM21 9h5v1h-5zM27 9h1v1h-1zM29 9h3v1h-3zM33 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h3v1h-3zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM33 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h7v1h-7zM14 12h1v1h-1zM20 12h2v1h-2zM23 12h3v1h-3zM5 13h5v1h-5zM11 13h4v1h-4zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM16 14h3v1h-3zM22 14h6v1h-6zM29 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h2v1h-2zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h2v1h-2zM18 17h1v1h-1zM22 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h3v1h-3zM16 18h3v1h-3zM21 18h9v1h-9zM33 18h1v1h-1zM8 19h1v1h-1zM10 19h4v1h-4zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h1v1h-1zM26 19h1v1h-1zM29 19h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM24 20h2v1h-2zM29 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h2v1h-2zM15 22h4v1h-4zM21 22h1v1h-1zM23 22h2v1h-2zM27 22h3v1h-3zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM32 24h1v1h-1zM5 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM18 25h2v1h-2zM22 25h1v1h-1zM25 25h5v1h-5zM31 25h3v1h-3zM13 26h1v1h-1zM15 26h3v1h-3zM21 26h1v1h-1zM25 26h1v1h-1zM29 26h5v1h-5zM5 27h7v1h-7zM13 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h3v1h-3zM5 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM29 28h1v1h-1zM32 28h1v1h-1zM5 29h1v1h-1zM7 29h3v1h-3zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h3v1h-3zM25 29h5v1h-5zM31 29h1v1h-1zM5 30h1v1h-1zM7 30h3v1h-3zM11 30h1v1h-1zM13 30h5v1h-5zM19 30h1v1h-1zM21 30h1v1h-1zM28 30h1v1h-1zM30 30h2v1h-2zM33 30h1v1h-1zM5 31h1v1h-1zM7 31h3v1h-3zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h4v1h-4zM23 31h3v1h-3zM27 31h6v1h-6zM5 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h3v1h-3zM32 32h1v1h-1zM5 33h7v1h-7zM13 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1z" fill="#0b1f36"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" role="img" aria-label="Scan to download Sobo Math on iOS App Store" shape-rendering="crispEdges"><rect width="39" height="39" rx="2" fill="#ffffff"/><path d="M5 5h7v1h-7zM14 5h4v1h-4zM21 5h4v1h-4zM27 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM20 6h3v1h-3zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h3v1h-3zM33 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM29 8h3v1h-3zM33 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM15 9h3v1h-3zM19 9h1v1h-1zM21 9h5v1h-5zM27 9h1v1h-1zM29 9h3v1h-3zM33 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h3v1h-3zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM33 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h7v1h-7zM14 12h1v1h-1zM20 12h2v1h-2zM23 12h3v1h-3zM5 13h5v1h-5zM11 13h4v1h-4zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM16 14h3v1h-3zM22 14h6v1h-6zM29 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h2v1h-2zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h2v1h-2zM18 17h1v1h-1zM22 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h3v1h-3zM16 18h3v1h-3zM21 18h9v1h-9zM33 18h1v1h-1zM8 19h1v1h-1zM10 19h4v1h-4zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h1v1h-1zM26 19h1v1h-1zM29 19h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM24 20h2v1h-2zM29 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h2v1h-2zM15 22h4v1h-4zM21 22h1v1h-1zM23 22h2v1h-2zM27 22h3v1h-3zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM32 24h1v1h-1zM5 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM18 25h2v1h-2zM22 25h1v1h-1zM25 25h5v1h-5zM31 25h3v1h-3zM13 26h1v1h-1zM15 26h3v1h-3zM21 26h1v1h-1zM25 26h1v1h-1zM29 26h5v1h-5zM5 27h7v1h-7zM13 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h3v1h-3zM5 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM29 28h1v1h-1zM32 28h1v1h-1zM5 29h1v1h-1zM7 29h3v1h-3zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h3v1h-3zM25 29h5v1h-5zM31 29h1v1h-1zM5 30h1v1h-1zM7 30h3v1h-3zM11 30h1v1h-1zM13 30h5v1h-5zM19 30h1v1h-1zM21 30h1v1h-1zM28 30h1v1h-1zM30 30h2v1h-2zM33 30h1v1h-1zM5 31h1v1h-1zM7 31h3v1h-3zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h4v1h-4zM23 31h3v1h-3zM27 31h6v1h-6zM5 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h3v1h-3zM32 32h1v1h-1zM5 33h7v1h-7zM13 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1z" fill="#0B1523"/></svg>
         <div>
           <b data-tc="iPhone / iPad 掃碼免費下載" data-sc="iPhone / iPad 扫码免费下载" data-en="Scan on iPhone / iPad">iPhone / iPad 掃碼免費下載</b>
-          <span data-tc="iOS App Store &amp; Android Google Play 雙平台上架 · 離線練習與 A4 弱項紙" data-sc="iOS App Store &amp; Android Google Play 双平台上架 · 离线练习与 A4 弱项纸" data-en="Free on iOS &amp; Android · Offline drills + A4 weak-spot sheets">iOS App Store &amp; Android Google Play 雙平台上架 · 離線練習與 A4 弱項紙</span>
+          <span data-tc="iOS App Store &amp; Android Google Play 雙平台上架 · 支援離線練習與 A4 弱項紙" data-sc="iOS App Store &amp; Android Google Play 双平台上架 · 支持离线练习与 A4 弱项纸" data-en="Free on iOS &amp; Android · Offline drills &amp; printable A4 sheets">iOS App Store &amp; Android Google Play 雙平台上架 · 支援離線練習與 A4 弱項紙</span>
         </div>
       </div>
     </aside>
   </div>
 </section>
 
-<main class="sb-wrap sb-wrap-lg">
-  <!-- P1-P6 Flagship Tactile Grade Switcher -->
+<main class="sb-wrap sb-wrap-lg home-main">
+  <!-- Architectural 4-Column Editorial Metrics Ribbon -->
+  <section class="proof-ribbon-wrap" aria-label="Key curriculum metrics">
+    <div class="sb-metrics-ribbon">
+      <div>
+        <span class="proof-cell-num is-gold sb-num" data-tc="2,897 題" data-sc="2,897 题" data-en="2,897 Qs">2,897 題</span>
+        <span class="proof-cell-title" data-tc="高小先列式・再作答" data-sc="高小先列式・再作答" data-en="Equation-First Guided">高小先列式・再作答</span>
+        <span class="proof-cell-desc" data-tc="先審題列式再計數，錯式即時拆解" data-sc="先审题列式再计数，错式即时拆解" data-en="Build the right equation before solving">先審題列式再計數，錯式即時拆解</span>
+      </div>
+      <div>
+        <span class="proof-cell-num sb-num" data-tc="1,348 題" data-sc="1,348 题" data-en="1,348 Qs">1,348 題</span>
+        <span class="proof-cell-title" data-tc="抓錯專練・直式小醫生" data-sc="抓错专练・直式小医生" data-en="Trap-Hunt &amp; Column Doctor">抓錯專練・直式小醫生</span>
+        <span class="proof-cell-desc" data-tc="涵蓋初小 634 題直式診錯與高小伏位" data-sc="涵盖初小 634 题直式诊错与高小伏位" data-en="634 P1–P3 column checks + exam traps">涵蓋初小 634 題直式診錯與高小伏位</span>
+      </div>
+      <div>
+        <span class="proof-cell-num sb-num" data-tc="48 小時" data-sc="48 小时" data-en="48 Hours">48 小時</span>
+        <span class="proof-cell-title" data-tc="防遺忘延遲驗收" data-sc="防遗忘延迟验收" data-en="Delayed Retention Check">防遺忘延遲驗收</span>
+        <span class="proof-cell-desc" data-tc="過關後隔日驗收，確認真掌握才達標" data-sc="过关后隔日验收，确认真掌握才达标" data-en="Spaced re-checks verify lasting mastery">過關後隔日驗收，確認真掌握才達標</span>
+      </div>
+      <div>
+        <span class="proof-cell-num sb-num" data-tc="4 孩共用" data-sc="4 孩共用" data-en="4 Profiles">4 孩共用</span>
+        <span class="proof-cell-title" data-tc="三語讀題・HK EMI 英數" data-sc="三语读题・HK EMI 英数" data-en="Trilingual + HK EMI">三語讀題・HK EMI 英數</span>
+        <span class="proof-cell-desc" data-tc="配 3 秒家長交機卡與 iOS 家人共享" data-sc="配 3 秒家长交机卡与 iOS 家人共享" data-en="3s parent handoff &amp; Apple Family Sharing">配 3 秒家長交機卡與 iOS 家人共享</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 · Architectural P1–P6 Grade Switcher -->
   <section class="sb-card sb-section grade-hub" id="homeGradeHub" data-testid="home-grade-switcher">
     <div class="grade-hub-head">
       <div>
-        <span class="sb-section-eyebrow is-emerald" data-tc="🎯 家長 5 秒揀年級 · 直達該級必考重點、速測與免費工作紙" data-sc="🎯 家长 5 秒选年级 · 直达该级必考重点、速测与免费工作纸" data-en="🎯 Pick Your Child's Grade · Instant Checkup, Worksheets &amp; Visual Labs">🎯 家長 5 秒揀年級 · 直達該級必考重點、速測與免費工作紙</span>
+        <div class="chapter-meta">
+          <span class="sb-index-num">01</span>
+          <span class="chapter-eyebrow" data-tc="按年級直達核心課題、速測與免費工作紙" data-sc="按年级直达核心课题、速测与免费工作纸" data-en="GRADE NAVIGATOR · CHECKUP, WORKSHEETS &amp; LABS">按年級直達核心課題、速測與免費工作紙</span>
+        </div>
         <h2 data-tc="你小朋友現正讀哪一年級？" data-sc="你小朋友现正读哪一年级？" data-en="Which grade is your child in?">你小朋友現正讀哪一年級？</h2>
       </div>
-      <span class="grade-hub-hint" data-tc="切換年級同步更新下方免費試玩題 ↓" data-sc="切换年级同步更新下方免费试玩题 ↓" data-en="Switching grades also updates the live sample question below ↓">切換年級同步更新下方免費試玩題 ↓</span>
+      <span class="grade-hub-hint" data-tc="切換年級同步更新下方免費試玩題" data-sc="切换年级同步更新下方免费试玩题" data-en="Switching grades updates the live sample question below">切換年級同步更新下方免費試玩題</span>
     </div>
 
     <div class="g-tabs" id="gradeHubTabs" role="tablist" aria-label="Primary 1 to 6 grade switcher">
-      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P1" data-testid="home-grade-P1"><span><i class="g-tab-dot" aria-hidden="true"></i>🌱 小一</span><small class="sb-num">P1 · 11單元</small></button>
-      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P2" data-testid="home-grade-P2"><span><i class="g-tab-dot" aria-hidden="true"></i>💎 小二</span><small class="sb-num">P2 · 15單元</small></button>
-      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P3" data-testid="home-grade-P3"><span><i class="g-tab-dot" aria-hidden="true"></i>🌈 小三</span><small class="sb-num">P3 · 13單元</small></button>
-      <button type="button" class="g-tab active" role="tab" aria-selected="true" data-grade="P4" data-testid="home-grade-P4"><span><i class="g-tab-dot" aria-hidden="true"></i>🌲 小四</span><small class="sb-num">P4 · 14單元</small></button>
-      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P5" data-testid="home-grade-P5"><span><i class="g-tab-dot" aria-hidden="true"></i>🏝️ 小五</span><small class="sb-num">P5 · 12單元</small></button>
-      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P6" data-testid="home-grade-P6"><span><i class="g-tab-dot" aria-hidden="true"></i>👑 小六</span><small class="sb-num">P6 · 呈分試</small></button>
+      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P1" data-testid="home-grade-P1"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span>P1 小一</span></span><small class="sb-num">11 單元</small></button>
+      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P2" data-testid="home-grade-P2"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span>P2 小二</span></span><small class="sb-num">15 單元</small></button>
+      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P3" data-testid="home-grade-P3"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span>P3 小三</span></span><small class="sb-num">13 單元</small></button>
+      <button type="button" class="g-tab active" role="tab" aria-selected="true" data-grade="P4" data-testid="home-grade-P4"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span>P4 小四</span></span><small class="sb-num">14 單元</small></button>
+      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P5" data-testid="home-grade-P5"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span>P5 小五</span></span><small class="sb-num">12 單元</small></button>
+      <button type="button" class="g-tab" role="tab" aria-selected="false" data-grade="P6" data-testid="home-grade-P6"><span class="g-tab-top"><i class="g-tab-dot" aria-hidden="true"></i><span>P6 小六</span></span><small class="sb-num">呈分試</small></button>
     </div>
 
     <div class="g-panel" id="gradeHubPanel"></div>
   </section>
 
-  <!-- Upgraded Interactive Inline 1-Question Tryout (Preserves Gate 53/72 verbatim) -->
+  <!-- 02 · Interactive 2-Step Inline Tryout (Preserves Gate 53/72 verbatim) -->
   <section class="sb-card sb-section sb-reveal inline-try" id="homeInlineTry" data-testid="home-inline-try-widget">
     <div class="inline-try-head">
       <div>
-        <span class="sb-section-eyebrow is-gold" data-tc="⚡ 15 秒即時體驗 Sobo Math 皇牌功能：先列式・再作答（覆蓋 P1–P6）" data-sc="⚡ 15 秒即时体验 Sobo Math 皇牌功能：先列式・再作答（覆盖 P1–P6）" data-en="⚡ 15-Sec Live Tryout: Step-by-Step Maths (P1–P6)">⚡ 15 秒即時體驗 Sobo Math 皇牌功能：先列式・再作答（覆蓋 P1–P6）</span>
-        <h2 class="inline-try-title" data-tc="免下載，先試 1 題香港考試最易失分題！（點擊上方年級同步切換）" data-sc="免下载，先试 1 题香港考试最易失分题！（点击上方年级同步切换）" data-en="No download needed — try 1 real HK exam-trap question right now!">免下載，先試 1 題香港考試最易失分題！（點擊上方年級同步切換）</h2>
+        <div class="chapter-meta">
+          <span class="sb-index-num">02</span>
+          <span class="chapter-eyebrow" data-tc="15 秒即時體驗 · 先列式・再作答（覆蓋 P1–P6）" data-sc="15 秒即时体验 · 先列式・再作答（覆盖 P1–P6）" data-en="15-SECOND LIVE TRYOUT · STEP-BY-STEP MATHS (P1–P6)">15 秒即時體驗 · 先列式・再作答（覆蓋 P1–P6）</span>
+        </div>
+        <h2 class="inline-try-title" data-tc="免下載，先試 1 題香港考試最易失分題" data-sc="免下载，先试 1 题香港考试最易失分题" data-en="No download needed — try 1 real HK exam-trap question">免下載，先試 1 題香港考試最易失分題</h2>
       </div>
       <button type="button" class="sb-btn-surface sb-btn-sm" id="inlineTrySwitchBtn">換下一題（P5）→</button>
     </div>
 
     <div class="inline-try-steps-bar" aria-hidden="true">
       <span class="inline-step-chip is-active" id="inlineStepPill1" data-tc="步驟 1 · 先列式審題" data-sc="步骤 1 · 先列式审题" data-en="Step 1 · Equation First">步驟 1 · 先列式審題</span>
-      <span>→</span>
+      <span class="inline-step-rule"></span>
       <span class="inline-step-chip" id="inlineStepPill2" data-tc="步驟 2 · 計算答案" data-sc="步骤 2 · 计算答案" data-en="Step 2 · Solve">步驟 2 · 計算答案</span>
     </div>
 
-    <div class="inline-try-q sb-pattern-notebook" id="inlineTryQuestion"></div>
+    <div class="inline-try-q" id="inlineTryQuestion"></div>
     <div class="inline-try-step" id="inlineTryStepLabel"></div>
     <div class="inline-try-opts" id="inlineTryOpts"></div>
     <div class="inline-try-fb" id="inlineTryFb"></div>
@@ -1170,10 +1380,13 @@ h1, h2 {
     </div>
   </section>
 
-  <!-- Real App Preview Device Frames -->
+  <!-- 03 · Product Craft & Museum-Lit Device Frames -->
   <section class="sb-section sb-reveal">
     <div class="sb-section-head">
-      <span class="sb-section-eyebrow" data-tc="📱 真實 App 介面一覽" data-sc="📱 真实 App 界面一览" data-en="📱 Inside the Sobo Math App">📱 真實 App 介面一覽</span>
+      <div class="chapter-meta">
+        <span class="sb-index-num">03</span>
+        <span class="chapter-eyebrow" data-tc="真實 APP 介面與教學設計" data-sc="真实 APP 界面与教学设计" data-en="PRODUCT CRAFT · INSIDE SOBO MATH">真實 APP 介面與教學設計</span>
+      </div>
       <h2 class="sb-section-title" data-tc="為什麼香港家長放心讓孩子用 Sobo Math？" data-sc="为什么香港家长放心让孩子用 Sobo Math？" data-en="Why Hong Kong Parents Trust Sobo Math">為什麼香港家長放心讓孩子用 Sobo Math？</h2>
       <p class="sb-section-sub" data-tc="不是盲目刷選擇題——真正教懂孩子怎樣審題、列式、計數與避開失分陷阱，過關 3 秒家長即知學懂甚麼" data-sc="不是盲目刷选择题——真正教懂孩子怎样审题、列式、计数与避开失分陷阱，过关 3 秒家长即知学懂什么" data-en="Not blind multiple-choice drilling — builds real equation-first thinking, trap awareness, and instant 3-second parent summaries">不是盲目刷選擇題——真正教懂孩子怎樣審題、列式、計數與避開失分陷阱，過關 3 秒家長即知學懂甚麼</p>
     </div>
@@ -1186,9 +1399,9 @@ h1, h2 {
             <img src="preview-guided.jpg" alt="先列式再作答拆步引導畫面">
           </div>
         </div>
-        <span class="app-shot-num sb-num">01</span>
-        <h3 data-tc="1. 先列式・再作答 ＋ 1,348 題抓錯" data-sc="1. 先列式・再作答 ＋ 1,348 题抓错" data-en="1. Equation-First + 1,348 Trap-Hunts">1. 先列式・再作答 ＋ 1,348 題抓錯</h3>
-        <p data-tc="高小 2,897 題應用題先選算式再計算、即時拆解錯式；全小學更設 1,348 題抓錯專練（含初小直式小醫生），戒掉亂撞加減乘除。" data-sc="高小 2,897 题应用题先选算式再计算、即时拆解错式；全小学更设 1,348 题抓错专练（含初小直式小医生），戒掉乱撞加减乘除。" data-en="2,897 guided equation-first word problems plus 1,348 trap-hunt drills (including P1–P3 Column Doctor) stop random guessing.">高小 2,897 題應用題先選算式再計算、即時拆解錯式；全小學更設 1,348 題抓錯專練（含初小直式小醫生），戒掉亂撞加減乘除。</p>
+        <span class="sb-index-num">01</span>
+        <h3 data-tc="先列式・再作答 ＋ 1,348 題抓錯" data-sc="先列式・再作答 ＋ 1,348 题抓错" data-en="Equation-First + 1,348 Trap-Hunts">先列式・再作答 ＋ 1,348 題抓錯</h3>
+        <p data-tc="高小 2,897 題先列式應用題先選算式再計算、即時拆解錯式；全小學更設 1,348 題抓錯專練（含初小直式小醫生），戒掉亂撞加減乘除。" data-sc="高小 2,897 题先列式应用题先选算式再计算、即时拆解错式；全小学更设 1,348 题抓错专练（含初小直式小医生），戒掉乱撞加减乘除。" data-en="2,897 guided equation-first word problems plus 1,348 trap-hunt drills (including P1–P3 Column Doctor) stop random guessing.">高小 2,897 題先列式應用題先選算式再計算、即時拆解錯式；全小學更設 1,348 題抓錯專練（含初小直式小醫生），戒掉亂撞加減乘除。</p>
       </article>
 
       <article class="sb-card sb-card-hover app-shot-card">
@@ -1198,8 +1411,8 @@ h1, h2 {
             <img src="preview-hint.jpg" alt="2段式不洩底提示與分數鍵盤">
           </div>
         </div>
-        <span class="app-shot-num sb-num">02</span>
-        <h3 data-tc="2. 不洩底提示 ＋ 48h 防遺忘驗收" data-sc="2. 不泄底提示 ＋ 48h 防遗忘验收" data-en="2. Zero-Spoiler Hints + 48h Retention">2. 不洩底提示 ＋ 48h 防遺忘驗收</h3>
+        <span class="sb-index-num">02</span>
+        <h3 data-tc="不洩底提示 ＋ 48h 防遺忘驗收" data-sc="不泄底提示 ＋ 48h 防遗忘验收" data-en="Zero-Spoiler Hints + 48h Retention">不洩底提示 ＋ 48h 防遺忘驗收</h3>
         <p data-tc="11,032 題 100% 配備漸進提示與分步詳解；高小配 48 小時防遺忘延遲驗收，確認真掌握才標記達標，避免教完即忘。" data-sc="11,032 题 100% 配备渐进提示与分步详解；高小配 48 小时防遗忘延迟验收，确认真掌握才标记达标，避免教完即忘。" data-en="100% of 11,032 questions feature two-tier hints &amp; worked steps, plus 48h delayed retention checks to verify lasting mastery.">11,032 題 100% 配備漸進提示與分步詳解；高小配 48 小時防遺忘延遲驗收，確認真掌握才標記達標，避免教完即忘。</p>
       </article>
 
@@ -1210,8 +1423,8 @@ h1, h2 {
             <img src="preview-worksheet.jpg" alt="家長報告與離線A4弱項練習紙">
           </div>
         </div>
-        <span class="app-shot-num sb-num">03</span>
-        <h3 data-tc="3. 3 秒交機卡 ＋ A4 弱項練習紙" data-sc="3. 3 秒交机卡 ＋ A4 弱项练习纸" data-en="3. 3s Parent Handoff + A4 Weak Sheets">3. 3 秒交機卡 ＋ A4 弱項練習紙</h3>
+        <span class="sb-index-num">03</span>
+        <h3 data-tc="3 秒交機卡 ＋ A4 弱項練習紙" data-sc="3 秒交机卡 ＋ A4 弱项练习纸" data-en="3s Parent Handoff + A4 Weak Sheets">3 秒交機卡 ＋ A4 弱項練習紙</h3>
         <p data-tc="每關完成即彈出「3 秒家長速覽＋今晚 1 分鐘餐桌陪玩題」；家長報告一鍵列印附草稿區與獨立答案頁的 A4 弱項紙，考前補底最省心。" data-sc="每关完成即弹出“3 秒家长速览＋今晚 1 分钟餐桌陪玩题”；家长报告一键打印附草稿区与独立答案页的 A4 弱项纸，考前补底最省心。" data-en="Every cleared stage gives parents a 3-second skill summary + 1-min dinner tip, plus one-tap printable A4 weak-spot sheets.">每關完成即彈出「3 秒家長速覽＋今晚 1 分鐘餐桌陪玩題」；家長報告一鍵列印附草稿區與獨立答案頁的 A4 弱項紙，考前補底最省心。</p>
       </article>
     </div>
@@ -1220,8 +1433,8 @@ h1, h2 {
   <!-- Museum-Grade Top 5 "Game Beats Paper" Visual Gallery -->
   <section class="sb-section sb-reveal gvp-gallery" id="homeGameVsPaper" data-testid="home-game-vs-paper">
     <div class="sb-section-head">
-      <span class="sb-section-eyebrow is-gold" data-tc="🏆 TOP 5 王牌互動實驗室 · 瀏覽器免下載即時試玩" data-sc="🏆 TOP 5 王牌互动实验室 · 浏览器免下载即时试玩" data-en="🏆 TOP 5 FLAGSHIP VISUAL LABS · PLAY IN BROWSER">🏆 TOP 5 王牌互動實驗室 · 瀏覽器免下載即時試玩</span>
-      <h2 class="sb-section-title" data-tc="⚡ 為什麼小孩用 Sobo 比做紙本練習更易開竅？" data-sc="⚡ 为什么小孩用 Sobo 比做纸本练习更易开窍？" data-en="⚡ Why Kids Click Faster on Sobo Than Paper Drills">⚡ 為什麼小孩用 Sobo 比做紙本練習更易開竅？</h2>
+      <span class="sb-section-eyebrow is-gold" data-tc="TOP 5 王牌互動實驗室 · 瀏覽器免下載即時試玩" data-sc="TOP 5 王牌互动实验室 · 浏览器免下载即时试玩" data-en="TOP 5 FLAGSHIP VISUAL LABS · PLAY IN BROWSER">TOP 5 王牌互動實驗室 · 瀏覽器免下載即時試玩</span>
+      <h2 class="sb-section-title" data-tc="為什麼小孩用 Sobo 比做紙本練習更易開竅？" data-sc="为什么小孩用 Sobo 比做纸本练习更易开窍？" data-en="Why Kids Click Faster on Sobo Than Paper Drills">為什麼小孩用 Sobo 比做紙本練習更易開竅？</h2>
       <p class="sb-section-sub" data-tc="從香港 P1–P6 全 80 單元精選 Top 5「紙本講極唔明、30 秒一玩即開竅」王牌教具，免下載免費試玩：" data-sc="从香港 P1–P6 全 80 单元精选 Top 5“纸本讲极不明、30 秒一玩即开窍”王牌教具，免下载免费试玩：" data-en="Try our Top 5 browser-playable visual labs from P1–P6 right now — zero download:">從香港 P1–P6 全 80 單元精選 Top 5「紙本講極唔明、30 秒一玩即開竅」王牌教具，免下載免費試玩：</p>
     </div>
 
@@ -1229,102 +1442,126 @@ h1, h2 {
       <article class="gvp-card">
         <div class="gvp-card-top">
           <span class="sb-pill sb-grade-p6">小六 6N1</span>
-          <span style="font-size:0.73rem;font-weight:800;color:var(--sb-muted)" class="sb-num">LAB 01</span>
+          <span class="gvp-lab-code">LAB 01</span>
         </div>
-        <div class="gvp-svg-stage sb-pattern-dots">
-          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><rect x="4" y="10" width="112" height="20" rx="4" fill="#1d63b8"/><text x="60" y="24" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">0.65 × 7</text><rect x="120" y="10" width="56" height="20" rx="4" fill="#059669"/><text x="148" y="24" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">45→0.45</text></svg>
+        <div class="gvp-svg-stage">
+          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><rect x="4" y="10" width="112" height="20" rx="4" fill="#184A7A"/><text x="60" y="24" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">0.65 × 7</text><rect x="120" y="10" width="56" height="20" rx="4" fill="#0E4D3B"/><text x="148" y="24" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">45→0.45</text></svg>
         </div>
-        <h3 data-tc="🔬 小數除法餘數放大鏡" data-sc="🔬 小数除法余数放大镜" data-en="🔬 Decimal Remainder Zoom">🔬 小數除法餘數放大鏡</h3>
+        <h3 data-tc="小數除法餘數放大鏡" data-sc="小数除法余数放大镜" data-en="Decimal Remainder Zoom">小數除法餘數放大鏡</h3>
         <div class="gvp-compare">
           <div class="gvp-paper" data-tc="紙本盲點：500 ÷ 65 餘 45，以為剩 45 米" data-sc="纸本盲点：500 ÷ 65 余 45，以为剩 45 米" data-en="Paper trap: 500 ÷ 65 leaves 45 — kids think 45 m remains">紙本盲點：500 ÷ 65 餘 45，以為剩 45 米</div>
           <div class="gvp-sobo" data-tc="Sobo 開竅：切換 ×100 與原長，親手左移還原 0.45 米" data-sc="Sobo 开窍：切换 ×100 与原长，亲手左移还原 0.45 米" data-en="Sobo aha: Toggle ×100 vs real scale to restore 0.45 m">Sobo 開竅：切換 ×100 與原長，親手左移還原 0.45 米</div>
         </div>
-        <a class="sb-btn-cobalt sb-btn-sm gvp-cta" href="try.html#hero-u27" data-tc="30 秒免下載試玩 →" data-sc="30 秒免下载试玩 →" data-en="Play in 30 Secs →">30 秒免下載試玩 →</a>
+        <a class="sb-btn-surface sb-btn-sm gvp-cta" href="try.html#hero-u27">
+          <span data-tc="30 秒免下載試玩" data-sc="30 秒免下载试玩" data-en="Play in 30 Secs">30 秒免下載試玩</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
       </article>
 
       <article class="gvp-card">
         <div class="gvp-card-top">
           <span class="sb-pill sb-grade-p6">小六 6D4</span>
-          <span style="font-size:0.73rem;font-weight:800;color:var(--sb-muted)" class="sb-num">LAB 02</span>
+          <span class="gvp-lab-code">LAB 02</span>
         </div>
-        <div class="gvp-svg-stage sb-pattern-dots">
-          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><line x1="18" y1="36" x2="172" y2="36" stroke="#64748b" stroke-width="1.5"/><rect x="28" y="6" width="22" height="30" rx="3" fill="#dc2626"/><rect x="56" y="30" width="22" height="6" rx="2" fill="#fca5a5"/><text x="95" y="24" text-anchor="middle" font-size="11" font-weight="900" fill="#1d63b8">→</text><rect x="112" y="10" width="22" height="26" rx="3" fill="#1d63b8"/><rect x="140" y="15" width="22" height="21" rx="3" fill="#f59e0b"/></svg>
+        <div class="gvp-svg-stage">
+          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><line x1="18" y1="36" x2="172" y2="36" stroke="#526173" stroke-width="1.4"/><rect x="28" y="6" width="22" height="30" rx="3" fill="#8E2424"/><rect x="56" y="30" width="22" height="6" rx="2" fill="#D9A8A8"/><text x="95" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#0B1523">→</text><rect x="112" y="10" width="22" height="26" rx="3" fill="#184A7A"/><rect x="140" y="15" width="22" height="21" rx="3" fill="#BD9344"/></svg>
         </div>
-        <h3 data-tc="📊 統計誤用拉回 0 軸" data-sc="📊 统计误用拉回 0 轴" data-en="📊 Zero-Axis Chart Fix">📊 統計誤用拉回 0 軸</h3>
+        <h3 data-tc="統計誤用拉回 0 軸" data-sc="统计误用拉回 0 轴" data-en="Zero-Axis Chart Fix">統計誤用拉回 0 軸</h3>
         <div class="gvp-compare">
           <div class="gvp-paper" data-tc="紙本盲點：截斷縱軸令 A 看起來高 5 倍" data-sc="纸本盲点：截断纵轴令 A 看起来高 5 倍" data-en="Paper trap: Truncated y-axis makes A look 5× taller">紙本盲點：截斷縱軸令 A 看起來高 5 倍</div>
           <div class="gvp-sobo" data-tc="Sobo 開竅：親手把起點從 50 拖回 0，倍數縮回 1.23×" data-sc="Sobo 开窍：亲手把起点从 50 拖回 0，倍数缩回 1.23×" data-en="Sobo aha: Drag the baseline from 50 to 0 and watch 1.23× appear">Sobo 開竅：親手把起點從 50 拖回 0，倍數縮回 1.23×</div>
         </div>
-        <a class="sb-btn-cobalt sb-btn-sm gvp-cta" href="try.html#hero-u41" data-tc="30 秒免下載試玩 →" data-sc="30 秒免下载试玩 →" data-en="Play in 30 Secs →">30 秒免下載試玩 →</a>
+        <a class="sb-btn-surface sb-btn-sm gvp-cta" href="try.html#hero-u41">
+          <span data-tc="30 秒免下載試玩" data-sc="30 秒免下载试玩" data-en="Play in 30 Secs">30 秒免下載試玩</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
       </article>
 
       <article class="gvp-card">
         <div class="gvp-card-top">
           <span class="sb-pill sb-grade-p5">小五 5N2</span>
-          <span style="font-size:0.73rem;font-weight:800;color:var(--sb-muted)" class="sb-num">LAB 03</span>
+          <span class="gvp-lab-code">LAB 03</span>
         </div>
-        <div class="gvp-svg-stage sb-pattern-dots">
-          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><rect x="6" y="10" width="76" height="22" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/><rect x="6" y="10" width="38" height="22" rx="3" fill="#f59e0b"/><line x1="44" y1="9" x2="44" y2="33" stroke="#0f172a" stroke-width="2.5"/><text x="90" y="25" text-anchor="middle" font-size="12" font-weight="900" fill="#0b1f36">+</text><rect x="98" y="10" width="76" height="22" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/><rect x="98" y="10" width="25" height="22" rx="3" fill="#38bdf8"/><line x1="123" y1="9" x2="123" y2="33" stroke="#0f172a" stroke-width="2.5"/><line x1="149" y1="9" x2="149" y2="33" stroke="#0f172a" stroke-width="2.5"/></svg>
+        <div class="gvp-svg-stage">
+          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><rect x="6" y="10" width="76" height="22" rx="4" fill="#F3F1EC" stroke="#2B3A4E" stroke-width="1.4"/><rect x="6" y="10" width="38" height="22" rx="3" fill="#BD9344"/><line x1="44" y1="9" x2="44" y2="33" stroke="#0B1523" stroke-width="2"/><text x="90" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#0B1523">+</text><rect x="98" y="10" width="76" height="22" rx="4" fill="#F3F1EC" stroke="#2B3A4E" stroke-width="1.4"/><rect x="98" y="10" width="25" height="22" rx="3" fill="#184A7A"/><line x1="123" y1="9" x2="123" y2="33" stroke="#0B1523" stroke-width="2"/><line x1="149" y1="9" x2="149" y2="33" stroke="#0B1523" stroke-width="2"/></svg>
         </div>
-        <h3 data-tc="🍰 保留原切線通分烤盤" data-sc="🍰 保留原切线通分烤盘" data-en="🍰 Cut-Line Common Denom Pan">🍰 保留原切線通分烤盤</h3>
+        <h3 data-tc="保留原切線通分烤盤" data-sc="保留原切线通分烤盘" data-en="Cut-Line Common Denom Pan">保留原切線通分烤盤</h3>
         <div class="gvp-compare">
           <div class="gvp-paper" data-tc="紙本盲點：偷懶寫 1/2 + 1/3 = 2/5" data-sc="纸本盲点：偷懒写 1/2 + 1/3 = 2/5" data-en="Paper trap: Adding tops &amp; bottoms to write 1/2 + 1/3 = 2/5">紙本盲點：偷懶寫 1/2 + 1/3 = 2/5</div>
           <div class="gvp-sobo" data-tc="Sobo 開竅：切 5 格即現錯位破綻，切 6 格對齊合出 5/6" data-sc="Sobo 开窍：切 5 格即现错位破绽，切 6 格对齐合出 5/6" data-en="Sobo aha: 5-slice mismatch exposes the myth; 6 slices align into 5/6">Sobo 開竅：切 5 格即現錯位破綻，切 6 格對齊合出 5/6</div>
         </div>
-        <a class="sb-btn-cobalt sb-btn-sm gvp-cta" href="try.html#hero-u16" data-tc="30 秒免下載試玩 →" data-sc="30 秒免下载试玩 →" data-en="Play in 30 Secs →">30 秒免下載試玩 →</a>
+        <a class="sb-btn-surface sb-btn-sm gvp-cta" href="try.html#hero-u16">
+          <span data-tc="30 秒免下載試玩" data-sc="30 秒免下载试玩" data-en="Play in 30 Secs">30 秒免下載試玩</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
       </article>
 
       <article class="gvp-card">
         <div class="gvp-card-top">
           <span class="sb-pill sb-grade-p3">小三 3S2</span>
-          <span style="font-size:0.73rem;font-weight:800;color:var(--sb-muted)" class="sb-num">LAB 04</span>
+          <span class="gvp-lab-code">LAB 04</span>
         </div>
-        <div class="gvp-svg-stage sb-pattern-dots">
-          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><line x1="12" y1="34" x2="76" y2="34" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="28" x2="40" y2="28" stroke="#d97706" stroke-width="3" stroke-linecap="round"/><line x1="42" y1="28" x2="76" y2="28" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><polygon points="112,34 166,34 134,8" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/></svg>
+        <div class="gvp-svg-stage">
+          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><line x1="12" y1="34" x2="76" y2="34" stroke="#0B1523" stroke-width="2.6" stroke-linecap="round"/><line x1="12" y1="28" x2="40" y2="28" stroke="#9C752E" stroke-width="2.6" stroke-linecap="round"/><line x1="42" y1="28" x2="76" y2="28" stroke="#D2AE68" stroke-width="2.6" stroke-linecap="round"/><polygon points="112,34 166,34 134,8" fill="#DFECE6" stroke="#0E4D3B" stroke-width="2.2"/></svg>
         </div>
-        <h3 data-tc="📐 三角形餘弦三棒實測" data-sc="📐 三角形余弦三棒实测" data-en="📐 3-Stick Cosine Triangle Lab">📐 三角形餘弦三棒實測</h3>
+        <h3 data-tc="三角形餘弦三棒實測" data-sc="三角形余弦三棒实测" data-en="3-Stick Cosine Triangle Lab">三角形餘弦三棒實測</h3>
         <div class="gvp-compare">
           <div class="gvp-paper" data-tc="紙本盲點：死背口訣，不懂為何 3-4-7 拼不成" data-sc="纸本盲点：死背口诀，不懂为何 3-4-7 拼不成" data-en="Paper trap: Memorising rules without seeing why 3-4-7 collapses flat">紙本盲點：死背口訣，不懂為何 3-4-7 拼不成</div>
           <div class="gvp-sobo" data-tc="Sobo 開竅：3-4-7 啪一聲壓平、3-4-5 彈起直角" data-sc="Sobo 开窍：3-4-7 啪一声压平、3-4-5 弹起直角" data-en="Sobo aha: 3-4-7 snaps flat instantly while 3-4-5 pops into a right angle">Sobo 開竅：3-4-7 啪一聲壓平、3-4-5 彈起直角</div>
         </div>
-        <a class="sb-btn-cobalt sb-btn-sm gvp-cta" href="try.html#hero-u152" data-tc="30 秒免下載試玩 →" data-sc="30 秒免下载试玩 →" data-en="Play in 30 Secs →">30 秒免下載試玩 →</a>
+        <a class="sb-btn-surface sb-btn-sm gvp-cta" href="try.html#hero-u152">
+          <span data-tc="30 秒免下載試玩" data-sc="30 秒免下载试玩" data-en="Play in 30 Secs">30 秒免下載試玩</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
       </article>
 
       <article class="gvp-card">
         <div class="gvp-card-top">
           <span class="sb-pill sb-grade-p2">小二 2S3</span>
-          <span style="font-size:0.73rem;font-weight:800;color:var(--sb-muted)" class="sb-num">LAB 05</span>
+          <span class="gvp-lab-code">LAB 05</span>
         </div>
-        <div class="gvp-svg-stage sb-pattern-dots">
-          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><circle cx="90" cy="21" r="17" fill="#eff6ff" stroke="#1d63b8" stroke-width="1.8" stroke-dasharray="3,2"/><rect x="112" y="13" width="22" height="16" rx="4" fill="#dc2626"/><text x="123" y="24" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">北N</text><polygon points="90,32 84,14 90,18 96,14" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/></svg>
+        <div class="gvp-svg-stage">
+          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><circle cx="90" cy="21" r="17" fill="#F2F5F9" stroke="#184A7A" stroke-width="1.6" stroke-dasharray="3,2"/><rect x="112" y="13" width="24" height="16" rx="4" fill="#8E2424"/><text x="124" y="24" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">北N</text><polygon points="90,32 84,14 90,18 96,14" fill="#BD9344" stroke="#6E4F18" stroke-width="1"/></svg>
         </div>
-        <h3 data-tc="🧭 旋北地圖＋小寶轉身" data-sc="🧭 旋北地图＋小宝转身" data-en="🧭 Rotating Park Compass">🧭 旋北地圖＋小寶轉身</h3>
+        <h3 data-tc="旋北地圖＋小寶轉身" data-sc="旋北地图＋小宝转身" data-en="Rotating Park Compass">旋北地圖＋小寶轉身</h3>
         <div class="gvp-compare">
           <div class="gvp-paper" data-tc="紙本盲點：只背上北下南，面向南搵錯左邊" data-sc="纸本盲点：只背上北下南，面向南找错左边" data-en="Paper trap: Memorising North-up makes South-facing left/right impossible">紙本盲點：只背上北下南，面向南搵錯左邊</div>
           <div class="gvp-sobo" data-tc="Sobo 開竅：整幅公園地圖旋轉 90°＋轉動小寶，即時鎖定左方" data-sc="Sobo 开窍：整幅公园地图旋转 90°＋转动小宝，即时锁定左方" data-en="Sobo aha: Rotate the whole park 90° &amp; turn Sobo to lock onto left/right">Sobo 開竅：整幅公園地圖旋轉 90°＋轉動小寶，即時鎖定左方</div>
         </div>
-        <a class="sb-btn-cobalt sb-btn-sm gvp-cta" href="try.html#hero-u133" data-tc="30 秒免下載試玩 →" data-sc="30 秒免下载试玩 →" data-en="Play in 30 Secs →">30 秒免下載試玩 →</a>
+        <a class="sb-btn-surface sb-btn-sm gvp-cta" href="try.html#hero-u133">
+          <span data-tc="30 秒免下載試玩" data-sc="30 秒免下载试玩" data-en="Play in 30 Secs">30 秒免下載試玩</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
       </article>
     </div>
   </section>
 
-  <!-- Exam Pack Editorial Callout Banner -->
-  <section class="sb-card sb-card-warm sb-section sb-reveal exam-pack-banner">
+  <!-- 04 · Exam Pack Atelier Spotlight -->
+  <section class="sb-card sb-card-champagne sb-section sb-reveal exam-pack-banner">
     <div class="exam-pack-copy">
-      <span class="sb-pill sb-pill-gold" data-tc="📄 免費 A4 測考工具 · 免註冊無浮水印" data-sc="📄 免费 A4 测考工具 · 免注册无水印" data-en="📄 Free A4 Exam Tool · No Sign-up · No Watermarks">📄 免費 A4 測考工具 · 免註冊無浮水印</span>
-      <h2 data-tc="📝 校內測驗／考試快到了？免費自訂「跨單元 A4 合併溫習卷」！" data-sc="📝 校内测验／考试快到了？免费自订“跨单元 A4 合并温习卷”！" data-en="📝 School Exam Coming Up? Build a Free Multi-Unit A4 Revision Paper!">📝 校內測驗／考試快到了？免費自訂「跨單元 A4 合併溫習卷」！</h2>
-      <p data-tc="免註冊、無浮水印！自由勾選學校考核的 2–6 個單元（內置小六呈分試、小五下學期、小一至小四一鍵預設組合），即時合併列印 8–16 題附向量圖表與獨立詳解答案頁的 A4 模擬溫習卷。" data-sc="免注册、无水印！自由勾选学校考核的 2–6 个单元（内置小六呈分试、小五下学期、小一至小四一键预设组合），即时合并打印 8–16 题附向量图表与独立详解答案页的 A4 模拟温习卷。" data-en="Pick 2–6 units from your child's exam syllabus (or 1-tap HK P1–P6 exam presets) to generate a crisp printable A4 mock revision paper with vector diagrams and separate worked solutions.">免註冊、無浮水印！自由勾選學校考核的 2–6 個單元（內置小六呈分試、小五下學期、小一至小四一鍵預設組合），即時合併列印 8–16 題附向量圖表與獨立詳解答案頁的 A4 模擬溫習卷。</p>
+      <div class="chapter-meta">
+        <span class="sb-index-num">04</span>
+        <span class="chapter-eyebrow" data-tc="免費 A4 測考組卷工具 · 免註冊無浮水印" data-sc="免费 A4 测考组卷工具 · 免注册无水印" data-en="FREE A4 EXAM ATELIER · NO SIGN-UP · NO WATERMARKS">免費 A4 測考組卷工具 · 免註冊無浮水印</span>
+      </div>
+      <h2 data-tc="校內測驗／考試快到了？免費自訂「跨單元 A4 合併溫習卷」" data-sc="校内测验／考试快到了？免费自订“跨单元 A4 合并温习卷”" data-en="School Exam Coming Up? Build a Free Multi-Unit A4 Revision Paper">校內測驗／考試快到了？免費自訂「跨單元 A4 合併溫習卷」</h2>
+      <p data-tc="免註冊、無浮水印。自由勾選學校考核的 2–6 個單元（內置小六呈分試、小五下學期及小一至小四一鍵預設組合），即時合併列印 8–16 題附向量圖表與獨立詳解答案頁的 A4 模擬溫習卷。" data-sc="免注册、无水印。自由勾选学校考核的 2–6 个单元（内置小六呈分试、小五下学期及小一至小四一键预设组合），即时合并打印 8–16 题附向量图表与独立详解答案页的 A4 模拟温习卷。" data-en="Pick 2–6 units from your child's exam syllabus (or one-tap HK P1–P6 exam presets) to generate a crisp printable A4 mock revision paper with vector diagrams and separate worked solutions.">免註冊、無浮水印。自由勾選學校考核的 2–6 個單元（內置小六呈分試、小五下學期及小一至小四一鍵預設組合），即時合併列印 8–16 題附向量圖表與獨立詳解答案頁的 A4 模擬溫習卷。</p>
     </div>
     <div class="exam-pack-acts">
-      <a class="sb-btn-gold" href="worksheets/exam-pack.html" data-testid="home-exam-pack-cta" data-tc="📝 免費自訂 A4 測考卷 →" data-sc="📝 免费自订 A4 测考卷 →" data-en="📝 Build Free A4 Exam Pack →">📝 免費自訂 A4 測考卷 →</a>
-      <a class="sb-btn-surface" href="try.html" data-tc="🎨 試玩 Top 5＋12 款教具 →" data-sc="🎨 试玩 Top 5＋12 款教具 →" data-en="🎨 Play 12 Interactive Labs →">🎨 試玩 Top 5＋12 款教具 →</a>
+      <a class="sb-btn-navy" href="worksheets/exam-pack.html" data-testid="home-exam-pack-cta">
+        <span data-tc="免費自訂 A4 測考卷" data-sc="免费自订 A4 测考卷" data-en="Build Free A4 Exam Pack">免費自訂 A4 測考卷</span>
+        <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+      <a class="sb-btn-surface" href="try.html">
+        <span data-tc="試玩 Top 5＋12 款教具" data-sc="试玩 Top 5＋12 款教具" data-en="Play 12 Visual Labs">試玩 Top 5＋12 款教具</span>
+        <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
     </div>
   </section>
 
-  <!-- Bento-Style Parent Value Showcase -->
+  <!-- Asymmetric Parent Trust Bento -->
   <section class="sb-section sb-reveal">
     <div class="sb-section-head">
-      <span class="sb-section-eyebrow" data-tc="🇭🇰 專為香港小學家庭打造" data-sc="🇭🇰 专为香港小学家庭打造" data-en="🇭🇰 Crafted for HK Primary Families">🇭🇰 專為香港小學家庭打造</span>
+      <span class="sb-section-eyebrow" data-tc="專為香港小學家庭打造" data-sc="专为香港小学家庭打造" data-en="CRAFTED FOR HK PRIMARY FAMILIES">專為香港小學家庭打造</span>
       <h2 class="sb-section-title" data-tc="由小一啟蒙到小六呈分試，一套陪孩子行完六年" data-sc="由小一启蒙到小六呈分试，一套陪孩子行完六年" data-en="One Thoughtful Maths Companion from P1 to P6">由小一啟蒙到小六呈分試，一套陪孩子行完六年</h2>
     </div>
 
@@ -1332,8 +1569,8 @@ h1, h2 {
       <article class="sb-card sb-card-hover sb-span-7 bento-feat">
         <div>
           <span class="bento-feat-kicker sb-num">01 · HK EDB P1–P6</span>
-          <h3 style="margin-top:10px" data-tc="📚 完整對齊香港 EDB P1–P6 全 80 單元" data-sc="📚 完整对齐香港 EDB P1–P6 全 80 单元" data-en="📚 Complete HK EDB P1–P6 (80 Units)">📚 完整對齊香港 EDB P1–P6 全 80 單元</h3>
-          <p style="margin-top:6px" data-tc="涵蓋小一至小六五大範疇共 80 個單元、417 個關卡、11,032 題（奇幻草原 → 寶石洞穴 → 彩虹瀑布 → 森林村莊 → 海洋群島 → 天空王國），一站式銜接整個小學。" data-sc="涵盖小一至小六五大范畴共 80 个单元、417 个关卡、11,032 题（奇幻草原 → 宝石洞穴 → 彩虹瀑布 → 森林村庄 → 海洋群岛 → 天空王国），一站式衔接整个小学。" data-en="Covers all 5 strands across 80 units, 417 stages &amp; 11,032 questions from P1 Wonder Meadow to P6 Sky Kingdom.">涵蓋小一至小六五大範疇共 80 個單元、417 個關卡、11,032 題（奇幻草原 → 寶石洞穴 → 彩虹瀑布 → 森林村莊 → 海洋群島 → 天空王國），一站式銜接整個小學。</p>
+          <h3 data-tc="完整對齊香港 EDB P1–P6 全 80 單元" data-sc="完整对齐香港 EDB P1–P6 全 80 单元" data-en="Complete HK EDB P1–P6 (80 Units)">完整對齊香港 EDB P1–P6 全 80 單元</h3>
+          <p data-tc="涵蓋小一至小六五大範疇共 80 個單元、417 個關卡、11,032 題（奇幻草原 → 寶石洞穴 → 彩虹瀑布 → 森林村莊 → 海洋群島 → 天空王國），一站式銜接整個小學。" data-sc="涵盖小一至小六五大范畴共 80 个单元、417 个关卡、11,032 题（奇幻草原 → 宝石洞穴 → 彩虹瀑布 → 森林村庄 → 海洋群岛 → 天空王国），一站式衔接整个小学。" data-en="Covers all 5 strands across 80 units, 417 stages &amp; 11,032 questions from P1 Wonder Meadow to P6 Sky Kingdom.">涵蓋小一至小六五大範疇共 80 個單元、417 個關卡、11,032 題（奇幻草原 → 寶石洞穴 → 彩虹瀑布 → 森林村莊 → 海洋群島 → 天空王國），一站式銜接整個小學。</p>
         </div>
         <div class="worlds-strip">
           <span class="sb-pill sb-grade-p1">P1 奇幻草原</span>
@@ -1348,8 +1585,8 @@ h1, h2 {
       <article class="sb-card sb-card-hover sb-span-5 bento-feat">
         <div>
           <span class="bento-feat-kicker sb-num">02 · TRILINGUAL + EMI</span>
-          <h3 style="margin-top:10px" data-tc="🗣️ 粵／普／英讀題 ＋ 正宗香港 EMI 英數" data-sc="🗣️ 粤／普／英读题 ＋ 正宗香港 EMI 英数" data-en="🗣️ Cantonese / Mandarin / Authentic HK EMI">🗣️ 粵／普／英讀題 ＋ 正宗香港 EMI 英數</h3>
-          <p style="margin-top:6px" data-tc="一按切換繁體中文、簡體中文及正宗香港英式 EMI 英文題目（如 H.C.F.、trapezium），獨立選擇廣東話、普通話或英語朗讀，津校、直資及英小同適用。" data-sc="一按切换繁体中文、简体中文及正宗香港英式 EMI 英文题目（如 H.C.F.、trapezium），独立选择广东话、普通话或英语朗读，津校、直资及英小同适用。" data-en="One-tap switching between Traditional Chinese, Simplified Chinese &amp; authentic HK EMI English (H.C.F., trapezium) with full speech audio.">一按切換繁體中文、簡體中文及正宗香港英式 EMI 英文題目（如 H.C.F.、trapezium），獨立選擇廣東話、普通話或英語朗讀，津校、直資及英小同適用。</p>
+          <h3 data-tc="粵／普／英讀題 ＋ 正宗香港 EMI 英數" data-sc="粤／普／英读题 ＋ 正宗香港 EMI 英数" data-en="Cantonese / Mandarin / Authentic HK EMI">粵／普／英讀題 ＋ 正宗香港 EMI 英數</h3>
+          <p data-tc="一按切換繁體中文、簡體中文及正宗香港英式 EMI 英文題目（如 H.C.F.、trapezium），獨立選擇廣東話、普通話或英語朗讀，津校、直資及英小同適用。" data-sc="一按切换繁体中文、简体中文及正宗香港英式 EMI 英文题目（如 H.C.F.、trapezium），独立选择广东话、普通话或英语朗读，津校、直资及英小同适用。" data-en="One-tap switching between Traditional Chinese, Simplified Chinese &amp; authentic HK EMI English (H.C.F., trapezium) with full speech audio.">一按切換繁體中文、簡體中文及正宗香港英式 EMI 英文題目（如 H.C.F.、trapezium），獨立選擇廣東話、普通話或英語朗讀，津校、直資及英小同適用。</p>
         </div>
         <div class="bento-kpi-bar">
           <span class="bento-kpi">粵語讀題</span>
@@ -1361,8 +1598,8 @@ h1, h2 {
       <article class="sb-card sb-card-hover sb-span-5 bento-feat">
         <div>
           <span class="bento-feat-kicker sb-num">03 · PRINTABLE A4</span>
-          <h3 style="margin-top:10px" data-tc="📄 全 80 單元免費網頁 A4 工作紙（2,160+ 幅向量圖表）" data-sc="📄 全 80 单元免费网页 A4 工作纸（2,160+ 幅向量图表）" data-en="📄 80 Free A4 Worksheets (2,160+ Vector Diagrams)">📄 全 80 單元免費網頁 A4 工作紙（2,160+ 幅向量圖表）</h3>
-          <p style="margin-top:6px" data-tc="免註冊、無浮水印，涵蓋小一至小六每單元隨機出卷＋跨單元測考組卷，附超過 2,160 張黑白列印級統計／幾何／初小教具 SVG 圖表、分步詳解與常錯陷阱，支援繁／簡／英即時切換。" data-sc="免注册、无水印，涵盖小一至小六每单元随机出卷＋跨单元测考组卷，附超过 2,160 张黑白打印级统计／几何／初小教具 SVG 图表、分步详解与常错陷阱，支持繁／简／英即时切换。" data-en="Zero sign-up, zero watermarks: random per-unit &amp; multi-unit A4 sheets with 2,160+ crisp print-ready SVG diagrams, worked steps &amp; trap warnings.">免註冊、無浮水印，涵蓋小一至小六每單元隨機出卷＋跨單元測考組卷，附超過 2,160 張黑白列印級統計／幾何／初小教具 SVG 圖表、分步詳解與常錯陷阱，支援繁／簡／英即時切換。</p>
+          <h3 data-tc="全 80 單元免費網頁 A4 工作紙（2,160+ 幅向量圖表）" data-sc="全 80 单元免费网页 A4 工作纸（2,160+ 幅向量图表）" data-en="80 Free A4 Worksheets (2,160+ Vector Diagrams)">全 80 單元免費網頁 A4 工作紙（2,160+ 幅向量圖表）</h3>
+          <p data-tc="免註冊、無浮水印，涵蓋小一至小六每單元隨機出卷＋跨單元測考組卷，附超過 2,160 張黑白列印級統計／幾何／初小教具 SVG 圖表、分步詳解與常錯陷阱，支援繁／簡／英即時切換。" data-sc="免注册、无水印，涵盖小一至小六每单元随机出卷＋跨单元测考组卷，附超过 2,160 张黑白打印级统计／几何／初小教具 SVG 图表、分步详解与常错陷阱，支持繁／简／英即时切换。" data-en="Zero sign-up, zero watermarks: random per-unit &amp; multi-unit A4 sheets with 2,160+ crisp print-ready SVG diagrams, worked steps &amp; trap warnings.">免註冊、無浮水印，涵蓋小一至小六每單元隨機出卷＋跨單元測考組卷，附超過 2,160 張黑白列印級統計／幾何／初小教具 SVG 圖表、分步詳解與常錯陷阱，支援繁／簡／英即時切換。</p>
         </div>
         <div class="bento-kpi-bar">
           <span class="bento-kpi sb-num">2,160+ SVG</span>
@@ -1370,26 +1607,38 @@ h1, h2 {
         </div>
       </article>
 
-      <article class="sb-card sb-card-warm sb-card-hover sb-span-7 bento-feat">
+      <article class="sb-card sb-card-champagne sb-card-hover sb-span-7 bento-feat">
         <div>
           <span class="bento-feat-kicker is-gold sb-num">04 · FAMILY PRIVACY</span>
-          <h3 style="margin-top:10px" data-tc="🛡️ 香港三孩爸爸獨立開發 · 零廣告零追蹤" data-sc="🛡️ 香港三孩爸爸独立开发 · 零广告零追踪" data-en="🛡️ Independent HK Dad Developer · Zero Ads &amp; Zero SDKs">🛡️ 香港三孩爸爸獨立開發 · 零廣告零追蹤</h3>
-          <p style="margin-top:6px" data-tc="專為香港家庭設計，同機支援最多 4 位孩子獨立檔案（4 孩共用不加價，iOS 另支援 Apple 家人共享）；學習數據只留本機與私人 iCloud，所有外鏈與訂閱均設家長驗證閘把關。" data-sc="专为香港家庭设计，同机支持最多 4 位孩子独立档案（4 孩共用不加价，iOS 另支持 Apple 家人共享）；学习数据只留本机与私人 iCloud，所有外链与订阅均设家长验证闸把关。" data-en="Supports up to 4 kids on one device (plus iOS Apple Family Sharing) with zero third-party ad/analytics SDKs and a strict Parental Gate.">專為香港家庭設計，同機支援最多 4 位孩子獨立檔案（4 孩共用不加價，iOS 另支援 Apple 家人共享）；學習數據只留本機與私人 iCloud，所有外鏈與訂閱均設家長驗證閘把關。</p>
+          <h3 data-tc="香港三孩爸爸獨立開發 · 零廣告零追蹤" data-sc="香港三孩爸爸独立开发 · 零广告零追踪" data-en="Independent HK Dad Developer · Zero Ads &amp; Zero SDKs">香港三孩爸爸獨立開發 · 零廣告零追蹤</h3>
+          <p data-tc="專為香港家庭設計，同機支援最多 4 位孩子獨立檔案（4 孩共用不加價，iOS 另支援 Apple 家人共享）；學習數據只留本機與私人 iCloud，所有外鏈與訂閱均設家長驗證閘把關。" data-sc="专为香港家庭设计，同机支持最多 4 位孩子独立档案（4 孩共用不加价，iOS 另支持 Apple 家人共享）；学习数据只留本机与私人 iCloud，所有外链与订阅均设家长验证闸把关。" data-en="Supports up to 4 kids on one device (plus iOS Apple Family Sharing) with zero third-party ad/analytics SDKs and a strict Parental Gate.">專為香港家庭設計，同機支援最多 4 位孩子獨立檔案（4 孩共用不加價，iOS 另支援 Apple 家人共享）；學習數據只留本機與私人 iCloud，所有外鏈與訂閱均設家長驗證閘把關。</p>
         </div>
         <div class="bento-kpi-bar">
-          <span class="sb-pill sb-pill-emerald" data-tc="✓ 最多 4 位孩子獨立檔案" data-sc="✓ 最多 4 位孩子独立档案" data-en="✓ Up to 4 Kid Profiles">✓ 最多 4 位孩子獨立檔案</span>
-          <span class="sb-pill sb-pill-gold" data-tc="✓ iOS Apple 家人共享" data-sc="✓ iOS Apple 家人共享" data-en="✓ Apple Family Sharing">✓ iOS Apple 家人共享</span>
-          <span class="sb-pill sb-pill-cobalt">✓ Zero-SDK · 家長閘</span>
+          <span class="sb-pill sb-pill-emerald">
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="最多 4 位孩子獨立檔案" data-sc="最多 4 位孩子独立档案" data-en="Up to 4 Kid Profiles">最多 4 位孩子獨立檔案</span>
+          </span>
+          <span class="sb-pill sb-pill-gold">
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="iOS Apple 家人共享" data-sc="iOS Apple 家人共享" data-en="Apple Family Sharing">iOS Apple 家人共享</span>
+          </span>
+          <span class="sb-pill sb-pill-cobalt">
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span>Zero-SDK · 家長閘</span>
+          </span>
         </div>
       </article>
     </div>
   </section>
 
-  <!-- Transparent Plans & Family Value Spotlight -->
+  <!-- 05 · Obsidian Midnight Transparent Plans Spotlight -->
   <section class="sb-card-dark sb-section sb-reveal tier-spotlight">
     <div class="tier-head">
-      <span class="sb-section-eyebrow is-dark" data-tc="💎 透明定價承諾 · 絕不彈廣告催課金" data-sc="💎 透明定价承诺 · 绝不弹广告催课金" data-en="💎 Transparent Plans · Zero Ad Nags">💎 透明定價承諾 · 絕不彈廣告催課金</span>
-      <h2 data-tc="透明方案：免費版學得完，單一 PRO 全包 P1–P6" data-sc="透明方案：免费版学得完，单一 PRO 全包 P1–P6" data-en="Transparent Plans: Finish All 80 Units Free, or Unlock Full PRO">透明方案：免費版學得完，單一 PRO 全包 P1–P6</h2>
+      <div class="chapter-meta">
+        <span class="sb-index-num">05</span>
+        <span class="chapter-eyebrow" data-tc="透明定價承諾 · 絕不彈廣告催課金" data-sc="透明定价承诺 · 绝不弹广告催课金" data-en="TRANSPARENT PLANS · ZERO AD NAGS">透明定價承諾 · 絕不彈廣告催課金</span>
+      </div>
+      <h2 data-html-tc="免費版學得完，單一 <span>PRO</span> 全包 P1–P6" data-html-sc="免费版学得完，单一 <span>PRO</span> 全包 P1–P6" data-html-en="Finish All 80 Units Free, or Unlock Full <span>PRO</span>">免費版學得完，單一 <span>PRO</span> 全包 P1–P6</h2>
       <p data-tc="絕不鎖課、不靠彈出廣告催課金；家有小一及小五兄妹同一方案即可共用。" data-sc="绝不锁课、不靠弹出广告催课金；家有小一及小五兄妹同一方案即可共用。" data-en="No ad popups, no content walls — siblings across P1 to P6 share one plan.">絕不鎖課、不靠彈出廣告催課金；家有小一及小五兄妹同一方案即可共用。</p>
     </div>
 
@@ -1400,23 +1649,47 @@ h1, h2 {
           <span class="sb-pill sb-pill-glass" data-tc="循序學完 80 單元" data-sc="循序学完 80 单元" data-en="Finish All 80 Units">循序學完 80 單元</span>
         </div>
         <ul>
-          <li data-tc="首日 15 點練習能量，其後每日自動補至 10 點（配通關 +2 點穩完一整課）" data-sc="首日 15 点练习能量，其后每日自动补至 10 点（配通关 +2 点稳完一整课）" data-en="15 Day-1 energy, auto-refills to 10/day (+2 stage-clear bonus)">首日 15 點練習能量，其後每日自動補至 10 點（配通關 +2 點穩完一整課）</li>
-          <li data-tc="全部小一至小六 80 單元可循序解鎖學完；各級王牌單元首日免費試玩第 1 關＋速測" data-sc="全部小一至小六 80 单元可循序解锁学完；各级王牌单元首日免费试玩第 1 关＋速测" data-en="All 80 P1–P6 units unlockable in sequence + free Stage-1 flagship previews in every grade">全部小一至小六 80 單元可循序解鎖學完；各級王牌單元首日免費試玩第 1 關＋速測</li>
-          <li data-tc="10 題體驗模擬測驗 ＋ 每日 1 次自適應複習" data-sc="10 题体验模拟测验 ＋ 每日 1 次自适应复习" data-en="10-question mock trial + daily adaptive review">10 題體驗模擬測驗 ＋ 每日 1 次自適應複習</li>
-          <li data-tc="家長報告全部弱項名稱可見 ＋ 4 題離線 A4 練習紙" data-sc="家长报告全部弱项名称可见 ＋ 4 题离线 A4 练习纸" data-en="Full parent weak-spot report + 4-question offline A4 sheet">家長報告全部弱項名稱可見 ＋ 4 題離線 A4 練習紙</li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="首日 15 點練習能量，其後每日自動補至 10 點（配通關 +2 點穩完一整課）" data-sc="首日 15 点练习能量，其后每日自动补至 10 点（配通关 +2 点稳完一整课）" data-en="15 Day-1 energy, auto-refills to 10/day (+2 stage-clear bonus)">首日 15 點練習能量，其後每日自動補至 10 點（配通關 +2 點穩完一整課）</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="全部小一至小六 80 單元可循序解鎖學完；各級王牌單元首日免費試玩第 1 關＋速測" data-sc="全部小一至小六 80 单元可循序解锁学完；各级王牌单元首日免费试玩第 1 关＋速测" data-en="All 80 P1–P6 units unlockable in sequence + free Stage-1 flagship previews in every grade">全部小一至小六 80 單元可循序解鎖學完；各級王牌單元首日免費試玩第 1 關＋速測</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="10 題體驗模擬測驗 ＋ 每日 1 次自適應複習" data-sc="10 题体验模拟测验 ＋ 每日 1 次自适应复习" data-en="10-question mock trial + daily adaptive review">10 題體驗模擬測驗 ＋ 每日 1 次自適應複習</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="家長報告全部弱項名稱可見 ＋ 4 題離線 A4 練習紙" data-sc="家长报告全部弱项名称可见 ＋ 4 题离线 A4 练习纸" data-en="Full parent weak-spot report + 4-question offline A4 sheet">家長報告全部弱項名稱可見 ＋ 4 題離線 A4 練習紙</span>
+          </li>
         </ul>
       </div>
 
       <div class="tier-col pro">
         <div class="tier-col-top">
-          <h3 data-tc="👑 Sobo Math PRO（月／季／年訂閱 ＋ 終身買斷）" data-sc="👑 Sobo Math PRO（月／季／年订阅 ＋ 终身买断）" data-en="👑 Sobo Math PRO (Monthly / 3-Month / Yearly + Lifetime)">👑 Sobo Math PRO（月／季／年訂閱 ＋ 終身買斷）</h3>
+          <h3 data-tc="Sobo Math PRO（月／季／年訂閱 ＋ 終身買斷）" data-sc="Sobo Math PRO（月／季／年订阅 ＋ 终身买断）" data-en="Sobo Math PRO (Monthly / 3-Month / Yearly + Lifetime)">Sobo Math PRO（月／季／年訂閱 ＋ 終身買斷）</h3>
           <span class="sb-pill sb-pill-glass-gold" data-tc="包 4 孩檔案" data-sc="包 4 孩档案" data-en="Up to 4 Kids">包 4 孩檔案</span>
         </div>
         <ul>
-          <li data-tc="首日解鎖全 80 單元 · 自由跳關配合學校進度" data-sc="首日解锁全 80 单元 · 自由跳关配合学校进度" data-en="Instant access to all 80 units to match any school syllabus">首日解鎖全 80 單元 · 自由跳關配合學校進度</li>
-          <li data-tc="無限練習能量 ＋ 20–35 題計時模擬測驗（含呈分試計時 HUD）＋ 無限複習" data-sc="无限练习能量 ＋ 20–35 题计时模拟测验（含呈分试计时 HUD）＋ 无限复习" data-en="Unlimited energy + 20–35 Q timed SSPA mock exams + unlimited reviews">無限練習能量 ＋ 20–35 題計時模擬測驗（含呈分試計時 HUD）＋ 無限複習</li>
-          <li data-tc="10 題跨 5 項弱項綜合 A4 練習紙 ＋ 校內測考 14 日衝刺模式" data-sc="10 题跨 5 项弱项综合 A4 练习纸 ＋ 校内测考 14 日冲刺模式" data-en="10-question cross-weakness A4 sheets + 14-day Exam Sprint planner">10 題跨 5 項弱項綜合 A4 練習紙 ＋ 校內測考 14 日衝刺模式</li>
-          <li data-html-tc="彈性選擇月費、3 個月學期衝刺包、年費（合資格 7 日免費試用）或 <strong>P1–P6 終身買斷（零自動續費）</strong>，包 4 孩檔案與 iOS 家人共享" data-html-sc="弹性选择月费、3 个月学期冲刺包、年费（合资格 7 日免费试用）或 <strong>P1–P6 终身买断（零自动续费）</strong>，包 4 孩档案与 iOS 家人共享" data-html-en="Choose Monthly, 3-Month Term Sprint, Yearly (7-day free trial) or <strong>P1–P6 Lifetime (one-time, no auto-renewal)</strong> for up to 4 kids + Apple Family Sharing">彈性選擇月費、3 個月學期衝刺包、年費（合資格 7 日免費試用）或 <strong>P1–P6 終身買斷（零自動續費）</strong>，包 4 孩檔案與 iOS 家人共享</li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="首日解鎖全 80 單元 · 自由跳關配合學校進度" data-sc="首日解锁全 80 单元 · 自由跳关配合学校进度" data-en="Instant access to all 80 units to match any school syllabus">首日解鎖全 80 單元 · 自由跳關配合學校進度</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="無限練習能量 ＋ 20–35 題計時模擬測驗（含呈分試計時 HUD）＋ 無限複習" data-sc="无限练习能量 ＋ 20–35 题计时模拟测验（含呈分试计时 HUD）＋ 无限复习" data-en="Unlimited energy + 20–35 Q timed SSPA mock exams + unlimited reviews">無限練習能量 ＋ 20–35 題計時模擬測驗（含呈分試計時 HUD）＋ 無限複習</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="10 題跨 5 項弱項綜合 A4 練習紙 ＋ 校內測考 14 日衝刺模式" data-sc="10 题跨 5 项弱项综合 A4 练习纸 ＋ 校内测考 14 日冲刺模式" data-en="10-question cross-weakness A4 sheets + 14-day Exam Sprint planner">10 題跨 5 項弱項綜合 A4 練習紙 ＋ 校內測考 14 日衝刺模式</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-html-tc="彈性選擇月費、3 個月學期衝刺包、年費（合資格 7 日免費試用）或 <strong>P1–P6 終身買斷（零自動續費）</strong>，包 4 孩檔案與 iOS 家人共享" data-html-sc="弹性选择月费、3 个月学期冲刺包、年费（合资格 7 日免费试用）或 <strong>P1–P6 终身买断（零自动续费）</strong>，包 4 孩档案与 iOS 家人共享" data-html-en="Choose Monthly, 3-Month Term Sprint, Yearly (7-day free trial) or <strong>P1–P6 Lifetime (one-time, no auto-renewal)</strong> for up to 4 kids + Apple Family Sharing">彈性選擇月費、3 個月學期衝刺包、年費（合資格 7 日免費試用）或 <strong>P1–P6 終身買斷（零自動續費）</strong>，包 4 孩檔案與 iOS 家人共享</span>
+          </li>
         </ul>
       </div>
     </div>
@@ -1424,66 +1697,89 @@ h1, h2 {
     <div class="tier-footer-bar">
       <p class="tier-note" data-tc="※ 價格與免費試用資格均以 App Store / Google Play 購買畫面即時顯示為準。" data-sc="※ 价格与免费试用资格均以 App Store / Google Play 购买画面即时显示为准。" data-en="※ Exact local pricing and trial eligibility are shown live on the App Store / Google Play checkout screen.">※ 價格與免費試用資格均以 App Store / Google Play 購買畫面即時顯示為準。</p>
       <div class="tier-cta-row">
-        <a class="sb-btn-gold sb-btn-sm" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_home_plans&amp;mt=8" target="_blank" rel="noopener" data-tc="📱 App Store 免費下載" data-sc="📱 App Store 免费下载" data-en="📱 Free on App Store">📱 App Store 免費下載</a>
-        <a class="sb-btn-ghost sb-btn-sm" href="checkup.html" data-tc="🎯 先做 2 分鐘速測" data-sc="🎯 先做 2 分钟速测" data-en="🎯 Try 2-Min Checkup">🎯 先做 2 分鐘速測</a>
+        <a class="sb-btn-ivory sb-btn-sm" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_home_plans&amp;mt=8" target="_blank" rel="noopener">
+          <span data-tc="App Store 免費下載" data-sc="App Store 免费下载" data-en="Free on App Store">App Store 免費下載</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a class="sb-btn-ghost sb-btn-sm" href="checkup.html">
+          <span data-tc="先做 2 分鐘速測" data-sc="先做 2 分钟速测" data-en="Try 2-Min Checkup">先做 2 分鐘速測</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Quick-Jump Resource & Tutors Cards -->
+  <!-- Quick-Jump Free Web Tools & Tutors Directory -->
   <section class="sb-section sb-reveal">
     <div class="sb-section-head">
-      <span class="sb-section-eyebrow" data-tc="🧭 免費網頁工具與合作專區" data-sc="🧭 免费网页工具与合作专区" data-en="🧭 Free Web Tools &amp; Partner Hub">🧭 免費網頁工具與合作專區</span>
+      <span class="sb-section-eyebrow" data-tc="免費網頁工具與合作專區" data-sc="免费网页工具与合作专区" data-en="FREE WEB TOOLS &amp; PARTNER HUB">免費網頁工具與合作專區</span>
       <h2 class="sb-section-title" data-tc="免下載即用：速測、組卷、80 單元總表與導師計劃" data-sc="免下载即用：速测、组卷、80 单元总表与导师计划" data-en="Explore Free Parent &amp; Educator Tools">免下載即用：速測、組卷、80 單元總表與導師計劃</h2>
     </div>
 
     <div class="sb-bento-3 sb-stagger">
       <a class="sb-card sb-card-hover link-tile" href="checkup.html" data-testid="home-checkup-card">
         <div class="link-tile-head">
-          <b data-tc="🎯 2 分鐘免費弱項速測（P1–P6）" data-sc="🎯 2 分钟免费弱项速测（P1–P6）" data-en="🎯 Free 2-Min Weak-Spot Checkup">🎯 2 分鐘免費弱項速測（P1–P6）</b>
-          <span class="link-tile-arrow" aria-hidden="true">→</span>
+          <span class="link-tile-title">
+            <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/></svg>
+            <b data-tc="2 分鐘免費弱項速測（P1–P6）" data-sc="2 分钟免费弱项速测（P1–P6）" data-en="Free 2-Min Weak-Spot Checkup">2 分鐘免費弱項速測（P1–P6）</b>
+          </span>
+          <svg class="sb-ico sb-ico-sm link-tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </div>
-        <span data-tc="免下載找出孩子失分單元，即時配對 A4 補底紙、互動教具與今晚餐桌題" data-sc="免下载找出孩子失分单元，即时配对 A4 补底纸、互动教具与今晚餐桌题" data-en="Spot weak EDB units in 2 mins with instant free A4 fix sheets &amp; dinner tips">免下載找出孩子失分單元，即時配對 A4 補底紙、互動教具與今晚餐桌題</span>
+        <span class="tile-desc" data-tc="免下載找出孩子失分單元，即時配對 A4 補底紙、互動教具與今晚餐桌題" data-sc="免下载找出孩子失分单元，即时配对 A4 补底纸、互动教具与今晚餐桌题" data-en="Spot weak EDB units in 2 mins with instant free A4 fix sheets &amp; dinner tips">免下載找出孩子失分單元，即時配對 A4 補底紙、互動教具與今晚餐桌題</span>
       </a>
 
       <a class="sb-card sb-card-hover link-tile" href="worksheets/exam-pack.html" data-testid="home-exam-pack-card">
         <div class="link-tile-head">
-          <b data-tc="📝 校內測考合併 A4 組卷器" data-sc="📝 校内测考合并 A4 组卷器" data-en="📝 Multi-Unit A4 Exam Pack Builder">📝 校內測考合併 A4 組卷器</b>
-          <span class="link-tile-arrow" aria-hidden="true">→</span>
+          <span class="link-tile-title">
+            <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V4h12v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="6"/></svg>
+            <b data-tc="校內測考合併 A4 組卷器" data-sc="校内测考合并 A4 组卷器" data-en="Multi-Unit A4 Exam Pack Builder">校內測考合併 A4 組卷器</b>
+          </span>
+          <svg class="sb-ico sb-ico-sm link-tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </div>
-        <span data-tc="自由勾選 2–6 個考試單元一次列印模擬卷與答案詳解，呈分試／期考必備" data-sc="自由勾选 2–6 个考试单元一次打印模拟卷与答案详解，呈分试／期考必备" data-en="Combine 2–6 exam units into one printable A4 revision pack with worked solutions">自由勾選 2–6 個考試單元一次列印模擬卷與答案詳解，呈分試／期考必備</span>
+        <span class="tile-desc" data-tc="自由勾選 2–6 個考試單元一次列印模擬卷與答案詳解，呈分試／期考必備" data-sc="自由勾选 2–6 个考试单元一次打印模拟卷与答案详解，呈分试／期考必备" data-en="Combine 2–6 exam units into one printable A4 revision pack with worked solutions">自由勾選 2–6 個考試單元一次列印模擬卷與答案詳解，呈分試／期考必備</span>
       </a>
 
       <a class="sb-card sb-card-hover link-tile" href="curriculum.html" data-testid="home-curriculum-card">
         <div class="link-tile-head">
-          <b data-tc="📚 EDB 全 80 單元課本搜尋總表" data-sc="📚 EDB 全 80 单元课本搜索总表" data-en="📚 Complete 80-Unit EDB Curriculum">📚 EDB 全 80 單元課本搜尋總表</b>
-          <span class="link-tile-arrow" aria-hidden="true">→</span>
+          <span class="link-tile-title">
+            <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <b data-tc="EDB 全 80 單元課本搜尋總表" data-sc="EDB 全 80 单元课本搜索总表" data-en="Complete 80-Unit EDB Curriculum">EDB 全 80 單元課本搜尋總表</b>
+          </span>
+          <svg class="sb-ico sb-ico-sm link-tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </div>
-        <span data-tc="輸入課本課題即時找對應工作紙、互動圖解與 App 免費試玩第 1 關" data-sc="输入课本课题即时找对应工作纸、互动图解与 App 免费试玩第 1 关" data-en="Search any textbook topic to open matched worksheets &amp; visual labs">輸入課本課題即時找對應工作紙、互動圖解與 App 免費試玩第 1 關</span>
+        <span class="tile-desc" data-tc="輸入課本課題即時找對應工作紙、互動圖解與 App 免費試玩第 1 關" data-sc="输入课本课题即时找对应工作纸、互动图解与 App 免费试玩第 1 关" data-en="Search any textbook topic to open matched worksheets &amp; visual labs">輸入課本課題即時找對應工作紙、互動圖解與 App 免費試玩第 1 關</span>
       </a>
 
       <a class="sb-card sb-card-hover link-tile" href="worksheets/index.html">
         <div class="link-tile-head">
-          <b data-tc="📄 免費 80 單元工作紙庫" data-sc="📄 免费 80 单元工作纸库" data-en="📄 All 80 Free A4 Worksheets">📄 免費 80 單元工作紙庫</b>
-          <span class="link-tile-arrow" aria-hidden="true">→</span>
+          <span class="link-tile-title">
+            <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+            <b data-tc="免費 80 單元工作紙庫" data-sc="免费 80 单元工作纸库" data-en="All 80 Free A4 Worksheets">免費 80 單元工作紙庫</b>
+          </span>
+          <svg class="sb-ico sb-ico-sm link-tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </div>
-        <span data-tc="小一至小六按年級與範疇篩選，內建高清圖表與繁簡英三語" data-sc="小一至小六按年级与范畴筛选，内建高清图表与繁简英三语" data-en="Filter P1–P6 by grade &amp; strand with 2,160+ printable diagrams">小一至小六按年級與範疇篩選，內建高清圖表與繁簡英三語</span>
+        <span class="tile-desc" data-tc="小一至小六按年級與範疇篩選，內建高清圖表與繁簡英三語" data-sc="小一至小六按年级与范畴筛选，内建高清图表与繁简英三语" data-en="Filter P1–P6 by grade &amp; strand with 2,160+ printable diagrams">小一至小六按年級與範疇篩選，內建高清圖表與繁簡英三語</span>
       </a>
 
       <a class="sb-card sb-card-hover link-tile is-featured" href="tutors.html" data-testid="home-tutors-card">
         <div class="link-tile-head">
-          <b data-tc="🏫 導師與補習社合作計劃" data-sc="🏫 导师与补习社合作计划" data-en="🏫 Tutors &amp; Tuition Centres">🏫 導師與補習社合作計劃</b>
-          <span class="link-tile-arrow" aria-hidden="true">→</span>
+          <span class="link-tile-title">
+            <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+            <b data-tc="導師與補習社合作計劃" data-sc="导师与补习社合作计划" data-en="Tutors &amp; Tuition Centres">導師與補習社合作計劃</b>
+          </span>
+          <svg class="sb-ico sb-ico-sm link-tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </div>
-        <span data-tc="免費投影白板教具＋學生批量優惠碼授權（Apple Offer / Play Promo）" data-sc="免费投影白板教具＋学生批量优惠码授权（Apple Offer / Play Promo）" data-en="Free classroom whiteboard labs + bulk student codes &amp; VPP">免費投影白板教具＋學生批量優惠碼授權（Apple Offer / Play Promo）</span>
+        <span class="tile-desc" data-tc="免費投影白板教具＋學生批量優惠碼授權（Apple Offer / Play Promo）" data-sc="免费投影白板教具＋学生批量优惠码授权（Apple Offer / Play Promo）" data-en="Free classroom whiteboard labs + bulk student codes &amp; VPP">免費投影白板教具＋學生批量優惠碼授權（Apple Offer / Play Promo）</span>
       </a>
 
       <a class="sb-card sb-card-hover link-tile" href="support.html">
         <div class="link-tile-head">
-          <b data-tc="🛠️ 支援中心與私隱政策" data-sc="🛠️ 支持中心与隐私政策" data-en="🛠️ Support &amp; Privacy">🛠️ 支援中心與私隱政策</b>
-          <span class="link-tile-arrow" aria-hidden="true">→</span>
+          <span class="link-tile-title">
+            <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <b data-tc="支援中心與私隱政策" data-sc="支持中心与隐私政策" data-en="Support &amp; Privacy">支援中心與私隱政策</b>
+          </span>
+          <svg class="sb-ico sb-ico-sm link-tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </div>
-        <span data-tc="訂閱／終身買斷管理、語音切換、Zero-SDK 承諾與常見問題" data-sc="订阅／终身买断管理、语音切换、Zero-SDK 承诺与常见问题" data-en="Plans, Lifetime purchase, audio settings, Zero-SDK promise &amp; FAQ">訂閱／終身買斷管理、語音切換、Zero-SDK 承諾與常見問題</span>
+        <span class="tile-desc" data-tc="訂閱／終身買斷管理、語音切換、Zero-SDK 承諾與常見問題" data-sc="订阅／终身买断管理、语音切换、Zero-SDK 承诺与常见问题" data-en="Plans, Lifetime purchase, audio settings, Zero-SDK promise &amp; FAQ">訂閱／終身買斷管理、語音切換、Zero-SDK 承諾與常見問題</span>
       </a>
     </div>
   </section>
@@ -1510,76 +1806,78 @@ h1, h2 {
 (function(){
   var curLang = 'tc';
   var curGrade = 'P4';
+  var ICO_ARROW = '<svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+  var ICO_CHECK = '<svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
 
   var GRADE_ACCENTS = {
-    P1: { color: 'var(--sb-p1-accent)', cls: 'sb-grade-p1', world: { tc: '🌱 奇幻草原 · P1', sc: '🌱 奇幻草原 · P1', en: '🌱 Wonder Meadow · P1' } },
-    P2: { color: 'var(--sb-p2-accent)', cls: 'sb-grade-p2', world: { tc: '💎 寶石洞穴 · P2', sc: '💎 宝石洞穴 · P2', en: '💎 Crystal Caverns · P2' } },
-    P3: { color: 'var(--sb-p3-accent)', cls: 'sb-grade-p3', world: { tc: '🌈 彩虹瀑布 · P3', sc: '🌈 彩虹瀑布 · P3', en: '🌈 Rainbow Falls · P3' } },
-    P4: { color: 'var(--sb-p4-accent)', cls: 'sb-grade-p4', world: { tc: '🌲 森林村莊 · P4', sc: '🌲 森林村庄 · P4', en: '🌲 Forest Village · P4' } },
-    P5: { color: 'var(--sb-p5-accent)', cls: 'sb-grade-p5', world: { tc: '🏝️ 海洋群島 · P5', sc: '🏝️ 海洋群岛 · P5', en: '🏝️ Ocean Islands · P5' } },
-    P6: { color: 'var(--sb-p6-accent)', cls: 'sb-grade-p6', world: { tc: '👑 天空王國 · P6', sc: '👑 天空王国 · P6', en: '👑 Sky Kingdom · P6' } }
+    P1: { color: 'var(--sb-p1-accent)', cls: 'sb-grade-p1', world: { tc: 'P1 · 奇幻草原', sc: 'P1 · 奇幻草原', en: 'P1 · Wonder Meadow' } },
+    P2: { color: 'var(--sb-p2-accent)', cls: 'sb-grade-p2', world: { tc: 'P2 · 寶石洞穴', sc: 'P2 · 宝石洞穴', en: 'P2 · Crystal Caverns' } },
+    P3: { color: 'var(--sb-p3-accent)', cls: 'sb-grade-p3', world: { tc: 'P3 · 彩虹瀑布', sc: 'P3 · 彩虹瀑布', en: 'P3 · Rainbow Falls' } },
+    P4: { color: 'var(--sb-p4-accent)', cls: 'sb-grade-p4', world: { tc: 'P4 · 森林村莊', sc: 'P4 · 森林村庄', en: 'P4 · Forest Village' } },
+    P5: { color: 'var(--sb-p5-accent)', cls: 'sb-grade-p5', world: { tc: 'P5 · 海洋群島', sc: 'P5 · 海洋群岛', en: 'P5 · Ocean Islands' } },
+    P6: { color: 'var(--sb-p6-accent)', cls: 'sb-grade-p6', world: { tc: 'P6 · 天空王國', sc: 'P6 · 天空王国', en: 'P6 · Sky Kingdom' } }
   };
 
   var GRADE_META = {
     P1: {
       title: { tc: '小一 P1（11 單元）家長最痛 3 大關卡', sc: '小一 P1（11 单元）家长最痛 3 大关卡', en: 'Primary 1 (11 Units) — Top 3 Parent Hurdles' },
       pains: {
-        tc: ['• 20 以內進退位依賴掰手指 → 雙十格陣 30 秒看懂「湊十／破十」', '• 香港硬幣分不清 $2 波浪邊與 $5 厚銀 → 真幣找續互動托盤', '• 剛升小一字未認齊 → 全程廣東話／普通話／英文自動語音讀題'],
-        sc: ['• 20 以内进退位依赖掰手指 → 双十格阵 30 秒看懂“凑十／破十”', '• 香港硬币分不清 $2 波浪边与 $5 厚银 → 真币找续互动托盘', '• 刚升小一字未认齐 → 全程广东话／普通话／英文自动语音读题'],
-        en: ['• Counting on fingers past 10 → Dual Ten-Frames teach Make-10 visually', '• Mixing up HK coins → Interactive real HK coin change tray', '• Early readers → Full Cantonese, Mandarin &amp; English voice read-aloud']
+        tc: ['20 以內進退位依賴掰手指 → 雙十格陣 30 秒看懂「湊十／破十」', '香港硬幣分不清 $2 波浪邊與 $5 厚銀 → 真幣找續互動托盤', '剛升小一字未認齊 → 全程廣東話／普通話／英文自動語音讀題'],
+        sc: ['20 以内进退位依赖掰手指 → 双十格阵 30 秒看懂“凑十／破十”', '香港硬币分不清 $2 波浪边与 $5 厚银 → 真币找续互动托盘', '刚升小一字未认齐 → 全程广东话／普通话／英文自动语音读题'],
+        en: ['Counting on fingers past 10 → Dual Ten-Frames teach Make-10 visually', 'Mixing up HK coins → Interactive real HK coin change tray', 'Early readers → Full Cantonese, Mandarin &amp; English voice read-aloud']
       },
-      freeNote: { tc: '⭐ App 免費開放第 1 關＋速測：1N2 基本加法和減法（雙十格陣）', sc: '⭐ App 免费开放第 1 关＋速测：1N2 基本加法和减法（双十格阵）', en: '⭐ Free Stage 1 + Diagnostic in App: 1N2 Basic Addition &amp; Subtraction' },
-      labHref: 'try.html?lab=tenframe', labLabel: { tc: '🎨 玩小一雙十格陣 →', sc: '🎨 玩小一双十格阵 →', en: '🎨 Play P1 Ten-Frames →' }
+      freeNote: { tc: 'App 免費開放第 1 關＋速測：1N2 基本加法和減法（雙十格陣）', sc: 'App 免费开放第 1 关＋速测：1N2 基本加法和减法（双十格阵）', en: 'Free Stage 1 + Diagnostic in App: 1N2 Basic Addition &amp; Subtraction' },
+      labHref: 'try.html?lab=tenframe', labLabel: { tc: '試玩小一雙十格陣', sc: '试玩小一双十格阵', en: 'Play P1 Ten-Frames' }
     },
     P2: {
       title: { tc: '小二 P2（15 單元）家長最痛 3 大關卡', sc: '小二 P2（15 单元）家长最痛 3 大关卡', en: 'Primary 2 (15 Units) — Top 3 Parent Hurdles' },
       pains: {
-        tc: ['• 403 − 158 隔零連續退位總借錯 → 算柱退位直式小醫生一步步拆', '• 死背九九乘法表唔識應用 → 點陣分組＋防陷阱連加算式', '• 面向南搵錯左邊方向 → 旋北公園地圖親手轉 90° 即秒懂'],
-        sc: ['• 403 − 158 隔零连续退位总借错 → 算柱退位直式小医生一步步拆', '• 死背九九乘法表不懂应用 → 点阵分组＋防陷阱连加算式', '• 面向南找错左边方向 → 旋北公园地图亲手转 90° 即秒懂'],
-        en: ['• Regrouping across zero (403 − 158) → Interactive Column Abacus stepper', '• Rote times tables → Visual array grouping &amp; multiplication sense', '• Facing South &amp; mixing up left/right → Rotating Park Compass Lab']
+        tc: ['403 − 158 隔零連續退位總借錯 → 算柱退位直式小醫生一步步拆', '死背九九乘法表唔識應用 → 點陣分組＋防陷阱連加算式', '面向南搵錯左邊方向 → 旋北公園地圖親手轉 90° 即秒懂'],
+        sc: ['403 − 158 隔零连续退位总借错 → 算柱退位直式小医生一步步拆', '死背九九乘法表不懂应用 → 点阵分组＋防陷阱连加算式', '面向南找错左边方向 → 旋北公园地图亲手转 90° 即秒懂'],
+        en: ['Regrouping across zero (403 − 158) → Interactive Column Abacus stepper', 'Rote times tables → Visual array grouping &amp; multiplication sense', 'Facing South &amp; mixing up left/right → Rotating Park Compass Lab']
       },
-      freeNote: { tc: '⭐ App 免費開放雙旗艦第 1 關＋速測：2N5 退位加減 ＆ 2N3 基本乘法', sc: '⭐ App 免费开放双旗舰第 1 关＋速测：2N5 退位加减 ＆ 2N3 基本乘法', en: '⭐ Free Dual Flagships in App: 2N5 Regrouping &amp; 2N3 Multiplication' },
-      labHref: 'try.html#hero-u133', labLabel: { tc: '🧭 玩小二旋北地圖 →', sc: '🧭 玩小二旋北地图 →', en: '🧭 Play P2 Compass Lab →' }
+      freeNote: { tc: 'App 免費開放雙旗艦第 1 關＋速測：2N5 退位加減 ＆ 2N3 基本乘法', sc: 'App 免费开放双旗舰第 1 关＋速测：2N5 退位加减 ＆ 2N3 基本乘法', en: 'Free Dual Flagships in App: 2N5 Regrouping &amp; 2N3 Multiplication' },
+      labHref: 'try.html#hero-u133', labLabel: { tc: '試玩小二旋北地圖', sc: '试玩小二旋北地图', en: 'Play P2 Compass Lab' }
     },
     P3: {
       title: { tc: '小三 P3（13 單元）家長最痛 3 大關卡', sc: '小三 P3（13 单元）家长最痛 3 大关卡', en: 'Primary 3 (13 Units) — Top 3 Parent Hurdles' },
       pains: {
-        tc: ['• 420 − (150 + 80) 唔識括號優先 → 括號護盾動畫＋抓錯專練', '• 3-4-7 點解圍唔成三角形 → 餘弦三棒實測啪一聲壓平即開竅', '• 1/4 同 1/6 以為分母大就大 → 分數牆直觀比對＋24 小時制換算'],
-        sc: ['• 420 − (150 + 80) 不懂括号优先 → 括号护盾动画＋抓错专练', '• 3-4-7 为何围不成三角形 → 余弦三棒实测啪一声压平即开窍', '• 1/4 和 1/6 以为分母大就大 → 分数墙直观比对＋24 小时制换算'],
-        en: ['• Bracket order traps (420 − (150 + 80)) → Step-by-step bracket shield', '• Why 3-4-7 fails to form a triangle → Live 3-Stick Cosine Lab', '• Fraction size intuition (1/4 vs 1/6) + 24-hour clock mastery']
+        tc: ['420 − (150 + 80) 唔識括號優先 → 括號護盾動畫＋抓錯專練', '3-4-7 點解圍唔成三角形 → 餘弦三棒實測啪一聲壓平即開竅', '1/4 同 1/6 以為分母大就大 → 分數牆直觀比對＋24 小時制換算'],
+        sc: ['420 − (150 + 80) 不懂括号优先 → 括号护盾动画＋抓错专练', '3-4-7 为何围不成三角形 → 余弦三棒实测啪一声压平即开窍', '1/4 和 1/6 以为分母大就大 → 分数墙直观比对＋24 小时制换算'],
+        en: ['Bracket order traps (420 − (150 + 80)) → Step-by-step bracket shield', 'Why 3-4-7 fails to form a triangle → Live 3-Stick Cosine Lab', 'Fraction size intuition (1/4 vs 1/6) + 24-hour clock mastery']
       },
-      freeNote: { tc: '⭐ App 免費開放王牌第 1 關＋速測：3N4 四則運算(一)（括號優先）', sc: '⭐ App 免费开放王牌第 1 关＋速测：3N4 四则运算(一)（括号优先）', en: '⭐ Free Flagship in App: 3N4 Four Operations (Brackets &amp; Order)' },
-      labHref: 'try.html#hero-u152', labLabel: { tc: '📐 玩小三三棒三角 →', sc: '📐 玩小三三棒三角 →', en: '📐 Play P3 Triangle Lab →' }
+      freeNote: { tc: 'App 免費開放王牌第 1 關＋速測：3N4 四則運算(一)（括號優先）', sc: 'App 免费开放王牌第 1 关＋速测：3N4 四则运算(一)（括号优先）', en: 'Free Flagship in App: 3N4 Four Operations (Brackets &amp; Order)' },
+      labHref: 'try.html#hero-u152', labLabel: { tc: '試玩小三三棒三角', sc: '试玩小三三棒三角', en: 'Play P3 Triangle Lab' }
     },
     P4: {
       title: { tc: '小四 P4（14 單元）高小轉折 3 大關卡', sc: '小四 P4（14 单元）高小转折 3 大关卡', en: 'Primary 4 (14 Units) — Upper-Primary Pivot' },
       pains: {
-        tc: ['• 應用題開始亂撞加減乘除 → 先選正確算式再計數，錯式即時拆解', '• 4N6 帶假分數互化與約簡漏約 → 分數牆＋雙刃剪最簡檢驗', '• 周界同面積永遠撈亂單位 → 複合圖形分割拼砌＋正宗 EMI 英數'],
-        sc: ['• 应用题开始乱撞加减乘除 → 先选正确算式再计数，错式即时拆解', '• 4N6 带假分数互化与约简漏约 → 分数墙＋双刃剪最简检验', '• 周界和面积永远搞混单位 → 复合图形分割拼砌＋正宗 EMI 英数'],
-        en: ['• Guessing operations on word problems → Equation-First 2-step gate', '• Forgetting to simplify fractions (4N6) → Fraction Wall &amp; Twin-Snip', '• Mixing up perimeter vs area → Visual shape splitting &amp; HK EMI terms']
+        tc: ['應用題開始亂撞加減乘除 → 先選正確算式再計數，錯式即時拆解', '4N6 帶假分數互化與約簡漏約 → 分數牆＋雙刃剪最簡檢驗', '周界同面積永遠撈亂單位 → 複合圖形分割拼砌＋正宗 EMI 英數'],
+        sc: ['应用题开始乱撞加减乘除 → 先选正确算式再计数，错式即时拆解', '4N6 带假分数互化与约简漏约 → 分数墙＋双刃剪最简检验', '周界和面积永远搞混单位 → 复合图形分割拼砌＋正宗 EMI 英数'],
+        en: ['Guessing operations on word problems → Equation-First 2-step gate', 'Forgetting to simplify fractions (4N6) → Fraction Wall &amp; Twin-Snip', 'Mixing up perimeter vs area → Visual shape splitting &amp; HK EMI terms']
       },
-      freeNote: { tc: '⭐ App 免費開放王牌第 1 關＋速測：4N6 分數(二)（約簡與分數加減）', sc: '⭐ App 免费开放王牌第 1 关＋速测：4N6 分数(二)（约简与分数加减）', en: '⭐ Free Flagship in App: 4N6 Fractions (II) — Simplifying &amp; Mixed Numbers' },
-      labHref: 'try.html?lab=wall', labLabel: { tc: '🧱 玩小四分數牆 →', sc: '🧱 玩小四分数墙 →', en: '🧱 Play P4 Fraction Wall →' }
+      freeNote: { tc: 'App 免費開放王牌第 1 關＋速測：4N6 分數(二)（約簡與分數加減）', sc: 'App 免费开放王牌第 1 关＋速测：4N6 分数(二)（约简与分数加减）', en: 'Free Flagship in App: 4N6 Fractions (II) — Simplifying &amp; Mixed Numbers' },
+      labHref: 'try.html?lab=wall', labLabel: { tc: '試玩小四分數牆', sc: '试玩小四分数墙', en: 'Play P4 Fraction Wall' }
     },
     P5: {
       title: { tc: '小五 P5（12 單元）呈分試起跑 3 大關卡', sc: '小五 P5（12 单元）呈分试起跑 3 大关卡', en: 'Primary 5 (12 Units) — SSPA Launchpad' },
       pains: {
-        tc: ['• 1/2 + 1/3 偷懶寫成 2/5 → 原切線通分烤盤切錯即現錯位破綻', '• 首次接觸簡易方程唔識移項 → 物理天平兩邊同步加減乘除', '• 三角形面積成日漏 ÷2 → 圖形翻轉拼成平行四邊形親眼見證'],
-        sc: ['• 1/2 + 1/3 偷懒写成 2/5 → 原切线通分烤盘切错即现错位破绽', '• 首次接触简易方程不懂移项 → 物理天平两边同步加减乘除', '• 三角形面积常漏 ÷2 → 图形翻转拼成平行四边形亲眼见证'],
-        en: ['• Writing 1/2 + 1/3 = 2/5 → Cut-Line LCD Pan proves why common units matter', '• First algebra equations (5A2) → Live physical Balance Scale solver', '• Forgetting ÷2 on triangles → Visual area &amp; SSPA P5 mock drills']
+        tc: ['1/2 + 1/3 偷懶寫成 2/5 → 原切線通分烤盤切錯即現錯位破綻', '首次接觸簡易方程唔識移項 → 物理天平兩邊同步加減乘除', '三角形面積成日漏 ÷2 → 圖形翻轉拼成平行四邊形親眼見證'],
+        sc: ['1/2 + 1/3 偷懒写成 2/5 → 原切线通分烤盘切错即现错位破绽', '首次接触简易方程不懂移项 → 物理天平两边同步加减乘除', '三角形面积常漏 ÷2 → 图形翻转拼成平行四边形亲眼见证'],
+        en: ['Writing 1/2 + 1/3 = 2/5 → Cut-Line LCD Pan proves why common units matter', 'First algebra equations (5A2) → Live physical Balance Scale solver', 'Forgetting ÷2 on triangles → Visual area &amp; SSPA P5 mock drills']
       },
-      freeNote: { tc: '⭐ App 免費開放雙旗艦第 1 關＋速測：5A2 簡易方程 ＆ 5N2 異分母分數', sc: '⭐ App 免费开放双旗舰第 1 关＋速测：5A2 简易方程 ＆ 5N2 异分母分数', en: '⭐ Free Dual Flagships in App: 5A2 Equations &amp; 5N2 Unlike Fractions' },
-      labHref: 'try.html#hero-u16', labLabel: { tc: '🍰 玩小五通分烤盤 →', sc: '🍰 玩小五通分烤盘 →', en: '🍰 Play P5 LCD Pan →' }
+      freeNote: { tc: 'App 免費開放雙旗艦第 1 關＋速測：5A2 簡易方程 ＆ 5N2 異分母分數', sc: 'App 免费开放双旗舰第 1 关＋速测：5A2 简易方程 ＆ 5N2 异分母分数', en: 'Free Dual Flagships in App: 5A2 Equations &amp; 5N2 Unlike Fractions' },
+      labHref: 'try.html#hero-u16', labLabel: { tc: '試玩小五通分烤盤', sc: '试玩小五通分烤盘', en: 'Play P5 LCD Pan' }
     },
     P6: {
       title: { tc: '小六 P6（15 單元）呈分試衝刺 3 大殺手題', sc: '小六 P6（15 单元）呈分试冲刺 3 大杀手题', en: 'Primary 6 (15 Units) — SSPA Capstone Sprint' },
       pains: {
-        tc: ['• 小數除法餘數唔記得左移還原 → 餘數放大鏡 ×100 對照 0.45 米', '• 八折逆推原價錯乘 1.2 → 先列式抓陷阱＋百格百分數直觀對照', '• 截斷縱軸與半圓漏加直徑 → 拉回 0 軸實驗室＋50 分鐘呈分試計時卷'],
-        sc: ['• 小数除法余数忘左移还原 → 余数放大镜 ×100 对照 0.45 米', '• 八折逆推原价错乘 1.2 → 先列式抓陷阱＋百格百分数直观对照', '• 截断纵轴与半圆漏加直径 → 拉回 0 轴实验室＋50 分钟呈分试计时卷'],
-        en: ['• Decimal division remainder trap → Remainder Zoom restores 0.45 m', '• Reverse-price % trap (÷0.8 vs ×1.2) → Equation-First + 100-Grid Lab', '• Truncated axes &amp; semicircle edges → Zero-Axis Lab + 50-min timed SSPA mock']
+        tc: ['小數除法餘數唔記得左移還原 → 餘數放大鏡 ×100 對照 0.45 米', '八折逆推原價錯乘 1.2 → 先列式抓陷阱＋百格百分數直觀對照', '截斷縱軸與半圓漏加直徑 → 拉回 0 軸實驗室＋50 分鐘呈分試計時卷'],
+        sc: ['小数除法余数忘左移还原 → 余数放大镜 ×100 对照 0.45 米', '八折逆推原价错乘 1.2 → 先列式抓陷阱＋百格百分数直观对照', '截断纵轴与半圆漏加直径 → 拉回 0 轴实验室＋50 分钟呈分试计时卷'],
+        en: ['Decimal division remainder trap → Remainder Zoom restores 0.45 m', 'Reverse-price % trap (÷0.8 vs ×1.2) → Equation-First + 100-Grid Lab', 'Truncated axes &amp; semicircle edges → Zero-Axis Lab + 50-min timed SSPA mock']
       },
-      freeNote: { tc: '⭐ App 免費開放三王牌第 1 關＋速測：6N1 小數除法・6N4 百分數・6A1 進階方程', sc: '⭐ App 免费开放三王牌第 1 关＋速测：6N1 小数除法・6N4 百分数・6A1 进阶方程', en: '⭐ Free Triple Flagships in App: 6N1 Decimals, 6N4 Percentages &amp; 6A1 Equations' },
-      labHref: 'try.html#hero-u27', labLabel: { tc: '🔬 玩小六餘數放大鏡 →', sc: '🔬 玩小六余数放大镜 →', en: '🔬 Play P6 Remainder Lab →' }
+      freeNote: { tc: 'App 免費開放三王牌第 1 關＋速測：6N1 小數除法・6N4 百分數・6A1 進階方程', sc: 'App 免费开放三王牌第 1 关＋速测：6N1 小数除法・6N4 百分数・6A1 进阶方程', en: 'Free Triple Flagships in App: 6N1 Decimals, 6N4 Percentages &amp; 6A1 Equations' },
+      labHref: 'try.html#hero-u27', labLabel: { tc: '試玩小六餘數放大鏡', sc: '试玩小六余数放大镜', en: 'Play P6 Remainder Lab' }
     }
   };
 
@@ -1589,17 +1887,17 @@ h1, h2 {
       q: '碟上原本有 8 粒提子，媽媽再放 7 粒，共有多少粒提子？',
       eqPrompt: '第一步：用「湊十法」先拆 7，應該點拆先可以同 8 湊成 10？',
       eqOpts: [
-        { text: '把 7 分成 2 和 5（先算 8 + 2 = 10）', ok: true, fb: '✅ 太棒了！8 差 2 就滿 10，把 7 拆成 2 和 5，先湊成 10 再加 5！' },
-        { text: '把 7 分成 1 和 6', ok: false, fb: '❌ 提示：8 + 1 只有 9，還差 1 才湊滿十格陣喔！' },
-        { text: '把 7 分成 3 和 4', ok: false, fb: '❌ 提示：8 + 3 會超過 10，看看 8 加幾剛好等於 10？' },
-        { text: '逐隻手指數 7 次', ok: false, fb: '💡 數手指又慢又易數漏，試試看把 7 拆成哪兩個數先幫 8 湊滿 10！' }
+        { text: '把 7 分成 2 和 5（先算 8 + 2 = 10）', ok: true, fb: '正確：8 差 2 就滿 10，把 7 拆成 2 和 5，先湊成 10 再加 5。' },
+        { text: '把 7 分成 1 和 6', ok: false, fb: '提示：8 + 1 只有 9，還差 1 才湊滿十格陣。' },
+        { text: '把 7 分成 3 和 4', ok: false, fb: '提示：8 + 3 會超過 10，看看 8 加幾剛好等於 10？' },
+        { text: '逐隻手指數 7 次', ok: false, fb: '思考建議：數手指又慢又易數漏，試試把 7 拆成哪兩個數先幫 8 湊滿 10。' }
       ],
       ansPrompt: '第二步：10 + 5 等於多少粒提子？',
       ansOpts: [
-        { text: '15 粒', ok: true, fb: '🎉 答對了！8 + 7 = 10 + 5 = 15。在 App 內用雙十格陣拖動豆豆，小一孩子 30 秒戒掉掰手指！' },
-        { text: '14 粒', ok: false, fb: '提示：10 加 5 是 15，不是 14 喔！' },
+        { text: '15 粒', ok: true, fb: '完全答對：8 + 7 = 10 + 5 = 15。在 App 內用雙十格陣拖動豆豆，小一孩子 30 秒戒掉掰手指。' },
+        { text: '14 粒', ok: false, fb: '提示：10 加 5 是 15，不是 14。' },
         { text: '16 粒', ok: false, fb: '提示：7 給了 2 幫 8 湊十後，剩下 5，10 + 5 = ？' },
-        { text: '13 粒', ok: false, fb: '提示：再數一數 10 + 5 的結果！' }
+        { text: '13 粒', ok: false, fb: '提示：再數一數 10 + 5 的結果。' }
       ]
     },
     P2: {
@@ -1607,35 +1905,35 @@ h1, h2 {
       q: '書局有 403 本故事書，賣出 158 本後，還剩多少本？',
       eqPrompt: '第一步：個位 3 不夠減 8、十位又是 0，向百位借 1 後，十位剩多少？',
       eqOpts: [
-        { text: '百位變 3、十位變 9、個位變 13', ok: true, fb: '✅ 完全正確！百位借 1 到十位變 10，再借 1 給個位，所以十位剩下 9！' },
-        { text: '百位變 3、十位變 10、個位變 13', ok: false, fb: '❌ 頭號陷阱：十位借 1 給個位後，自己要減 1 變回 9，不能停留在 10！' },
-        { text: '直接用大數減細數（8 − 3）', ok: false, fb: '❌ 錯式拆解：減法不能倒轉用 8 − 3，必須向高位退位借 10！' },
-        { text: '百位變 4、十位變 9、個位變 13', ok: false, fb: '❌ 提示：百位已經借出 1 個百了，記得減 1 變成 3！' }
+        { text: '百位變 3、十位變 9、個位變 13', ok: true, fb: '完全正確：百位借 1 到十位變 10，再借 1 給個位，所以十位剩下 9。' },
+        { text: '百位變 3、十位變 10、個位變 13', ok: false, fb: '頭號陷阱：十位借 1 給個位後，自己要減 1 變回 9，不能停留在 10。' },
+        { text: '直接用大數減細數（8 − 3）', ok: false, fb: '錯式拆解：減法不能倒轉用 8 − 3，必須向高位退位借 10。' },
+        { text: '百位變 4、十位變 9、個位變 13', ok: false, fb: '提示：百位已經借出 1 個百了，記得減 1 變成 3。' }
       ],
       ansPrompt: '第二步：計算 403 − 158 的最終答案',
       ansOpts: [
-        { text: '245 本', ok: true, fb: '🎉 全對！個位 13−8=5、十位 9−5=4、百位 3−1=2 → 245 本！' },
-        { text: '255 本', ok: false, fb: '提示：十位已借 1 給個位變 9，9 − 5 = 4（不是 5）！' },
-        { text: '345 本', ok: false, fb: '提示：百位已借出 1 變成 3，3 − 1 = 2！' },
-        { text: '355 本', ok: false, fb: '提示：檢查百位（3−1）與十位（9−5）再選一次！' }
+        { text: '245 本', ok: true, fb: '完全答對：個位 13−8=5、十位 9−5=4、百位 3−1=2 → 245 本。' },
+        { text: '255 本', ok: false, fb: '提示：十位已借 1 給個位變 9，9 − 5 = 4（不是 5）。' },
+        { text: '345 本', ok: false, fb: '提示：百位已借出 1 變成 3，3 − 1 = 2。' },
+        { text: '355 本', ok: false, fb: '提示：檢查百位（3−1）與十位（9−5）再選一次。' }
       ]
     },
     P3: {
       tag: '小三 3N4 括號與四則混合',
       q: '小美帶了 $420，買書包用了 $150，買筆袋用了 $80，還剩多少元？',
-      eqPrompt: '第一步：先選正確綜合算式（防小三括號頭號失分位！）',
+      eqPrompt: '第一步：先選正確綜合算式（防小三括號頭號失分位）',
       eqOpts: [
-        { text: '420 − (150 + 80)', ok: true, fb: '✅ 列式完全正確！先把兩項支出 150 + 80 用括號合起來，再一起從 420 減去！' },
-        { text: '420 − 150 + 80', ok: false, fb: '❌ 錯式拆解：沒有括號會先減 150 再「加回」80，令餘錢越買越多！' },
-        { text: '420 + 150 + 80', ok: false, fb: '❌ 錯式拆解：買東西會令帶的錢減少，不是相加喔！' },
-        { text: '(420 − 150) + 80', ok: false, fb: '❌ 錯式拆解：筆袋 $80 也是花掉的錢，不能用加號！' }
+        { text: '420 − (150 + 80)', ok: true, fb: '列式完全正確：先把兩項支出 150 + 80 用括號合起來，再一起從 420 減去。' },
+        { text: '420 − 150 + 80', ok: false, fb: '錯式拆解：沒有括號會先減 150 再「加回」80，令餘錢越買越多。' },
+        { text: '420 + 150 + 80', ok: false, fb: '錯式拆解：買東西會令帶的錢減少，不是相加。' },
+        { text: '(420 − 150) + 80', ok: false, fb: '錯式拆解：筆袋 $80 也是花掉的錢，不能用加號。' }
       ],
       ansPrompt: '第二步：計算 420 − (150 + 80) 的答案',
       ansOpts: [
-        { text: '$190', ok: true, fb: '🎉 答對了！150 + 80 = 230，420 − 230 = $190！' },
-        { text: '$350', ok: false, fb: '提示：$350 是漏括號錯加回 80 的結果，先算 150 + 80 = 230！' },
-        { text: '$270', ok: false, fb: '提示：$270 只減了書包 $150，還未減筆袋 $80！' },
-        { text: '$210', ok: false, fb: '提示：420 − 230，十位記得向百位借 1！' }
+        { text: '$190', ok: true, fb: '完全答對：150 + 80 = 230，420 − 230 = $190。' },
+        { text: '$350', ok: false, fb: '提示：$350 是漏括號錯加回 80 的結果，先算 150 + 80 = 230。' },
+        { text: '$270', ok: false, fb: '提示：$270 只減了書包 $150，還未減筆袋 $80。' },
+        { text: '$210', ok: false, fb: '提示：420 − 230，十位記得向百位借 1。' }
       ]
     },
     P4: {
@@ -1643,71 +1941,72 @@ h1, h2 {
       q: '文具店原有 48 枝原子筆，每盒裝 6 枝，今天賣出了 5 盒，文具店還剩多少盒原子筆？',
       eqPrompt: '第一步：先選正確算式（錯式會即時拆解盲點）',
       eqOpts: [
-        { text: '48 ÷ 6 − 5', ok: true, fb: '✅ 列式完全正確！先用 48 ÷ 6 算出原本共有 8 盒，再減去賣出的 5 盒。下一步請計出最終答案！' },
-        { text: '48 − 6 × 5', ok: false, fb: '❌ 錯式拆解：題目問「還剩多少盒」而非「多少枝」—— 48 − 6 × 5 算出的是剩餘枝數，記得先用 48 ÷ 6 轉成盒數！' },
-        { text: '48 ÷ 6 + 5', ok: false, fb: '❌ 錯式拆解：「賣出 5 盒」令剩餘盒數減少，要用減法不是加法喔！' },
-        { text: '48 × 6 − 5', ok: false, fb: '❌ 錯式拆解：每 6 枝裝成 1 盒是平均分組，要用除法 48 ÷ 6，不是乘法！' }
+        { text: '48 ÷ 6 − 5', ok: true, fb: '列式完全正確：先用 48 ÷ 6 算出原本共有 8 盒，再減去賣出的 5 盒。下一步請計出最終答案。' },
+        { text: '48 − 6 × 5', ok: false, fb: '錯式拆解：題目問「還剩多少盒」而非「多少枝」—— 48 − 6 × 5 算出的是剩餘枝數，記得先用 48 ÷ 6 轉成盒數。' },
+        { text: '48 ÷ 6 + 5', ok: false, fb: '錯式拆解：「賣出 5 盒」令剩餘盒數減少，要用減法不是加法。' },
+        { text: '48 × 6 − 5', ok: false, fb: '錯式拆解：每 6 枝裝成 1 盒是平均分組，要用除法 48 ÷ 6，不是乘法。' }
       ],
       ansPrompt: '第二步：計算 48 ÷ 6 − 5 的答案',
       ansOpts: [
-        { text: '3 盒', ok: true, fb: '🎉 答對了！8 − 5 = 3 盒。Sobo Math 高小內置 2,897 題「先列式・再作答」，徹底戒掉亂撞加減乘除！' },
-        { text: '18 盒', ok: false, fb: '提示：先算 48 ÷ 6 = 8（盒），再用 8 − 5 試試看！' },
-        { text: '8 盒', ok: false, fb: '提示：8 盒是原本的總盒數，別忘記減去賣出的 5 盒喔！' },
+        { text: '3 盒', ok: true, fb: '完全答對：8 − 5 = 3 盒。Sobo Math 高小內置 2,897 題「先列式・再作答」，徹底戒掉亂撞加減乘除。' },
+        { text: '18 盒', ok: false, fb: '提示：先算 48 ÷ 6 = 8（盒），再用 8 − 5 試試看。' },
+        { text: '8 盒', ok: false, fb: '提示：8 盒是原本的總盒數，別忘記減去賣出的 5 盒。' },
         { text: '13 盒', ok: false, fb: '提示：賣出要減去 5 盒，8 − 5 等於多少？' }
       ]
     },
     P5: {
       tag: '小五 5N2 異分母分數加減',
       q: '一塊朱古力批，哥哥吃了 1/2 塊，妹妹吃了 1/3 塊，兩人合共吃了多少塊？',
-      eqPrompt: '第一步：異分母不能直接相加！應該先通分成哪一個公分母？',
+      eqPrompt: '第一步：異分母不能直接相加，應該先通分成哪一個公分母？',
       eqOpts: [
-        { text: '通分成 6 份：3/6 + 2/6', ok: true, fb: '✅ 精準通分！2 和 3 的 L.C.M. 是 6，1/2 = 3/6、1/3 = 2/6，每份一樣大才能相加！' },
-        { text: '分子加分子、分母加分母：(1+1)/(2+3) = 2/5', ok: false, fb: '❌ 頭號陷阱：2/5 連哥哥自己吃的一半（1/2）都未夠，越加越細即穿幫！' },
-        { text: '只加分子保持分母 3：2/3', ok: false, fb: '❌ 錯式拆解：1/2 的 1 份比 1/3 的 1 份大，未切齊相同大細前不能把分子相加！' },
-        { text: '通分成 5 份：2/5 + 1/5', ok: false, fb: '❌ 提示：5 不是 2 或 3 的倍數，找 2 和 3 的最小公倍數！' }
+        { text: '通分成 6 份：3/6 + 2/6', ok: true, fb: '精準通分：2 和 3 的 L.C.M. 是 6，1/2 = 3/6、1/3 = 2/6，每份一樣大才能相加。' },
+        { text: '分子加分子、分母加分母：(1+1)/(2+3) = 2/5', ok: false, fb: '頭號陷阱：2/5 連哥哥自己吃的一半（1/2）都未夠，越加越細即穿幫。' },
+        { text: '只加分子保持分母 3：2/3', ok: false, fb: '錯式拆解：1/2 的 1 份比 1/3 的 1 份大，未切齊相同大細前不能把分子相加。' },
+        { text: '通分成 5 份：2/5 + 1/5', ok: false, fb: '提示：5 不是 2 或 3 的倍數，找 2 和 3 的最小公倍數。' }
       ],
       ansPrompt: '第二步：計算 3/6 + 2/6 的最簡分數答案',
       ansOpts: [
-        { text: '5/6 塊', ok: true, fb: '🎉 全對！3/6 + 2/6 = 5/6 塊。點下方「原切線通分烤盤」親手切 6 格體驗！' },
-        { text: '2/5 塊', ok: false, fb: '提示：分母已通分成 6，保持分母不變只加分子 3 + 2！' },
-        { text: '5/12 塊', ok: false, fb: '提示：同分母分數相加，分母 6 保持不變，不會變成 12！' },
-        { text: '1 塊', ok: false, fb: '提示：3 + 2 = 5，還差 1/6 才是整塊！' }
+        { text: '5/6 塊', ok: true, fb: '完全答對：3/6 + 2/6 = 5/6 塊。點下方「保留原切線通分烤盤」親手切 6 格體驗。' },
+        { text: '2/5 塊', ok: false, fb: '提示：分母已通分成 6，保持分母不變只加分子 3 + 2。' },
+        { text: '5/12 塊', ok: false, fb: '提示：同分母分數相加，分母 6 保持不變，不會變成 12。' },
+        { text: '1 塊', ok: false, fb: '提示：3 + 2 = 5，還差 1/6 才是整塊。' }
       ]
     },
     P6: {
       tag: '小六 6N4 百分數應用題',
       q: '一個原價 $240 的書包現以七五折出售，買這個書包便宜了多少元？',
-      eqPrompt: '第一步：先選正確算式（香港呈分試最常中伏題！）',
+      eqPrompt: '第一步：先選正確算式（香港呈分試最常中伏題）',
       eqOpts: [
-        { text: '240 × (1 − 75%)', ok: true, fb: '✅ 避開頭號陷阱！「七五折」即付原價的 75%，所以「便宜了」是減省了 1 − 75% = 25%。下一步算答案！' },
-        { text: '240 × 75%', ok: false, fb: '❌ 錯式拆解：240 × 75% 算出的是「折後售價 ($180)」，但題目問的是「便宜了多少元」！' },
-        { text: '240 ÷ 75%', ok: false, fb: '❌ 錯式拆解：已知原價求折扣減省金額要用乘法，不要用除法！' },
-        { text: '240 − 75', ok: false, fb: '❌ 錯式拆解：七五折是指原價的 75%（百分比），不是直接減去 $75！' }
+        { text: '240 × (1 − 75%)', ok: true, fb: '避開頭號陷阱：「七五折」即付原價的 75%，所以「便宜了」是減省了 1 − 75% = 25%。下一步算答案。' },
+        { text: '240 × 75%', ok: false, fb: '錯式拆解：240 × 75% 算出的是「折後售價 ($180)」，但題目問的是「便宜了多少元」。' },
+        { text: '240 ÷ 75%', ok: false, fb: '錯式拆解：已知原價求折扣減省金額要用乘法，不要用除法。' },
+        { text: '240 − 75', ok: false, fb: '錯式拆解：七五折是指原價的 75%（百分比），不是直接減去 $75。' }
       ],
       ansPrompt: '第二步：計算 240 × 25% 的答案',
       ansOpts: [
-        { text: '$60', ok: true, fb: '🎉 全對！240 × 25% = 240 × 1/4 = $60。在 App 內每次答錯都即時拆解盲點，且重試與提示永遠 0 扣能量！' },
-        { text: '$180', ok: false, fb: '提示：$180 是折後價，題目問便宜了多少元（240 × 25%）！' },
-        { text: '$165', ok: false, fb: '提示：25% 等於 1/4，把 240 除以 4 便得出答案！' },
-        { text: '$48', ok: false, fb: '提示：240 ÷ 4 = ？再算一次！' }
+        { text: '$60', ok: true, fb: '完全答對：240 × 25% = 240 × 1/4 = $60。在 App 內每次答錯都即時拆解盲點，且重試與提示永遠 0 扣能量。' },
+        { text: '$180', ok: false, fb: '提示：$180 是折後價，題目問便宜了多少元（240 × 25%）。' },
+        { text: '$165', ok: false, fb: '提示：25% 等於 1/4，把 240 除以 4 便得出答案。' },
+        { text: '$48', ok: false, fb: '提示：240 ÷ 4 = ？再算一次。' }
       ]
     }
   };
   var GRADE_ORDER = ['P1','P2','P3','P4','P5','P6'];
   var LETTERS = ['A', 'B', 'C', 'D'];
+  var PAIN_NUMS = ['01', '02', '03'];
 
   function renderGradeHub(animate){
     var m = GRADE_META[curGrade] || GRADE_META.P4;
     var acc = GRADE_ACCENTS[curGrade] || GRADE_ACCENTS.P4;
-    var hub = document.getElementById('homeGradeHub');
     var p = document.getElementById('gradeHubPanel');
-    if (hub) hub.style.setProperty('--grade-accent', acc.color);
     if (!p) return;
     var langQ = curLang !== 'tc' ? ('&lang=' + curLang) : '';
-    var ckLbl = curLang === 'en' ? ('🎯 2-Min ' + curGrade + ' Checkup →') : (curLang === 'sc' ? ('🎯 2 分钟 ' + curGrade + ' 弱项速测 →') : ('🎯 2 分鐘 ' + curGrade + ' 弱項速測 →'));
-    var epLbl = curLang === 'en' ? ('📝 ' + curGrade + ' A4 Exam Pack →') : (curLang === 'sc' ? ('📝 ' + curGrade + ' 测考合并卷 →') : ('📝 ' + curGrade + ' 測考合併 A4 卷 →'));
-    var wsLbl = curLang === 'en' ? ('📄 All ' + curGrade + ' Worksheets →') : (curLang === 'sc' ? ('📄 ' + curGrade + ' 全部工作纸 →') : ('📄 ' + curGrade + ' 全部免費工作紙 →'));
-    var painsHtml = (m.pains[curLang] || m.pains.tc).map(function(x){ return '<li>' + x + '</li>'; }).join('');
+    var ckLbl = curLang === 'en' ? ('2-Min ' + curGrade + ' Checkup') : (curLang === 'sc' ? ('2 分钟 ' + curGrade + ' 弱项速测') : ('2 分鐘 ' + curGrade + ' 弱項速測'));
+    var epLbl = curLang === 'en' ? (curGrade + ' A4 Exam Pack') : (curLang === 'sc' ? (curGrade + ' 测考合并 A4 卷') : (curGrade + ' 測考合併 A4 卷'));
+    var wsLbl = curLang === 'en' ? ('All ' + curGrade + ' Worksheets') : (curLang === 'sc' ? (curGrade + ' 全部免费工作纸') : (curGrade + ' 全部免費工作紙'));
+    var painsHtml = (m.pains[curLang] || m.pains.tc).map(function(x, idx){
+      return '<li><span class="g-pain-idx">' + (PAIN_NUMS[idx] || ('0' + (idx + 1))) + '</span><span>' + x + '</span></li>';
+    }).join('');
     p.innerHTML =
       '<div>' +
         '<div class="g-panel-head">' +
@@ -1715,13 +2014,13 @@ h1, h2 {
           '<h3>' + (m.title[curLang] || m.title.tc) + '</h3>' +
         '</div>' +
         '<ul class="g-pains">' + painsHtml + '</ul>' +
-        '<div class="g-free-pill">' + (m.freeNote[curLang] || m.freeNote.tc) + '</div>' +
+        '<div class="g-free-pill">' + ICO_CHECK + '<span>' + (m.freeNote[curLang] || m.freeNote.tc) + '</span></div>' +
       '</div>' +
       '<div class="g-acts">' +
-        '<a class="g-act ck" href="checkup.html?g=' + curGrade + langQ + '">' + ckLbl + '</a>' +
-        '<a class="g-act ep" href="worksheets/exam-pack.html?g=' + curGrade + langQ + '">' + epLbl + '</a>' +
-        '<a class="g-act ws" href="worksheets/index.html?g=' + curGrade + langQ + '">' + wsLbl + '</a>' +
-        '<a class="g-act lb" href="' + m.labHref + '">' + (m.labLabel[curLang] || m.labLabel.tc) + '</a>' +
+        '<a class="g-act ck" href="checkup.html?g=' + curGrade + langQ + '"><span>' + ckLbl + '</span>' + ICO_ARROW + '</a>' +
+        '<a class="g-act ep" href="worksheets/exam-pack.html?g=' + curGrade + langQ + '"><span>' + epLbl + '</span>' + ICO_ARROW + '</a>' +
+        '<a class="g-act ws" href="worksheets/index.html?g=' + curGrade + langQ + '"><span>' + wsLbl + '</span>' + ICO_ARROW + '</a>' +
+        '<a class="g-act lb" href="' + m.labHref + '"><span>' + (m.labLabel[curLang] || m.labLabel.tc) + '</span>' + ICO_ARROW + '</a>' +
       '</div>';
     if (animate && window.SoboMotion && SoboMotion.animateIn) SoboMotion.animateIn(p);
     Array.prototype.slice.call(document.querySelectorAll('#gradeHubTabs .g-tab')).forEach(function(t){
@@ -1750,7 +2049,7 @@ h1, h2 {
     if (sw) sw.textContent = curLang === 'en' ? ('Next grade (' + nextG + ') →') : (curLang === 'sc' ? ('换下一题（' + nextG + '）→') : ('換下一題（' + nextG + '）→'));
     if (pill1) pill1.className = 'inline-step-chip is-active';
     if (pill2) pill2.className = 'inline-step-chip';
-    qEl.innerHTML = '<span class="sb-pill ' + acc.cls + '" style="margin-right:8px">' + item.tag + '</span><span>' + item.q + '</span>';
+    qEl.innerHTML = '<span class="sb-pill ' + acc.cls + '" style="margin-right:10px">' + item.tag + '</span><span>' + item.q + '</span>';
     s1.textContent = item.eqPrompt;
     fb1.className = 'inline-try-fb';
     fb1.innerHTML = '';
@@ -1789,9 +2088,9 @@ h1, h2 {
                     fb2.className = 'inline-try-fb show fb-right';
                     fb2.innerHTML = '<div>' + aopt.fb + '</div>' +
                       '<div class="inline-try-cta">' +
-                        '<a class="sb-btn-emerald sb-btn-sm" href="checkup.html?g=' + curGrade + '">🎯 繼續做 ' + curGrade + ' 2 分鐘速測 →</a>' +
-                        '<a class="sb-btn-gold sb-btn-sm" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_home_try_win&amp;mt=8" target="_blank" rel="noopener">📱 iOS 免費下載</a>' +
-                        '<a class="sb-btn-surface sb-btn-sm" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dhome_try_win" target="_blank" rel="noopener">🤖 Android 下載</a>' +
+                        '<a class="sb-btn-emerald sb-btn-sm" href="checkup.html?g=' + curGrade + '"><span>繼續做 ' + curGrade + ' 2 分鐘速測</span>' + ICO_ARROW + '</a>' +
+                        '<a class="sb-btn-gold sb-btn-sm" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_home_try_win&amp;mt=8" target="_blank" rel="noopener"><span>App Store (iOS) 免費下載</span></a>' +
+                        '<a class="sb-btn-surface sb-btn-sm" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dhome_try_win" target="_blank" rel="noopener"><span>Google Play (Android)</span></a>' +
                       '</div>';
                     if (window.SoboAscCampaign && SoboAscCampaign.decorateLinks) SoboAscCampaign.decorateLinks();
                   } else {

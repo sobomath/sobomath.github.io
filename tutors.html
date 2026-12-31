@@ -23,218 +23,325 @@
 <link rel="stylesheet" href="site-theme.css">
 <style>
 /* ==========================================================================
-   tutors.html — Flagship Educators & Tuition Centre Partner Page
+   tutors.html — Quiet Luxury Educators & Institutions Partner Page
+   Obsidian Midnight × Gallery Alabaster × Brushed Champagne Gold
    ========================================================================== */
-.tutors-topbar .sb-brand-sub {
-  padding: 2px 8px;
-  border-radius: var(--sb-radius-pill);
-  background: rgba(255, 212, 73, 0.16);
-  border: 1px solid rgba(255, 212, 73, 0.36);
-  font-size: 0.7rem;
-  color: #ffe074;
+h1, h2, .sb-section-sub {
+  text-wrap: balance;
+}
+.sb-index-num {
+  color: var(--sb-gold-ink);
+}
+.sb-hero .sb-index-num,
+.sb-card-dark .sb-index-num {
+  color: #E3C78C;
+}
+
+/* ── Borderless Frosted Obsidian Navbar (59px Single-Row Discipline) ── */
+.tutors-topbar:not([data-sb-scrolled="true"]) {
+  background: #07101C;
 }
 .tutors-topbar .sb-topbar-in {
   flex-wrap: nowrap;
 }
-.tutors-topbar .topbar-tools {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  flex-shrink: 0;
+.tutors-topbar .sb-brand-sub {
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.73rem;
+  color: #DFC183;
+  letter-spacing: 0.04em;
 }
 .tutors-topbar .sb-glass-nav {
   justify-content: center;
   flex-wrap: nowrap;
+  gap: 2px;
+}
+.tutors-topbar .topbar-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 .tutors-topbar .sb-nav-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  padding: 6px 13px;
-  border-radius: var(--sb-radius-sm);
+  min-height: 34px;
+  padding: 6px 15px;
+  border-radius: var(--sb-radius-pill);
   text-decoration: none;
-  font-size: 0.81rem;
-  font-weight: 900;
-  background: var(--sb-gold-grad);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #FFFFFF;
   color: var(--sb-navy-900);
-  border: 1px solid rgba(255, 232, 148, 0.65);
-  box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 2px rgba(6, 13, 23, 0.24);
   white-space: nowrap;
+  transition: background-color var(--sb-dur-fast) var(--sb-ease-out),
+              transform var(--sb-dur-fast) var(--sb-ease-out);
 }
-h1, h2 {
-  text-wrap: balance;
+.tutors-topbar .sb-nav-cta:hover {
+  background: var(--sb-bg-warm);
+  transform: translateY(-1px);
 }
 
-/* ── Editorial Split Hero ── */
+/* ── Velvety Obsidian Midnight Split Hero ── */
 .tutors-hero {
-  padding: clamp(32px, 5vw, 54px) 16px clamp(38px, 5.5vw, 60px);
+  padding: clamp(44px, 6vw, 78px) 20px clamp(48px, 6.5vw, 84px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 .tutors-hero-in {
   max-width: var(--sb-container-lg);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-  gap: clamp(22px, 3.6vw, 38px);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.86fr);
+  gap: clamp(28px, 4.2vw, 52px);
   align-items: center;
 }
+.tutors-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.tutors-kicker-code {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #DFC183;
+}
+.tutors-kicker-sep {
+  width: 18px;
+  height: 1px;
+  background: rgba(223, 193, 131, 0.42);
+  display: inline-block;
+}
+.tutors-kicker-meta {
+  font-size: 0.76rem;
+  font-weight: 560;
+  color: rgba(240, 244, 248, 0.76);
+}
 .tutors-hero h1 {
-  font-size: clamp(1.48rem, 2.85vw, 2.16rem);
-  margin: 14px 0 12px;
+  font-size: clamp(1.74rem, 3.3vw, 2.52rem);
+  margin: 0 0 18px;
+  line-height: 1.18;
 }
 .tutors-hero p {
-  margin: 0 0 20px;
-  max-width: 62ch;
+  margin: 0 0 28px;
+  max-width: 54ch;
+  color: rgba(240, 244, 248, 0.80);
 }
 .tutors-btn-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
-.tutors-btn-secondary {
+.tutors-sublinks {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
 }
+.tutors-sublink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  color: rgba(240, 244, 248, 0.80);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+  transition: color var(--sb-dur-fast) var(--sb-ease-out),
+              border-color var(--sb-dur-fast) var(--sb-ease-out);
+}
+.tutors-sublink:hover {
+  color: #FFFFFF;
+  border-bottom-color: rgba(223, 193, 131, 0.65);
+}
+.tutors-sublink-dot {
+  color: rgba(255, 255, 255, 0.26);
+  font-size: 0.78rem;
+  user-select: none;
+}
+
+/* ── Museum-Grade Classroom Ready Spec Plaque ── */
 .tutors-hero-card {
-  background: linear-gradient(168deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-top-color: rgba(255, 212, 73, 0.45);
-  border-radius: var(--sb-radius-xl);
-  padding: 22px 20px;
-  box-shadow: 0 22px 48px -12px rgba(5, 16, 30, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: linear-gradient(168deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top-color: rgba(215, 180, 110, 0.44);
+  border-radius: 22px;
+  padding: 24px 24px 20px;
+  box-shadow: 0 28px 64px -20px rgba(3, 8, 16, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 .tutors-hero-card-eyebrow {
-  font-size: 0.74rem;
-  font-weight: 850;
-  color: #ffe074;
-  letter-spacing: 0.04em;
+  font-family: var(--sb-font-mono);
+  font-size: 0.7rem;
+  font-weight: 680;
+  color: #DFC183;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  margin-bottom: 6px;
 }
 .tutors-metric-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 .tutors-metric {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  background: rgba(7, 22, 39, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  padding: 11px 13px;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.tutors-metric:last-child {
+  border-bottom: none;
+  padding-bottom: 4px;
 }
 .tutors-metric-num {
-  min-width: 60px;
+  min-width: 64px;
   padding: 5px 8px;
-  border-radius: 10px;
-  background: rgba(255, 212, 73, 0.16);
-  border: 1px solid rgba(255, 212, 73, 0.36);
-  color: #ffe074;
-  font-size: 0.88rem;
-  font-weight: 900;
+  border-radius: 8px;
+  background: rgba(215, 180, 110, 0.12);
+  border: 1px solid rgba(215, 180, 110, 0.30);
+  color: #E5CAA0;
+  font-size: 0.84rem;
+  font-weight: 780;
   text-align: center;
   flex-shrink: 0;
 }
-.tutors-metric-num.is-emerald {
-  background: rgba(16, 185, 129, 0.18);
-  border-color: rgba(52, 211, 153, 0.38);
-  color: #6ee7b7;
+.tutors-metric-num.is-forest {
+  background: rgba(42, 126, 99, 0.18);
+  border-color: rgba(185, 212, 199, 0.28);
+  color: #A7D7C5;
 }
 .tutors-metric b {
   display: block;
-  font-size: 0.87rem;
-  font-weight: 900;
-  color: #ffffff;
-  line-height: 1.3;
+  font-size: 0.88rem;
+  font-weight: 760;
+  color: #FFFFFF;
+  line-height: 1.32;
 }
 .tutors-metric span {
   display: block;
-  font-size: 0.75rem;
-  color: #c8def2;
-  margin-top: 2px;
-  line-height: 1.42;
+  font-size: 0.76rem;
+  color: rgba(240, 244, 248, 0.72);
+  margin-top: 3px;
+  line-height: 1.48;
 }
 
-/* ── 3-Tier Collaboration Plans ── */
+/* ── Chapter Header Utility ── */
+.chapter-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.chapter-eyebrow {
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sb-muted);
+}
+.sb-card-dark .chapter-eyebrow {
+  color: rgba(240, 244, 248, 0.70);
+}
+
+/* ── 01 · 3-Tier Collaboration Plans ── */
 .plan-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   position: relative;
 }
 .plan-card.is-featured {
-  background: linear-gradient(175deg, #fffdf6 0%, #ffffff 68%);
-  border: 1.5px solid var(--sb-gold-500);
-  box-shadow: 0 14px 34px -10px rgba(245, 158, 11, 0.22), var(--sb-shadow-sm);
+  background: linear-gradient(180deg, #FCF9F2 0%, #F7F1E3 100%);
+  border: 1px solid var(--sb-border-gold);
+  box-shadow: 0 2px 6px rgba(156, 117, 46, 0.08), var(--sb-shadow-md);
 }
 .plan-card h3 {
   font-size: 1.06rem;
-  font-weight: 900;
+  font-weight: 800;
   color: var(--sb-navy-900);
   letter-spacing: var(--sb-track-tight);
   margin: 0;
-  line-height: 1.32;
+  line-height: 1.34;
 }
 .plan-price {
-  font-size: 1.58rem;
-  font-weight: 900;
+  font-size: 1.56rem;
+  font-weight: 800;
   color: var(--sb-navy-900);
   letter-spacing: var(--sb-track-display);
   line-height: 1.15;
-  padding-bottom: 10px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--sb-border);
 }
 .plan-price small {
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   color: var(--sb-muted);
-  font-weight: 750;
+  font-weight: 640;
   letter-spacing: 0;
 }
 .plan-card ul {
+  list-style: none;
   margin: 0;
-  padding-left: 18px;
-  font-size: 0.86rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.85rem;
   color: var(--sb-ink-2);
-  line-height: 1.72;
+  line-height: 1.62;
 }
-.plan-card li { margin-bottom: 4px; }
+.plan-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.plan-card li .sb-ico {
+  color: var(--sb-gold-ink);
+  margin-top: 3px;
+}
 .plan-card-cta {
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: 12px;
 }
 .plan-card-cta a { width: 100%; }
 
-/* ── Top 5 Whiteboard Labs Museum Bento ── */
+/* ── 02 · Top 5 Classroom Whiteboard Labs Gallery ── */
 .labs-showcase {
-  background: linear-gradient(180deg, #ffffff 0%, #fcfaf4 100%);
-  border: 1px solid var(--sb-border-strong);
+  background: #FFFFFF;
+  border: 1px solid var(--sb-border);
   border-radius: var(--sb-radius-xl);
-  padding: clamp(20px, 3vw, 30px) clamp(16px, 2.8vw, 26px);
+  padding: clamp(26px, 3.8vw, 42px) clamp(20px, 3.2vw, 34px);
   box-shadow: var(--sb-shadow-md);
 }
 .labs-bento {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 .lab-tile {
   grid-column: span 2;
-  background: #ffffff;
+  background: #FFFFFF;
   border: 1px solid var(--sb-border);
   border-radius: 16px;
-  padding: 15px;
+  padding: 18px;
   text-decoration: none;
   color: var(--sb-navy-900);
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  box-shadow: var(--sb-shadow-xs);
+  gap: 10px;
   min-width: 0;
   transition: transform var(--sb-dur-base) var(--sb-ease-out),
               border-color var(--sb-dur-base) var(--sb-ease-out),
@@ -245,15 +352,28 @@ h1, h2 {
   grid-column: span 3;
 }
 .lab-tile:hover {
-  transform: translateY(-3px);
-  border-color: var(--sb-cobalt-600);
+  transform: translateY(-2px);
+  border-color: rgba(11, 21, 35, 0.22);
   box-shadow: var(--sb-shadow-md);
 }
+.lab-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lab-tile-code {
+  font-family: var(--sb-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--sb-muted);
+  letter-spacing: 0.06em;
+}
 .lab-tile-svg {
-  background-color: var(--sb-bg);
+  background: var(--sb-bg);
   border: 1px solid var(--sb-border);
   border-radius: 11px;
-  padding: 8px 10px;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -265,82 +385,85 @@ h1, h2 {
   height: 40px;
 }
 .lab-tile b {
-  font-size: 0.94rem;
-  font-weight: 900;
-  line-height: 1.32;
+  font-size: 0.95rem;
+  font-weight: 780;
+  line-height: 1.34;
   letter-spacing: var(--sb-track-tight);
 }
 .lab-tile span.lab-desc {
-  font-size: 0.8rem;
+  font-size: 0.81rem;
   color: var(--sb-muted);
-  line-height: 1.48;
+  line-height: 1.52;
 }
 .lab-tile-go {
   margin-top: auto;
-  font-size: 0.78rem;
-  font-weight: 850;
-  color: var(--sb-cobalt-700);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 720;
+  color: var(--sb-navy-900);
 }
 
-/* ── 3-Step Zero-Backend Onboarding Flow ── */
+/* ── 03 · 3-Step Zero-Backend Onboarding Flow ── */
 .step-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 9px;
 }
-.step-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: flex-start;
-  padding: 3px 10px;
-  border-radius: var(--sb-radius-pill);
-  background: var(--sb-navy-900);
-  color: #ffe074;
-  font-size: 0.74rem;
-  font-weight: 900;
+.step-label {
+  font-family: var(--sb-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--sb-gold-ink);
 }
 .step-card h3 {
-  font-size: 0.98rem;
-  font-weight: 900;
+  font-size: 1rem;
+  font-weight: 800;
   color: var(--sb-navy-900);
+  letter-spacing: var(--sb-track-tight);
   margin: 4px 0 0;
 }
 .step-card p {
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   color: var(--sb-muted);
   margin: 0;
-  line-height: 1.56;
+  line-height: 1.62;
 }
 
-/* ── Partner Contact Spotlight ── */
+/* ── 04 · Obsidian Midnight Partner Inquiry Spotlight ── */
 .partner-contact {
   border-radius: var(--sb-radius-xl);
-  padding: clamp(24px, 3.6vw, 38px) clamp(18px, 3vw, 30px);
+  padding: clamp(30px, 4.2vw, 48px) clamp(22px, 3.6vw, 38px);
   text-align: center;
+  border: 1px solid rgba(215, 180, 110, 0.24);
 }
 .partner-contact h2 {
-  font-size: clamp(1.22rem, 2.2vw, 1.54rem);
-  font-weight: 900;
-  color: #ffe074;
+  font-size: clamp(1.3rem, 2.3vw, 1.72rem);
+  font-weight: 800;
+  color: #FFFFFF;
   letter-spacing: var(--sb-track-display);
-  margin: 10px 0 8px;
-  line-height: 1.28;
+  margin: 10px 0 10px;
+  line-height: 1.26;
+}
+.partner-contact h2 span {
+  color: #E5CAA0;
 }
 .partner-contact p {
   font-size: 0.93rem;
-  color: var(--sb-ink-inverse-soft);
-  max-width: 680px;
-  margin: 0 auto 20px;
-  line-height: 1.65;
+  color: rgba(240, 244, 248, 0.80);
+  max-width: 660px;
+  margin: 0 auto 24px;
+  line-height: 1.68;
 }
 .partner-contact .tutors-btn-row {
   justify-content: center;
 }
 .partner-note-line {
-  margin: 16px auto 0 !important;
+  margin: 20px auto 0 !important;
   font-size: 0.79rem !important;
-  color: var(--sb-ink-inverse-muted) !important;
+  color: rgba(226, 233, 242, 0.66) !important;
 }
 
 /* ── Responsive Discipline (375px / 390px / 768px / 1280px) ── */
@@ -353,24 +476,32 @@ h1, h2 {
 }
 @media (max-width: 680px) {
   .tutors-topbar .sb-topbar-in { flex-wrap: wrap; gap: 7px 8px; }
-  .tutors-topbar .sb-brand { order: 1; min-height: 36px; font-size: 0.94rem; }
+  .tutors-topbar .sb-brand { order: 1; min-height: 36px; font-size: 0.93rem; }
   .tutors-topbar .sb-brand img { width: 28px; height: 28px; }
-  .tutors-topbar .topbar-tools { order: 2; margin-left: auto; gap: 6px; }
-  .tutors-topbar .sb-lang-seg button { padding: 4px 7px; min-height: 28px; font-size: 0.74rem; }
-  .tutors-topbar .sb-nav-cta { min-height: 32px; padding: 5px 10px; font-size: 0.75rem; }
-  .tutors-topbar .sb-glass-nav { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-  .tutors-topbar .sb-glass-nav a { min-height: 34px; padding: 5px 6px; font-size: 0.75rem; white-space: nowrap; }
+  .tutors-topbar .topbar-tools { order: 2; margin-left: auto; gap: 7px; }
+  .tutors-topbar .sb-lang-seg button { padding: 4px 7px; min-height: 26px; font-size: 0.72rem; }
+  .tutors-topbar .sb-nav-cta { min-height: 31px; padding: 5px 11px; font-size: 0.74rem; }
+  .tutors-topbar .sb-glass-nav {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .tutors-topbar .sb-glass-nav a { min-height: 32px; padding: 4px 6px; font-size: 0.76rem; white-space: nowrap; }
 }
 @media (max-width: 640px) {
-  .tutors-hero { padding: 22px 14px 28px; }
+  .tutors-hero { padding: 26px 16px 34px; }
+  .tutors-kicker { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 14px; }
+  .tutors-kicker-sep { display: none; }
+  .tutors-hero h1 { font-size: 1.62rem; }
   .tutors-btn-row a { width: 100%; }
-  .tutors-btn-secondary a { flex: 1 1 150px; }
+  .tutors-sublinks { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .tutors-sublink-dot { display: none; }
   .labs-bento { grid-template-columns: 1fr; }
   .lab-tile, .lab-tile:nth-child(4), .lab-tile:nth-child(5) { grid-column: span 1; }
-}
-@media (max-width: 480px) {
-  .tutors-btn-secondary { display: grid; grid-template-columns: 1fr; gap: 8px; }
-  .tutors-btn-secondary a { width: 100%; flex: none; }
 }
 </style>
 <script src="site-motion.js" defer></script>
@@ -380,14 +511,14 @@ h1, h2 {
 <header class="sb-topbar sb-topbar-mobile-static tutors-topbar">
   <div class="sb-topbar-in">
     <a class="sb-brand" href="index.html">
-      <img src="sobo-baby.png" alt="Sobo Math" width="32" height="32">
+      <img src="sobo-baby.png" alt="Sobo Math" width="30" height="30">
       <span>Sobo Math</span>
       <span class="sb-brand-sub" data-tc="導師及學校合作" data-sc="导师及学校合作" data-en="For Educators">導師及學校合作</span>
     </a>
     <nav class="sb-glass-nav" aria-label="Main navigation">
-      <a href="try.html" data-tc="🎨 Top 5 教具" data-sc="🎨 Top 5 教具" data-en="🎨 Top 5 Labs">🎨 Top 5 教具</a>
-      <a href="worksheets/index.html" data-tc="📄 工作紙" data-sc="📄 工作纸" data-en="📄 Worksheets">📄 工作紙</a>
-      <a href="index.html" data-tc="🏠 主頁" data-sc="🏠 主页" data-en="🏠 Home">🏠 主頁</a>
+      <a href="try.html" data-tc="互動教具" data-sc="互动教具" data-en="Visual Labs">互動教具</a>
+      <a href="worksheets/index.html" data-tc="工作紙" data-sc="工作纸" data-en="Worksheets">工作紙</a>
+      <a href="index.html" data-tc="主頁" data-sc="主页" data-en="Home">主頁</a>
     </nav>
     <div class="topbar-tools">
       <div class="sb-lang-seg lang-seg" role="group" aria-label="Language">
@@ -403,15 +534,31 @@ h1, h2 {
 <section class="sb-hero tutors-hero" data-testid="tutors-hero">
   <div class="tutors-hero-in">
     <div>
-      <div class="sb-pill sb-pill-glass-gold" data-tc="🏫 香港小學數學補習社・私人導師・學校老師合作計劃" data-sc="🏫 香港小学数学补习社・私人导师・学校老师合作计划" data-en="🏫 HK Primary Maths Tutors, Tuition Centres &amp; Schools">🏫 香港小學數學補習社・私人導師・學校老師合作計劃</div>
-      <h1 data-html-tc="上堂用<span class=&quot;sb-gold&quot;>互動白板教具</span>一講即明，<br>課後自動跟進<span style=&quot;white-space:nowrap&quot;>「先列式・再作答」</span>" data-html-sc="上堂用<span class=&quot;sb-gold&quot;>互动白板教具</span>一讲即明，<br>课后自动跟进<span style=&quot;white-space:nowrap&quot;>“先列式・再作答”</span>" data-html-en="Teach Clearly with <span class=&quot;sb-gold&quot;>Live Whiteboard Labs</span>,<br>Reinforce Equation-First Habits at Home">上堂用<span class="sb-gold">互動白板教具</span>一講即明，<br>課後自動跟進<span style="white-space:nowrap">「先列式・再作答」</span></h1>
-      <p class="sb-hero-lead" data-tc="專為香港津校、直資及英小（EMI）數學導師與小型補習社打造：免安裝即可投影試玩 5 大王牌動態教具與列印 P1–P6 全 80 單元無浮水印 A4 工作紙；亦提供學生批量優惠碼（Apple Offer Codes / Google Play Promo Codes）與 Apple School Manager (VPP) 學校授權方案。" data-sc="专为香港津校、直资及英小（EMI）数学导师与小型补习社打造：免安装即可投影试玩 5 大王牌动态教具与打印 P1–P6 全 80 单元无水印 A4 工作纸；亦提供学生批量优惠码（Apple Offer Codes / Google Play Promo Codes）与 Apple School Manager (VPP) 学校授权方案。" data-en="Built for HK Aided, DSS &amp; EMI primary maths tutors and tuition centres: project 5 flagship visual labs and print all 80 watermark-free A4 worksheets straight from the browser — plus bulk student codes (Apple Offer Codes / Google Play Promo Codes) and Apple School Manager (VPP) school licensing.">專為香港津校、直資及英小（EMI）數學導師與小型補習社打造：免安裝即可投影試玩 5 大王牌動態教具與列印 P1–P6 全 80 單元無浮水印 A4 工作紙；亦提供學生批量優惠碼（Apple Offer Codes / Google Play Promo Codes）與 Apple School Manager (VPP) 學校授權方案。</p>
-      <div class="tutors-btn-row">
-        <a class="sb-btn-gold sb-btn-lg" href="#partner-apply" data-tc="📩 免費申請導師體驗及團購報價 →" data-sc="📩 免费申请导师体验及团购报价 →" data-en="📩 Request Free Tutor Trial &amp; Bulk Quote →">📩 免費申請導師體驗及團購報價 →</a>
+      <div class="tutors-kicker">
+        <span class="tutors-kicker-code">FOR EDUCATORS &amp; INSTITUTIONS</span>
+        <span class="tutors-kicker-sep" aria-hidden="true"></span>
+        <span class="tutors-kicker-meta" data-tc="香港小學數學補習社・私人導師・學校老師合作計劃" data-sc="香港小学数学补习社・私人导师・学校老师合作计划" data-en="HK Primary Maths Tutors, Tuition Centres &amp; Schools">香港小學數學補習社・私人導師・學校老師合作計劃</span>
       </div>
-      <div class="tutors-btn-secondary">
-        <a class="sb-btn-surface sb-btn-sm" href="try.html" data-tc="🎨 即時開啟互動白板教具" data-sc="🎨 即时开启互动白板教具" data-en="🎨 Open Live Whiteboard Labs">🎨 即時開啟互動白板教具</a>
-        <a class="sb-btn-ghost sb-btn-sm" href="worksheets/index.html" data-tc="📄 瀏覽 80 單元 A4 工作紙" data-sc="📄 浏览 80 单元 A4 工作纸" data-en="📄 Browse 80 A4 Worksheets">📄 瀏覽 80 單元 A4 工作紙</a>
+      <h1 data-html-tc="上堂用<span class=&quot;sb-gold&quot; style=&quot;white-space:nowrap&quot;>互動白板教具</span>一講即明，<br>課後自動跟進<span style=&quot;white-space:nowrap&quot;>「先列式・再作答」</span>" data-html-sc="上堂用<span class=&quot;sb-gold&quot; style=&quot;white-space:nowrap&quot;>互动白板教具</span>一讲即明，<br>课后自动跟进<span style=&quot;white-space:nowrap&quot;>“先列式・再作答”</span>" data-html-en="Teach Clearly with <span class=&quot;sb-gold&quot;>Live Whiteboard Labs</span>,<br>Reinforce Equation-First Habits at Home">上堂用<span class="sb-gold" style="white-space:nowrap">互動白板教具</span>一講即明，<br>課後自動跟進<span style="white-space:nowrap">「先列式・再作答」</span></h1>
+      <p class="sb-hero-lead" data-tc="專為香港津校、直資及英小（EMI）數學導師與小型補習社打造：免安裝即可投影試玩 5 大王牌動態教具與列印 P1–P6 全 80 單元無浮水印 A4 工作紙；亦提供學生批量優惠碼（Apple Offer Codes / Google Play Promo Codes）與 Apple School Manager (VPP) 學校授權方案。" data-sc="专为香港津校、直资及英小（EMI）数学导师与小型补习社打造：免安装即可投影试玩 5 大王牌动态教具与打印 P1–P6 全 80 单元无水印 A4 工作纸；亦提供学生批量优惠码（Apple Offer Codes / Google Play Promo Codes）与 Apple School Manager (VPP) 学校授权方案。" data-en="Built for HK Aided, DSS &amp; EMI primary maths tutors and tuition centres: project 5 flagship visual labs and print all 80 watermark-free A4 worksheets straight from the browser — plus bulk student codes (Apple Offer Codes / Google Play Promo Codes) and Apple School Manager (VPP) school licensing.">專為香港津校、直資及英小（EMI）數學導師與小型補習社打造：免安裝即可投影試玩 5 大王牌動態教具與列印 P1–P6 全 80 單元無浮水印 A4 工作紙；亦提供學生批量優惠碼（Apple Offer Codes / Google Play Promo Codes）與 Apple School Manager (VPP) 學校授權方案。</p>
+
+      <div class="tutors-btn-row">
+        <a class="sb-btn-ivory sb-btn-lg" href="#partner-apply">
+          <span data-tc="免費申請導師體驗及團購報價" data-sc="免费申请导师体验及团购报价" data-en="Request Free Tutor Trial &amp; Bulk Quote">免費申請導師體驗及團購報價</span>
+          <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="tutors-sublinks">
+        <a class="tutors-sublink" href="try.html">
+          <span data-tc="即時開啟互動白板教具" data-sc="即时开启互动白板教具" data-en="Open Live Whiteboard Labs">即時開啟互動白板教具</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <span class="tutors-sublink-dot" aria-hidden="true">·</span>
+        <a class="tutors-sublink" href="worksheets/index.html">
+          <span data-tc="瀏覽 80 單元 A4 工作紙" data-sc="浏览 80 单元 A4 工作纸" data-en="Browse 80 A4 Worksheets">瀏覽 80 單元 A4 工作紙</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
       </div>
     </div>
 
@@ -419,7 +566,7 @@ h1, h2 {
       <div class="tutors-hero-card-eyebrow" data-tc="CLASSROOM READY · 零安裝・零廣告・零後台負擔" data-sc="CLASSROOM READY · 零安装・零广告・零后台负担" data-en="CLASSROOM READY · ZERO INSTALL · ZERO ADS">CLASSROOM READY · 零安裝・零廣告・零後台負擔</div>
       <div class="tutors-metric-list">
         <div class="tutors-metric">
-          <div class="tutors-metric-num is-emerald sb-num">HK$0</div>
+          <div class="tutors-metric-num is-forest sb-num">HK$0</div>
           <div>
             <b data-tc="白板教具 ＋ 80 單元工作紙永久免費" data-sc="白板教具 ＋ 80 单元工作纸永久免费" data-en="Free Whiteboard Labs + 80 Worksheets">白板教具 ＋ 80 單元工作紙永久免費</b>
             <span data-tc="免登入投影即用，支援繁／簡／正宗香港 EMI 英數" data-sc="免登录投影即用，支持繁／简／正宗香港 EMI 英数" data-en="Instant projection with TC, SC &amp; authentic HK EMI English">免登入投影即用，支援繁／簡／正宗香港 EMI 英數</span>
@@ -433,7 +580,7 @@ h1, h2 {
           </div>
         </div>
         <div class="tutors-metric">
-          <div class="tutors-metric-num is-emerald sb-num">0 SDK</div>
+          <div class="tutors-metric-num is-forest sb-num">0 SDK</div>
           <div>
             <b data-tc="Data Not Collected · 學校私隱合規" data-sc="Data Not Collected · 学校隐私合规" data-en="Data Not Collected · School Privacy Safe">Data Not Collected · 學校私隱合規</b>
             <span data-tc="全離線運算零學生資料外洩，對應 EDB 2017 五大範疇" data-sc="全离线运算零学生资料外泄，对应 EDB 2017 五大范畴" data-en="Fully offline with zero student PII collection across all 5 EDB strands">全離線運算零學生資料外洩，對應 EDB 2017 五大範疇</span>
@@ -445,153 +592,244 @@ h1, h2 {
 </section>
 
 <main class="sb-wrap sb-wrap-lg">
-  <!-- 3-Tier Collaboration Plans -->
+  <!-- 01 · 3-Tier Collaboration Plans -->
   <section class="sb-section sb-reveal">
     <div class="sb-section-head">
-      <span class="sb-section-eyebrow" data-tc="🤝 三級彈性合作方案" data-sc="🤝 三级弹性合作方案" data-en="🤝 Flexible Educator &amp; School Tiers">🤝 三級彈性合作方案</span>
+      <div class="chapter-meta">
+        <span class="sb-index-num">01</span>
+        <span class="chapter-eyebrow" data-tc="三級彈性合作方案" data-sc="三级弹性合作方案" data-en="FLEXIBLE EDUCATOR &amp; SCHOOL TIERS">三級彈性合作方案</span>
+      </div>
       <h2 class="sb-section-title" data-tc="為什麼香港補習導師選擇把 Sobo Math 納入課堂配套？" data-sc="为什么香港补习导师选择把 Sobo Math 纳入课堂配套？" data-en="Why HK Tutors Build Sobo Math Into Every Lesson">為什麼香港補習導師選擇把 Sobo Math 納入課堂配套？</h2>
       <p class="sb-section-sub" data-tc="節省每週備課與出卷時間，讓 1 小時補習堂專注攻克高階難題" data-sc="节省每周备课与出卷时间，让 1 小时补习堂专注攻克高阶难题" data-en="Cut weekly prep and worksheet layout time so every 1-hour session focuses on breakthroughs">節省每週備課與出卷時間，讓 1 小時補習堂專注攻克高階難題</p>
     </div>
 
     <div class="sb-bento-3 sb-stagger" data-testid="tutors-plans">
       <article class="sb-card sb-card-hover plan-card">
-        <span class="sb-pill sb-pill-emerald" data-tc="立即可用 · 零門檻" data-sc="立即可用 · 零门槛" data-en="Ready Now · Zero Barrier">立即可用 · 零門檻</span>
+        <span class="sb-pill sb-pill-emerald" style="align-self:flex-start" data-tc="立即可用 · 零門檻" data-sc="立即可用 · 零门槛" data-en="Ready Now · Zero Barrier">立即可用 · 零門檻</span>
         <h3 data-tc="1. 導師免費教具及工作紙庫" data-sc="1. 导师免费教具及工作纸库" data-en="1. Free Whiteboard Labs &amp; Worksheets">1. 導師免費教具及工作紙庫</h3>
         <div class="plan-price sb-num">HK$0 <small data-tc="永久免費" data-sc="永久免费" data-en="Forever Free">永久免費</small></div>
         <ul>
-          <li data-tc="免註冊即開 10 款互動白板教具（iPad / 電腦投影即用）" data-sc="免注册即开 10 款互动白板教具（iPad / 电脑投影即用）" data-en="Instant browser access to 10+ interactive whiteboard labs (iPad &amp; projector ready)">免註冊即開 10 款互動白板教具（iPad / 電腦投影即用）</li>
-          <li data-tc="P1–P6 全 80 單元無浮水印 A4 練習紙（附獨立詳解答案頁）" data-sc="P1–P6 全 80 单元无水印 A4 练习纸（附独立详解答案页）" data-en="All 80 P1–P6 watermark-free A4 worksheets with separate worked answer keys">P1–P6 全 80 單元無浮水印 A4 練習紙（附獨立詳解答案頁）</li>
-          <li data-tc="支援繁體中文、簡體中文及正宗香港 EMI 英數一鍵切換" data-sc="支持繁体中文、简体中文及正宗香港 EMI 英数一键切换" data-en="One-tap switching between TC, SC &amp; authentic HK EMI English terminology">支援繁體中文、簡體中文及正宗香港 EMI 英數一鍵切換</li>
-          <li data-tc="完全零廣告，課堂投影安心不彈廣告" data-sc="完全零广告，课堂投影安心不弹广告" data-en="100% ad-free — safe to project on any classroom screen">完全零廣告，課堂投影安心不彈廣告</li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="免註冊即開 10 款互動白板教具（iPad / 電腦投影即用）" data-sc="免注册即开 10 款互动白板教具（iPad / 电脑投影即用）" data-en="Instant browser access to 10+ interactive whiteboard labs (iPad &amp; projector ready)">免註冊即開 10 款互動白板教具（iPad / 電腦投影即用）</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="P1–P6 全 80 單元無浮水印 A4 練習紙（附獨立詳解答案頁）" data-sc="P1–P6 全 80 单元无水印 A4 练习纸（附独立详解答案页）" data-en="All 80 P1–P6 watermark-free A4 worksheets with separate worked answer keys">P1–P6 全 80 單元無浮水印 A4 練習紙（附獨立詳解答案頁）</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="支援繁體中文、簡體中文及正宗香港 EMI 英數一鍵切換" data-sc="支持繁体中文、简体中文及正宗香港 EMI 英数一键切换" data-en="One-tap switching between TC, SC &amp; authentic HK EMI English terminology">支援繁體中文、簡體中文及正宗香港 EMI 英數一鍵切換</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="完全零廣告，課堂投影安心不彈廣告" data-sc="完全零广告，课堂投影安心不弹广告" data-en="100% ad-free — safe to project on any classroom screen">完全零廣告，課堂投影安心不彈廣告</span>
+          </li>
         </ul>
         <div class="plan-card-cta">
-          <a class="sb-btn-navy" href="worksheets/index.html" data-tc="立即使用 80 單元工作紙 →" data-sc="立即使用 80 单元工作纸 →" data-en="Open 80 Worksheets →">立即使用 80 單元工作紙 →</a>
+          <a class="sb-btn-navy" href="worksheets/index.html">
+            <span data-tc="立即使用 80 單元工作紙" data-sc="立即使用 80 单元工作纸" data-en="Open 80 Worksheets">立即使用 80 單元工作紙</span>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
         </div>
       </article>
 
       <article class="sb-card sb-card-hover plan-card is-featured">
-        <span class="sb-pill sb-pill-gold" data-tc="🔥 補習社／私人導師首選" data-sc="🔥 补习社／私人导师首选" data-en="🔥 Most Popular for Tuition Centres">🔥 補習社／私人導師首選</span>
+        <span class="sb-pill sb-pill-gold" style="align-self:flex-start" data-tc="補習社／私人導師首選" data-sc="补习社／私人导师首选" data-en="Most Popular for Tuition Centres">補習社／私人導師首選</span>
         <h3 data-tc="2. 學生批量優惠碼授權（10 生起）" data-sc="2. 学生批量优惠码授权（10 生起）" data-en="2. Bulk Student Offer Codes (10+ Students)">2. 學生批量優惠碼授權（10 生起）</h3>
         <div class="plan-price sb-num">HK$198–$288 <small data-tc="/ 學生 / 年" data-sc="/ 学生 / 年" data-en="/ student / year">/ 學生 / 年</small></div>
         <ul>
-          <li data-html-tc="透過 <strong>Apple Offer Codes / Play Promo Codes</strong> 核發，零複雜帳號後台" data-html-sc="透过 <strong>Apple Offer Codes / Play Promo Codes</strong> 核发，零复杂账号后台" data-html-en="Issued via <strong>Apple Offer Codes / Play Promo Codes</strong> — zero account portal overhead">透過 <strong>Apple Offer Codes / Play Promo Codes</strong> 核發，零複雜帳號後台</li>
-          <li data-tc="學生回家每日自動練「先列式・再作答」＋ 1,348 題抓錯專練" data-sc="学生回家每日自动练“先列式・再作答”＋ 1,348 题抓错专练" data-en="Daily home practice with Equation-First word problems + 1,348 Trap-Hunt drills">學生回家每日自動練「先列式・再作答」＋ 1,348 題抓錯專練</li>
-          <li data-tc="家長隨時查看弱項報告，顯著提升補習續堂口碑" data-sc="家长随时查看弱项报告，显著提升补习续堂口碑" data-en="Parents track measurable progress anytime — boosting tuition retention">家長隨時查看弱項報告，顯著提升補習續堂口碑</li>
-          <li data-tc="贈送導師本人 PRO 全年通行證（作課堂平板示範用）" data-sc="赠送导师本人 PRO 全年通行证（作课堂平板示范用）" data-en="Includes complimentary Tutor PRO annual pass for classroom iPad demos">贈送導師本人 PRO 全年通行證（作課堂平板示範用）</li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-html-tc="透過 <strong>Apple Offer Codes / Play Promo Codes</strong> 核發，零複雜帳號後台" data-html-sc="透过 <strong>Apple Offer Codes / Play Promo Codes</strong> 核发，零复杂账号后台" data-html-en="Issued via <strong>Apple Offer Codes / Play Promo Codes</strong> — zero account portal overhead">透過 <strong>Apple Offer Codes / Play Promo Codes</strong> 核發，零複雜帳號後台</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="學生回家每日自動練「先列式・再作答」＋ 1,348 題抓錯專練" data-sc="学生回家每日自动练“先列式・再作答”＋ 1,348 题抓错专练" data-en="Daily home practice with Equation-First word problems + 1,348 Trap-Hunt drills">學生回家每日自動練「先列式・再作答」＋ 1,348 題抓錯專練</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="家長隨時查看弱項報告，顯著提升補習續堂口碑" data-sc="家长随时查看弱项报告，显著提升补习续堂口碑" data-en="Parents track measurable progress anytime — boosting tuition retention">家長隨時查看弱項報告，顯著提升補習續堂口碑</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="贈送導師本人 PRO 全年通行證（作課堂平板示範用）" data-sc="赠送导师本人 PRO 全年通行证（作课堂平板示范用）" data-en="Includes complimentary Tutor PRO annual pass for classroom iPad demos">贈送導師本人 PRO 全年通行證（作課堂平板示範用）</span>
+          </li>
         </ul>
         <div class="plan-card-cta">
-          <a class="sb-btn-gold" href="#partner-apply" data-tc="查詢補習社團購報價 →" data-sc="查询补习社团购报价 →" data-en="Request Bulk Quote →">查詢補習社團購報價 →</a>
+          <a class="sb-btn-gold" href="#partner-apply">
+            <span data-tc="查詢補習社團購報價" data-sc="查询补习社团购报价" data-en="Request Bulk Quote">查詢補習社團購報價</span>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
         </div>
       </article>
 
       <article class="sb-card sb-card-hover plan-card">
-        <span class="sb-pill sb-pill-cobalt" data-tc="學校／機構平板部署" data-sc="学校／机构平板部署" data-en="School &amp; Institutional iPads">學校／機構平板部署</span>
+        <span class="sb-pill sb-pill-cobalt" style="align-self:flex-start" data-tc="學校／機構平板部署" data-sc="学校／机构平板部署" data-en="School &amp; Institutional iPads">學校／機構平板部署</span>
         <h3 data-tc="3. 學校 iPad 批量買斷（VPP 籌備中）" data-sc="3. 学校 iPad 批量买断（VPP 筹备中）" data-en="3. School iPad Volume Licensing (VPP)">3. 學校 iPad 批量買斷（VPP 籌備中）</h3>
         <div class="plan-price" data-html-tc="專案報價 <small>按平板數量</small>" data-html-sc="专案报价 <small>按平板数量</small>" data-html-en="Custom <small>by device count</small>">專案報價 <small>按平板數量</small></div>
         <ul>
-          <li data-html-tc="支援 <strong>Apple School Manager (VPP)</strong> 零廣告純離線部署" data-html-sc="支持 <strong>Apple School Manager (VPP)</strong> 零广告纯离线部署" data-html-en="Supports <strong>Apple School Manager (VPP)</strong> offline zero-ad deployment">支援 <strong>Apple School Manager (VPP)</strong> 零廣告純離線部署</li>
-          <li data-tc="嚴格 Zero-SDK（Data Not Collected），零學生個人資料外洩風險" data-sc="严格 Zero-SDK（Data Not Collected），零学生个人资料外泄风险" data-en="Strict Zero-SDK (Data Not Collected) — zero student data exposure risk">嚴格 Zero-SDK（Data Not Collected），零學生個人資料外洩風險</li>
-          <li data-tc="全對齊香港教育局（EDB 2017）小一至小六五大範疇 80 單元" data-sc="全对齐香港教育局（EDB 2017）小一至小六五大范畴 80 单元" data-en="100% aligned with HK EDB (2017) P1–P6 across all 5 strands &amp; 80 units">全對齊香港教育局（EDB 2017）小一至小六五大範疇 80 單元</li>
-          <li data-tc="適合小學數學課堂、課後補底班及 SEN 支援小組" data-sc="适合小学数学课堂、课后补底班及 SEN 支援小组" data-en="Ideal for maths lessons, remedial tutorials &amp; SEN accessibility groups">適合小學數學課堂、課後補底班及 SEN 支援小組</li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-html-tc="支援 <strong>Apple School Manager (VPP)</strong> 零廣告純離線部署" data-html-sc="支持 <strong>Apple School Manager (VPP)</strong> 零广告纯离线部署" data-html-en="Supports <strong>Apple School Manager (VPP)</strong> offline zero-ad deployment">支援 <strong>Apple School Manager (VPP)</strong> 零廣告純離線部署</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="嚴格 Zero-SDK（Data Not Collected），零學生個人資料外洩風險" data-sc="严格 Zero-SDK（Data Not Collected），零学生个人资料外泄风险" data-en="Strict Zero-SDK (Data Not Collected) — zero student data exposure risk">嚴格 Zero-SDK（Data Not Collected），零學生個人資料外洩風險</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="全對齊香港教育局（EDB 2017）小一至小六五大範疇 80 單元" data-sc="全对齐香港教育局（EDB 2017）小一至小六五大范畴 80 单元" data-en="100% aligned with HK EDB (2017) P1–P6 across all 5 strands &amp; 80 units">全對齊香港教育局（EDB 2017）小一至小六五大範疇 80 單元</span>
+          </li>
+          <li>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-tc="適合小學數學課堂、課後補底班及 SEN 支援小組" data-sc="适合小学数学课堂、课后补底班及 SEN 支援小组" data-en="Ideal for maths lessons, remedial tutorials &amp; SEN accessibility groups">適合小學數學課堂、課後補底班及 SEN 支援小組</span>
+          </li>
         </ul>
         <div class="plan-card-cta">
-          <a class="sb-btn-navy" href="#partner-apply" data-tc="聯絡學校部署查詢 →" data-sc="联络学校部署查询 →" data-en="Contact for School VPP →">聯絡學校部署查詢 →</a>
+          <a class="sb-btn-navy" href="#partner-apply">
+            <span data-tc="聯絡學校部署查詢" data-sc="联络学校部署查询" data-en="Contact for School VPP">聯絡學校部署查詢</span>
+            <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
         </div>
       </article>
     </div>
   </section>
 
-  <!-- Top 5 Classroom Projection Whiteboard Labs -->
+  <!-- 02 · Top 5 Classroom Projection Whiteboard Labs -->
   <section class="sb-section sb-reveal labs-showcase">
     <div class="sb-section-head">
-      <span class="sb-section-eyebrow is-gold" data-tc="🖥️ 電子白板／iPad 投影必備" data-sc="🖥️ 电子白板／iPad 投影必备" data-en="🖥️ Built for Projectors &amp; Classroom iPads">🖥️ 電子白板／iPad 投影必備</span>
-      <h2 class="sb-section-title" data-tc="🏆 補習堂最受歡迎 Top 5 投影教具（一按即玩）" data-sc="🏆 补习堂最受欢迎 Top 5 投影教具（一按即玩）" data-en="🏆 Top 5 Classroom Whiteboard Labs (Click to Launch)">🏆 補習堂最受歡迎 Top 5 投影教具（一按即玩）</h2>
+      <div class="chapter-meta">
+        <span class="sb-index-num">02</span>
+        <span class="chapter-eyebrow" data-tc="電子白板・IPAD 投影必備" data-sc="电子白板・IPAD 投影必备" data-en="BUILT FOR PROJECTORS &amp; CLASSROOM IPADS">電子白板・IPAD 投影必備</span>
+      </div>
+      <h2 class="sb-section-title" data-tc="補習堂最受歡迎 Top 5 投影教具（一按即玩）" data-sc="补习堂最受欢迎 Top 5 投影教具（一按即玩）" data-en="Top 5 Classroom Whiteboard Labs (Click to Launch)">補習堂最受歡迎 Top 5 投影教具（一按即玩）</h2>
       <p class="sb-section-sub" data-tc="直接用平板或電子白板示範，30 秒拆穿香港學生最常錯的 5 大概念盲點：" data-sc="直接用平板或电子白板示范，30 秒拆穿香港学生最常错的 5 大概念盲点：" data-en="Project live in class to shatter the 5 hardest HK primary maths misconceptions in 30 seconds:">直接用平板或電子白板示範，30 秒拆穿香港學生最常錯的 5 大概念盲點：</p>
     </div>
 
     <div class="labs-bento sb-stagger">
       <a class="lab-tile" href="try.html#hero-u27">
-        <span class="sb-pill sb-grade-p6" style="align-self:flex-start">小六 6N1</span>
-        <div class="lab-tile-svg sb-pattern-dots">
-          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><rect x="4" y="10" width="112" height="20" rx="4" fill="#1d63b8"/><text x="60" y="24" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">0.65 × 7</text><rect x="120" y="10" width="56" height="20" rx="4" fill="#059669"/><text x="148" y="24" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">45→0.45</text></svg>
+        <div class="lab-tile-top">
+          <span class="sb-pill sb-grade-p6">小六 6N1</span>
+          <span class="lab-tile-code">LAB 01</span>
         </div>
-        <b data-tc="🔬 小數除法餘數放大鏡" data-sc="🔬 小数除法余数放大镜" data-en="🔬 Decimal Remainder Zoom">🔬 小數除法餘數放大鏡</b>
+        <div class="lab-tile-svg">
+          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><rect x="4" y="10" width="112" height="20" rx="4" fill="#184A7A"/><text x="60" y="24" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">0.65 × 7</text><rect x="120" y="10" width="56" height="20" rx="4" fill="#0E4D3B"/><text x="148" y="24" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">45→0.45</text></svg>
+        </div>
+        <b data-tc="小數除法餘數放大鏡" data-sc="小数除法余数放大镜" data-en="Decimal Remainder Zoom">小數除法餘數放大鏡</b>
         <span class="lab-desc" data-tc="親手把餘數 45 左移還原成 0.45 米" data-sc="亲手把余数 45 左移还原成 0.45 米" data-en="Shift scaled remainder 45 back to real 0.45 m">親手把餘數 45 左移還原成 0.45 米</span>
-        <span class="lab-tile-go" data-tc="開啟投影教具 →" data-sc="开启投影教具 →" data-en="Launch Lab →">開啟投影教具 →</span>
+        <span class="lab-tile-go">
+          <span data-tc="開啟投影教具" data-sc="开启投影教具" data-en="Launch Lab">開啟投影教具</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </span>
       </a>
 
       <a class="lab-tile" href="try.html#hero-u41">
-        <span class="sb-pill sb-grade-p6" style="align-self:flex-start">小六 6D4</span>
-        <div class="lab-tile-svg sb-pattern-dots">
-          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><line x1="18" y1="36" x2="172" y2="36" stroke="#64748b" stroke-width="1.5"/><rect x="28" y="6" width="22" height="30" rx="3" fill="#dc2626"/><rect x="56" y="30" width="22" height="6" rx="2" fill="#fca5a5"/><text x="95" y="24" text-anchor="middle" font-size="11" font-weight="900" fill="#1d63b8">→</text><rect x="112" y="10" width="22" height="26" rx="3" fill="#1d63b8"/><rect x="140" y="15" width="22" height="21" rx="3" fill="#f59e0b"/></svg>
+        <div class="lab-tile-top">
+          <span class="sb-pill sb-grade-p6">小六 6D4</span>
+          <span class="lab-tile-code">LAB 02</span>
         </div>
-        <b data-tc="📊 統計誤用拉回 0 軸" data-sc="📊 统计误用拉回 0 轴" data-en="📊 Zero-Axis Chart Fix">📊 統計誤用拉回 0 軸</b>
+        <div class="lab-tile-svg">
+          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><line x1="18" y1="36" x2="172" y2="36" stroke="#526173" stroke-width="1.4"/><rect x="28" y="6" width="22" height="30" rx="3" fill="#8E2424"/><rect x="56" y="30" width="22" height="6" rx="2" fill="#D9A8A8"/><text x="95" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#0B1523">→</text><rect x="112" y="10" width="22" height="26" rx="3" fill="#184A7A"/><rect x="140" y="15" width="22" height="21" rx="3" fill="#BD9344"/></svg>
+        </div>
+        <b data-tc="統計誤用拉回 0 軸" data-sc="统计误用拉回 0 轴" data-en="Zero-Axis Chart Fix">統計誤用拉回 0 軸</b>
         <span class="lab-desc" data-tc="拉動截斷縱軸回 0，即時破案" data-sc="拉动截断纵轴回 0，即时破案" data-en="Drag truncated y-axis back to 0 live">拉動截斷縱軸回 0，即時破案</span>
-        <span class="lab-tile-go" data-tc="開啟投影教具 →" data-sc="开启投影教具 →" data-en="Launch Lab →">開啟投影教具 →</span>
+        <span class="lab-tile-go">
+          <span data-tc="開啟投影教具" data-sc="开启投影教具" data-en="Launch Lab">開啟投影教具</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </span>
       </a>
 
       <a class="lab-tile" href="try.html#hero-u16">
-        <span class="sb-pill sb-grade-p5" style="align-self:flex-start">小五 5N2</span>
-        <div class="lab-tile-svg sb-pattern-dots">
-          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><rect x="6" y="10" width="76" height="22" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/><rect x="6" y="10" width="38" height="22" rx="3" fill="#f59e0b"/><line x1="44" y1="9" x2="44" y2="33" stroke="#0f172a" stroke-width="2.5"/><text x="90" y="25" text-anchor="middle" font-size="12" font-weight="900" fill="#0b1f36">+</text><rect x="98" y="10" width="76" height="22" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/><rect x="98" y="10" width="25" height="22" rx="3" fill="#38bdf8"/><line x1="123" y1="9" x2="123" y2="33" stroke="#0f172a" stroke-width="2.5"/><line x1="149" y1="9" x2="149" y2="33" stroke="#0f172a" stroke-width="2.5"/></svg>
+        <div class="lab-tile-top">
+          <span class="sb-pill sb-grade-p5">小五 5N2</span>
+          <span class="lab-tile-code">LAB 03</span>
         </div>
-        <b data-tc="🍰 保留原切線通分烤盤" data-sc="🍰 保留原切线通分烤盘" data-en="🍰 Cut-Line LCD Pan">🍰 保留原切線通分烤盤</b>
+        <div class="lab-tile-svg">
+          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><rect x="6" y="10" width="76" height="22" rx="4" fill="#F3F1EC" stroke="#2B3A4E" stroke-width="1.4"/><rect x="6" y="10" width="38" height="22" rx="3" fill="#BD9344"/><line x1="44" y1="9" x2="44" y2="33" stroke="#0B1523" stroke-width="2"/><text x="90" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#0B1523">+</text><rect x="98" y="10" width="76" height="22" rx="4" fill="#F3F1EC" stroke="#2B3A4E" stroke-width="1.4"/><rect x="98" y="10" width="25" height="22" rx="3" fill="#184A7A"/><line x1="123" y1="9" x2="123" y2="33" stroke="#0B1523" stroke-width="2"/><line x1="149" y1="9" x2="149" y2="33" stroke="#0B1523" stroke-width="2"/></svg>
+        </div>
+        <b data-tc="保留原切線通分烤盤" data-sc="保留原切线通分烤盘" data-en="Cut-Line LCD Pan">保留原切線通分烤盤</b>
         <span class="lab-desc" data-tc="破解 1/2 + 1/3 = 2/5 經典錯誤" data-sc="破解 1/2 + 1/3 = 2/5 经典错误" data-en="Disprove 1/2 + 1/3 = 2/5 visually">破解 1/2 + 1/3 = 2/5 經典錯誤</span>
-        <span class="lab-tile-go" data-tc="開啟投影教具 →" data-sc="开启投影教具 →" data-en="Launch Lab →">開啟投影教具 →</span>
+        <span class="lab-tile-go">
+          <span data-tc="開啟投影教具" data-sc="开启投影教具" data-en="Launch Lab">開啟投影教具</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </span>
       </a>
 
       <a class="lab-tile" href="try.html#hero-u152">
-        <span class="sb-pill sb-grade-p3" style="align-self:flex-start">小三 3S2</span>
-        <div class="lab-tile-svg sb-pattern-dots">
-          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><line x1="12" y1="34" x2="76" y2="34" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="28" x2="40" y2="28" stroke="#d97706" stroke-width="3" stroke-linecap="round"/><line x1="42" y1="28" x2="76" y2="28" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><polygon points="112,34 166,34 134,8" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/></svg>
+        <div class="lab-tile-top">
+          <span class="sb-pill sb-grade-p3">小三 3S2</span>
+          <span class="lab-tile-code">LAB 04</span>
         </div>
-        <b data-tc="📐 三角形餘弦三棒實測" data-sc="📐 三角形余弦三棒实测" data-en="📐 3-Stick Cosine Triangle">📐 三角形餘弦三棒實測</b>
+        <div class="lab-tile-svg">
+          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><line x1="12" y1="34" x2="76" y2="34" stroke="#0B1523" stroke-width="2.6" stroke-linecap="round"/><line x1="12" y1="28" x2="40" y2="28" stroke="#9C752E" stroke-width="2.6" stroke-linecap="round"/><line x1="42" y1="28" x2="76" y2="28" stroke="#D2AE68" stroke-width="2.6" stroke-linecap="round"/><polygon points="112,34 166,34 134,8" fill="#DFECE6" stroke="#0E4D3B" stroke-width="2.2"/></svg>
+        </div>
+        <b data-tc="三角形餘弦三棒實測" data-sc="三角形余弦三棒实测" data-en="3-Stick Cosine Triangle">三角形餘弦三棒實測</b>
         <span class="lab-desc" data-tc="3-4-7 壓平陷阱 vs 3-4-5 直角" data-sc="3-4-7 压平陷阱 vs 3-4-5 直角" data-en="3-4-7 flat collapse vs 3-4-5 right triangle">3-4-7 壓平陷阱 vs 3-4-5 直角</span>
-        <span class="lab-tile-go" data-tc="開啟投影教具 →" data-sc="开启投影教具 →" data-en="Launch Lab →">開啟投影教具 →</span>
+        <span class="lab-tile-go">
+          <span data-tc="開啟投影教具" data-sc="开启投影教具" data-en="Launch Lab">開啟投影教具</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </span>
       </a>
 
       <a class="lab-tile" href="try.html#hero-u133">
-        <span class="sb-pill sb-grade-p2" style="align-self:flex-start">小二 2S3</span>
-        <div class="lab-tile-svg sb-pattern-dots">
-          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><circle cx="90" cy="21" r="17" fill="#eff6ff" stroke="#1d63b8" stroke-width="1.8" stroke-dasharray="3,2"/><rect x="112" y="13" width="22" height="16" rx="4" fill="#dc2626"/><text x="123" y="24" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">北N</text><polygon points="90,32 84,14 90,18 96,14" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/></svg>
+        <div class="lab-tile-top">
+          <span class="sb-pill sb-grade-p2">小二 2S3</span>
+          <span class="lab-tile-code">LAB 05</span>
         </div>
-        <b data-tc="🧭 旋北公園地圖＋小寶轉身" data-sc="🧭 旋北公园地图＋小宝转身" data-en="🧭 Rotating Park Compass">🧭 旋北公園地圖＋小寶轉身</b>
+        <div class="lab-tile-svg">
+          <svg viewBox="0 0 180 42" width="180" height="42" aria-hidden="true"><circle cx="90" cy="21" r="17" fill="#F2F5F9" stroke="#184A7A" stroke-width="1.6" stroke-dasharray="3,2"/><rect x="112" y="13" width="24" height="16" rx="4" fill="#8E2424"/><text x="124" y="24" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">北N</text><polygon points="90,32 84,14 90,18 96,14" fill="#BD9344" stroke="#6E4F18" stroke-width="1"/></svg>
+        </div>
+        <b data-tc="旋北公園地圖＋小寶轉身" data-sc="旋北公园地图＋小宝转身" data-en="Rotating Park Compass">旋北公園地圖＋小寶轉身</b>
         <span class="lab-desc" data-tc="旋轉北方 90° 鎖定左右方向" data-sc="旋转北方 90° 锁定左右方向" data-en="Rotate North 90° to verify left/right">旋轉北方 90° 鎖定左右方向</span>
-        <span class="lab-tile-go" data-tc="開啟投影教具 →" data-sc="开启投影教具 →" data-en="Launch Lab →">開啟投影教具 →</span>
+        <span class="lab-tile-go">
+          <span data-tc="開啟投影教具" data-sc="开启投影教具" data-en="Launch Lab">開啟投影教具</span>
+          <svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </span>
       </a>
     </div>
   </section>
 
-  <!-- 3-Step Zero-Friction Onboarding -->
+  <!-- 03 · 3-Step Zero-Friction Onboarding -->
   <section class="sb-section sb-reveal">
     <div class="sb-bento-3 sb-stagger">
       <div class="sb-card step-card">
-        <span class="step-badge sb-num">STEP 01</span>
-        <h3 data-tc="一封電郵說明年級與人數" data-sc="一封电邮说明年级与人数" data-en="1. Send One Short Email">一封電郵說明年級與人數</h3>
+        <span class="step-label">STEP 01</span>
+        <h3 data-tc="一封電郵說明年級與人數" data-sc="一封电邮说明年级与人数" data-en="Send One Short Email">一封電郵說明年級與人數</h3>
         <p data-tc="無需註冊後台或簽訂繁複合約，列明任教年級及約略學生人數即可。" data-sc="无需注册后台或签订繁复合约，列明任教年级及约略学生人数即可。" data-en="No portals or paperwork — just share your grades taught and approximate student count.">無需註冊後台或簽訂繁複合約，列明任教年級及約略學生人數即可。</p>
       </div>
       <div class="sb-card step-card">
-        <span class="step-badge sb-num">STEP 02</span>
-        <h3 data-tc="1–2 個工作天收到試用碼與報價" data-sc="1–2 个工作日收到试用码与报价" data-en="2. Receive Trial Code &amp; Quote">1–2 個工作天收到試用碼與報價</h3>
+        <span class="step-label">STEP 02</span>
+        <h3 data-tc="1–2 個工作天收到試用碼與報價" data-sc="1–2 个工作日收到试用码与报价" data-en="Receive Trial Code &amp; Quote">1–2 個工作天收到試用碼與報價</h3>
         <p data-tc="由香港三孩爸爸開發者 Ryan 親自回覆，提供導師課堂示範體驗與清晰方案。" data-sc="由香港三孩爸爸开发者 Ryan 亲自回复，提供导师课堂示范体验与清晰方案。" data-en="Direct reply from developer Ryan within 1–2 business days with tutor trial access.">由香港三孩爸爸開發者 Ryan 親自回覆，提供導師課堂示範體驗與清晰方案。</p>
       </div>
       <div class="sb-card step-card">
-        <span class="step-badge sb-num">STEP 03</span>
-        <h3 data-tc="官方兌換碼一鍵開通" data-sc="官方兑换码一键开通" data-en="3. Instant Store Redemption">官方兌換碼一鍵開通</h3>
+        <span class="step-label">STEP 03</span>
+        <h3 data-tc="官方兌換碼一鍵開通" data-sc="官方兑换码一键开通" data-en="Instant Store Redemption">官方兌換碼一鍵開通</h3>
         <p data-tc="家長直接於 App Store 或 Google Play 兌換專屬碼，零帳號管理負擔。" data-sc="家长直接于 App Store 或 Google Play 兑换专属码，零账号管理负担。" data-en="Parents redeem official store codes directly — zero password resets for tutors.">家長直接於 App Store 或 Google Play 兌換專屬碼，零帳號管理負擔。</p>
       </div>
     </div>
   </section>
 
-  <!-- Dark Navy Partner Inquiry Spotlight -->
+  <!-- 04 · Obsidian Midnight Partner Inquiry Spotlight -->
   <section class="sb-card-dark sb-section sb-reveal partner-contact" id="partner-apply" data-testid="tutors-contact-box">
-    <span class="sb-section-eyebrow is-dark" data-tc="✉️ 零後台・直達開發者回覆" data-sc="✉️ 零后台・直达开发者回复" data-en="✉️ Direct Developer Support · Zero Middlemen">✉️ 零後台・直達開發者回覆</span>
-    <h2 data-tc="📩 申請導師免費試用 ／ 查詢學生團購優惠碼" data-sc="📩 申请导师免费试用 ／ 查询学生团购优惠码" data-en="📩 Request Free Tutor Trial / Bulk Student Codes">📩 申請導師免費試用 ／ 查詢學生團購優惠碼</h2>
+    <div class="chapter-meta">
+      <span class="sb-index-num">03</span>
+      <span class="chapter-eyebrow" data-tc="零後台 · 直達開發者回覆" data-sc="零后台 · 直达开发者回复" data-en="DIRECT DEVELOPER SUPPORT · ZERO MIDDLEMEN">零後台 · 直達開發者回覆</span>
+    </div>
+    <h2 data-html-tc="申請導師免費試用 ／ 查詢<span>學生團購優惠碼</span>" data-html-sc="申请导师免费试用 ／ 查询<span>学生团购优惠码</span>" data-html-en="Request Free Tutor Trial / <span>Bulk Student Codes</span>">申請導師免費試用 ／ 查詢<span>學生團購優惠碼</span></h2>
     <p data-tc="無需填寫繁複表單，請直接電郵開發者（香港三孩爸爸 Ryan）並簡單註明「補習社／私人導師／學校」、任教年級及約略學生人數，我們將於 1–2 個工作天內回覆報價與專屬試用碼。" data-sc="无需填写繁复表单，请直接电邮开发者（香港三孩爸爸 Ryan）并简单注明“补习社／私人导师／学校”、任教年级及约略学生人数，我们将在 1–2 个工作日内回复报价与专属试用码。" data-en="No lengthy forms needed — simply email developer Ryan (HK dad of 3) with your role (tutor / tuition centre / school), grades taught, and estimated student count. We reply within 1–2 business days.">無需填寫繁複表單，請直接電郵開發者（香港三孩爸爸 Ryan）並簡單註明「補習社／私人導師／學校」、任教年級及約略學生人數，我們將於 1–2 個工作天內回覆報價與專屬試用碼。</p>
     <div class="tutors-btn-row">
-      <a class="sb-btn-gold sb-btn-lg" data-testid="tutors-mailto-btn" href="mailto:ryan6698@gmail.com?subject=Sobo%20Math%20%E5%B0%8E%E5%B8%AB%EF%BC%8F%E8%A3%9C%E7%BF%92%E7%A4%BE%E5%90%88%E4%BD%9C%E6%9F%A5%E8%A9%A2&amp;body=%E4%BD%A0%E5%A5%BD%20Ryan%EF%BC%8C%0A%0A%E6%88%91%E6%98%AF%E9%A6%99%E6%B8%AF%E5%B0%8F%E5%AD%B8%E6%95%B8%E5%AD%B8%E5%B0%8E%E5%B8%AB%EF%BC%8F%E8%A3%9C%E7%BF%92%E7%A4%BE%EF%BC%8C%E6%83%B3%E6%9F%A5%E8%A9%A2%20Sobo%20Math%20%E5%90%88%E4%BD%9C%E6%96%B9%E6%A1%88%EF%BC%9A%0A-%20%E6%A9%9F%E6%A7%8B%EF%BC%8F%E7%A8%B1%E5%91%BC%EF%BC%9A%0A-%20%E4%BB%BB%E6%95%99%E5%B9%B4%E7%B4%9A%EF%BC%88P1%E2%80%93P6%EF%BC%89%EF%BC%9A%0A-%20%E9%A0%90%E8%A8%88%E5%AD%B8%E7%94%9F%E4%BA%BA%E6%95%B8%EF%BC%9A%0A-%20%E6%9F%A5%E8%A9%A2%E9%A0%85%E7%9B%AE%EF%BC%88%E5%B0%8E%E5%B8%AB%E5%85%8D%E8%B2%BB%E8%A9%A6%E7%94%A8%20%2F%20%E5%AD%B8%E7%94%9F%E5%9C%98%E8%B3%BC%E5%84%AA%E6%83%A0%E7%A2%BC%20%2F%20%E5%AD%B8%E6%A0%A1%20VPP%EF%BC%89%EF%BC%9A" data-tc="📧 一鍵發送合作查詢電郵（ryan6698@gmail.com）" data-sc="📧 一键发送合作查询电邮（ryan6698@gmail.com）" data-en="📧 Send Partner Inquiry Email (ryan6698@gmail.com)">📧 一鍵發送合作查詢電郵（ryan6698@gmail.com）</a>
-      <a class="sb-btn-ghost sb-btn-lg" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_tutors_cta&amp;mt=8" target="_blank" rel="noopener" data-tc="📱 先免費下載 iOS App 體驗" data-sc="📱 先免费下载 iOS App 体验" data-en="📱 Try iOS App Free">📱 先免費下載 iOS App 體驗</a>
-      <a class="sb-btn-ghost sb-btn-lg" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dtutors_cta" target="_blank" rel="noopener" data-tc="🤖 下載 Android App" data-sc="🤖 下载 Android App" data-en="🤖 Get Android App">🤖 下載 Android App</a>
+      <a class="sb-btn-ivory sb-btn-lg" data-testid="tutors-mailto-btn" href="mailto:ryan6698@gmail.com?subject=Sobo%20Math%20%E5%B0%8E%E5%B8%AB%EF%BC%8F%E8%A3%9C%E7%BF%92%E7%A4%BE%E5%90%88%E4%BD%9C%E6%9F%A5%E8%A9%A2&amp;body=%E4%BD%A0%E5%A5%BD%20Ryan%EF%BC%8C%0A%0A%E6%88%91%E6%98%AF%E9%A6%99%E6%B8%AF%E5%B0%8F%E5%AD%B8%E6%95%B8%E5%AD%B8%E5%B0%8E%E5%B8%AB%EF%BC%8F%E8%A3%9C%E7%BF%92%E7%A4%BE%EF%BC%8C%E6%83%B3%E6%9F%A5%E8%A9%A2%20Sobo%20Math%20%E5%90%88%E4%BD%9C%E6%96%B9%E6%A1%88%EF%BC%9A%0A-%20%E6%A9%9F%E6%A7%8B%EF%BC%8F%E7%A8%B1%E5%91%BC%EF%BC%9A%0A-%20%E4%BB%BB%E6%95%99%E5%B9%B4%E7%B4%9A%EF%BC%88P1%E2%80%93P6%EF%BC%89%EF%BC%9A%0A-%20%E9%A0%90%E8%A8%88%E5%AD%B8%E7%94%9F%E4%BA%BA%E6%95%B8%EF%BC%9A%0A-%20%E6%9F%A5%E8%A9%A2%E9%A0%85%E7%9B%AE%EF%BC%88%E5%B0%8E%E5%B8%AB%E5%85%8D%E8%B2%BB%E8%A9%A6%E7%94%A8%20%2F%20%E5%AD%B8%E7%94%9F%E5%9C%98%E8%B3%BC%E5%84%AA%E6%83%A0%E7%A2%BC%20%2F%20%E5%AD%B8%E6%A0%A1%20VPP%EF%BC%89%EF%BC%9A">
+        <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span data-tc="一鍵發送合作查詢電郵（ryan6698@gmail.com）" data-sc="一键发送合作查询电邮（ryan6698@gmail.com）" data-en="Send Partner Inquiry Email (ryan6698@gmail.com)">一鍵發送合作查詢電郵（ryan6698@gmail.com）</span>
+      </a>
+      <a class="sb-btn-gold sb-btn-lg" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=web_tutors_cta&amp;mt=8" target="_blank" rel="noopener">
+        <span data-tc="先免費下載 iOS App 體驗" data-sc="先免费下载 iOS App 体验" data-en="Try iOS App Free">先免費下載 iOS App 體驗</span>
+      </a>
+      <a class="sb-btn-ghost sb-btn-lg" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dtutors_cta" target="_blank" rel="noopener">
+        <span data-tc="下載 Android App" data-sc="下载 Android App" data-en="Get Android App">下載 Android App</span>
+      </a>
     </div>
     <p class="partner-note-line">English inquiries welcome: email ryan6698@gmail.com for HK EMI primary maths tutor &amp; school bulk licensing.</p>
   </section>

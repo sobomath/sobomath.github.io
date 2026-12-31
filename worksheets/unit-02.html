@@ -27,152 +27,168 @@
 <link rel="stylesheet" href="../site-theme.css">
 <style>
 :root{
-  --bg:var(--sb-bg,#faf8f3);
-  --surface:var(--sb-surface,#ffffff);
-  --ink:var(--sb-ink,#0f243d);
-  --muted:var(--sb-muted,#506378);
-  --accent:var(--sb-cobalt-600,#1d63b8);
-  --accent-dark:var(--sb-cobalt-700,#164e96);
-  --border:var(--sb-border,rgba(15,35,60,0.08));
-  --border-strong:var(--sb-border-strong,rgba(15,35,60,0.14));
-  --gold:var(--sb-gold-500,#f59e0b);
-  --green:var(--sb-emerald-700,#047857);
-  --font:var(--sb-font-sans,-apple-system,'PingFang HK','Noto Sans HK','Microsoft JhengHei',sans-serif);
+  --bg:var(--sb-bg,#FAF9F6);
+  --surface:var(--sb-surface,#FFFFFF);
+  --ink:var(--sb-ink,#0B1523);
+  --muted:var(--sb-muted,#526173);
+  --accent:var(--sb-cobalt-600,#184A7A);
+  --accent-dark:var(--sb-cobalt-700,#133B63);
+  --border:var(--sb-border,rgba(11,21,35,0.08));
+  --border-strong:var(--sb-border-strong,rgba(11,21,35,0.14));
+  --gold:var(--sb-gold-500,#BD9344);
+  --green:var(--sb-emerald-ink,#0D4A38);
+  --font:var(--sb-font-sans,-apple-system,'SF Pro Display','PingFang HK','Noto Sans HK','Microsoft JhengHei',sans-serif);
 }
-body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.64;font-size:15px}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.66;font-size:15px}
 h1,h2,h3,p{margin:0}
 a{color:var(--accent-dark)}
-.wrap{max-width:980px;margin:0 auto;padding:clamp(18px,3vw,28px) 16px clamp(44px,6vw,64px);min-width:0}
-.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:0.82rem;color:var(--muted);margin-bottom:14px}
-.breadcrumb a{color:var(--accent-dark);text-decoration:none;font-weight:750}
-.breadcrumb a:hover{text-decoration:underline;color:var(--sb-navy-900)}
-.breadcrumb-sep{opacity:.48}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(22px,3.2vw,34px) 16px clamp(48px,6vw,72px);min-width:0}
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:0.8rem;color:var(--muted);margin-bottom:16px;letter-spacing:0.005em}
+.breadcrumb a{color:var(--sb-ink-2,#2B3A4E);text-decoration:none;font-weight:650;transition:color var(--sb-dur-fast) var(--sb-ease-out)}
+.breadcrumb a:hover{color:var(--sb-navy-900);text-decoration:underline;text-underline-offset:3px}
+.breadcrumb-sep{opacity:.42}
 
-/* Editorial Hero Band */
-.hero{margin-bottom:18px}
-.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:0.74rem;font-weight:800;letter-spacing:0.01em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#f3f9ff}
-.pill-diag{background:rgba(255,212,73,.16);border-color:rgba(255,212,73,.44);color:#ffe074}
-.hero-title-row{display:flex;align-items:flex-start;gap:13px;margin:4px 0 10px}
-.hero-ico{width:46px;height:46px;flex-shrink:0;border-radius:14px;background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.65);display:inline-flex;align-items:center;justify-content:center;font-size:1.38rem;box-shadow:0 8px 20px rgba(7,22,39,.24)}
-.hero h1{font-size:clamp(1.26rem,2.4vw,1.66rem);line-height:1.28;font-weight:900;letter-spacing:var(--sb-track-display);color:#fff}
-.hero p{font-size:0.93rem;color:var(--sb-ink-inverse-soft,#d7e7f7);max-width:760px;line-height:1.66}
+/* Velvety Obsidian Editorial Hero */
+.hero{margin-bottom:22px}
+.hero-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px;font-size:0.74rem;font-weight:680;letter-spacing:0.09em;text-transform:uppercase;color:rgba(240,244,248,0.72)}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:0.73rem;font-weight:660;letter-spacing:0.02em;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(244,247,251,.88)}
+.pill-diag{background:rgba(210,174,104,.11);border-color:rgba(210,174,104,.34);color:#E5CAA0}
+.hero-title-row{display:flex;align-items:center;gap:14px;margin:2px 0 12px}
+.hero-title-stack{min-width:0;flex:1}
+.hero-code-plaque{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-width:56px;height:44px;padding:0 12px;border-radius:11px;background:rgba(210,174,104,.10);border:1px solid rgba(210,174,104,.34);color:#E5CAA0;font-family:var(--sb-font-mono,ui-monospace,monospace);font-size:0.92rem;font-weight:750;letter-spacing:0.04em}
+.hero h1{font-size:clamp(1.34rem,2.5vw,1.82rem);line-height:1.24;font-weight:800;letter-spacing:var(--sb-track-display,-0.032em);color:#FFFFFF;text-wrap:balance}
+.hero-en-sub{margin-top:4px;font-size:0.86rem;font-weight:560;letter-spacing:0.01em;color:rgba(226,233,242,.74);line-height:1.35}
+.hero p{font-size:0.93rem;color:var(--sb-ink-inverse-soft,rgba(240,244,248,0.82));max-width:740px;line-height:1.68;text-wrap:pretty}
 
-/* Action Toolbar & Settings Console */
-.toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:8px 11px;border-radius:11px;font-family:inherit;font-size:0.815rem;font-weight:800;cursor:pointer;text-decoration:none;border:1px solid transparent;line-height:1.25;max-width:100%;transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-base) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out)}
-.btn:hover{transform:translateY(-1.5px)}
-.btn:active{transform:scale(.98)}
-.btn-primary{background:var(--sb-cobalt-grad);color:#fff;border-color:rgba(191,219,254,.24);box-shadow:var(--sb-shadow-cobalt),inset 0 1px 0 rgba(255,255,255,.18);font-weight:900}
-.btn-primary:hover{box-shadow:0 12px 26px -4px rgba(29,99,184,.38);filter:brightness(1.04)}
+/* Swiss Monochromatic Action Toolbar & Controls Rail */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:18px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 12px;border-radius:10px;font-family:inherit;font-size:0.81rem;font-weight:680;letter-spacing:-0.008em;cursor:pointer;text-decoration:none;border:1px solid transparent;line-height:1.25;max-width:100%;white-space:nowrap;transition:transform var(--sb-dur-fast) var(--sb-ease-out),box-shadow var(--sb-dur-base) var(--sb-ease-out),background-color var(--sb-dur-fast) var(--sb-ease-out),border-color var(--sb-dur-fast) var(--sb-ease-out),color var(--sb-dur-fast) var(--sb-ease-out)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:linear-gradient(180deg,#13243A 0%,#0B1523 100%);color:#FFFFFF;border-color:rgba(255,255,255,.10);box-shadow:var(--sb-shadow-sm),inset 0 1px 0 rgba(255,255,255,.10);font-weight:740}
+.btn-primary:hover{background:linear-gradient(180deg,#1A304A 0%,#101E32 100%);box-shadow:var(--sb-shadow-md)}
 .btn-secondary{background:var(--surface);color:var(--sb-navy-900);border-color:var(--border-strong);box-shadow:var(--sb-shadow-xs)}
-.btn-secondary:hover{border-color:var(--sb-cobalt-600);background:#fff;box-shadow:var(--sb-shadow-sm)}
+.btn-secondary:hover{border-color:rgba(11,21,35,.30);background:#FFFFFF;box-shadow:var(--sb-shadow-sm)}
 .btn-secondary.is-active-ans{background:var(--sb-emerald-50);border-color:var(--sb-border-emerald);color:var(--sb-emerald-ink)}
-.btn-emerald{background:var(--sb-emerald-grad);color:#fff;border-color:rgba(167,243,208,.24);box-shadow:var(--sb-shadow-emerald),inset 0 1px 0 rgba(255,255,255,.18);font-weight:900}
-.btn-emerald:hover{filter:brightness(1.04);box-shadow:0 12px 26px -4px rgba(5,150,105,.42)}
-.btn-warm{background:linear-gradient(135deg,#fffdf5 0%,#fef3c7 100%);color:var(--sb-gold-ink);border-color:var(--sb-border-gold);box-shadow:var(--sb-shadow-xs)}
-.btn-warm:hover{border-color:var(--sb-gold-500);box-shadow:var(--sb-shadow-sm)}
-.btn-gold{background:var(--sb-gold-grad);color:var(--sb-navy-900);border-color:rgba(255,232,148,.72);font-weight:900;box-shadow:var(--sb-shadow-glow),inset 0 1px 0 rgba(255,255,255,.45)}
-.btn-gold:hover{filter:brightness(1.02);box-shadow:0 12px 28px -4px rgba(245,158,11,.48)}
+.btn-forest{background:var(--sb-emerald-50);color:var(--sb-emerald-ink);border-color:var(--sb-border-emerald);box-shadow:var(--sb-shadow-xs)}
+.btn-forest:hover{background:var(--sb-emerald-100);border-color:rgba(20,99,76,.42);box-shadow:var(--sb-shadow-sm)}
+.btn-warm{background:var(--sb-gold-50);color:var(--sb-gold-ink);border-color:var(--sb-border-gold);box-shadow:var(--sb-shadow-xs)}
+.btn-warm:hover{background:var(--sb-gold-100);border-color:rgba(189,147,68,.52);box-shadow:var(--sb-shadow-sm)}
+.btn-gold{background:var(--sb-gold-grad);color:var(--sb-navy-900);border-color:rgba(229,211,173,.52);font-weight:760;box-shadow:var(--sb-shadow-glow),inset 0 1px 0 rgba(255,255,255,.36)}
+.btn-gold:hover{filter:brightness(1.03);box-shadow:0 4px 10px rgba(156,117,46,.22),0 16px 32px -10px rgba(189,147,68,.42)}
 
-.ctrl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:11px 15px;margin-bottom:18px;font-size:0.82rem;box-shadow:var(--sb-shadow-xs)}
-.ctrl-grp{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-.ctrl-lbl{font-weight:800;color:var(--muted);font-size:0.8rem}
-.chip-seg{display:inline-flex;align-items:center;gap:3px;background:var(--sb-bg-subtle,#f4f1ea);border:1px solid var(--border);border-radius:10px;padding:3px}
-.chip-btn{border:none;background:transparent;color:var(--sb-ink-2);border-radius:7px;padding:5px 10px;font-family:inherit;font-size:0.8rem;font-weight:800;cursor:pointer;min-height:32px;font-variant-numeric:tabular-nums;transition:background-color .14s,color .14s,box-shadow .14s}
-.chip-btn:hover:not(.active){background:rgba(15,35,60,.05);color:var(--sb-navy-900)}
-.chip-btn.active{background:var(--sb-navy-900);color:#fff;box-shadow:0 2px 6px rgba(11,31,54,.18)}
-.ctrl-chk{display:inline-flex;align-items:center;gap:7px;font-weight:750;color:var(--ink);cursor:pointer;user-select:none;min-height:34px;padding:2px 4px}
-.ctrl-chk input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.ctrl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 16px;margin-bottom:22px;font-size:0.81rem;box-shadow:var(--sb-shadow-xs)}
+.ctrl-grp{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ctrl-lbl{font-weight:700;color:var(--muted);font-size:0.79rem;letter-spacing:0.01em}
+.chip-seg{display:inline-flex;align-items:center;gap:2px;background:var(--sb-bg-subtle,#F3F1EC);border:1px solid var(--border);border-radius:9px;padding:3px}
+.chip-btn{border:none;background:transparent;color:var(--sb-ink-2);border-radius:6px;padding:5px 10px;font-family:inherit;font-size:0.79rem;font-weight:700;cursor:pointer;min-height:30px;font-variant-numeric:tabular-nums;transition:background-color .16s,color .16s,box-shadow .16s}
+.chip-btn:hover:not(.active){background:rgba(11,21,35,.05);color:var(--sb-navy-900)}
+.chip-btn.active{background:var(--sb-navy-900);color:#FFFFFF;box-shadow:0 1px 4px rgba(6,13,23,.22)}
+.ctrl-chk{display:inline-flex;align-items:center;gap:7px;font-weight:660;color:var(--sb-ink-2);cursor:pointer;user-select:none;min-height:34px;padding:2px 4px}
+.ctrl-chk input{width:16px;height:16px;accent-color:var(--sb-navy-900);cursor:pointer}
 
-/* Tactile A4 Paper Desk Presentation (Screen) */
-.paper{background:#fff;border:1px solid rgba(15,35,60,.10);border-top:4px solid var(--sb-navy-900);border-radius:16px;padding:clamp(20px,3.2vw,34px) clamp(16px,3.2vw,32px);box-shadow:var(--sb-shadow-paper);min-width:0}
-.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 18px;padding-bottom:14px;margin-bottom:16px;border-bottom:2px solid var(--sb-navy-900)}
-.sheet-title{font-size:1.12rem;font-weight:900;color:var(--sb-navy-900);letter-spacing:var(--sb-track-tight);line-height:1.35}
-.sheet-sub{font-size:0.81rem;color:var(--muted);margin-top:3px;font-weight:650}
-.sheet-fields{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:0.84rem;font-weight:750;color:#2b425b;font-variant-numeric:tabular-nums}
+/* Museum A4 Paper Desk Presentation (Screen) */
+.paper,.sb-paper-desk{scroll-margin-top:76px}
+.paper{background:#FFFFFF;border:1px solid rgba(11,21,35,.09);border-top:2px solid var(--sb-navy-900);border-radius:14px;padding:clamp(22px,3.4vw,38px) clamp(18px,3.4vw,36px);box-shadow:var(--sb-shadow-paper);min-width:0}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 18px;padding-bottom:14px;margin-bottom:18px;border-bottom:1.5px solid var(--sb-navy-900)}
+.sheet-title{font-size:1.1rem;font-weight:800;color:var(--sb-navy-900);letter-spacing:var(--sb-track-tight);line-height:1.35}
+.sheet-sub{font-size:0.8rem;color:var(--muted);margin-top:4px;font-weight:600;font-variant-numeric:tabular-nums}
+.sheet-fields{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:0.82rem;font-weight:680;color:var(--sb-ink-2);font-variant-numeric:tabular-nums}
 .ws-list{list-style:none;margin:0;padding:0}
-.ws-item{padding:15px 0;border-bottom:1px dashed rgba(15,35,60,.16);page-break-inside:avoid;break-inside:avoid}
+.ws-item{padding:16px 0;border-bottom:1px dashed rgba(11,21,35,.14);page-break-inside:avoid;break-inside:avoid}
 .ws-item:last-child{border-bottom:none}
-.ws-q-row{display:flex;gap:9px;align-items:baseline}
-.ws-num{font-weight:900;color:var(--sb-cobalt-700);flex-shrink:0;min-width:22px;font-variant-numeric:tabular-nums}
-.ws-stem{font-weight:700;font-size:0.97rem;color:#0f243d;line-height:1.6;flex:1;min-width:0;overflow-wrap:anywhere}
-.ws-diag-wrap{margin:10px 0 4px 26px;padding:8px 10px;background:var(--sb-surface-tinted,#fcfbf8);border:1px solid rgba(15,35,60,.11);border-radius:11px;display:block;width:fit-content;max-width:calc(100% - 26px);overflow:hidden}
+.ws-q-row{display:flex;gap:10px;align-items:baseline}
+.ws-num{font-weight:800;color:var(--sb-navy-900);flex-shrink:0;min-width:22px;font-variant-numeric:tabular-nums}
+.ws-stem{font-weight:660;font-size:0.97rem;color:var(--sb-ink);line-height:1.62;flex:1;min-width:0;overflow-wrap:anywhere}
+.ws-diag-wrap{margin:10px 0 4px 26px;padding:8px 10px;background:var(--sb-surface-tinted,#FCFBF9);border:1px solid rgba(11,21,35,.10);border-radius:10px;display:block;width:fit-content;max-width:calc(100% - 26px);overflow:hidden}
 .ws-diag-wrap svg,.ws-diag-wrap>div{max-width:100%!important;height:auto}
 .ws-diag-wrap table{width:100%!important}
 .ws-svg{display:block;width:100%;max-width:350px;max-height:156px;height:auto}
 .ws-svg-sm{max-width:250px;max-height:132px}
 .ws-svg-nl{max-width:340px;max-height:76px}
 .ws-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:10px 0 3px 26px}
-.ws-opt{padding:8px 12px;border:1px solid rgba(15,35,60,.11);border-radius:9px;background:#fafbfd;font-size:0.91rem;color:#142840;overflow-wrap:anywhere;line-height:1.48}
-.ws-opt b{color:var(--sb-cobalt-700);margin-right:2px}
-.ws-work{margin:10px 0 3px 26px;min-height:60px;border:1.25px dashed rgba(15,35,60,.22);border-radius:9px;padding:9px 13px;background:#fcfcfd;font-size:0.8rem;color:#64748b;display:flex;justify-content:space-between;align-items:flex-end;gap:8px 12px;flex-wrap:wrap;overflow:hidden;max-width:calc(100% - 26px)}
+.ws-opt{padding:8px 12px;border:1px solid rgba(11,21,35,.10);border-radius:8px;background:#FCFBF9;font-size:0.91rem;color:#142336;overflow-wrap:anywhere;line-height:1.48}
+.ws-opt b{color:var(--sb-cobalt-ink);margin-right:3px;font-weight:750}
+.ws-work{margin:10px 0 3px 26px;min-height:60px;border:1.25px dashed rgba(11,21,35,.20);border-radius:8px;padding:9px 13px;background:#FDFDFC;font-size:0.79rem;color:var(--muted);display:flex;justify-content:space-between;align-items:flex-end;gap:8px 12px;flex-wrap:wrap;overflow:hidden;max-width:calc(100% - 26px)}
 .ws-work-eq{flex-direction:column;align-items:stretch;justify-content:space-between;min-height:94px;gap:16px}
-.ws-eq-line{color:#1e293b;font-weight:750;font-size:0.87rem;overflow:hidden;white-space:nowrap;max-width:100%}
+.ws-eq-line{color:var(--sb-ink);font-weight:700;font-size:0.86rem;overflow:hidden;white-space:nowrap;max-width:100%}
 .ws-eq-ans{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 12px;flex-wrap:wrap}
-.ws-mc-draft{margin:7px 0 2px 26px;min-height:40px;border:1.25px dashed rgba(15,35,60,.18);border-radius:8px;padding:5px 10px;background:#fcfcfd;font-size:0.75rem;color:#64748b;max-width:calc(100% - 26px)}
+.ws-mc-draft{margin:7px 0 2px 26px;min-height:40px;border:1.25px dashed rgba(11,21,35,.16);border-radius:8px;padding:5px 10px;background:#FDFDFC;font-size:0.75rem;color:var(--muted);max-width:calc(100% - 26px)}
 .paper.ks1-early .ws-stem{font-size:1.06rem;line-height:1.64}
 .paper.ks1-early .ws-opt{font-size:0.97rem}
-.ws-blank{color:#0f243d;font-weight:750;font-size:0.88rem;white-space:nowrap;max-width:100%;overflow:hidden}
-.ans-box{margin-top:24px;padding-top:18px;border-top:2px solid var(--sb-emerald-700)}
+.ws-blank{color:var(--sb-ink);font-weight:720;font-size:0.88rem;white-space:nowrap;max-width:100%;overflow:hidden}
+.ans-box{margin-top:26px;padding-top:18px;border-top:1.5px solid var(--sb-emerald-700)}
 .ans-box.is-hidden{display:none}
 .ans-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.ans-title{font-size:1.04rem;font-weight:900;color:var(--sb-navy-900);letter-spacing:var(--sb-track-tight)}
+.ans-title{font-size:1.02rem;font-weight:800;color:var(--sb-navy-900);letter-spacing:var(--sb-track-tight)}
 .ans-list{list-style:none;margin:0;padding:0}
-.ws-ans-item{padding:10px 0;border-bottom:1px solid rgba(15,35,60,.08);font-size:0.89rem;line-height:1.58;page-break-inside:avoid;break-inside:avoid}
+.ws-ans-item{padding:10px 0;border-bottom:1px solid rgba(11,21,35,.07);font-size:0.89rem;line-height:1.58;page-break-inside:avoid;break-inside:avoid}
 .ws-ans-item:last-child{border-bottom:none}
-.ws-ans-val{font-weight:850;color:var(--green);margin-right:4px}
-.ws-exp{color:#41556b}
-.ws-steps{margin:5px 0 0 20px;padding:0;font-size:0.83rem;color:#2b425b}
+.ws-ans-val{font-weight:800;color:var(--green);margin-right:4px}
+.ws-exp{color:var(--sb-ink-2)}
+.ws-steps{margin:5px 0 0 20px;padding:0;font-size:0.83rem;color:var(--sb-ink-2)}
 .ws-steps li{margin:3px 0}
-.ws-trap{margin:6px 0 0 18px;font-size:0.82rem;color:var(--sb-gold-ink,#78350f);background:var(--sb-gold-50,#fffbeb);border:1px solid var(--sb-border-gold);border-left:3.5px solid var(--sb-gold-500);padding:5px 10px;border-radius:7px}
+.ws-trap{margin:6px 0 0 18px;font-size:0.82rem;color:var(--sb-gold-ink,#6E4F18);background:var(--sb-gold-50,#FBF7EE);border:1px solid var(--sb-border-gold);border-left:2.5px solid var(--sb-gold-500);padding:6px 11px;border-radius:7px}
 
 /* Print QR Footer inside Paper */
-.print-qr-footer{margin-top:18px;padding-top:14px;border-top:1.5px dashed rgba(15,35,60,.22);display:flex;align-items:center;justify-content:space-between;gap:14px;page-break-inside:avoid;break-inside:avoid}
-.print-qr-text{font-size:0.79rem;color:#3d5166;line-height:1.5;min-width:0}
-.print-qr-text b{color:var(--sb-navy-900);display:block;font-size:0.83rem;margin-bottom:2px}
-.print-qr-box{width:56px;height:56px;flex-shrink:0;border:1px solid rgba(15,35,60,.16);border-radius:8px;padding:3px;background:#fff}
+.print-qr-footer{margin-top:20px;padding-top:14px;border-top:1px dashed rgba(11,21,35,.22);display:flex;align-items:center;justify-content:space-between;gap:14px;page-break-inside:avoid;break-inside:avoid}
+.print-qr-text{font-size:0.79rem;color:var(--muted);line-height:1.5;min-width:0}
+.print-qr-text b{color:var(--sb-navy-900);display:block;font-size:0.83rem;font-weight:750;margin-bottom:2px}
+.print-qr-box{width:56px;height:56px;flex-shrink:0;border:1px solid rgba(11,21,35,.14);border-radius:8px;padding:3px;background:#FFFFFF}
 .print-qr-box svg{width:100%;height:100%;display:block}
 
-/* Prestige Harbour Navy Conversion Card */
-.app-cta{margin-top:24px;border-radius:22px;padding:clamp(20px,3vw,28px) clamp(18px,3vw,26px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+/* Velvety Obsidian App Conversion Card */
+.app-cta{margin-top:28px;border-radius:20px;padding:clamp(22px,3.2vw,32px) clamp(20px,3.2vw,30px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px}
 .app-cta-copy{flex:1 1 320px;min-width:0}
-.app-cta h2{font-size:1.12rem;font-weight:900;color:#fff;margin-bottom:7px;letter-spacing:var(--sb-track-tight);line-height:1.34}
-.app-cta p{font-size:0.89rem;color:var(--sb-ink-inverse-soft,#d7e7f7);max-width:560px;line-height:1.62}
-.app-cta p strong{color:#fff}
-.offer-ribbon{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:10px;background:rgba(255,212,73,.14);border:1px solid rgba(255,212,73,.38);color:#ffe58f;font-size:0.8rem;font-weight:800;line-height:1.5}
-.offer-ribbon a{color:#fff;font-weight:900;text-decoration:underline;text-underline-offset:2px}
-.app-cta-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}
-.app-cta-qr{width:76px;height:76px;flex-shrink:0;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:#fff;padding:5px;box-shadow:0 8px 20px rgba(7,22,39,.28)}
+.app-cta-eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:0.11em;text-transform:uppercase;color:#DFC183;margin-bottom:8px}
+.app-cta h2{font-size:clamp(1.08rem,2vw,1.26rem);font-weight:800;color:#FFFFFF;margin-bottom:8px;letter-spacing:var(--sb-track-tight);line-height:1.34}
+.app-cta p{font-size:0.88rem;color:var(--sb-ink-inverse-soft,rgba(240,244,248,0.82));max-width:560px;line-height:1.66}
+.app-cta p strong{color:#FFFFFF;font-weight:720}
+.offer-ribbon{display:inline-block;margin-top:12px;padding:7px 13px;border-radius:9px;background:rgba(210,174,104,.10);border:1px solid rgba(210,174,104,.32);color:#E8D1A0;font-size:0.79rem;font-weight:660;line-height:1.54}
+.offer-ribbon a{color:#FFFFFF;font-weight:760;text-decoration:underline;text-underline-offset:3px}
+.app-cta-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-width:0}
+.app-cta-qr{width:78px;height:78px;flex-shrink:0;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#FFFFFF;padding:5px;box-shadow:0 10px 26px rgba(6,13,23,.36)}
 .app-cta-qr svg{width:100%;height:100%;display:block}
 .app-cta-btns{display:flex;flex-direction:column;gap:8px;min-width:0}
-.app-cta .btn-secondary{background:rgba(255,255,255,.11);color:#fff;border-color:rgba(255,255,255,.26);box-shadow:none}
-.app-cta .btn-secondary:hover{background:rgba(255,255,255,.19);border-color:rgba(255,255,255,.45);box-shadow:none}
+.app-cta .btn{white-space:normal}
+.app-cta .btn-secondary{background:rgba(255,255,255,.06);color:rgba(248,250,252,.94);border-color:rgba(255,255,255,.18);box-shadow:none}
+.app-cta .btn-secondary:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.34);color:#FFFFFF;box-shadow:none}
 
-.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
 .pager .btn{white-space:normal;text-align:left}
-.footer{margin-top:28px;border-radius:18px;border:1px solid var(--border);padding:20px 16px}
-.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:var(--sb-navy-900);color:#fff;padding:11px 18px;border-radius:12px;font-size:0.88rem;font-weight:800;box-shadow:var(--sb-shadow-navy);z-index:9999;max-width:calc(100vw - 32px);text-align:center}
+.footer{margin-top:32px;border-radius:16px;border:1px solid var(--border);padding:22px 18px}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:var(--sb-navy-900);color:#FFFFFF;padding:11px 18px;border-radius:11px;border:1px solid rgba(210,174,104,.32);font-size:0.86rem;font-weight:700;box-shadow:var(--sb-shadow-navy);z-index:9999;max-width:calc(100vw - 32px);text-align:center}
 
-@media(max-width:860px){
+@media(min-width:641px){
+  .sb-topbar-in{flex-wrap:nowrap}
+  .sb-glass-nav{flex-wrap:nowrap}
+}
+@media(max-width:960px){
   .sb-brand-sub{display:none!important}
-  .sb-glass-nav{gap:5px}
-  .sb-glass-nav a{padding:5px 9px;font-size:0.78rem;white-space:nowrap}
+  .sb-glass-nav{gap:2px}
+  .sb-glass-nav a{padding:5px 9px;font-size:0.79rem;white-space:nowrap}
+  .sb-glass-nav a.sb-nav-cta,.sb-glass-nav a.cta-top{padding:5px 13px;font-size:0.79rem;white-space:nowrap}
 }
 @media(max-width:640px){
-  .sb-brand-sub,.sb-glass-nav a.nav-hide-mob,.nav-hide-mob{display:none!important}
-  .sb-topbar-in{gap:7px}
-  .sb-glass-nav{width:100%;justify-content:space-between;gap:6px;flex-wrap:wrap}
-  .sb-glass-nav a{padding:5px 9px;font-size:0.76rem;white-space:nowrap}
-  .sb-lang-seg button{padding:4px 7px;min-height:28px;font-size:0.74rem}
-  .hero-ico{width:38px;height:38px;font-size:1.18rem;border-radius:11px}
+  .sb-brand-sub,.sb-glass-nav a:not(.sb-nav-cta):not(.cta-top),.nav-hide-mob{display:none!important}
+  .sb-topbar-in{gap:6px;flex-wrap:nowrap}
+  .sb-brand{gap:7px;font-size:0.88rem;white-space:nowrap}
+  .sb-brand-avatar{width:28px;height:28px}
+  .sb-glass-nav{width:auto;justify-content:flex-end;gap:6px;flex-wrap:nowrap}
+  .sb-glass-nav a.sb-nav-cta,.sb-glass-nav a.cta-top{padding:5px 11px;min-height:32px;font-size:0.75rem;white-space:nowrap;margin-left:0}
+  .sb-lang-seg button{padding:3px 6px;min-height:26px;font-size:0.72rem}
+  .hero-title-row{align-items:flex-start;gap:11px}
+  .hero-code-plaque{min-width:46px;height:36px;font-size:0.82rem;padding:0 9px;margin-top:2px}
   .hero h1{font-size:1.22rem}
+  .hero-en-sub{font-size:0.81rem}
   .ws-opts{grid-template-columns:1fr;margin-left:16px}
   .ws-work,.ws-diag-wrap,.ws-mc-draft{margin-left:16px;max-width:calc(100% - 16px)}
   .paper{padding:18px 14px}
-  .toolbar .btn{flex:1 1 auto;min-height:42px;padding:8px 12px;font-size:0.82rem}
-  .app-cta-right{width:100%}
-  .app-cta-btns{flex:1 1 200px}
+  .toolbar .btn{flex:1 1 auto;min-height:42px;padding:8px 12px;font-size:0.81rem}
+  .app-cta-right{width:100%;gap:12px}
+  .app-cta-btns{flex:1 1 190px}
+  .app-cta-btns .btn{font-size:0.79rem;padding:9px 11px;min-height:40px}
 }
 @media print{
   @page{size:A4 portrait;margin:11mm 13mm}
@@ -192,7 +208,7 @@ a{color:var(--accent-dark)}
   .ws-work{min-height:60px;margin:6px 0 2px 20px;padding:6px 10px;background:#fff;max-width:calc(100% - 20px)}
   .ws-work-eq{min-height:98px;gap:20px}
   .ws-mc-draft{min-height:42px;margin:5px 0 2px 20px;background:#fff;max-width:calc(100% - 20px)}
-  .ans-box{display:block!important;page-break-before:always;break-before:page;border-top:2px solid #143a57;margin-top:0;padding-top:8px}
+  .ans-box{display:block!important;page-break-before:always;break-before:page;border-top:1.5px solid #0B1523;margin-top:0;padding-top:8px}
   body.no-print-ans .ans-box{display:none!important}
 }
 </style>
@@ -209,7 +225,7 @@ a{color:var(--accent-dark)}
       <span class="sb-brand-sub brand-sub" id="brandSub">免費香港小學數學工作紙</span>
     </a>
     <nav class="sb-glass-nav nav-links">
-      <a class="nav-hide-mob" href="../try.html" id="navTry">🎨 試玩互動教學</a>
+      <a class="nav-hide-mob" href="../try.html" id="navTry">互動教具</a>
       <a data-keep-lang="1" href="index.html" id="navAll">全部 80 單元</a>
       <div class="sb-lang-seg lang-seg" role="group" aria-label="Language">
         <button type="button" data-lang="tc" class="active">繁</button>
@@ -227,28 +243,34 @@ a{color:var(--accent-dark)}
   </div>
 
   <section class="sb-hero sb-hero-card-band hero no-print">
+    <div class="hero-eyebrow">
+      <span class="sb-index-num" id="pillGrade">小四 P4</span>
+      <span id="pillEdb">EDB 編號 4N2</span>
+      <span aria-hidden="true">·</span>
+      <span id="pillDom">數範疇</span>
+    </div>
     <div class="pill-row">
-      <span class="pill" id="pillGrade">小四 P4</span>
-      <span class="pill" id="pillEdb">EDB 編號 4N2</span>
-      <span class="pill" id="pillDom">數範疇</span>
       <span class="pill" id="pillFree">免費 A4 列印・連答案詳解</span>
-      <span class="pill pill-diag" id="pillDiag">📊 含高清列印圖表</span>
+      <span class="pill pill-diag" id="pillDiag"><svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5m5 5V8m5 8v-7"/></svg><span class="btn-lbl">含高清列印圖表</span></span>
     </div>
     <div class="hero-title-row">
-      <span class="hero-ico" aria-hidden="true">➗</span>
-      <h1 id="heroTitle">小四數學免費工作紙：4N2 除法(二)（Division (II)）</h1>
+      <span class="hero-code-plaque" aria-hidden="true">4N2</span>
+      <div class="hero-title-stack">
+        <h1 id="heroTitle">小四數學免費工作紙：4N2 除法(二)</h1>
+        <div class="hero-en-sub" id="heroEnSub">Division (II)</div>
+      </div>
     </div>
-    <p id="heroDesc">對應香港教育局小學數學課程（小四）。按「換一組新題目」即從本單元 36 題題庫隨機出卷，支援自選題數、難度與列印獨立答案頁。</p>
+    <p id="heroDesc">對應香港教育局小學數學課程（小四）。按「換一組新題」即從本單元 36 題題庫隨機出卷，支援自選題數、難度與獨立答案頁。</p>
   </section>
 
   <div class="toolbar no-print">
-    <button type="button" class="btn btn-primary" id="btnPrint">🖨 列印 A4 工作紙</button>
-    <button type="button" class="btn btn-secondary" id="btnRefresh">🔄 換一組新題目</button>
-    <button type="button" class="btn btn-secondary" id="btnToggleAns">👁 顯示答案詳解</button>
-    <button type="button" class="btn btn-secondary" id="btnCopyText">📋 複製工作紙文字</button>
-    <button type="button" class="btn btn-secondary" id="btnShareLink">🔗 分享本頁連結</button>
-    <a class="btn btn-warm" id="btnExamPack" href="exam-pack.html?g=P4" data-testid="ws-unit-exam-pack-cta">📝 合併多單元組卷</a>
-    <a class="btn btn-emerald" id="btnCheckup" href="../checkup.html?g=P4" data-testid="ws-unit-checkup-cta">🎯 小四 2 分鐘速測</a>
+    <button type="button" class="btn btn-primary" id="btnPrint"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V4h12v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="6"/></svg><span class="btn-lbl">列印 A4 工作紙</span></button>
+    <button type="button" class="btn btn-secondary" id="btnRefresh"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.3 6.36L3 16"/><path d="M3 12a9 9 0 0 1 15.3-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg><span class="btn-lbl">換一組新題</span></button>
+    <button type="button" class="btn btn-secondary" id="btnToggleAns"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="btn-lbl">顯示答案</span></button>
+    <button type="button" class="btn btn-secondary" id="btnCopyText"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="btn-lbl">複製文字</span></button>
+    <button type="button" class="btn btn-secondary" id="btnShareLink"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="btn-lbl">分享連結</span></button>
+    <a class="btn btn-warm" id="btnExamPack" href="exam-pack.html?g=P4" data-testid="ws-unit-exam-pack-cta"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5 12 21l9-4.5"/></svg><span class="btn-lbl">多單元組卷</span></a>
+    <a class="btn btn-forest" id="btnCheckup" href="../checkup.html?g=P4" data-testid="ws-unit-checkup-cta"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2"/></svg><span class="btn-lbl">小四 2 分鐘速測</span></a>
   </div>
 
   <div class="ctrl-bar no-print">
@@ -307,7 +329,7 @@ a{color:var(--accent-dark)}
 
     <section class="ans-box is-hidden" id="wsAnswerBox">
       <div class="ans-head">
-        <div class="ans-title" id="ansTitle">✅ 參考答案與解題步驟（獨立答案頁）</div>
+        <div class="ans-title" id="ansTitle">參考答案與解題步驟（獨立答案頁）</div>
       </div>
       <ol class="ans-list" id="wsAnswerList">
 <li class="ws-ans-item"><b>1.</b> <span class="ws-ans-val">A. 2</span> <span class="ws-exp">— 92 ÷ 46 = 2。由最高位逐位試商，用乘法驗算：46 × 2 = 92。</span></li>
@@ -324,23 +346,24 @@ a{color:var(--accent-dark)}
 
   <section class="app-cta sb-card-dark sb-reveal no-print" data-testid="ws-offer-cta">
     <div class="app-cta-copy">
-      <h2 id="ctaTitle">📱 做完紙本，想孩子自己練到真正掌握？</h2>
-      <p id="ctaDesc"><strong>Sobo Math（iOS &amp; Android・無廣告）</strong>完整涵蓋香港小一至小六全部 80 個單元、11,032 題（含 3,125 題「先列式・再作答」及 8 款初小互動教具工坊），附數寶互動養成、粵／普／英讀題及按弱項一鍵印出專屬 A4 練習紙。<br><span class="offer-ribbon">🎁 支援年費 7 日免費試用、3 個月學期衝刺包及 P1–P6 終身買斷（4 孩共用・零自動續費選項）· <a href="../tutors.html">🏫 導師／補習社合作 →</a></span></p>
+      <div class="app-cta-eyebrow" id="ctaEyebrow">SOBO MATH · IPHONE / IPAD / ANDROID</div>
+      <h2 id="ctaTitle">做完紙本，想孩子自己練到真正掌握？</h2>
+      <p id="ctaDesc"><strong>Sobo Math（iOS &amp; Android・無廣告）</strong>完整涵蓋香港小一至小六全部 80 個單元、11,032 題（含 3,125 題「先列式・再作答」及 8 款初小互動教具工坊），附數寶互動養成、粵／普／英讀題及按弱項一鍵印出專屬 A4 練習紙。<br><span class="offer-ribbon">支援年費 7 日免費試用、3 個月學期衝刺包及 P1–P6 終身買斷（4 孩共用・零自動續費選項）· <a href="../tutors.html">導師／補習社合作 →</a></span></p>
     </div>
     <div class="app-cta-right">
       <div class="app-cta-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" role="img" aria-label="Scan to download Sobo Math (iOS &amp; Android)" shape-rendering="crispEdges"><rect width="39" height="39" rx="2" fill="#ffffff"/><path d="M5 5h7v1h-7zM14 5h4v1h-4zM21 5h4v1h-4zM27 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM20 6h3v1h-3zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h3v1h-3zM33 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM29 8h3v1h-3zM33 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM15 9h3v1h-3zM19 9h1v1h-1zM21 9h5v1h-5zM27 9h1v1h-1zM29 9h3v1h-3zM33 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h2v1h-2zM19 10h3v1h-3zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM33 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h7v1h-7zM14 12h1v1h-1zM20 12h2v1h-2zM23 12h3v1h-3zM5 13h5v1h-5zM11 13h4v1h-4zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM16 14h3v1h-3zM22 14h6v1h-6zM29 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h2v1h-2zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM11 17h1v1h-1zM14 17h2v1h-2zM18 17h1v1h-1zM22 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h3v1h-3zM16 18h3v1h-3zM21 18h9v1h-9zM33 18h1v1h-1zM8 19h1v1h-1zM10 19h4v1h-4zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h1v1h-1zM26 19h1v1h-1zM29 19h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM24 20h2v1h-2zM29 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM5 22h2v1h-2zM8 22h3v1h-3zM12 22h2v1h-2zM15 22h4v1h-4zM21 22h1v1h-1zM23 22h2v1h-2zM27 22h3v1h-3zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM32 24h1v1h-1zM5 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM18 25h2v1h-2zM22 25h1v1h-1zM25 25h5v1h-5zM31 25h3v1h-3zM13 26h1v1h-1zM15 26h3v1h-3zM21 26h1v1h-1zM25 26h1v1h-1zM29 26h5v1h-5zM5 27h7v1h-7zM13 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h3v1h-3zM5 28h1v1h-1zM11 28h1v1h-1zM17 28h1v1h-1zM23 28h3v1h-3zM29 28h1v1h-1zM32 28h1v1h-1zM5 29h1v1h-1zM7 29h3v1h-3zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h3v1h-3zM25 29h5v1h-5zM31 29h1v1h-1zM5 30h1v1h-1zM7 30h3v1h-3zM11 30h1v1h-1zM13 30h5v1h-5zM19 30h1v1h-1zM21 30h1v1h-1zM28 30h1v1h-1zM30 30h2v1h-2zM33 30h1v1h-1zM5 31h1v1h-1zM7 31h3v1h-3zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h4v1h-4zM23 31h3v1h-3zM27 31h6v1h-6zM5 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h3v1h-3zM32 32h1v1h-1zM5 33h7v1h-7zM13 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1z" fill="#0d2137"/></svg></div>
       <div class="app-cta-btns">
-        <a class="btn btn-gold" id="ctaAppBtn" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=ws_u02_cta&mt=8" target="_blank" rel="noopener">App Store (iOS) 免費下載 →</a>
-        <a class="btn btn-secondary" id="ctaPlayBtn" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dws_u02" target="_blank" rel="noopener">🤖 Google Play (Android)</a>
-        <a class="btn btn-secondary" id="ctaWaShareBtn" href="https://api.whatsapp.com/send?text=%E5%88%86%E4%BA%AB%E5%85%8D%E8%B2%BB%E9%A6%99%E6%B8%AF%E5%B0%8F%E5%AD%B8%E6%95%B8%E5%AD%B8%20A4%20%E5%B7%A5%E4%BD%9C%E7%B4%99%EF%BC%88%E9%80%A3%E7%AD%94%E6%A1%88%E8%A9%B3%E8%A7%A3%EF%BC%89%EF%BC%9Ahttps://sobomath.github.io/worksheets/unit-02.html" target="_blank" rel="noopener">💬 WhatsApp 分享給家長群</a>
-        <a class="btn btn-secondary" id="ctaTryBtn" href="../try.html">🎨 免費試玩互動教學工房</a>
+        <a class="btn btn-gold" id="ctaAppBtn" href="https://apps.apple.com/hk/app/sobo-math/id6785965928?ct=ws_u02_cta&mt=8" target="_blank" rel="noopener"><span class="btn-lbl">App Store (iOS) 免費下載</span><svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+        <a class="btn btn-secondary" id="ctaPlayBtn" href="https://play.google.com/store/apps/details?id=com.kwokwaiyeung.mathgames&amp;referrer=utm_source%3Dsobomath_web%26utm_medium%3Dws_u02" target="_blank" rel="noopener"><svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg><span class="btn-lbl">Google Play (Android)</span></a>
+        <a class="btn btn-secondary" id="ctaWaShareBtn" href="https://api.whatsapp.com/send?text=%E5%88%86%E4%BA%AB%E5%85%8D%E8%B2%BB%E9%A6%99%E6%B8%AF%E5%B0%8F%E5%AD%B8%E6%95%B8%E5%AD%B8%20A4%20%E5%B7%A5%E4%BD%9C%E7%B4%99%EF%BC%88%E9%80%A3%E7%AD%94%E6%A1%88%E8%A9%B3%E8%A7%A3%EF%BC%89%EF%BC%9Ahttps://sobomath.github.io/worksheets/unit-02.html" target="_blank" rel="noopener"><svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20.5l1.5-4.8A8.4 8.4 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/></svg><span class="btn-lbl">WhatsApp 分享給家長群</span></a>
+        <a class="btn btn-secondary" id="ctaTryBtn" href="../try.html"><svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="btn-lbl">免費試玩互動教學工房</span></a>
       </div>
     </div>
   </section>
 
   <nav class="pager no-print" aria-label="單元切換">
-    <a class="btn btn-secondary" id="pagerPrev" data-keep-lang="1" href="unit-01.html">← 上一單元：4N1 乘法(二)</a>
-    <a class="btn btn-secondary" id="pagerNext" data-keep-lang="1" href="unit-03.html">下一單元：4N3 倍數和因數 →</a>
+    <a class="btn btn-secondary" id="pagerPrev" data-keep-lang="1" href="unit-01.html"><svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m5-5-5 5 5 5"/></svg><span class="btn-lbl">上一單元：4N1 乘法(二)</span></a>
+    <a class="btn btn-secondary" id="pagerNext" data-keep-lang="1" href="unit-03.html"><span class="btn-lbl">下一單元：4N3 倍數和因數</span><svg class="sb-ico sb-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
   </nav>
 
   <footer class="sb-footer footer no-print">
@@ -359,7 +382,7 @@ a{color:var(--accent-dark)}
 </main>
 <script>
 (function(){
-  var POOL = [{"id":"u02_q020","t":"mc","df":2,"eq":0,"q":"請比較答案是否合理。計算：45 ÷ 5 = ？","qs":"请比较答案是否合理。计算：45 ÷ 5 = ？","qe":"Does your answer look reasonable? Work out: 45 ÷ 5 = ?","o":["9","10","8","45"],"os":["9","10","8","45"],"oe":["9","10","8","45"],"ai":0,"a":"9","as":"9","ae":"9","e":"45 ÷ 5 = 9，因為 5 × 9 = 45。用長除法：由最高位試商。","es":"45 ÷ 5 = 9，因为 5 × 9 = 45。用长除法：由最高位试商。","ee":"45 ÷ 5 = 9, because 5 × 9 = 45. Use long division: start the trial quotient from the highest place.","st":["列出除法算式：45 ÷ 5","從最高位試商計算：45 ÷ 5 = 9（驗算：5 × 9 = 45）。"],"sts":["列出除法算式：45 ÷ 5","从最高位试商计算：45 ÷ 5 = 9（验算：5 × 9 = 45）。"],"ste":["Set up the division: 45 ÷ 5.","Divide from the highest place: 45 ÷ 5 = 9 (check: 5 × 9 = 45)."],"tr":"算 45 ÷ 5 時寫成 8：試商偏小：乘完後餘數仍 ≥ 除數，要把商加 1 再調整。","trs":"算 45 ÷ 5 时写成 8：试商偏小：乘完后余数仍 ≥ 除数，要把商加 1 再调整。","tre":"In 45 ÷ 5, answering 8: Trial quotient too small: after multiplying, the remainder is still ≥ the divisor — add 1 to the trial quotient and adjust.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"5","a":"45"}},{"id":"u02_q044","t":"mc","df":1,"eq":0,"q":"請比較答案是否合理。計算：92 ÷ 46 = ？","qs":"请比较答案是否合理。计算：92 ÷ 46 = ？","qe":"Check if your answer is reasonable. Work out: 92 ÷ 46 = ?","o":["7","2","3","92"],"os":["7","2","3","92"],"oe":["7","2","3","92"],"ai":1,"a":"2","as":"2","ae":"2","e":"92 ÷ 46 = 2。由最高位逐位試商，用乘法驗算：46 × 2 = 92。","es":"92 ÷ 46 = 2。由最高位逐位试商，用乘法验算：46 × 2 = 92。","ee":"92 ÷ 46 = 2. Divide from the highest place and check: 46 × 2 = 92.","st":["列出長除算式：92 ÷ 46","由最高位開始逐位除、乘、減、落，得商 2","用乘法驗算：46 × 2 = 92"],"sts":["列出长除算式：92 ÷ 46","由最高位开始逐位除、乘、减、落，得商 2","用乘法验算：46 × 2 = 92"],"ste":["Set up long division: 92 ÷ 46","Divide place by place to get quotient 2","Check by multiplication: 46 × 2 = 92"],"tr":"試商偏大：46 × 3 = 138，大於 92，要把商減 1 再試。","trs":"试商偏大：46 × 3 = 138，大于 92，要把商减 1 再试。","tre":"Trial quotient too big: 46 × 3 = 138 > 92. Reduce by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"46","a":"92"}},{"id":"u02_q061","t":"in","df":1,"eq":0,"q":"完成後檢查答案。計算：960 ÷ 4 = ？","qs":"完成后检查答案。计算：960 ÷ 4 = ？","qe":"Check your answer when done. Work out: 960 ÷ 4 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"240","as":"240","ae":"240","e":"960 ÷ 4 = 240。由最高位逐位試商，用乘法驗算：4 × 240 = 960。","es":"960 ÷ 4 = 240。由最高位逐位试商，用乘法验算：4 × 240 = 960。","ee":"960 ÷ 4 = 240. Divide from the highest place and check: 4 × 240 = 960.","st":["列出長除算式：960 ÷ 4","由最高位開始逐位除、乘、減、落，得商 240","用乘法驗算：4 × 240 = 960"],"sts":["列出长除算式：960 ÷ 4","由最高位开始逐位除、乘、减、落，得商 240","用乘法验算：4 × 240 = 960"],"ste":["Set up long division: 960 ÷ 4","Divide place by place to get quotient 240","Check by multiplication: 4 × 240 = 960"],"tr":"試商偏小：4 × 239 = 956，餘數仍 ≥ 4，要把商加 1 調整。","trs":"试商偏小：4 × 239 = 956，余数仍 ≥ 4，要把商加 1 调整。","tre":"Trial quotient too small: 4 × 239 = 956, leaving ≥ 4. Increase by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"4","a":"960"}},{"id":"u02_q074","t":"in","df":3,"eq":0,"q":"請比較答案是否合理。計算：279 ÷ 31 = ？","qs":"请比较答案是否合理。计算：279 ÷ 31 = ？","qe":"Check if your answer is reasonable. Work out: 279 ÷ 31 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"9","as":"9","ae":"9","e":"279 ÷ 31 = 9。由最高位逐位試商，用乘法驗算：31 × 9 = 279。","es":"279 ÷ 31 = 9。由最高位逐位试商，用乘法验算：31 × 9 = 279。","ee":"279 ÷ 31 = 9. Divide from the highest place and check: 31 × 9 = 279.","st":["列出長除算式：279 ÷ 31","由最高位開始逐位除、乘、減、落，得商 9","用乘法驗算：31 × 9 = 279"],"sts":["列出长除算式：279 ÷ 31","由最高位开始逐位除、乘、减、落，得商 9","用乘法验算：31 × 9 = 279"],"ste":["Set up long division: 279 ÷ 31","Divide place by place to get quotient 9","Check by multiplication: 31 × 9 = 279"],"tr":"試商偏小：31 × 8 = 248，餘數仍 ≥ 31，要把商加 1 調整。","trs":"试商偏小：31 × 8 = 248，余数仍 ≥ 31，要把商加 1 调整。","tre":"Trial quotient too small: 31 × 8 = 248, leaving ≥ 31. Increase by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"31","a":"279"}},{"id":"u02_q110","t":"in","df":3,"eq":0,"q":"判斷合理的近似值。估算：892 ÷ 31（先把被除數和除數約作整百或整十）≈ ？","qs":"判断合理的近似值。估算：892 ÷ 31（先把被除数和除数约作整百或整十）≈ ？","qe":"Estimate: 892 ÷ 31 (round both numbers to the nearest hundred or ten) ≈ ?","o":null,"os":null,"oe":null,"ai":-1,"a":"30","as":"30","ae":"30","e":"把 892 約作 900，把 31 約作 30，900 ÷ 30 = 30，所以約商是 30。","es":"把 892 约作 900，把 31 约作 30，900 ÷ 30 = 30，所以约商是 30。","ee":"Round 892 to 900 and 31 to 30; 900 ÷ 30 = 30.","st":["把 892 約作 900，31 約作 30","心算約商：900 ÷ 30 = 30"],"sts":["把 892 约作 900，31 约作 30","心算约商：900 ÷ 30 = 30"],"ste":["Round 892 to 900 and 31 to 30","Divide: 900 ÷ 30 = 30"],"tr":"估算 892 ÷ 31 選 20：約商偏小：900 ÷ 30 = 30。","trs":"估算 892 ÷ 31 选 20：约商偏小：900 ÷ 30 = 30。","tre":"Estimating 892 ÷ 31 as 20: Estimate too small: 900 ÷ 30 = 30."},{"id":"u02_q122","t":"in","df":3,"eq":0,"q":"計算 95 ÷ 22 時，商是 4，餘數是多少？","qs":"计算 95 ÷ 22 时，商是 4，余数是多少？","qe":"In 95 ÷ 22, the quotient is 4. What is the remainder?","o":null,"os":null,"oe":null,"ai":-1,"a":"7","as":"7","ae":"7","e":"22 × 4 = 88，95 − 88 = 7，餘數 7 小於除數 22。","es":"22 × 4 = 88，95 − 88 = 7，余数 7 小于除数 22。","ee":"22 × 4 = 88, and 95 − 88 = 7, which is smaller than 22.","st":["先算商乘除數：22 × 4 = 88。","用被除數減去乘積：95 − 88 = 7。","檢查餘數 7 < 除數 22，所以餘數是 7。"],"sts":["先算商乘除数：22 × 4 = 88。","用被除数减去乘积：95 − 88 = 7。","检查余数 7 < 除数 22，所以余数是 7。"],"ste":["Multiply divisor by quotient: 22 × 4 = 88.","Subtract from the dividend: 95 − 88 = 7.","Check 7 < 22, so the remainder is 7."],"tr":"4 是 95 ÷ 22 的商，題目問的是餘數，要算 95 − 88。","trs":"4 是 95 ÷ 22 的商，题目问的是余数，要算 95 − 88。","tre":"4 is the quotient of 95 ÷ 22; the question asks for the remainder (95 − 88).","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"22","a":"95"}},{"id":"u02_q168","t":"in","df":3,"eq":1,"q":"文具店每本筆記簿售 18 元，嘉敏帶了 490 元，最多可買多少本筆記簿？","qs":"文具店每本笔记本售 18 元，嘉敏带了 490 元，最多可买多少本笔记本？","qe":"Each notebook costs $18. Carmen has $490. At most how many notebooks can she buy?","o":null,"os":null,"oe":null,"ai":-1,"a":"27","as":"27","ae":"27","e":"490 ÷ 18 = 27 餘 4，剩下的 4 元不夠買多 1 本，用去尾法得 27 本。","es":"490 ÷ 18 = 27 余 4，剩下的 4 元不够买多 1 本，用去尾法得 27 本。","ee":"490 ÷ 18 = 27 R 4; $4 cannot buy another $18 notebook, so 27.","st":["列式：490 ÷ 18 = 27 餘 4。","買 27 本花費 18 × 27 = 486 元，餘下 4 元。","4 元不夠再買 1 本（去尾法），所以最多買 27 本。"],"sts":["列式：490 ÷ 18 = 27 余 4。","买 27 本花费 18 × 27 = 486 元，余下 4 元。","4 元不够再买 1 本（去尾法），所以最多买 27 本。"],"ste":["Divide: 490 ÷ 18 = 27 R 4.","27 notebooks cost 18 × 27 = $486, with $4 left.","$4 is less than $18 (round down), so she can buy at most 27 notebooks."],"tr":"4 元是買完後找回的零錢，題目問的是最多可買的本數。","trs":"4 元是买完后找回的零钱，题目问的是最多可买的本数。","tre":"$4 is the change left over, not the number of notebooks bought."},{"id":"u02_q169","t":"in","df":3,"eq":0,"q":"綜合：計算：912 ÷ 38 = ？","qs":"综合：计算：912 ÷ 38 = ？","qe":"Mixed: Work out: 912 ÷ 38 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"24","as":"24","ae":"24","e":"912 ÷ 38 = 24。由最高位逐位試商，用乘法驗算：38 × 24 = 912。","es":"912 ÷ 38 = 24。由最高位逐位试商，用乘法验算：38 × 24 = 912。","ee":"912 ÷ 38 = 24. Divide from the highest place and check: 38 × 24 = 912.","st":["列出長除算式：912 ÷ 38","由最高位開始逐位除、乘、減、落，得商 24","用乘法驗算：38 × 24 = 912"],"sts":["列出长除算式：912 ÷ 38","由最高位开始逐位除、乘、减、落，得商 24","用乘法验算：38 × 24 = 912"],"ste":["Set up long division: 912 ÷ 38","Divide place by place to get quotient 24","Check by multiplication: 38 × 24 = 912"],"tr":"試商偏小：38 × 23 = 874，餘數仍 ≥ 38，要把商加 1 調整。","trs":"试商偏小：38 × 23 = 874，余数仍 ≥ 38，要把商加 1 调整。","tre":"Trial quotient too small: 38 × 23 = 874, leaving ≥ 38. Increase by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"38","a":"912"}},{"id":"u02_q003","t":"in","df":1,"eq":0,"q":"計算：40 ÷ 4 = ？","qs":"计算：40 ÷ 4 = ？","qe":"Watch the place value of the quotient. Work out: 40 ÷ 4 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"10","as":"10","ae":"10","e":"40 ÷ 4 = 10，因為 4 × 10 = 40。用長除法：由最高位試商。","es":"40 ÷ 4 = 10，因为 4 × 10 = 40。用长除法：由最高位试商。","ee":"40 ÷ 4 = 10, because 4 × 10 = 40. Use long division: start the trial quotient from the highest place.","st":["列出除法算式：40 ÷ 4","從最高位試商計算：40 ÷ 4 = 10（驗算：4 × 10 = 40）。"],"sts":["列出除法算式：40 ÷ 4","从最高位试商计算：40 ÷ 4 = 10（验算：4 × 10 = 40）。"],"ste":["Set up the division: 40 ÷ 4.","Divide from the highest place: 40 ÷ 4 = 10 (check: 4 × 10 = 40)."],"tr":"算 40 ÷ 4 時寫成 1：漏了落下一位或漏寫商的某一位。逐位除、乘、減、落下一位。","trs":"算 40 ÷ 4 时写成 1：漏了落下一位或漏写商的某一位。逐位除、乘、减、落下一位。","tre":"In 40 ÷ 4, answering 1: You skipped bringing down a digit or missed a digit in the quotient. Place by place: divide, multiply, subtract, bring down.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"4","a":"40"}},{"id":"u02_q042","t":"in","df":1,"eq":0,"q":"請檢查餘數。計算：88 ÷ 22 = ？","qs":"请检查余数。计算：88 ÷ 22 = ？","qe":"Check the remainder at each step. Work out: 88 ÷ 22 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"4","as":"4","ae":"4","e":"88 ÷ 22 = 4。由最高位逐位試商，用乘法驗算：22 × 4 = 88。","es":"88 ÷ 22 = 4。由最高位逐位试商，用乘法验算：22 × 4 = 88。","ee":"88 ÷ 22 = 4. Divide from the highest place and check: 22 × 4 = 88.","st":["列出長除算式：88 ÷ 22","由最高位開始逐位除、乘、減、落，得商 4","用乘法驗算：22 × 4 = 88"],"sts":["列出长除算式：88 ÷ 22","由最高位开始逐位除、乘、减、落，得商 4","用乘法验算：22 × 4 = 88"],"ste":["Set up long division: 88 ÷ 22","Divide place by place to get quotient 4","Check by multiplication: 22 × 4 = 88"],"tr":"試商偏小：22 × 3 = 66，餘數仍 ≥ 22，要把商加 1 調整。","trs":"试商偏小：22 × 3 = 66，余数仍 ≥ 22，要把商加 1 调整。","tre":"Trial quotient too small: 22 × 3 = 66, leaving ≥ 22. Increase by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"22","a":"88"}},{"id":"u02_q062","t":"mc","df":3,"eq":0,"q":"請比較答案是否合理。計算：856 ÷ 8 = ？","qs":"请比较答案是否合理。计算：856 ÷ 8 = ？","qe":"Check if your answer is reasonable. Work out: 856 ÷ 8 = ?","o":["107","17","106","108"],"os":["107","17","106","108"],"oe":["107","17","106","108"],"ai":0,"a":"107","as":"107","ae":"107","e":"856 ÷ 8 = 107。由最高位逐位試商，用乘法驗算：8 × 107 = 856。","es":"856 ÷ 8 = 107。由最高位逐位试商，用乘法验算：8 × 107 = 856。","ee":"856 ÷ 8 = 107. Divide from the highest place and check: 8 × 107 = 856.","st":["列出長除算式：856 ÷ 8","由最高位開始逐位除、乘、減、落，得商 107（注意十位不夠除要寫 0 佔位）","用乘法驗算：8 × 107 = 856"],"sts":["列出长除算式：856 ÷ 8","由最高位开始逐位除、乘、减、落，得商 107（注意十位不够除要写 0 占位）","用乘法验算：8 × 107 = 856"],"ste":["Set up long division: 856 ÷ 8","Divide place by place to get quotient 107 (write 0 in the tens place!)","Check by multiplication: 8 × 107 = 856"],"tr":"算 856 ÷ 8 時寫成 17：漏寫了十位的 0！不夠除的那一位必須寫 0 佔位，商是 107，不是 17。","trs":"算 856 ÷ 8 时写成 17：漏写了十位的 0！不够除的那一位必须写 0 占位，商是 107，不是 17。","tre":"In 856 ÷ 8, answering 17: You missed the 0 placeholder in the tens place! The quotient is 107, not 17.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"8","a":"856"}},{"id":"u02_q075","t":"in","df":2,"eq":0,"q":"計算：468 ÷ 36 = ？","qs":"计算：468 ÷ 36 = ？","qe":"Work out: 468 ÷ 36 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"13","as":"13","ae":"13","e":"468 ÷ 36 = 13。由最高位逐位試商，用乘法驗算：36 × 13 = 468。","es":"468 ÷ 36 = 13。由最高位逐位试商，用乘法验算：36 × 13 = 468。","ee":"468 ÷ 36 = 13. Divide from the highest place and check: 36 × 13 = 468.","st":["列出長除算式：468 ÷ 36","由最高位開始逐位除、乘、減、落，得商 13","用乘法驗算：36 × 13 = 468"],"sts":["列出长除算式：468 ÷ 36","由最高位开始逐位除、乘、减、落，得商 13","用乘法验算：36 × 13 = 468"],"ste":["Set up long division: 468 ÷ 36","Divide place by place to get quotient 13","Check by multiplication: 36 × 13 = 468"],"tr":"試商偏小：36 × 12 = 432，餘數仍 ≥ 36，要把商加 1 調整。","trs":"试商偏小：36 × 12 = 432，余数仍 ≥ 36，要把商加 1 调整。","tre":"Trial quotient too small: 36 × 12 = 432, leaving ≥ 36. Increase by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"36","a":"468"}},{"id":"u02_q111","t":"in","df":3,"eq":0,"q":"先找最接近的整十／整百。估算：785 ÷ 19（先把被除數和除數約作整百或整十）≈ ？","qs":"先找最接近的整十／整百。估算：785 ÷ 19（先把被除数和除数约作整百或整十）≈ ？","qe":"Estimate: 785 ÷ 19 (round both numbers to the nearest hundred or ten) ≈ ?","o":null,"os":null,"oe":null,"ai":-1,"a":"40","as":"40","ae":"40","e":"把 785 約作 800，把 19 約作 20，800 ÷ 20 = 40，所以約商是 40。","es":"把 785 约作 800，把 19 约作 20，800 ÷ 20 = 40，所以约商是 40。","ee":"Round 785 to 800 and 19 to 20; 800 ÷ 20 = 40.","st":["把 785 約作 800，19 約作 20","心算約商：800 ÷ 20 = 40"],"sts":["把 785 约作 800，19 约作 20","心算约商：800 ÷ 20 = 40"],"ste":["Round 785 to 800 and 19 to 20","Divide: 800 ÷ 20 = 40"],"tr":"估算 785 ÷ 19 選 30：約商偏小：800 ÷ 20 = 40。","trs":"估算 785 ÷ 19 选 30：约商偏小：800 ÷ 20 = 40。","tre":"Estimating 785 ÷ 19 as 30: Estimate too small: 800 ÷ 20 = 40."},{"id":"u02_q123","t":"in","df":2,"eq":0,"q":"計算 158 ÷ 14 時，商是 11，餘數是多少？","qs":"计算 158 ÷ 14 时，商是 11，余数是多少？","qe":"In 158 ÷ 14, the quotient is 11. What is the remainder?","o":null,"os":null,"oe":null,"ai":-1,"a":"4","as":"4","ae":"4","e":"14 × 11 = 154，158 − 154 = 4，且 4 < 14。","es":"14 × 11 = 154，158 − 154 = 4，且 4 < 14。","ee":"14 × 11 = 154, and 158 − 154 = 4 (with 4 < 14).","st":["先算除數乘商：14 × 11 = 154。","用被除數減去乘積：158 − 154 = 4。","檢查 4 < 14，確認餘數是 4。"],"sts":["先算除数乘商：14 × 11 = 154。","用被除数减去乘积：158 − 154 = 4。","检查 4 < 14，确认余数是 4。"],"ste":["Multiply divisor by quotient: 14 × 11 = 154.","Subtract from the dividend: 158 − 154 = 4.","Check 4 < 14, so the remainder is 4."],"tr":"11 是 158 ÷ 14 的商，不是餘數，請算 158 − 154。","trs":"11 是 158 ÷ 14 的商，不是余数，请算 158 − 154。","tre":"11 is the quotient of 158 ÷ 14, not the remainder — compute 158 − 154.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"14","a":"158"}},{"id":"u02_wp_r01","t":"in","df":3,"eq":1,"q":"小四全級 125 名師生前往香港科學館參觀，每輛校巴最多坐 28 人，最少需要租用多少輛校巴？","qs":"小四全级 125 名师生前往香港科学馆参观，每辆校巴最多坐 28 人，最少需要租用多少辆校巴？","qe":"125 P4 pupils and teachers visit the Hong Kong Science Museum. Each coach seats at most 28 people. At least how many coaches must be hired?","o":null,"os":null,"oe":null,"ai":-1,"a":"5","as":"5","ae":"5","e":"125 ÷ 28 = 4 餘 13，餘下 13 位師生也要乘車，須用「進一法」多租 1 輛：4 + 1 = 5（輛）。答：最少需要 5 輛。","es":"125 ÷ 28 = 4 余 13，余下 13 位师生也要乘车，须用“进一法”多租 1 辆：4 + 1 = 5（辆）。答：最少需要 5 辆。","ee":"125 ÷ 28 = 4 R 13. The remaining 13 people also need a coach, so 4 + 1 = 5 coaches.","st":["列除法計算：125 ÷ 28 = 4 餘 13","餘下 13 人仍須多租 1 輛車：4 + 1 = 5（輛）"],"sts":["列除法计算：125 ÷ 28 = 4 余 13","余下 13 人仍须多租 1 辆车：4 + 1 = 5（辆）"],"ste":["Divide: 125 ÷ 28 = 4 R 13","13 people left over need 1 more coach: 4 + 1 = 5"],"tr":"4 輛車只坐 112 人，餘下 13 位師生上不了車！須用進一法加 1 輛得 5 輛。","trs":"4 辆车只坐 112 人，余下 13 位师生上不了车！须用进一法加 1 辆得 5 辆。","tre":"4 coaches hold only 112 people, leaving 13 behind! Round up to 5."},{"id":"u02_q172","t":"mc","df":2,"eq":0,"q":"綜合：計算：920 ÷ 46 = ？","qs":"综合：计算：920 ÷ 46 = ？","qe":"Mixed: Work out: 920 ÷ 46 = ?","o":["21","30","20","19"],"os":["21","30","20","19"],"oe":["21","30","20","19"],"ai":2,"a":"20","as":"20","ae":"20","e":"920 ÷ 46 = 20。由最高位逐位試商，用乘法驗算：46 × 20 = 920。","es":"920 ÷ 46 = 20。由最高位逐位试商，用乘法验算：46 × 20 = 920。","ee":"920 ÷ 46 = 20. Divide from the highest place and check: 46 × 20 = 920.","st":["列出長除算式：920 ÷ 46","由最高位開始逐位除、乘、減、落，得商 20","用乘法驗算：46 × 20 = 920"],"sts":["列出长除算式：920 ÷ 46","由最高位开始逐位除、乘、减、落，得商 20","用乘法验算：46 × 20 = 920"],"ste":["Set up long division: 920 ÷ 46","Divide place by place to get quotient 20","Check by multiplication: 46 × 20 = 920"],"tr":"算 920 ÷ 46 時寫成 19：試商偏小：46 × 19 = 874，餘數仍 ≥ 46，要把商加 1 調整。（第 8 關 172）","trs":"算 920 ÷ 46 时写成 19：试商偏小：46 × 19 = 874，余数仍 ≥ 46，要把商加 1 调整。（第 8 关 172）","tre":"In 920 ÷ 46, answering 19: Trial quotient too small: 46 × 19 = 874, leaving ≥ 46. Increase by 1. [L8-172]","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"46","a":"920"}},{"id":"u02_q024","t":"mc","df":2,"eq":0,"q":"請檢查餘數。計算：54 ÷ 9 = ？","qs":"请检查余数。计算：54 ÷ 9 = ？","qe":"Check the remainder. Work out: 54 ÷ 9 = ?","o":["5","6","7","54"],"os":["5","6","7","54"],"oe":["5","6","7","54"],"ai":1,"a":"6","as":"6","ae":"6","e":"54 ÷ 9 = 6，因為 9 × 6 = 54。用長除法：由最高位試商。","es":"54 ÷ 9 = 6，因为 9 × 6 = 54。用长除法：由最高位试商。","ee":"54 ÷ 9 = 6, because 9 × 6 = 54. Use long division: start the trial quotient from the highest place.","st":["列出除法算式：54 ÷ 9","從最高位試商計算：54 ÷ 9 = 6（驗算：9 × 6 = 54）。"],"sts":["列出除法算式：54 ÷ 9","从最高位试商计算：54 ÷ 9 = 6（验算：9 × 6 = 54）。"],"ste":["Set up the division: 54 ÷ 9.","Divide from the highest place: 54 ÷ 9 = 6 (check: 9 × 6 = 54)."],"tr":"算 54 ÷ 9 時寫成 5：試商偏小：乘完後餘數仍 ≥ 除數，要把商加 1 再調整。","trs":"算 54 ÷ 9 时写成 5：试商偏小：乘完后余数仍 ≥ 除数，要把商加 1 再调整。","tre":"In 54 ÷ 9, answering 5: Trial quotient too small: after multiplying, the remainder is still ≥ the divisor — add 1 to the trial quotient and adjust.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"9","a":"54"}},{"id":"u02_q029","t":"in","df":2,"eq":0,"q":"先估商再檢查。計算：85 ÷ 17 = ？","qs":"先估商再检查。计算：85 ÷ 17 = ？","qe":"Estimate the trial quotient, then check. Work out: 85 ÷ 17 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"5","as":"5","ae":"5","e":"85 ÷ 17 = 5。由最高位逐位試商，用乘法驗算：17 × 5 = 85。","es":"85 ÷ 17 = 5。由最高位逐位试商，用乘法验算：17 × 5 = 85。","ee":"85 ÷ 17 = 5. Divide from the highest place and check: 17 × 5 = 85.","st":["列出長除算式：85 ÷ 17","由最高位開始逐位除、乘、減、落，得商 5","用乘法驗算：17 × 5 = 85"],"sts":["列出长除算式：85 ÷ 17","由最高位开始逐位除、乘、减、落，得商 5","用乘法验算：17 × 5 = 85"],"ste":["Set up long division: 85 ÷ 17","Divide place by place to get quotient 5","Check by multiplication: 17 × 5 = 85"],"tr":"試商偏小：17 × 4 = 68，餘數仍 ≥ 17，要把商加 1 調整。","trs":"试商偏小：17 × 4 = 68，余数仍 ≥ 17，要把商加 1 调整。","tre":"Trial quotient too small: 17 × 4 = 68, leaving ≥ 17. Increase by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"17","a":"85"}},{"id":"u02_q060","t":"mc","df":2,"eq":0,"q":"請檢查餘數。計算：728 ÷ 7 = ？","qs":"请检查余数。计算：728 ÷ 7 = ？","qe":"Check the remainder at each step. Work out: 728 ÷ 7 = ?","o":["14","103","105","104"],"os":["14","103","105","104"],"oe":["14","103","105","104"],"ai":3,"a":"104","as":"104","ae":"104","e":"728 ÷ 7 = 104。由最高位逐位試商，用乘法驗算：7 × 104 = 728。","es":"728 ÷ 7 = 104。由最高位逐位试商，用乘法验算：7 × 104 = 728。","ee":"728 ÷ 7 = 104. Divide from the highest place and check: 7 × 104 = 728.","st":["列出長除算式：728 ÷ 7","由最高位開始逐位除、乘、減、落，得商 104（注意十位不夠除要寫 0 佔位）","用乘法驗算：7 × 104 = 728"],"sts":["列出长除算式：728 ÷ 7","由最高位开始逐位除、乘、减、落，得商 104（注意十位不够除要写 0 占位）","用乘法验算：7 × 104 = 728"],"ste":["Set up long division: 728 ÷ 7","Divide place by place to get quotient 104 (write 0 in the tens place!)","Check by multiplication: 7 × 104 = 728"],"tr":"算 728 ÷ 7 時寫成 14：漏寫了十位的 0！不夠除的那一位必須寫 0 佔位，商是 104，不是 14。","trs":"算 728 ÷ 7 时写成 14：漏写了十位的 0！不够除的那一位必须写 0 占位，商是 104，不是 14。","tre":"In 728 ÷ 7, answering 14: You missed the 0 placeholder in the tens place! The quotient is 104, not 14.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"7","a":"728"}},{"id":"u02_q076","t":"mc","df":2,"eq":0,"q":"計算：252 ÷ 28 = ？","qs":"计算：252 ÷ 28 = ？","qe":"Work out: 252 ÷ 28 = ?","o":["10","252","9","8"],"os":["10","252","9","8"],"oe":["10","252","9","8"],"ai":2,"a":"9","as":"9","ae":"9","e":"252 ÷ 28 = 9。由最高位逐位試商，用乘法驗算：28 × 9 = 252。","es":"252 ÷ 28 = 9。由最高位逐位试商，用乘法验算：28 × 9 = 252。","ee":"252 ÷ 28 = 9. Divide from the highest place and check: 28 × 9 = 252.","st":["列出長除算式：252 ÷ 28","由最高位開始逐位除、乘、減、落，得商 9","用乘法驗算：28 × 9 = 252"],"sts":["列出长除算式：252 ÷ 28","由最高位开始逐位除、乘、减、落，得商 9","用乘法验算：28 × 9 = 252"],"ste":["Set up long division: 252 ÷ 28","Divide place by place to get quotient 9","Check by multiplication: 28 × 9 = 252"],"tr":"試商偏小：28 × 8 = 224，餘數仍 ≥ 28，要把商加 1 調整。","trs":"试商偏小：28 × 8 = 224，余数仍 ≥ 28，要把商加 1 调整。","tre":"Trial quotient too small: 28 × 8 = 224, leaving ≥ 28. Increase by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"28","a":"252"}},{"id":"u02_q108","t":"in","df":2,"eq":0,"q":"先找最接近的整十／整百。估算：812 ÷ 39（先把被除數和除數約作整百或整十）≈ ？","qs":"先找最接近的整十／整百。估算：812 ÷ 39（先把被除数和除数约作整百或整十）≈ ？","qe":"Estimate: 812 ÷ 39 (round both numbers to the nearest hundred or ten) ≈ ?","o":null,"os":null,"oe":null,"ai":-1,"a":"20","as":"20","ae":"20","e":"把 812 約作 800，把 39 約作 40，800 ÷ 40 = 20，所以約商是 20。","es":"把 812 约作 800，把 39 约作 40，800 ÷ 40 = 20，所以约商是 20。","ee":"Round 812 to 800 and 39 to 40; 800 ÷ 40 = 20.","st":["把 812 約作 800，39 約作 40","心算約商：800 ÷ 40 = 20"],"sts":["把 812 约作 800，39 约作 40","心算约商：800 ÷ 40 = 20"],"ste":["Round 812 to 800 and 39 to 40","Divide: 800 ÷ 40 = 20"],"tr":"估算 812 ÷ 39 選 10：約商偏小：800 ÷ 40 = 20。","trs":"估算 812 ÷ 39 选 10：约商偏小：800 ÷ 40 = 20。","tre":"Estimating 812 ÷ 39 as 10: Estimate too small: 800 ÷ 40 = 20."},{"id":"u02_q126","t":"in","df":2,"eq":0,"q":"計算 325 ÷ 16 時，餘數是 5，商是多少？","qs":"计算 325 ÷ 16 时，余数是 5，商是多少？","qe":"In 325 ÷ 16, the remainder is 5. What is the quotient?","o":null,"os":null,"oe":null,"ai":-1,"a":"20","as":"20","ae":"20","e":"(325 − 5) ÷ 16 = 320 ÷ 16 = 20，個位補 0 不可漏寫。","es":"(325 − 5) ÷ 16 = 320 ÷ 16 = 20，个位补 0 不可漏写。","ee":"(325 − 5) ÷ 16 = 320 ÷ 16 = 20; remember the 0 in the ones place.","st":["先從被除數減去餘數：325 − 5 = 320。","再算 320 ÷ 16：十位 32 ÷ 16 = 2，個位 0 不夠除寫 0。","驗算：16 × 20 + 5 = 325，商是 20。"],"sts":["先从被除数减去余数：325 − 5 = 320。","再算 320 ÷ 16：十位 32 ÷ 16 = 2，个位 0 不够除写 0。","验算：16 × 20 + 5 = 325，商是 20。"],"ste":["Subtract the remainder first: 325 − 5 = 320.","Divide 320 ÷ 16: 32 ÷ 16 = 2 tens, and 0 in the ones place gives 20.","Check: 16 × 20 + 5 = 325."],"tr":"漏寫了 325 ÷ 16 商的個位 0！16 × 2 只有 32，遠小於 325。","trs":"漏写了 325 ÷ 16 商的个位 0！16 × 2 只有 32，远小于 325。","tre":"You dropped the ones-place 0 in 325 ÷ 16 — 16 × 2 is only 32, not 320.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"16","a":"325"}},{"id":"u02_q152","t":"in","df":2,"eq":1,"q":"有 504 元平均分給 18 人，每人多少元？","qs":"有 504 元平均分给 18 人，每人多少元？","qe":"504 dollars are shared equally among 18 people. How many dollars does each person get?","o":null,"os":null,"oe":null,"ai":-1,"a":"28","as":"28","ae":"28","e":"總數 504、份數／每份 18，504 ÷ 18 = 28。","es":"总数 504、份数／每份 18，504 ÷ 18 = 28。","ee":"Total 504, groups/each-share 18, so 504 ÷ 18 = 28.","st":["列出除法算式：504 ÷ 18","從最高位試商計算：504 ÷ 18 = 28（驗算：18 × 28 = 504）。"],"sts":["列出除法算式：504 ÷ 18","从最高位试商计算：504 ÷ 18 = 28（验算：18 × 28 = 504）。"],"ste":["Set up the division: 504 ÷ 18.","Divide from the highest place: 504 ÷ 18 = 28 (check: 18 × 28 = 504)."],"tr":"本題總數 504、每組 18，若填 486：應用題要用除法求每份或份數，不是求相差。","trs":"本题总数 504、每组 18，若填 486：应用题要用除法求每份或份数，不是求相差。","tre":"With 504 and 18, answering 486: Word problems like this need division for each share or the number of shares — not a difference."},{"id":"u02_q214","t":"mc","df":3,"eq":0,"q":"計算：925 ÷ 30 = ？（寫出商和餘數）","qs":"计算：925 ÷ 30 = ？（写出商和余数）","qe":"Work out: 925 ÷ 30 = ? (quotient and remainder)","o":["30 餘 25","31 餘 25","30 餘 27","29 餘 55"],"os":["30 余 25","31 余 25","30 余 27","29 余 55"],"oe":["30 R 25","31 R 25","30 R 27","29 R 55"],"ai":0,"a":"30 餘 25","as":"30 余 25","ae":"30 R 25","e":"925 ÷ 30 = 30 餘 25。驗算：30 × 30 + 25 = 900 + 25 = 925，且餘數 25 < 30。","es":"925 ÷ 30 = 30 余 25。验算：30 × 30 + 25 = 900 + 25 = 925，且余数 25 < 30。","ee":"925 ÷ 30 = 30 R 25. Check: 30 × 30 + 25 = 925, and 25 < 30.","st":["試商：30 × 30 = 900","求餘數：925 − 900 = 25（25 < 30）","驗算：30 × 30 + 25 = 925"],"sts":["试商：30 × 30 = 900","求余数：925 − 900 = 25（25 < 30）","验算：30 × 30 + 25 = 925"],"ste":["Trial: 30 × 30 = 900","Remainder: 925 − 900 = 25 (< 30)","Check: 30 × 30 + 25 = 925"],"tr":"餘數必須小於除數 30！用「商 × 除數 + 餘數 = 被除數」再驗算一次。","trs":"余数必须小于除数 30！用“商 × 除数 + 余数 = 被除数”再验算一次。","tre":"Remainder must be < 30. Check with 30 × 30 + 25 = 925.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"30","a":"925"}},{"id":"u02_q005","t":"in","df":1,"eq":0,"q":"先估商再檢查。計算：12 ÷ 4 = ？","qs":"先估商再检查。计算：12 ÷ 4 = ？","qe":"Estimate the trial quotient, then check. Work out: 12 ÷ 4 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"3","as":"3","ae":"3","e":"12 ÷ 4 = 3，因為 4 × 3 = 12。用長除法：由最高位試商。","es":"12 ÷ 4 = 3，因为 4 × 3 = 12。用长除法：由最高位试商。","ee":"12 ÷ 4 = 3, because 4 × 3 = 12. Use long division: start the trial quotient from the highest place.","st":["列出除法算式：12 ÷ 4","從最高位試商計算：12 ÷ 4 = 3（驗算：4 × 3 = 12）。"],"sts":["列出除法算式：12 ÷ 4","从最高位试商计算：12 ÷ 4 = 3（验算：4 × 3 = 12）。"],"ste":["Set up the division: 12 ÷ 4.","Divide from the highest place: 12 ÷ 4 = 3 (check: 4 × 3 = 12)."],"tr":"算 12 ÷ 4 時寫成 2：試商偏小：乘完後餘數仍 ≥ 除數，要把商加 1 再調整。","trs":"算 12 ÷ 4 时写成 2：试商偏小：乘完后余数仍 ≥ 除数，要把商加 1 再调整。","tre":"In 12 ÷ 4, answering 2: Trial quotient too small: after multiplying, the remainder is still ≥ the divisor — add 1 to the trial quotient and adjust.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"4","a":"12"}},{"id":"u02_q027","t":"in","df":2,"eq":0,"q":"計算：92 ÷ 23 = ？","qs":"计算：92 ÷ 23 = ？","qe":"Work out: 92 ÷ 23 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"4","as":"4","ae":"4","e":"92 ÷ 23 = 4。由最高位逐位試商，用乘法驗算：23 × 4 = 92。","es":"92 ÷ 23 = 4。由最高位逐位试商，用乘法验算：23 × 4 = 92。","ee":"92 ÷ 23 = 4. Divide from the highest place and check: 23 × 4 = 92.","st":["列出長除算式：92 ÷ 23","由最高位開始逐位除、乘、減、落，得商 4","用乘法驗算：23 × 4 = 92"],"sts":["列出长除算式：92 ÷ 23","由最高位开始逐位除、乘、减、落，得商 4","用乘法验算：23 × 4 = 92"],"ste":["Set up long division: 92 ÷ 23","Divide place by place to get quotient 4","Check by multiplication: 23 × 4 = 92"],"tr":"試商偏小：23 × 3 = 69，餘數仍 ≥ 23，要把商加 1 調整。","trs":"试商偏小：23 × 3 = 69，余数仍 ≥ 23，要把商加 1 调整。","tre":"Trial quotient too small: 23 × 3 = 69, leaving ≥ 23. Increase by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"23","a":"92"}},{"id":"u02_q059","t":"in","df":2,"eq":0,"q":"先估商再檢查。計算：642 ÷ 6 = ？","qs":"先估商再检查。计算：642 ÷ 6 = ？","qe":"Estimate the trial quotient, then check. Work out: 642 ÷ 6 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"107","as":"107","ae":"107","e":"642 ÷ 6 = 107。由最高位逐位試商，用乘法驗算：6 × 107 = 642。","es":"642 ÷ 6 = 107。由最高位逐位试商，用乘法验算：6 × 107 = 642。","ee":"642 ÷ 6 = 107. Divide from the highest place and check: 6 × 107 = 642.","st":["列出長除算式：642 ÷ 6","由最高位開始逐位除、乘、減、落，得商 107（注意十位不夠除要寫 0 佔位）","用乘法驗算：6 × 107 = 642"],"sts":["列出长除算式：642 ÷ 6","由最高位开始逐位除、乘、减、落，得商 107（注意十位不够除要写 0 占位）","用乘法验算：6 × 107 = 642"],"ste":["Set up long division: 642 ÷ 6","Divide place by place to get quotient 107 (write 0 in the tens place!)","Check by multiplication: 6 × 107 = 642"],"tr":"算 642 ÷ 6 時寫成 17：漏寫了十位的 0！不夠除的那一位必須寫 0 佔位，商是 107，不是 17。","trs":"算 642 ÷ 6 时写成 17：漏写了十位的 0！不够除的那一位必须写 0 占位，商是 107，不是 17。","tre":"In 642 ÷ 6, answering 17: You missed the 0 placeholder in the tens place! The quotient is 107, not 17.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"6","a":"642"}},{"id":"u02_q092","t":"mc","df":2,"eq":0,"q":"請比較答案是否合理。計算：578 ÷ 17 = ？","qs":"请比较答案是否合理。计算：578 ÷ 17 = ？","qe":"Check if your answer is reasonable. Work out: 578 ÷ 17 = ?","o":["33","35","44","34"],"os":["33","35","44","34"],"oe":["33","35","44","34"],"ai":3,"a":"34","as":"34","ae":"34","e":"578 ÷ 17 = 34。由最高位逐位試商，用乘法驗算：17 × 34 = 578。","es":"578 ÷ 17 = 34。由最高位逐位试商，用乘法验算：17 × 34 = 578。","ee":"578 ÷ 17 = 34. Divide from the highest place and check: 17 × 34 = 578.","st":["列出長除算式：578 ÷ 17","由最高位開始逐位除、乘、減、落，得商 34","用乘法驗算：17 × 34 = 578"],"sts":["列出长除算式：578 ÷ 17","由最高位开始逐位除、乘、减、落，得商 34","用乘法验算：17 × 34 = 578"],"ste":["Set up long division: 578 ÷ 17","Divide place by place to get quotient 34","Check by multiplication: 17 × 34 = 578"],"tr":"試商偏小：17 × 33 = 561，餘數仍 ≥ 17，要把商加 1 調整。","trs":"试商偏小：17 × 33 = 561，余数仍 ≥ 17，要把商加 1 调整。","tre":"Trial quotient too small: 17 × 33 = 561, leaving ≥ 17. Increase by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"17","a":"578"}},{"id":"u02_q112","t":"in","df":3,"eq":0,"q":"先約整再除。估算：592 ÷ 19（先把被除數和除數約作整百或整十）≈ ？","qs":"先约整再除。估算：592 ÷ 19（先把被除数和除数约作整百或整十）≈ ？","qe":"Estimate: 592 ÷ 19 (round both numbers to the nearest hundred or ten) ≈ ?","o":null,"os":null,"oe":null,"ai":-1,"a":"30","as":"30","ae":"30","e":"把 592 約作 600，把 19 約作 20，600 ÷ 20 = 30，所以約商是 30。","es":"把 592 约作 600，把 19 约作 20，600 ÷ 20 = 30，所以约商是 30。","ee":"Round 592 to 600 and 19 to 20; 600 ÷ 20 = 30.","st":["把 592 約作 600，19 約作 20","心算約商：600 ÷ 20 = 30"],"sts":["把 592 约作 600，19 约作 20","心算约商：600 ÷ 20 = 30"],"ste":["Round 592 to 600 and 19 to 20","Divide: 600 ÷ 20 = 30"],"tr":"估算 592 ÷ 19 選 20：約商偏小：600 ÷ 20 = 30。","trs":"估算 592 ÷ 19 选 20：约商偏小：600 ÷ 20 = 30。","tre":"Estimating 592 ÷ 19 as 20: Estimate too small: 600 ÷ 20 = 30."},{"id":"u02_q124","t":"in","df":2,"eq":0,"q":"計算 415 ÷ 18 時，商是 23，餘數是多少？","qs":"计算 415 ÷ 18 时，商是 23，余数是多少？","qe":"In 415 ÷ 18, the quotient is 23. What is the remainder?","o":null,"os":null,"oe":null,"ai":-1,"a":"1","as":"1","ae":"1","e":"18 × 23 = 414，415 − 414 = 1。","es":"18 × 23 = 414，415 − 414 = 1。","ee":"18 × 23 = 414, so 415 − 414 = 1.","st":["先算 18 × 23 = 414。","再算 415 − 414 = 1。","餘數 1 小於除數 18，驗算正確。"],"sts":["先算 18 × 23 = 414。","再算 415 − 414 = 1。","余数 1 小于除数 18，验算正确。"],"ste":["Compute 18 × 23 = 414.","Subtract: 415 − 414 = 1.","Since 1 < 18, the remainder is 1."],"tr":"18 × 23 = 414，與被除數 415 相差 1，並未整除。","trs":"18 × 23 = 414，与被除数 415 相差 1，并未整除。","tre":"18 × 23 = 414, which is 1 less than 415, so it does not divide evenly.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"18","a":"415"}},{"id":"u02_q216","t":"mc","df":2,"eq":0,"q":"碼頭有 50 箱貨，每艘船裝 9 箱。為什麼答案要同時寫「商」和「餘數」？","qs":"码头有 50 箱货，每艘船装 9 箱。为什么答案要同时写“商”和“余数”？","qe":"The pier has 50 crates; each ship takes 9. Why must the answer show both the quotient and the remainder?","o":["因為可能裝不滿一艘，剩餘箱也要交代","因為除法從來不整除","因為商一定是 0","因為餘數要比除數大"],"os":["因为可能装不满一艘，剩余箱也要交代","因为除法从来不整除","因为商一定是 0","因为余数要比除数大"],"oe":["Because a ship may not be full — you must also report the leftover crates","Because division never divides evenly","Because the quotient must be 0","Because the remainder should be greater than the divisor"],"ai":0,"a":"因為可能裝不滿一艘，剩餘箱也要交代","as":"因为可能装不满一艘，剩余箱也要交代","ae":"Because a ship may not be full — you must also report the leftover crates","e":"應用題常要交代完整份數與剩餘，所以要寫商和餘數。","es":"应用题常要交代完整份数与剩余，所以要写商和余数。","ee":"Word problems often need both the full shares and the leftover, so write quotient and remainder.","st":["應用題常要交代完整份數與剩餘","所以要寫商和餘數。"],"sts":["应用题常要交代完整份数与剩余","所以要写商和余数。"],"ste":["Word problems often need both the full shares and the leftover","so write quotient and remainder."],"tr":"很多除法會整除，餘數為 0。","trs":"很多除法会整除，余数为 0。","tre":"Many divisions do divide evenly, with remainder 0."},{"id":"u02_q170","t":"in","df":2,"eq":0,"q":"綜合：計算：884 ÷ 34 = ？","qs":"综合：计算：884 ÷ 34 = ？","qe":"Mixed: Work out: 884 ÷ 34 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"26","as":"26","ae":"26","e":"884 ÷ 34 = 26。由最高位逐位試商，用乘法驗算：34 × 26 = 884。","es":"884 ÷ 34 = 26。由最高位逐位试商，用乘法验算：34 × 26 = 884。","ee":"884 ÷ 34 = 26. Divide from the highest place and check: 34 × 26 = 884.","st":["列出長除算式：884 ÷ 34","由最高位開始逐位除、乘、減、落，得商 26","用乘法驗算：34 × 26 = 884"],"sts":["列出长除算式：884 ÷ 34","由最高位开始逐位除、乘、减、落，得商 26","用乘法验算：34 × 26 = 884"],"ste":["Set up long division: 884 ÷ 34","Divide place by place to get quotient 26","Check by multiplication: 34 × 26 = 884"],"tr":"試商偏小：34 × 25 = 850，餘數仍 ≥ 34，要把商加 1 調整。","trs":"试商偏小：34 × 25 = 850，余数仍 ≥ 34，要把商加 1 调整。","tre":"Trial quotient too small: 34 × 25 = 850, leaving ≥ 34. Increase by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"34","a":"884"}},{"id":"u02_q001","t":"in","df":3,"eq":0,"q":"計算：76 ÷ 2 = ？","qs":"计算：76 ÷ 2 = ？","qe":"Work out: 76 ÷ 2 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"38","as":"38","ae":"38","e":"76 ÷ 2 = 38，因為 2 × 38 = 76。用長除法：由最高位試商。","es":"76 ÷ 2 = 38，因为 2 × 38 = 76。用长除法：由最高位试商。","ee":"76 ÷ 2 = 38, because 2 × 38 = 76. Use long division: start the trial quotient from the highest place.","st":["列出除法算式：76 ÷ 2","從最高位試商計算：76 ÷ 2 = 38（驗算：2 × 38 = 76）。"],"sts":["列出除法算式：76 ÷ 2","从最高位试商计算：76 ÷ 2 = 38（验算：2 × 38 = 76）。"],"ste":["Set up the division: 76 ÷ 2.","Divide from the highest place: 76 ÷ 2 = 38 (check: 2 × 38 = 76)."],"tr":"算 76 ÷ 2 時寫成 3：漏了落下一位或漏寫商的某一位。逐位除、乘、減、落下一位。","trs":"算 76 ÷ 2 时写成 3：漏了落下一位或漏写商的某一位。逐位除、乘、减、落下一位。","tre":"In 76 ÷ 2, answering 3: You skipped bringing down a digit or missed a digit in the quotient. Place by place: divide, multiply, subtract, bring down.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"2","a":"76"}},{"id":"u02_q035","t":"in","df":2,"eq":0,"q":"先估商再檢查。計算：75 ÷ 25 = ？","qs":"先估商再检查。计算：75 ÷ 25 = ？","qe":"Estimate the trial quotient, then check. Work out: 75 ÷ 25 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"3","as":"3","ae":"3","e":"75 ÷ 25 = 3。由最高位逐位試商，用乘法驗算：25 × 3 = 75。","es":"75 ÷ 25 = 3。由最高位逐位试商，用乘法验算：25 × 3 = 75。","ee":"75 ÷ 25 = 3. Divide from the highest place and check: 25 × 3 = 75.","st":["列出長除算式：75 ÷ 25","由最高位開始逐位除、乘、減、落，得商 3","用乘法驗算：25 × 3 = 75"],"sts":["列出长除算式：75 ÷ 25","由最高位开始逐位除、乘、减、落，得商 3","用乘法验算：25 × 3 = 75"],"ste":["Set up long division: 75 ÷ 25","Divide place by place to get quotient 3","Check by multiplication: 25 × 3 = 75"],"tr":"試商偏小：25 × 2 = 50，餘數仍 ≥ 25，要把商加 1 調整。","trs":"试商偏小：25 × 2 = 50，余数仍 ≥ 25，要把商加 1 调整。","tre":"Trial quotient too small: 25 × 2 = 50, leaving ≥ 25. Increase by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"25","a":"75"}},{"id":"u02_q070","t":"in","df":3,"eq":0,"q":"計算：996 ÷ 4 = ？","qs":"计算：996 ÷ 4 = ？","qe":"Work out: 996 ÷ 4 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"249","as":"249","ae":"249","e":"996 ÷ 4 = 249。由最高位逐位試商，用乘法驗算：4 × 249 = 996。","es":"996 ÷ 4 = 249。由最高位逐位试商，用乘法验算：4 × 249 = 996。","ee":"996 ÷ 4 = 249. Divide from the highest place and check: 4 × 249 = 996.","st":["列出長除算式：996 ÷ 4","由最高位開始逐位除、乘、減、落，得商 249","用乘法驗算：4 × 249 = 996"],"sts":["列出长除算式：996 ÷ 4","由最高位开始逐位除、乘、减、落，得商 249","用乘法验算：4 × 249 = 996"],"ste":["Set up long division: 996 ÷ 4","Divide place by place to get quotient 249","Check by multiplication: 4 × 249 = 996"],"tr":"試商偏小：4 × 248 = 992，餘數仍 ≥ 4，要把商加 1 調整。","trs":"试商偏小：4 × 248 = 992，余数仍 ≥ 4，要把商加 1 调整。","tre":"Trial quotient too small: 4 × 248 = 992, leaving ≥ 4. Increase by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"4","a":"996"}},{"id":"u02_q087","t":"in","df":2,"eq":0,"q":"計算：884 ÷ 52 = ？","qs":"计算：884 ÷ 52 = ？","qe":"Work out: 884 ÷ 52 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"17","as":"17","ae":"17","e":"884 ÷ 52 = 17。由最高位逐位試商，用乘法驗算：52 × 17 = 884。","es":"884 ÷ 52 = 17。由最高位逐位试商，用乘法验算：52 × 17 = 884。","ee":"884 ÷ 52 = 17. Divide from the highest place and check: 52 × 17 = 884.","st":["列出長除算式：884 ÷ 52","由最高位開始逐位除、乘、減、落，得商 17","用乘法驗算：52 × 17 = 884"],"sts":["列出长除算式：884 ÷ 52","由最高位开始逐位除、乘、减、落，得商 17","用乘法验算：52 × 17 = 884"],"ste":["Set up long division: 884 ÷ 52","Divide place by place to get quotient 17","Check by multiplication: 52 × 17 = 884"],"tr":"試商偏小：52 × 16 = 832，餘數仍 ≥ 52，要把商加 1 調整。","trs":"试商偏小：52 × 16 = 832，余数仍 ≥ 52，要把商加 1 调整。","tre":"Trial quotient too small: 52 × 16 = 832, leaving ≥ 52. Increase by 1.","v":"vertical","vp":{"hideResult":true,"op":"÷","b":"52","a":"884"}}];
+  var POOL = [{"id":"u02_q020","t":"mc","df":2,"eq":0,"q":"請比較答案是否合理。計算：45 ÷ 5 = ？","qs":"请比较答案是否合理。计算：45 ÷ 5 = ？","qe":"Does your answer look reasonable? Work out: 45 ÷ 5 = ?","o":["9","10","8","45"],"os":["9","10","8","45"],"oe":["9","10","8","45"],"ai":0,"a":"9","as":"9","ae":"9","e":"45 ÷ 5 = 9，因為 5 × 9 = 45。用長除法：由最高位試商。","es":"45 ÷ 5 = 9，因为 5 × 9 = 45。用长除法：由最高位试商。","ee":"45 ÷ 5 = 9, because 5 × 9 = 45. Use long division: start the trial quotient from the highest place.","st":["列出除法算式：45 ÷ 5","從最高位試商計算：45 ÷ 5 = 9（驗算：5 × 9 = 45）。"],"sts":["列出除法算式：45 ÷ 5","从最高位试商计算：45 ÷ 5 = 9（验算：5 × 9 = 45）。"],"ste":["Set up the division: 45 ÷ 5.","Divide from the highest place: 45 ÷ 5 = 9 (check: 5 × 9 = 45)."],"tr":"算 45 ÷ 5 時寫成 8：試商偏小：乘完後餘數仍 ≥ 除數，要把商加 1 再調整。","trs":"算 45 ÷ 5 时写成 8：试商偏小：乘完后余数仍 ≥ 除数，要把商加 1 再调整。","tre":"In 45 ÷ 5, answering 8: Trial quotient too small: after multiplying, the remainder is still ≥ the divisor — add 1 to the trial quotient and adjust.","v":"vertical","vp":{"hideResult":true,"a":"45","b":"5","op":"÷"}},{"id":"u02_q044","t":"mc","df":1,"eq":0,"q":"請比較答案是否合理。計算：92 ÷ 46 = ？","qs":"请比较答案是否合理。计算：92 ÷ 46 = ？","qe":"Check if your answer is reasonable. Work out: 92 ÷ 46 = ?","o":["7","2","3","92"],"os":["7","2","3","92"],"oe":["7","2","3","92"],"ai":1,"a":"2","as":"2","ae":"2","e":"92 ÷ 46 = 2。由最高位逐位試商，用乘法驗算：46 × 2 = 92。","es":"92 ÷ 46 = 2。由最高位逐位试商，用乘法验算：46 × 2 = 92。","ee":"92 ÷ 46 = 2. Divide from the highest place and check: 46 × 2 = 92.","st":["列出長除算式：92 ÷ 46","由最高位開始逐位除、乘、減、落，得商 2","用乘法驗算：46 × 2 = 92"],"sts":["列出长除算式：92 ÷ 46","由最高位开始逐位除、乘、减、落，得商 2","用乘法验算：46 × 2 = 92"],"ste":["Set up long division: 92 ÷ 46","Divide place by place to get quotient 2","Check by multiplication: 46 × 2 = 92"],"tr":"試商偏大：46 × 3 = 138，大於 92，要把商減 1 再試。","trs":"试商偏大：46 × 3 = 138，大于 92，要把商减 1 再试。","tre":"Trial quotient too big: 46 × 3 = 138 > 92. Reduce by 1.","v":"vertical","vp":{"hideResult":true,"a":"92","b":"46","op":"÷"}},{"id":"u02_q061","t":"in","df":1,"eq":0,"q":"完成後檢查答案。計算：960 ÷ 4 = ？","qs":"完成后检查答案。计算：960 ÷ 4 = ？","qe":"Check your answer when done. Work out: 960 ÷ 4 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"240","as":"240","ae":"240","e":"960 ÷ 4 = 240。由最高位逐位試商，用乘法驗算：4 × 240 = 960。","es":"960 ÷ 4 = 240。由最高位逐位试商，用乘法验算：4 × 240 = 960。","ee":"960 ÷ 4 = 240. Divide from the highest place and check: 4 × 240 = 960.","st":["列出長除算式：960 ÷ 4","由最高位開始逐位除、乘、減、落，得商 240","用乘法驗算：4 × 240 = 960"],"sts":["列出长除算式：960 ÷ 4","由最高位开始逐位除、乘、减、落，得商 240","用乘法验算：4 × 240 = 960"],"ste":["Set up long division: 960 ÷ 4","Divide place by place to get quotient 240","Check by multiplication: 4 × 240 = 960"],"tr":"試商偏小：4 × 239 = 956，餘數仍 ≥ 4，要把商加 1 調整。","trs":"试商偏小：4 × 239 = 956，余数仍 ≥ 4，要把商加 1 调整。","tre":"Trial quotient too small: 4 × 239 = 956, leaving ≥ 4. Increase by 1.","v":"vertical","vp":{"hideResult":true,"a":"960","b":"4","op":"÷"}},{"id":"u02_q074","t":"in","df":3,"eq":0,"q":"請比較答案是否合理。計算：279 ÷ 31 = ？","qs":"请比较答案是否合理。计算：279 ÷ 31 = ？","qe":"Check if your answer is reasonable. Work out: 279 ÷ 31 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"9","as":"9","ae":"9","e":"279 ÷ 31 = 9。由最高位逐位試商，用乘法驗算：31 × 9 = 279。","es":"279 ÷ 31 = 9。由最高位逐位试商，用乘法验算：31 × 9 = 279。","ee":"279 ÷ 31 = 9. Divide from the highest place and check: 31 × 9 = 279.","st":["列出長除算式：279 ÷ 31","由最高位開始逐位除、乘、減、落，得商 9","用乘法驗算：31 × 9 = 279"],"sts":["列出长除算式：279 ÷ 31","由最高位开始逐位除、乘、减、落，得商 9","用乘法验算：31 × 9 = 279"],"ste":["Set up long division: 279 ÷ 31","Divide place by place to get quotient 9","Check by multiplication: 31 × 9 = 279"],"tr":"試商偏小：31 × 8 = 248，餘數仍 ≥ 31，要把商加 1 調整。","trs":"试商偏小：31 × 8 = 248，余数仍 ≥ 31，要把商加 1 调整。","tre":"Trial quotient too small: 31 × 8 = 248, leaving ≥ 31. Increase by 1.","v":"vertical","vp":{"hideResult":true,"a":"279","b":"31","op":"÷"}},{"id":"u02_q110","t":"in","df":3,"eq":0,"q":"判斷合理的近似值。估算：892 ÷ 31（先把被除數和除數約作整百或整十）≈ ？","qs":"判断合理的近似值。估算：892 ÷ 31（先把被除数和除数约作整百或整十）≈ ？","qe":"Estimate: 892 ÷ 31 (round both numbers to the nearest hundred or ten) ≈ ?","o":null,"os":null,"oe":null,"ai":-1,"a":"30","as":"30","ae":"30","e":"把 892 約作 900，把 31 約作 30，900 ÷ 30 = 30，所以約商是 30。","es":"把 892 约作 900，把 31 约作 30，900 ÷ 30 = 30，所以约商是 30。","ee":"Round 892 to 900 and 31 to 30; 900 ÷ 30 = 30.","st":["把 892 約作 900，31 約作 30","心算約商：900 ÷ 30 = 30"],"sts":["把 892 约作 900，31 约作 30","心算约商：900 ÷ 30 = 30"],"ste":["Round 892 to 900 and 31 to 30","Divide: 900 ÷ 30 = 30"],"tr":"估算 892 ÷ 31 選 20：約商偏小：900 ÷ 30 = 30。","trs":"估算 892 ÷ 31 选 20：约商偏小：900 ÷ 30 = 30。","tre":"Estimating 892 ÷ 31 as 20: Estimate too small: 900 ÷ 30 = 30."},{"id":"u02_q122","t":"in","df":3,"eq":0,"q":"計算 95 ÷ 22 時，商是 4，餘數是多少？","qs":"计算 95 ÷ 22 时，商是 4，余数是多少？","qe":"In 95 ÷ 22, the quotient is 4. What is the remainder?","o":null,"os":null,"oe":null,"ai":-1,"a":"7","as":"7","ae":"7","e":"22 × 4 = 88，95 − 88 = 7，餘數 7 小於除數 22。","es":"22 × 4 = 88，95 − 88 = 7，余数 7 小于除数 22。","ee":"22 × 4 = 88, and 95 − 88 = 7, which is smaller than 22.","st":["先算商乘除數：22 × 4 = 88。","用被除數減去乘積：95 − 88 = 7。","檢查餘數 7 < 除數 22，所以餘數是 7。"],"sts":["先算商乘除数：22 × 4 = 88。","用被除数减去乘积：95 − 88 = 7。","检查余数 7 < 除数 22，所以余数是 7。"],"ste":["Multiply divisor by quotient: 22 × 4 = 88.","Subtract from the dividend: 95 − 88 = 7.","Check 7 < 22, so the remainder is 7."],"tr":"4 是 95 ÷ 22 的商，題目問的是餘數，要算 95 − 88。","trs":"4 是 95 ÷ 22 的商，题目问的是余数，要算 95 − 88。","tre":"4 is the quotient of 95 ÷ 22; the question asks for the remainder (95 − 88).","v":"vertical","vp":{"hideResult":true,"a":"95","b":"22","op":"÷"}},{"id":"u02_q168","t":"in","df":3,"eq":1,"q":"文具店每本筆記簿售 18 元，嘉敏帶了 490 元，最多可買多少本筆記簿？","qs":"文具店每本笔记本售 18 元，嘉敏带了 490 元，最多可买多少本笔记本？","qe":"Each notebook costs $18. Carmen has $490. At most how many notebooks can she buy?","o":null,"os":null,"oe":null,"ai":-1,"a":"27","as":"27","ae":"27","e":"490 ÷ 18 = 27 餘 4，剩下的 4 元不夠買多 1 本，用去尾法得 27 本。","es":"490 ÷ 18 = 27 余 4，剩下的 4 元不够买多 1 本，用去尾法得 27 本。","ee":"490 ÷ 18 = 27 R 4; $4 cannot buy another $18 notebook, so 27.","st":["列式：490 ÷ 18 = 27 餘 4。","買 27 本花費 18 × 27 = 486 元，餘下 4 元。","4 元不夠再買 1 本（去尾法），所以最多買 27 本。"],"sts":["列式：490 ÷ 18 = 27 余 4。","买 27 本花费 18 × 27 = 486 元，余下 4 元。","4 元不够再买 1 本（去尾法），所以最多买 27 本。"],"ste":["Divide: 490 ÷ 18 = 27 R 4.","27 notebooks cost 18 × 27 = $486, with $4 left.","$4 is less than $18 (round down), so she can buy at most 27 notebooks."],"tr":"4 元是買完後找回的零錢，題目問的是最多可買的本數。","trs":"4 元是买完后找回的零钱，题目问的是最多可买的本数。","tre":"$4 is the change left over, not the number of notebooks bought."},{"id":"u02_q169","t":"in","df":3,"eq":0,"q":"綜合：計算：912 ÷ 38 = ？","qs":"综合：计算：912 ÷ 38 = ？","qe":"Mixed: Work out: 912 ÷ 38 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"24","as":"24","ae":"24","e":"912 ÷ 38 = 24。由最高位逐位試商，用乘法驗算：38 × 24 = 912。","es":"912 ÷ 38 = 24。由最高位逐位试商，用乘法验算：38 × 24 = 912。","ee":"912 ÷ 38 = 24. Divide from the highest place and check: 38 × 24 = 912.","st":["列出長除算式：912 ÷ 38","由最高位開始逐位除、乘、減、落，得商 24","用乘法驗算：38 × 24 = 912"],"sts":["列出长除算式：912 ÷ 38","由最高位开始逐位除、乘、减、落，得商 24","用乘法验算：38 × 24 = 912"],"ste":["Set up long division: 912 ÷ 38","Divide place by place to get quotient 24","Check by multiplication: 38 × 24 = 912"],"tr":"試商偏小：38 × 23 = 874，餘數仍 ≥ 38，要把商加 1 調整。","trs":"试商偏小：38 × 23 = 874，余数仍 ≥ 38，要把商加 1 调整。","tre":"Trial quotient too small: 38 × 23 = 874, leaving ≥ 38. Increase by 1.","v":"vertical","vp":{"hideResult":true,"a":"912","b":"38","op":"÷"}},{"id":"u02_q003","t":"in","df":1,"eq":0,"q":"計算：40 ÷ 4 = ？","qs":"计算：40 ÷ 4 = ？","qe":"Watch the place value of the quotient. Work out: 40 ÷ 4 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"10","as":"10","ae":"10","e":"40 ÷ 4 = 10，因為 4 × 10 = 40。用長除法：由最高位試商。","es":"40 ÷ 4 = 10，因为 4 × 10 = 40。用长除法：由最高位试商。","ee":"40 ÷ 4 = 10, because 4 × 10 = 40. Use long division: start the trial quotient from the highest place.","st":["列出除法算式：40 ÷ 4","從最高位試商計算：40 ÷ 4 = 10（驗算：4 × 10 = 40）。"],"sts":["列出除法算式：40 ÷ 4","从最高位试商计算：40 ÷ 4 = 10（验算：4 × 10 = 40）。"],"ste":["Set up the division: 40 ÷ 4.","Divide from the highest place: 40 ÷ 4 = 10 (check: 4 × 10 = 40)."],"tr":"算 40 ÷ 4 時寫成 1：漏了落下一位或漏寫商的某一位。逐位除、乘、減、落下一位。","trs":"算 40 ÷ 4 时写成 1：漏了落下一位或漏写商的某一位。逐位除、乘、减、落下一位。","tre":"In 40 ÷ 4, answering 1: You skipped bringing down a digit or missed a digit in the quotient. Place by place: divide, multiply, subtract, bring down.","v":"vertical","vp":{"hideResult":true,"a":"40","b":"4","op":"÷"}},{"id":"u02_q042","t":"in","df":1,"eq":0,"q":"請檢查餘數。計算：88 ÷ 22 = ？","qs":"请检查余数。计算：88 ÷ 22 = ？","qe":"Check the remainder at each step. Work out: 88 ÷ 22 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"4","as":"4","ae":"4","e":"88 ÷ 22 = 4。由最高位逐位試商，用乘法驗算：22 × 4 = 88。","es":"88 ÷ 22 = 4。由最高位逐位试商，用乘法验算：22 × 4 = 88。","ee":"88 ÷ 22 = 4. Divide from the highest place and check: 22 × 4 = 88.","st":["列出長除算式：88 ÷ 22","由最高位開始逐位除、乘、減、落，得商 4","用乘法驗算：22 × 4 = 88"],"sts":["列出长除算式：88 ÷ 22","由最高位开始逐位除、乘、减、落，得商 4","用乘法验算：22 × 4 = 88"],"ste":["Set up long division: 88 ÷ 22","Divide place by place to get quotient 4","Check by multiplication: 22 × 4 = 88"],"tr":"試商偏小：22 × 3 = 66，餘數仍 ≥ 22，要把商加 1 調整。","trs":"试商偏小：22 × 3 = 66，余数仍 ≥ 22，要把商加 1 调整。","tre":"Trial quotient too small: 22 × 3 = 66, leaving ≥ 22. Increase by 1.","v":"vertical","vp":{"hideResult":true,"a":"88","b":"22","op":"÷"}},{"id":"u02_q062","t":"mc","df":3,"eq":0,"q":"請比較答案是否合理。計算：856 ÷ 8 = ？","qs":"请比较答案是否合理。计算：856 ÷ 8 = ？","qe":"Check if your answer is reasonable. Work out: 856 ÷ 8 = ?","o":["107","17","106","108"],"os":["107","17","106","108"],"oe":["107","17","106","108"],"ai":0,"a":"107","as":"107","ae":"107","e":"856 ÷ 8 = 107。由最高位逐位試商，用乘法驗算：8 × 107 = 856。","es":"856 ÷ 8 = 107。由最高位逐位试商，用乘法验算：8 × 107 = 856。","ee":"856 ÷ 8 = 107. Divide from the highest place and check: 8 × 107 = 856.","st":["列出長除算式：856 ÷ 8","由最高位開始逐位除、乘、減、落，得商 107（注意十位不夠除要寫 0 佔位）","用乘法驗算：8 × 107 = 856"],"sts":["列出长除算式：856 ÷ 8","由最高位开始逐位除、乘、减、落，得商 107（注意十位不够除要写 0 占位）","用乘法验算：8 × 107 = 856"],"ste":["Set up long division: 856 ÷ 8","Divide place by place to get quotient 107 (write 0 in the tens place!)","Check by multiplication: 8 × 107 = 856"],"tr":"算 856 ÷ 8 時寫成 17：漏寫了十位的 0！不夠除的那一位必須寫 0 佔位，商是 107，不是 17。","trs":"算 856 ÷ 8 时写成 17：漏写了十位的 0！不够除的那一位必须写 0 占位，商是 107，不是 17。","tre":"In 856 ÷ 8, answering 17: You missed the 0 placeholder in the tens place! The quotient is 107, not 17.","v":"vertical","vp":{"hideResult":true,"a":"856","b":"8","op":"÷"}},{"id":"u02_q075","t":"in","df":2,"eq":0,"q":"計算：468 ÷ 36 = ？","qs":"计算：468 ÷ 36 = ？","qe":"Work out: 468 ÷ 36 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"13","as":"13","ae":"13","e":"468 ÷ 36 = 13。由最高位逐位試商，用乘法驗算：36 × 13 = 468。","es":"468 ÷ 36 = 13。由最高位逐位试商，用乘法验算：36 × 13 = 468。","ee":"468 ÷ 36 = 13. Divide from the highest place and check: 36 × 13 = 468.","st":["列出長除算式：468 ÷ 36","由最高位開始逐位除、乘、減、落，得商 13","用乘法驗算：36 × 13 = 468"],"sts":["列出长除算式：468 ÷ 36","由最高位开始逐位除、乘、减、落，得商 13","用乘法验算：36 × 13 = 468"],"ste":["Set up long division: 468 ÷ 36","Divide place by place to get quotient 13","Check by multiplication: 36 × 13 = 468"],"tr":"試商偏小：36 × 12 = 432，餘數仍 ≥ 36，要把商加 1 調整。","trs":"试商偏小：36 × 12 = 432，余数仍 ≥ 36，要把商加 1 调整。","tre":"Trial quotient too small: 36 × 12 = 432, leaving ≥ 36. Increase by 1.","v":"vertical","vp":{"hideResult":true,"a":"468","b":"36","op":"÷"}},{"id":"u02_q111","t":"in","df":3,"eq":0,"q":"先找最接近的整十／整百。估算：785 ÷ 19（先把被除數和除數約作整百或整十）≈ ？","qs":"先找最接近的整十／整百。估算：785 ÷ 19（先把被除数和除数约作整百或整十）≈ ？","qe":"Estimate: 785 ÷ 19 (round both numbers to the nearest hundred or ten) ≈ ?","o":null,"os":null,"oe":null,"ai":-1,"a":"40","as":"40","ae":"40","e":"把 785 約作 800，把 19 約作 20，800 ÷ 20 = 40，所以約商是 40。","es":"把 785 约作 800，把 19 约作 20，800 ÷ 20 = 40，所以约商是 40。","ee":"Round 785 to 800 and 19 to 20; 800 ÷ 20 = 40.","st":["把 785 約作 800，19 約作 20","心算約商：800 ÷ 20 = 40"],"sts":["把 785 约作 800，19 约作 20","心算约商：800 ÷ 20 = 40"],"ste":["Round 785 to 800 and 19 to 20","Divide: 800 ÷ 20 = 40"],"tr":"估算 785 ÷ 19 選 30：約商偏小：800 ÷ 20 = 40。","trs":"估算 785 ÷ 19 选 30：约商偏小：800 ÷ 20 = 40。","tre":"Estimating 785 ÷ 19 as 30: Estimate too small: 800 ÷ 20 = 40."},{"id":"u02_q123","t":"in","df":2,"eq":0,"q":"計算 158 ÷ 14 時，商是 11，餘數是多少？","qs":"计算 158 ÷ 14 时，商是 11，余数是多少？","qe":"In 158 ÷ 14, the quotient is 11. What is the remainder?","o":null,"os":null,"oe":null,"ai":-1,"a":"4","as":"4","ae":"4","e":"14 × 11 = 154，158 − 154 = 4，且 4 < 14。","es":"14 × 11 = 154，158 − 154 = 4，且 4 < 14。","ee":"14 × 11 = 154, and 158 − 154 = 4 (with 4 < 14).","st":["先算除數乘商：14 × 11 = 154。","用被除數減去乘積：158 − 154 = 4。","檢查 4 < 14，確認餘數是 4。"],"sts":["先算除数乘商：14 × 11 = 154。","用被除数减去乘积：158 − 154 = 4。","检查 4 < 14，确认余数是 4。"],"ste":["Multiply divisor by quotient: 14 × 11 = 154.","Subtract from the dividend: 158 − 154 = 4.","Check 4 < 14, so the remainder is 4."],"tr":"11 是 158 ÷ 14 的商，不是餘數，請算 158 − 154。","trs":"11 是 158 ÷ 14 的商，不是余数，请算 158 − 154。","tre":"11 is the quotient of 158 ÷ 14, not the remainder — compute 158 − 154.","v":"vertical","vp":{"hideResult":true,"a":"158","b":"14","op":"÷"}},{"id":"u02_wp_r01","t":"in","df":3,"eq":1,"q":"小四全級 125 名師生前往香港科學館參觀，每輛校巴最多坐 28 人，最少需要租用多少輛校巴？","qs":"小四全级 125 名师生前往香港科学馆参观，每辆校巴最多坐 28 人，最少需要租用多少辆校巴？","qe":"125 P4 pupils and teachers visit the Hong Kong Science Museum. Each coach seats at most 28 people. At least how many coaches must be hired?","o":null,"os":null,"oe":null,"ai":-1,"a":"5","as":"5","ae":"5","e":"125 ÷ 28 = 4 餘 13，餘下 13 位師生也要乘車，須用「進一法」多租 1 輛：4 + 1 = 5（輛）。答：最少需要 5 輛。","es":"125 ÷ 28 = 4 余 13，余下 13 位师生也要乘车，须用“进一法”多租 1 辆：4 + 1 = 5（辆）。答：最少需要 5 辆。","ee":"125 ÷ 28 = 4 R 13. The remaining 13 people also need a coach, so 4 + 1 = 5 coaches.","st":["列除法計算：125 ÷ 28 = 4 餘 13","餘下 13 人仍須多租 1 輛車：4 + 1 = 5（輛）"],"sts":["列除法计算：125 ÷ 28 = 4 余 13","余下 13 人仍须多租 1 辆车：4 + 1 = 5（辆）"],"ste":["Divide: 125 ÷ 28 = 4 R 13","13 people left over need 1 more coach: 4 + 1 = 5"],"tr":"4 輛車只坐 112 人，餘下 13 位師生上不了車！須用進一法加 1 輛得 5 輛。","trs":"4 辆车只坐 112 人，余下 13 位师生上不了车！须用进一法加 1 辆得 5 辆。","tre":"4 coaches hold only 112 people, leaving 13 behind! Round up to 5."},{"id":"u02_q172","t":"mc","df":2,"eq":0,"q":"綜合：計算：920 ÷ 46 = ？","qs":"综合：计算：920 ÷ 46 = ？","qe":"Mixed: Work out: 920 ÷ 46 = ?","o":["21","30","20","19"],"os":["21","30","20","19"],"oe":["21","30","20","19"],"ai":2,"a":"20","as":"20","ae":"20","e":"920 ÷ 46 = 20。由最高位逐位試商，用乘法驗算：46 × 20 = 920。","es":"920 ÷ 46 = 20。由最高位逐位试商，用乘法验算：46 × 20 = 920。","ee":"920 ÷ 46 = 20. Divide from the highest place and check: 46 × 20 = 920.","st":["列出長除算式：920 ÷ 46","由最高位開始逐位除、乘、減、落，得商 20","用乘法驗算：46 × 20 = 920"],"sts":["列出长除算式：920 ÷ 46","由最高位开始逐位除、乘、减、落，得商 20","用乘法验算：46 × 20 = 920"],"ste":["Set up long division: 920 ÷ 46","Divide place by place to get quotient 20","Check by multiplication: 46 × 20 = 920"],"tr":"算 920 ÷ 46 時寫成 19：試商偏小：46 × 19 = 874，餘數仍 ≥ 46，要把商加 1 調整。（第 8 關 172）","trs":"算 920 ÷ 46 时写成 19：试商偏小：46 × 19 = 874，余数仍 ≥ 46，要把商加 1 调整。（第 8 关 172）","tre":"In 920 ÷ 46, answering 19: Trial quotient too small: 46 × 19 = 874, leaving ≥ 46. Increase by 1. [L8-172]","v":"vertical","vp":{"hideResult":true,"a":"920","b":"46","op":"÷"}},{"id":"u02_q024","t":"mc","df":2,"eq":0,"q":"請檢查餘數。計算：54 ÷ 9 = ？","qs":"请检查余数。计算：54 ÷ 9 = ？","qe":"Check the remainder. Work out: 54 ÷ 9 = ?","o":["5","6","7","54"],"os":["5","6","7","54"],"oe":["5","6","7","54"],"ai":1,"a":"6","as":"6","ae":"6","e":"54 ÷ 9 = 6，因為 9 × 6 = 54。用長除法：由最高位試商。","es":"54 ÷ 9 = 6，因为 9 × 6 = 54。用长除法：由最高位试商。","ee":"54 ÷ 9 = 6, because 9 × 6 = 54. Use long division: start the trial quotient from the highest place.","st":["列出除法算式：54 ÷ 9","從最高位試商計算：54 ÷ 9 = 6（驗算：9 × 6 = 54）。"],"sts":["列出除法算式：54 ÷ 9","从最高位试商计算：54 ÷ 9 = 6（验算：9 × 6 = 54）。"],"ste":["Set up the division: 54 ÷ 9.","Divide from the highest place: 54 ÷ 9 = 6 (check: 9 × 6 = 54)."],"tr":"算 54 ÷ 9 時寫成 5：試商偏小：乘完後餘數仍 ≥ 除數，要把商加 1 再調整。","trs":"算 54 ÷ 9 时写成 5：试商偏小：乘完后余数仍 ≥ 除数，要把商加 1 再调整。","tre":"In 54 ÷ 9, answering 5: Trial quotient too small: after multiplying, the remainder is still ≥ the divisor — add 1 to the trial quotient and adjust.","v":"vertical","vp":{"hideResult":true,"a":"54","b":"9","op":"÷"}},{"id":"u02_q029","t":"in","df":2,"eq":0,"q":"先估商再檢查。計算：85 ÷ 17 = ？","qs":"先估商再检查。计算：85 ÷ 17 = ？","qe":"Estimate the trial quotient, then check. Work out: 85 ÷ 17 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"5","as":"5","ae":"5","e":"85 ÷ 17 = 5。由最高位逐位試商，用乘法驗算：17 × 5 = 85。","es":"85 ÷ 17 = 5。由最高位逐位试商，用乘法验算：17 × 5 = 85。","ee":"85 ÷ 17 = 5. Divide from the highest place and check: 17 × 5 = 85.","st":["列出長除算式：85 ÷ 17","由最高位開始逐位除、乘、減、落，得商 5","用乘法驗算：17 × 5 = 85"],"sts":["列出长除算式：85 ÷ 17","由最高位开始逐位除、乘、减、落，得商 5","用乘法验算：17 × 5 = 85"],"ste":["Set up long division: 85 ÷ 17","Divide place by place to get quotient 5","Check by multiplication: 17 × 5 = 85"],"tr":"試商偏小：17 × 4 = 68，餘數仍 ≥ 17，要把商加 1 調整。","trs":"试商偏小：17 × 4 = 68，余数仍 ≥ 17，要把商加 1 调整。","tre":"Trial quotient too small: 17 × 4 = 68, leaving ≥ 17. Increase by 1.","v":"vertical","vp":{"hideResult":true,"a":"85","b":"17","op":"÷"}},{"id":"u02_q060","t":"mc","df":2,"eq":0,"q":"請檢查餘數。計算：728 ÷ 7 = ？","qs":"请检查余数。计算：728 ÷ 7 = ？","qe":"Check the remainder at each step. Work out: 728 ÷ 7 = ?","o":["14","103","105","104"],"os":["14","103","105","104"],"oe":["14","103","105","104"],"ai":3,"a":"104","as":"104","ae":"104","e":"728 ÷ 7 = 104。由最高位逐位試商，用乘法驗算：7 × 104 = 728。","es":"728 ÷ 7 = 104。由最高位逐位试商，用乘法验算：7 × 104 = 728。","ee":"728 ÷ 7 = 104. Divide from the highest place and check: 7 × 104 = 728.","st":["列出長除算式：728 ÷ 7","由最高位開始逐位除、乘、減、落，得商 104（注意十位不夠除要寫 0 佔位）","用乘法驗算：7 × 104 = 728"],"sts":["列出长除算式：728 ÷ 7","由最高位开始逐位除、乘、减、落，得商 104（注意十位不够除要写 0 占位）","用乘法验算：7 × 104 = 728"],"ste":["Set up long division: 728 ÷ 7","Divide place by place to get quotient 104 (write 0 in the tens place!)","Check by multiplication: 7 × 104 = 728"],"tr":"算 728 ÷ 7 時寫成 14：漏寫了十位的 0！不夠除的那一位必須寫 0 佔位，商是 104，不是 14。","trs":"算 728 ÷ 7 时写成 14：漏写了十位的 0！不够除的那一位必须写 0 占位，商是 104，不是 14。","tre":"In 728 ÷ 7, answering 14: You missed the 0 placeholder in the tens place! The quotient is 104, not 14.","v":"vertical","vp":{"hideResult":true,"a":"728","b":"7","op":"÷"}},{"id":"u02_q076","t":"mc","df":2,"eq":0,"q":"計算：252 ÷ 28 = ？","qs":"计算：252 ÷ 28 = ？","qe":"Work out: 252 ÷ 28 = ?","o":["10","252","9","8"],"os":["10","252","9","8"],"oe":["10","252","9","8"],"ai":2,"a":"9","as":"9","ae":"9","e":"252 ÷ 28 = 9。由最高位逐位試商，用乘法驗算：28 × 9 = 252。","es":"252 ÷ 28 = 9。由最高位逐位试商，用乘法验算：28 × 9 = 252。","ee":"252 ÷ 28 = 9. Divide from the highest place and check: 28 × 9 = 252.","st":["列出長除算式：252 ÷ 28","由最高位開始逐位除、乘、減、落，得商 9","用乘法驗算：28 × 9 = 252"],"sts":["列出长除算式：252 ÷ 28","由最高位开始逐位除、乘、减、落，得商 9","用乘法验算：28 × 9 = 252"],"ste":["Set up long division: 252 ÷ 28","Divide place by place to get quotient 9","Check by multiplication: 28 × 9 = 252"],"tr":"試商偏小：28 × 8 = 224，餘數仍 ≥ 28，要把商加 1 調整。","trs":"试商偏小：28 × 8 = 224，余数仍 ≥ 28，要把商加 1 调整。","tre":"Trial quotient too small: 28 × 8 = 224, leaving ≥ 28. Increase by 1.","v":"vertical","vp":{"hideResult":true,"a":"252","b":"28","op":"÷"}},{"id":"u02_q108","t":"in","df":2,"eq":0,"q":"先找最接近的整十／整百。估算：812 ÷ 39（先把被除數和除數約作整百或整十）≈ ？","qs":"先找最接近的整十／整百。估算：812 ÷ 39（先把被除数和除数约作整百或整十）≈ ？","qe":"Estimate: 812 ÷ 39 (round both numbers to the nearest hundred or ten) ≈ ?","o":null,"os":null,"oe":null,"ai":-1,"a":"20","as":"20","ae":"20","e":"把 812 約作 800，把 39 約作 40，800 ÷ 40 = 20，所以約商是 20。","es":"把 812 约作 800，把 39 约作 40，800 ÷ 40 = 20，所以约商是 20。","ee":"Round 812 to 800 and 39 to 40; 800 ÷ 40 = 20.","st":["把 812 約作 800，39 約作 40","心算約商：800 ÷ 40 = 20"],"sts":["把 812 约作 800，39 约作 40","心算约商：800 ÷ 40 = 20"],"ste":["Round 812 to 800 and 39 to 40","Divide: 800 ÷ 40 = 20"],"tr":"估算 812 ÷ 39 選 10：約商偏小：800 ÷ 40 = 20。","trs":"估算 812 ÷ 39 选 10：约商偏小：800 ÷ 40 = 20。","tre":"Estimating 812 ÷ 39 as 10: Estimate too small: 800 ÷ 40 = 20."},{"id":"u02_q126","t":"in","df":2,"eq":0,"q":"計算 325 ÷ 16 時，餘數是 5，商是多少？","qs":"计算 325 ÷ 16 时，余数是 5，商是多少？","qe":"In 325 ÷ 16, the remainder is 5. What is the quotient?","o":null,"os":null,"oe":null,"ai":-1,"a":"20","as":"20","ae":"20","e":"(325 − 5) ÷ 16 = 320 ÷ 16 = 20，個位補 0 不可漏寫。","es":"(325 − 5) ÷ 16 = 320 ÷ 16 = 20，个位补 0 不可漏写。","ee":"(325 − 5) ÷ 16 = 320 ÷ 16 = 20; remember the 0 in the ones place.","st":["先從被除數減去餘數：325 − 5 = 320。","再算 320 ÷ 16：十位 32 ÷ 16 = 2，個位 0 不夠除寫 0。","驗算：16 × 20 + 5 = 325，商是 20。"],"sts":["先从被除数减去余数：325 − 5 = 320。","再算 320 ÷ 16：十位 32 ÷ 16 = 2，个位 0 不够除写 0。","验算：16 × 20 + 5 = 325，商是 20。"],"ste":["Subtract the remainder first: 325 − 5 = 320.","Divide 320 ÷ 16: 32 ÷ 16 = 2 tens, and 0 in the ones place gives 20.","Check: 16 × 20 + 5 = 325."],"tr":"漏寫了 325 ÷ 16 商的個位 0！16 × 2 只有 32，遠小於 325。","trs":"漏写了 325 ÷ 16 商的个位 0！16 × 2 只有 32，远小于 325。","tre":"You dropped the ones-place 0 in 325 ÷ 16 — 16 × 2 is only 32, not 320.","v":"vertical","vp":{"hideResult":true,"a":"325","b":"16","op":"÷"}},{"id":"u02_q152","t":"in","df":2,"eq":1,"q":"有 504 元平均分給 18 人，每人多少元？","qs":"有 504 元平均分给 18 人，每人多少元？","qe":"504 dollars are shared equally among 18 people. How many dollars does each person get?","o":null,"os":null,"oe":null,"ai":-1,"a":"28","as":"28","ae":"28","e":"總數 504、份數／每份 18，504 ÷ 18 = 28。","es":"总数 504、份数／每份 18，504 ÷ 18 = 28。","ee":"Total 504, groups/each-share 18, so 504 ÷ 18 = 28.","st":["列出除法算式：504 ÷ 18","從最高位試商計算：504 ÷ 18 = 28（驗算：18 × 28 = 504）。"],"sts":["列出除法算式：504 ÷ 18","从最高位试商计算：504 ÷ 18 = 28（验算：18 × 28 = 504）。"],"ste":["Set up the division: 504 ÷ 18.","Divide from the highest place: 504 ÷ 18 = 28 (check: 18 × 28 = 504)."],"tr":"本題總數 504、每組 18，若填 486：應用題要用除法求每份或份數，不是求相差。","trs":"本题总数 504、每组 18，若填 486：应用题要用除法求每份或份数，不是求相差。","tre":"With 504 and 18, answering 486: Word problems like this need division for each share or the number of shares — not a difference."},{"id":"u02_q214","t":"mc","df":3,"eq":0,"q":"計算：925 ÷ 30 = ？（寫出商和餘數）","qs":"计算：925 ÷ 30 = ？（写出商和余数）","qe":"Work out: 925 ÷ 30 = ? (quotient and remainder)","o":["30 餘 25","31 餘 25","30 餘 27","29 餘 55"],"os":["30 余 25","31 余 25","30 余 27","29 余 55"],"oe":["30 R 25","31 R 25","30 R 27","29 R 55"],"ai":0,"a":"30 餘 25","as":"30 余 25","ae":"30 R 25","e":"925 ÷ 30 = 30 餘 25。驗算：30 × 30 + 25 = 900 + 25 = 925，且餘數 25 < 30。","es":"925 ÷ 30 = 30 余 25。验算：30 × 30 + 25 = 900 + 25 = 925，且余数 25 < 30。","ee":"925 ÷ 30 = 30 R 25. Check: 30 × 30 + 25 = 925, and 25 < 30.","st":["試商：30 × 30 = 900","求餘數：925 − 900 = 25（25 < 30）","驗算：30 × 30 + 25 = 925"],"sts":["试商：30 × 30 = 900","求余数：925 − 900 = 25（25 < 30）","验算：30 × 30 + 25 = 925"],"ste":["Trial: 30 × 30 = 900","Remainder: 925 − 900 = 25 (< 30)","Check: 30 × 30 + 25 = 925"],"tr":"餘數必須小於除數 30！用「商 × 除數 + 餘數 = 被除數」再驗算一次。","trs":"余数必须小于除数 30！用“商 × 除数 + 余数 = 被除数”再验算一次。","tre":"Remainder must be < 30. Check with 30 × 30 + 25 = 925.","v":"vertical","vp":{"hideResult":true,"a":"925","b":"30","op":"÷"}},{"id":"u02_q005","t":"in","df":1,"eq":0,"q":"先估商再檢查。計算：12 ÷ 4 = ？","qs":"先估商再检查。计算：12 ÷ 4 = ？","qe":"Estimate the trial quotient, then check. Work out: 12 ÷ 4 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"3","as":"3","ae":"3","e":"12 ÷ 4 = 3，因為 4 × 3 = 12。用長除法：由最高位試商。","es":"12 ÷ 4 = 3，因为 4 × 3 = 12。用长除法：由最高位试商。","ee":"12 ÷ 4 = 3, because 4 × 3 = 12. Use long division: start the trial quotient from the highest place.","st":["列出除法算式：12 ÷ 4","從最高位試商計算：12 ÷ 4 = 3（驗算：4 × 3 = 12）。"],"sts":["列出除法算式：12 ÷ 4","从最高位试商计算：12 ÷ 4 = 3（验算：4 × 3 = 12）。"],"ste":["Set up the division: 12 ÷ 4.","Divide from the highest place: 12 ÷ 4 = 3 (check: 4 × 3 = 12)."],"tr":"算 12 ÷ 4 時寫成 2：試商偏小：乘完後餘數仍 ≥ 除數，要把商加 1 再調整。","trs":"算 12 ÷ 4 时写成 2：试商偏小：乘完后余数仍 ≥ 除数，要把商加 1 再调整。","tre":"In 12 ÷ 4, answering 2: Trial quotient too small: after multiplying, the remainder is still ≥ the divisor — add 1 to the trial quotient and adjust.","v":"vertical","vp":{"hideResult":true,"a":"12","b":"4","op":"÷"}},{"id":"u02_q027","t":"in","df":2,"eq":0,"q":"計算：92 ÷ 23 = ？","qs":"计算：92 ÷ 23 = ？","qe":"Work out: 92 ÷ 23 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"4","as":"4","ae":"4","e":"92 ÷ 23 = 4。由最高位逐位試商，用乘法驗算：23 × 4 = 92。","es":"92 ÷ 23 = 4。由最高位逐位试商，用乘法验算：23 × 4 = 92。","ee":"92 ÷ 23 = 4. Divide from the highest place and check: 23 × 4 = 92.","st":["列出長除算式：92 ÷ 23","由最高位開始逐位除、乘、減、落，得商 4","用乘法驗算：23 × 4 = 92"],"sts":["列出长除算式：92 ÷ 23","由最高位开始逐位除、乘、减、落，得商 4","用乘法验算：23 × 4 = 92"],"ste":["Set up long division: 92 ÷ 23","Divide place by place to get quotient 4","Check by multiplication: 23 × 4 = 92"],"tr":"試商偏小：23 × 3 = 69，餘數仍 ≥ 23，要把商加 1 調整。","trs":"试商偏小：23 × 3 = 69，余数仍 ≥ 23，要把商加 1 调整。","tre":"Trial quotient too small: 23 × 3 = 69, leaving ≥ 23. Increase by 1.","v":"vertical","vp":{"hideResult":true,"a":"92","b":"23","op":"÷"}},{"id":"u02_q059","t":"in","df":2,"eq":0,"q":"先估商再檢查。計算：642 ÷ 6 = ？","qs":"先估商再检查。计算：642 ÷ 6 = ？","qe":"Estimate the trial quotient, then check. Work out: 642 ÷ 6 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"107","as":"107","ae":"107","e":"642 ÷ 6 = 107。由最高位逐位試商，用乘法驗算：6 × 107 = 642。","es":"642 ÷ 6 = 107。由最高位逐位试商，用乘法验算：6 × 107 = 642。","ee":"642 ÷ 6 = 107. Divide from the highest place and check: 6 × 107 = 642.","st":["列出長除算式：642 ÷ 6","由最高位開始逐位除、乘、減、落，得商 107（注意十位不夠除要寫 0 佔位）","用乘法驗算：6 × 107 = 642"],"sts":["列出长除算式：642 ÷ 6","由最高位开始逐位除、乘、减、落，得商 107（注意十位不够除要写 0 占位）","用乘法验算：6 × 107 = 642"],"ste":["Set up long division: 642 ÷ 6","Divide place by place to get quotient 107 (write 0 in the tens place!)","Check by multiplication: 6 × 107 = 642"],"tr":"算 642 ÷ 6 時寫成 17：漏寫了十位的 0！不夠除的那一位必須寫 0 佔位，商是 107，不是 17。","trs":"算 642 ÷ 6 时写成 17：漏写了十位的 0！不够除的那一位必须写 0 占位，商是 107，不是 17。","tre":"In 642 ÷ 6, answering 17: You missed the 0 placeholder in the tens place! The quotient is 107, not 17.","v":"vertical","vp":{"hideResult":true,"a":"642","b":"6","op":"÷"}},{"id":"u02_q092","t":"mc","df":2,"eq":0,"q":"請比較答案是否合理。計算：578 ÷ 17 = ？","qs":"请比较答案是否合理。计算：578 ÷ 17 = ？","qe":"Check if your answer is reasonable. Work out: 578 ÷ 17 = ?","o":["33","35","44","34"],"os":["33","35","44","34"],"oe":["33","35","44","34"],"ai":3,"a":"34","as":"34","ae":"34","e":"578 ÷ 17 = 34。由最高位逐位試商，用乘法驗算：17 × 34 = 578。","es":"578 ÷ 17 = 34。由最高位逐位试商，用乘法验算：17 × 34 = 578。","ee":"578 ÷ 17 = 34. Divide from the highest place and check: 17 × 34 = 578.","st":["列出長除算式：578 ÷ 17","由最高位開始逐位除、乘、減、落，得商 34","用乘法驗算：17 × 34 = 578"],"sts":["列出长除算式：578 ÷ 17","由最高位开始逐位除、乘、减、落，得商 34","用乘法验算：17 × 34 = 578"],"ste":["Set up long division: 578 ÷ 17","Divide place by place to get quotient 34","Check by multiplication: 17 × 34 = 578"],"tr":"試商偏小：17 × 33 = 561，餘數仍 ≥ 17，要把商加 1 調整。","trs":"试商偏小：17 × 33 = 561，余数仍 ≥ 17，要把商加 1 调整。","tre":"Trial quotient too small: 17 × 33 = 561, leaving ≥ 17. Increase by 1.","v":"vertical","vp":{"hideResult":true,"a":"578","b":"17","op":"÷"}},{"id":"u02_q112","t":"in","df":3,"eq":0,"q":"先約整再除。估算：592 ÷ 19（先把被除數和除數約作整百或整十）≈ ？","qs":"先约整再除。估算：592 ÷ 19（先把被除数和除数约作整百或整十）≈ ？","qe":"Estimate: 592 ÷ 19 (round both numbers to the nearest hundred or ten) ≈ ?","o":null,"os":null,"oe":null,"ai":-1,"a":"30","as":"30","ae":"30","e":"把 592 約作 600，把 19 約作 20，600 ÷ 20 = 30，所以約商是 30。","es":"把 592 约作 600，把 19 约作 20，600 ÷ 20 = 30，所以约商是 30。","ee":"Round 592 to 600 and 19 to 20; 600 ÷ 20 = 30.","st":["把 592 約作 600，19 約作 20","心算約商：600 ÷ 20 = 30"],"sts":["把 592 约作 600，19 约作 20","心算约商：600 ÷ 20 = 30"],"ste":["Round 592 to 600 and 19 to 20","Divide: 600 ÷ 20 = 30"],"tr":"估算 592 ÷ 19 選 20：約商偏小：600 ÷ 20 = 30。","trs":"估算 592 ÷ 19 选 20：约商偏小：600 ÷ 20 = 30。","tre":"Estimating 592 ÷ 19 as 20: Estimate too small: 600 ÷ 20 = 30."},{"id":"u02_q124","t":"in","df":2,"eq":0,"q":"計算 415 ÷ 18 時，商是 23，餘數是多少？","qs":"计算 415 ÷ 18 时，商是 23，余数是多少？","qe":"In 415 ÷ 18, the quotient is 23. What is the remainder?","o":null,"os":null,"oe":null,"ai":-1,"a":"1","as":"1","ae":"1","e":"18 × 23 = 414，415 − 414 = 1。","es":"18 × 23 = 414，415 − 414 = 1。","ee":"18 × 23 = 414, so 415 − 414 = 1.","st":["先算 18 × 23 = 414。","再算 415 − 414 = 1。","餘數 1 小於除數 18，驗算正確。"],"sts":["先算 18 × 23 = 414。","再算 415 − 414 = 1。","余数 1 小于除数 18，验算正确。"],"ste":["Compute 18 × 23 = 414.","Subtract: 415 − 414 = 1.","Since 1 < 18, the remainder is 1."],"tr":"18 × 23 = 414，與被除數 415 相差 1，並未整除。","trs":"18 × 23 = 414，与被除数 415 相差 1，并未整除。","tre":"18 × 23 = 414, which is 1 less than 415, so it does not divide evenly.","v":"vertical","vp":{"hideResult":true,"a":"415","b":"18","op":"÷"}},{"id":"u02_q216","t":"mc","df":2,"eq":0,"q":"碼頭有 50 箱貨，每艘船裝 9 箱。為什麼答案要同時寫「商」和「餘數」？","qs":"码头有 50 箱货，每艘船装 9 箱。为什么答案要同时写“商”和“余数”？","qe":"The pier has 50 crates; each ship takes 9. Why must the answer show both the quotient and the remainder?","o":["因為可能裝不滿一艘，剩餘箱也要交代","因為除法從來不整除","因為商一定是 0","因為餘數要比除數大"],"os":["因为可能装不满一艘，剩余箱也要交代","因为除法从来不整除","因为商一定是 0","因为余数要比除数大"],"oe":["Because a ship may not be full — you must also report the leftover crates","Because division never divides evenly","Because the quotient must be 0","Because the remainder should be greater than the divisor"],"ai":0,"a":"因為可能裝不滿一艘，剩餘箱也要交代","as":"因为可能装不满一艘，剩余箱也要交代","ae":"Because a ship may not be full — you must also report the leftover crates","e":"應用題常要交代完整份數與剩餘，所以要寫商和餘數。","es":"应用题常要交代完整份数与剩余，所以要写商和余数。","ee":"Word problems often need both the full shares and the leftover, so write quotient and remainder.","st":["應用題常要交代完整份數與剩餘","所以要寫商和餘數。"],"sts":["应用题常要交代完整份数与剩余","所以要写商和余数。"],"ste":["Word problems often need both the full shares and the leftover","so write quotient and remainder."],"tr":"很多除法會整除，餘數為 0。","trs":"很多除法会整除，余数为 0。","tre":"Many divisions do divide evenly, with remainder 0."},{"id":"u02_q170","t":"in","df":2,"eq":0,"q":"綜合：計算：884 ÷ 34 = ？","qs":"综合：计算：884 ÷ 34 = ？","qe":"Mixed: Work out: 884 ÷ 34 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"26","as":"26","ae":"26","e":"884 ÷ 34 = 26。由最高位逐位試商，用乘法驗算：34 × 26 = 884。","es":"884 ÷ 34 = 26。由最高位逐位试商，用乘法验算：34 × 26 = 884。","ee":"884 ÷ 34 = 26. Divide from the highest place and check: 34 × 26 = 884.","st":["列出長除算式：884 ÷ 34","由最高位開始逐位除、乘、減、落，得商 26","用乘法驗算：34 × 26 = 884"],"sts":["列出长除算式：884 ÷ 34","由最高位开始逐位除、乘、减、落，得商 26","用乘法验算：34 × 26 = 884"],"ste":["Set up long division: 884 ÷ 34","Divide place by place to get quotient 26","Check by multiplication: 34 × 26 = 884"],"tr":"試商偏小：34 × 25 = 850，餘數仍 ≥ 34，要把商加 1 調整。","trs":"试商偏小：34 × 25 = 850，余数仍 ≥ 34，要把商加 1 调整。","tre":"Trial quotient too small: 34 × 25 = 850, leaving ≥ 34. Increase by 1.","v":"vertical","vp":{"hideResult":true,"a":"884","b":"34","op":"÷"}},{"id":"u02_q001","t":"in","df":3,"eq":0,"q":"計算：76 ÷ 2 = ？","qs":"计算：76 ÷ 2 = ？","qe":"Work out: 76 ÷ 2 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"38","as":"38","ae":"38","e":"76 ÷ 2 = 38，因為 2 × 38 = 76。用長除法：由最高位試商。","es":"76 ÷ 2 = 38，因为 2 × 38 = 76。用长除法：由最高位试商。","ee":"76 ÷ 2 = 38, because 2 × 38 = 76. Use long division: start the trial quotient from the highest place.","st":["列出除法算式：76 ÷ 2","從最高位試商計算：76 ÷ 2 = 38（驗算：2 × 38 = 76）。"],"sts":["列出除法算式：76 ÷ 2","从最高位试商计算：76 ÷ 2 = 38（验算：2 × 38 = 76）。"],"ste":["Set up the division: 76 ÷ 2.","Divide from the highest place: 76 ÷ 2 = 38 (check: 2 × 38 = 76)."],"tr":"算 76 ÷ 2 時寫成 3：漏了落下一位或漏寫商的某一位。逐位除、乘、減、落下一位。","trs":"算 76 ÷ 2 时写成 3：漏了落下一位或漏写商的某一位。逐位除、乘、减、落下一位。","tre":"In 76 ÷ 2, answering 3: You skipped bringing down a digit or missed a digit in the quotient. Place by place: divide, multiply, subtract, bring down.","v":"vertical","vp":{"hideResult":true,"a":"76","b":"2","op":"÷"}},{"id":"u02_q035","t":"in","df":2,"eq":0,"q":"先估商再檢查。計算：75 ÷ 25 = ？","qs":"先估商再检查。计算：75 ÷ 25 = ？","qe":"Estimate the trial quotient, then check. Work out: 75 ÷ 25 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"3","as":"3","ae":"3","e":"75 ÷ 25 = 3。由最高位逐位試商，用乘法驗算：25 × 3 = 75。","es":"75 ÷ 25 = 3。由最高位逐位试商，用乘法验算：25 × 3 = 75。","ee":"75 ÷ 25 = 3. Divide from the highest place and check: 25 × 3 = 75.","st":["列出長除算式：75 ÷ 25","由最高位開始逐位除、乘、減、落，得商 3","用乘法驗算：25 × 3 = 75"],"sts":["列出长除算式：75 ÷ 25","由最高位开始逐位除、乘、减、落，得商 3","用乘法验算：25 × 3 = 75"],"ste":["Set up long division: 75 ÷ 25","Divide place by place to get quotient 3","Check by multiplication: 25 × 3 = 75"],"tr":"試商偏小：25 × 2 = 50，餘數仍 ≥ 25，要把商加 1 調整。","trs":"试商偏小：25 × 2 = 50，余数仍 ≥ 25，要把商加 1 调整。","tre":"Trial quotient too small: 25 × 2 = 50, leaving ≥ 25. Increase by 1.","v":"vertical","vp":{"hideResult":true,"a":"75","b":"25","op":"÷"}},{"id":"u02_q070","t":"in","df":3,"eq":0,"q":"計算：996 ÷ 4 = ？","qs":"计算：996 ÷ 4 = ？","qe":"Work out: 996 ÷ 4 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"249","as":"249","ae":"249","e":"996 ÷ 4 = 249。由最高位逐位試商，用乘法驗算：4 × 249 = 996。","es":"996 ÷ 4 = 249。由最高位逐位试商，用乘法验算：4 × 249 = 996。","ee":"996 ÷ 4 = 249. Divide from the highest place and check: 4 × 249 = 996.","st":["列出長除算式：996 ÷ 4","由最高位開始逐位除、乘、減、落，得商 249","用乘法驗算：4 × 249 = 996"],"sts":["列出长除算式：996 ÷ 4","由最高位开始逐位除、乘、减、落，得商 249","用乘法验算：4 × 249 = 996"],"ste":["Set up long division: 996 ÷ 4","Divide place by place to get quotient 249","Check by multiplication: 4 × 249 = 996"],"tr":"試商偏小：4 × 248 = 992，餘數仍 ≥ 4，要把商加 1 調整。","trs":"试商偏小：4 × 248 = 992，余数仍 ≥ 4，要把商加 1 调整。","tre":"Trial quotient too small: 4 × 248 = 992, leaving ≥ 4. Increase by 1.","v":"vertical","vp":{"hideResult":true,"a":"996","b":"4","op":"÷"}},{"id":"u02_q087","t":"in","df":2,"eq":0,"q":"計算：884 ÷ 52 = ？","qs":"计算：884 ÷ 52 = ？","qe":"Work out: 884 ÷ 52 = ?","o":null,"os":null,"oe":null,"ai":-1,"a":"17","as":"17","ae":"17","e":"884 ÷ 52 = 17。由最高位逐位試商，用乘法驗算：52 × 17 = 884。","es":"884 ÷ 52 = 17。由最高位逐位试商，用乘法验算：52 × 17 = 884。","ee":"884 ÷ 52 = 17. Divide from the highest place and check: 52 × 17 = 884.","st":["列出長除算式：884 ÷ 52","由最高位開始逐位除、乘、減、落，得商 17","用乘法驗算：52 × 17 = 884"],"sts":["列出长除算式：884 ÷ 52","由最高位开始逐位除、乘、减、落，得商 17","用乘法验算：52 × 17 = 884"],"ste":["Set up long division: 884 ÷ 52","Divide place by place to get quotient 17","Check by multiplication: 52 × 17 = 884"],"tr":"試商偏小：52 × 16 = 832，餘數仍 ≥ 52，要把商加 1 調整。","trs":"试商偏小：52 × 16 = 832，余数仍 ≥ 52，要把商加 1 调整。","tre":"Trial quotient too small: 52 × 16 = 832, leaving ≥ 52. Increase by 1.","v":"vertical","vp":{"hideResult":true,"a":"884","b":"52","op":"÷"}}];
   var META = {"id": 2, "code": "4N2", "grade": "P4", "gradeZh": "小四", "gradeSc": "小四", "gradeEn": "Primary 4 (P4)", "domain": "數", "domainSc": "数", "domainEn": "Number", "title": "除法(二)", "titleSc": "除法(二)", "titleEn": "Division (II)", "totalUnits": 80, "totalQs": "11,032", "totalEq": "3,125", "prev": {"code": "4N1", "title": "乘法(二)", "titleSc": "乘法(二)", "titleEn": "Multiplication (II)"}, "next": {"code": "4N3", "title": "倍數和因數", "titleSc": "倍数和因数", "titleEn": "Multiples and factors"}};
   var seed = 1;
   var showAns = false;
@@ -373,7 +396,7 @@ a{color:var(--accent-dark)}
   var UI = {
     tc: {
       brandSub: '免費香港小學數學工作紙',
-      navTry: '🎨 試玩互動教學',
+      navTry: '互動教具',
       navAll: '全部 ' + META.totalUnits + ' 單元',
       navApp: '免費下載 App',
       bcHome: 'Sobo Math 首頁',
@@ -381,18 +404,19 @@ a{color:var(--accent-dark)}
       pillEdb: (META.code === '3M5' ? '延伸單元 ' : 'EDB 編號 '),
       pillDomSuffix: '範疇',
       pillFree: '免費 A4 列印・連答案詳解',
-      pillDiag: '📊 含高清列印圖表',
+      pillDiag: '含高清列印圖表',
       docTitle: META.gradeZh + '數學免費工作紙｜' + META.code + ' ' + META.title + '（A4可列印・連答案詳解）｜Sobo Math',
-      heroTitle: META.gradeZh + '數學免費工作紙：' + META.code + ' ' + META.title + '（' + META.titleEn + '）',
-      heroDesc: '對應香港教育局小學數學課程（' + META.gradeZh + '）。按「換一組新題目」即從本單元 ' + POOL.length + ' 題題庫隨機出卷，支援自選題數、難度與列印獨立答案頁。',
-      btnPrint: '🖨 列印 A4 工作紙',
-      btnRefresh: '🔄 換一組新題目',
-      btnShowAns: '👁 顯示答案詳解',
-      btnHideAns: '🙈 隱藏答案詳解',
-      btnCopy: '📋 複製工作紙文字',
-      btnShare: '🔗 分享本頁連結',
-      btnCheckup: '🎯 ' + META.gradeZh + ' 2 分鐘速測',
-      btnExamPack: '📝 合併多單元組卷',
+      heroTitle: META.gradeZh + '數學免費工作紙：' + META.code + ' ' + META.title,
+      heroEnSub: META.titleEn,
+      heroDesc: '對應香港教育局小學數學課程（' + META.gradeZh + '）。按「換一組新題」即從本單元 ' + POOL.length + ' 題題庫隨機出卷，支援自選題數、難度與獨立答案頁。',
+      btnPrint: '列印 A4 工作紙',
+      btnRefresh: '換一組新題',
+      btnShowAns: '顯示答案',
+      btnHideAns: '隱藏答案',
+      btnCopy: '複製文字',
+      btnShare: '分享連結',
+      btnCheckup: META.gradeZh + ' 2 分鐘速測',
+      btnExamPack: '多單元組卷',
       lblCount: '題數：',
       lblDiff: '難度：',
       diffAll: '全部',
@@ -405,31 +429,32 @@ a{color:var(--accent-dark)}
       workDraft: '計算過程／草稿區',
       mcDraft: '草稿區：',
       workAns: '答：______________',
-      ansTitle: '✅ 參考答案與解題步驟（獨立答案頁）',
-      trapLbl: '⚠️ 常錯陷阱：',
+      ansTitle: '參考答案與解題步驟（獨立答案頁）',
+      trapLbl: '常錯陷阱：',
       qrTitle: '▶ 這張工作紙有題目卡關？掃描免費看互動圖解＋不洩底提示',
       qrSub: '同單元互動「先列式・再作答」＋ 廣東話／英語讀題 ＋ 2 段式提示｜免費工作紙庫：sobomath.github.io',
-      ctaTitle: '📱 做完紙本，想孩子自己練到真正掌握？',
-      ctaDesc: '<strong>Sobo Math（iOS &amp; Android・無廣告）</strong>完整涵蓋香港小一至小六全部 ' + META.totalUnits + ' 個單元、' + META.totalQs + ' 題（含 ' + META.totalEq + ' 題「先列式・再作答」及 8 款初小互動教具工坊），附數寶互動養成、粵／普／英讀題及按弱項一鍵印出專屬 A4 練習紙。<br><span class="offer-ribbon">🎁 支援年費 7 日免費試用、3 個月學期衝刺包及 P1–P6 終身買斷（4 孩共用・零自動續費選項）· <a href="../tutors.html">🏫 導師／補習社合作 →</a></span>',
-      ctaApp: 'App Store (iOS) 免費下載 →',
-      ctaPlay: '🤖 Google Play (Android)',
-      ctaWa: '💬 WhatsApp 分享給家長群',
+      ctaEyebrow: 'SOBO MATH · IPHONE / IPAD / ANDROID',
+      ctaTitle: '做完紙本，想孩子自己練到真正掌握？',
+      ctaDesc: '<strong>Sobo Math（iOS &amp; Android・無廣告）</strong>完整涵蓋香港小一至小六全部 ' + META.totalUnits + ' 個單元、' + META.totalQs + ' 題（含 ' + META.totalEq + ' 題「先列式・再作答」及 8 款初小互動教具工坊），附數寶互動養成、粵／普／英讀題及按弱項一鍵印出專屬 A4 練習紙。<br><span class="offer-ribbon">支援年費 7 日免費試用、3 個月學期衝刺包及 P1–P6 終身買斷（4 孩共用・零自動續費選項）· <a href="../tutors.html">導師／補習社合作 →</a></span>',
+      ctaApp: 'App Store (iOS) 免費下載',
+      ctaPlay: 'Google Play (Android)',
+      ctaWa: 'WhatsApp 分享給家長群',
       ctaWaMsg: '分享免費香港小學數學 A4 工作紙（' + META.gradeZh + ' ' + META.code + ' ' + META.title + '・連答案詳解）：',
-      ctaTry: '🎨 免費試玩互動教學工房',
-      prevPfx: '← 上一單元：',
+      ctaTry: '免費試玩互動教學工房',
+      prevPfx: '上一單元：',
       nextPfx: '下一單元：',
-      backAll: '返回全部 ' + META.totalUnits + ' 單元 →',
+      backAll: '返回全部 ' + META.totalUnits + ' 單元',
       footCopy: '© 2026 Sobo Math · 香港小學數學免費工作紙資源（獨立練習產品，並非教育局官方出品）',
       footAll: '全部 ' + META.totalUnits + ' 單元工作紙',
       footSup: '支援中心',
       footPriv: '私隱政策',
       copyFooter: '更多免費工作紙與 Sobo Math (iOS & Android) App：',
-      copyOk: '✅ 工作紙與答案已複製，可貼到 WhatsApp / 備忘錄',
-      shareOk: '✅ 已複製本頁連結，可直接貼到家長群組！'
+      copyOk: '工作紙與答案已複製，可貼到 WhatsApp / 備忘錄',
+      shareOk: '已複製本頁連結，可直接貼到家長群組'
     },
     sc: {
       brandSub: '免费香港小学数学工作纸',
-      navTry: '🎨 试玩互动教学',
+      navTry: '互动教具',
       navAll: '全部 ' + META.totalUnits + ' 单元',
       navApp: '免费下载 App',
       bcHome: 'Sobo Math 首页',
@@ -437,18 +462,19 @@ a{color:var(--accent-dark)}
       pillEdb: (META.code === '3M5' ? '延伸单元 ' : 'EDB 编号 '),
       pillDomSuffix: '范畴',
       pillFree: '免费 A4 打印・附答案详解',
-      pillDiag: '📊 含高清打印图表',
+      pillDiag: '含高清打印图表',
       docTitle: META.gradeSc + '数学免费工作纸｜' + META.code + ' ' + META.titleSc + '（A4可打印・附答案详解）｜Sobo Math',
-      heroTitle: META.gradeSc + '数学免费工作纸：' + META.code + ' ' + META.titleSc + '（' + META.titleEn + '）',
-      heroDesc: '对应香港教育局小学数学课程（' + META.gradeSc + '）。点击“换一组新题目”即从本单元 ' + POOL.length + ' 题题库随机出卷，支持自选题数、难度与独立答案页打印。',
-      btnPrint: '🖨 打印 A4 工作纸',
-      btnRefresh: '🔄 换一组新题目',
-      btnShowAns: '👁 显示答案详解',
-      btnHideAns: '🙈 隐藏答案详解',
-      btnCopy: '📋 复制工作纸文字',
-      btnShare: '🔗 分享本页链接',
-      btnCheckup: '🎯 ' + META.gradeSc + ' 2 分钟速测',
-      btnExamPack: '📝 合并多单元组卷',
+      heroTitle: META.gradeSc + '数学免费工作纸：' + META.code + ' ' + META.titleSc,
+      heroEnSub: META.titleEn,
+      heroDesc: '对应香港教育局小学数学课程（' + META.gradeSc + '）。点击“换一组新题”即从本单元 ' + POOL.length + ' 题题库随机出卷，支持自选题数、难度与独立答案页。',
+      btnPrint: '打印 A4 工作纸',
+      btnRefresh: '换一组新题',
+      btnShowAns: '显示答案',
+      btnHideAns: '隐藏答案',
+      btnCopy: '复制文字',
+      btnShare: '分享链接',
+      btnCheckup: META.gradeSc + ' 2 分钟速测',
+      btnExamPack: '多单元组卷',
       lblCount: '题数：',
       lblDiff: '难度：',
       diffAll: '全部',
@@ -461,31 +487,32 @@ a{color:var(--accent-dark)}
       workDraft: '计算过程／草稿区',
       mcDraft: '草稿区：',
       workAns: '答：______________',
-      ansTitle: '✅ 参考答案与解题步骤（独立答案页）',
-      trapLbl: '⚠️ 常错陷阱：',
+      ansTitle: '参考答案与解题步骤（独立答案页）',
+      trapLbl: '常错陷阱：',
       qrTitle: '▶ 这张工作纸有题目卡关？扫描免费看互动图解＋不剧透提示',
       qrSub: '同单元互动“先列式・再作答”＋ 粤语／普通话／英语读题 ＋ 2 段式提示｜免费工作纸库：sobomath.github.io',
-      ctaTitle: '📱 做完纸本，想孩子自己练到真正掌握？',
-      ctaDesc: '<strong>Sobo Math（iOS &amp; Android・无广告）</strong>完整涵盖香港小一至小六全部 ' + META.totalUnits + ' 个单元、' + META.totalQs + ' 题（含 ' + META.totalEq + ' 题“先列式・再作答”及 8 款初小互动教具工坊），附数宝互动养成、粤／普／英读题及按弱项一键打印专属 A4 练习纸。<br><span class="offer-ribbon">🎁 支持年费 7 天免费试用、3 个月学期冲刺包及 P1–P6 终身买断（4 孩共用・零自动续费选项）· <a href="../tutors.html">🏫 导师／补习社合作 →</a></span>',
-      ctaApp: 'App Store (iOS) 免费下载 →',
-      ctaPlay: '🤖 Google Play (Android)',
-      ctaWa: '💬 WhatsApp 分享给家长群',
+      ctaEyebrow: 'SOBO MATH · IPHONE / IPAD / ANDROID',
+      ctaTitle: '做完纸本，想孩子自己练到真正掌握？',
+      ctaDesc: '<strong>Sobo Math（iOS &amp; Android・无广告）</strong>完整涵盖香港小一至小六全部 ' + META.totalUnits + ' 个单元、' + META.totalQs + ' 题（含 ' + META.totalEq + ' 题“先列式・再作答”及 8 款初小互动教具工坊），附数宝互动养成、粤／普／英读题及按弱项一键打印专属 A4 练习纸。<br><span class="offer-ribbon">支持年费 7 天免费试用、3 个月学期冲刺包及 P1–P6 终身买断（4 孩共用・零自动续费选项）· <a href="../tutors.html">导师／补习社合作 →</a></span>',
+      ctaApp: 'App Store (iOS) 免费下载',
+      ctaPlay: 'Google Play (Android)',
+      ctaWa: 'WhatsApp 分享给家长群',
       ctaWaMsg: '分享免费香港小学数学 A4 工作纸（' + META.gradeSc + ' ' + META.code + ' ' + META.titleSc + '・附答案详解）：',
-      ctaTry: '🎨 免费试玩互动教学工坊',
-      prevPfx: '← 上一单元：',
+      ctaTry: '免费试玩互动教学工坊',
+      prevPfx: '上一单元：',
       nextPfx: '下一单元：',
-      backAll: '返回全部 ' + META.totalUnits + ' 单元 →',
+      backAll: '返回全部 ' + META.totalUnits + ' 单元',
       footCopy: '© 2026 Sobo Math · 香港小学数学免费工作纸资源（独立练习产品，并非教育局官方出品）',
       footAll: '全部 ' + META.totalUnits + ' 单元工作纸',
       footSup: '支持中心',
       footPriv: '隐私政策',
       copyFooter: '更多免费工作纸与 Sobo Math (iOS & Android) App：',
-      copyOk: '✅ 工作纸与答案已复制，可粘贴到微信 / 备忘录',
-      shareOk: '✅ 已复制本页链接，可直接发给家长群！'
+      copyOk: '工作纸与答案已复制，可粘贴到微信 / 备忘录',
+      shareOk: '已复制本页链接，可直接发给家长群'
     },
     en: {
       brandSub: 'Free HK Primary Maths Worksheets',
-      navTry: '🎨 Interactive Labs',
+      navTry: 'Visual Labs',
       navAll: 'All ' + META.totalUnits + ' Units',
       navApp: 'Get the App',
       bcHome: 'Sobo Math Home',
@@ -493,18 +520,19 @@ a{color:var(--accent-dark)}
       pillEdb: (META.code === '3M5' ? 'Extension ' : 'EDB Code '),
       pillDomSuffix: '',
       pillFree: 'Free A4 Print · Answer Key Included',
-      pillDiag: '📊 Printable Vector Diagrams',
+      pillDiag: 'Printable Vector Diagrams',
       docTitle: 'Free ' + META.grade + ' Maths Worksheet | ' + META.code + ' ' + META.titleEn + ' (A4 Print & Answer Key) | Sobo Math',
       heroTitle: 'Free ' + META.grade + ' Maths Worksheet: ' + META.code + ' ' + META.titleEn,
-      heroDesc: 'Aligned with Hong Kong EDB Primary Maths (' + META.grade + '). Tap "New Question Set" to draw fresh questions from our ' + POOL.length + '-item unit pool, with custom length, difficulty & separate answer page.',
-      btnPrint: '🖨 Print A4 Worksheet',
-      btnRefresh: '🔄 New Question Set',
-      btnShowAns: '👁 Show Answer Key',
-      btnHideAns: '🙈 Hide Answer Key',
-      btnCopy: '📋 Copy Text',
-      btnShare: '🔗 Share Link',
-      btnCheckup: '🎯 ' + META.grade + ' 2-Min Checkup',
-      btnExamPack: '📝 Multi-Unit Exam Pack',
+      heroEnSub: META.gradeZh + ' · ' + META.title,
+      heroDesc: 'Aligned with Hong Kong EDB Primary Maths (' + META.grade + '). Tap "New Set" to draw fresh questions from our ' + POOL.length + '-item unit pool, with custom length, difficulty & separate answer page.',
+      btnPrint: 'Print A4',
+      btnRefresh: 'New Set',
+      btnShowAns: 'Answer Key',
+      btnHideAns: 'Hide Key',
+      btnCopy: 'Copy',
+      btnShare: 'Share',
+      btnCheckup: META.grade + ' Checkup',
+      btnExamPack: 'Exam Pack',
       lblCount: 'Questions:',
       lblDiff: 'Level:',
       diffAll: 'All',
@@ -517,27 +545,28 @@ a{color:var(--accent-dark)}
       workDraft: 'Working space',
       mcDraft: 'Working:',
       workAns: 'Answer: ______________',
-      ansTitle: '✅ Answer Key & Worked Steps (Separate Answer Page)',
-      trapLbl: '⚠️ Watch out: ',
+      ansTitle: 'Answer Key & Worked Steps (Separate Answer Page)',
+      trapLbl: 'Watch out: ',
       qrTitle: '▶ Stuck on a question? Scan for free visual step-by-step hints!',
       qrSub: 'Guided equation-first practice + Cantonese/English read-aloud + 2-tier hints | sobomath.github.io',
-      ctaTitle: '📱 Ready to turn paper practice into lasting mastery?',
-      ctaDesc: '<strong>Sobo Math (iOS &amp; Android, ad-free)</strong> covers all ' + META.totalUnits + ' HK P1–P6 units with ' + META.totalQs + ' questions (' + META.totalEq + ' guided equation-first word problems + 8 hands-on KS1 manipulative labs), Sobo companion evolution, voice read-aloud & custom weak-spot A4 sheets.<br><span class="offer-ribbon">🎁 Yearly 7-day free trial, 3-month Term Sprint &amp; one-time P1–P6 Lifetime Pass (4 profiles) · <a href="../tutors.html">🏫 Tutors &amp; Centres →</a></span>',
-      ctaApp: 'Download on App Store (iOS) →',
-      ctaPlay: '🤖 Google Play (Android)',
-      ctaWa: '💬 Share on WhatsApp',
+      ctaEyebrow: 'SOBO MATH · IPHONE / IPAD / ANDROID',
+      ctaTitle: 'Ready to turn paper practice into lasting mastery?',
+      ctaDesc: '<strong>Sobo Math (iOS &amp; Android, ad-free)</strong> covers all ' + META.totalUnits + ' HK P1–P6 units with ' + META.totalQs + ' questions (' + META.totalEq + ' guided equation-first word problems + 8 hands-on KS1 manipulative labs), Sobo companion evolution, voice read-aloud & custom weak-spot A4 sheets.<br><span class="offer-ribbon">Yearly 7-day free trial, 3-month Term Sprint &amp; one-time P1–P6 Lifetime Pass (4 profiles) · <a href="../tutors.html">Tutors &amp; Centres →</a></span>',
+      ctaApp: 'Download on App Store (iOS)',
+      ctaPlay: 'Google Play (Android)',
+      ctaWa: 'Share on WhatsApp',
       ctaWaMsg: 'Free HK Primary Maths A4 Worksheet (' + META.grade + ' ' + META.code + ' ' + META.titleEn + ' with Answer Key): ',
-      ctaTry: '🎨 Try Free Interactive Visual Labs',
-      prevPfx: '← Prev: ',
+      ctaTry: 'Try Free Interactive Visual Labs',
+      prevPfx: 'Prev: ',
       nextPfx: 'Next: ',
-      backAll: 'Back to all ' + META.totalUnits + ' units →',
+      backAll: 'Back to all ' + META.totalUnits + ' units',
       footCopy: '© 2026 Sobo Math · Free Hong Kong Primary Maths Worksheets (independent practice resource, not affiliated with EDB)',
       footAll: 'All ' + META.totalUnits + ' Worksheets',
       footSup: 'Support',
       footPriv: 'Privacy',
       copyFooter: 'More free worksheets & Sobo Math iOS & Android App: ',
-      copyOk: '✅ Worksheet & Answer Key copied!',
-      shareOk: '✅ Link copied for sharing!'
+      copyOk: 'Worksheet & Answer Key copied.',
+      shareOk: 'Link copied for sharing.'
     }
   };
 
@@ -576,7 +605,10 @@ a{color:var(--accent-dark)}
   }
   function setText(id, val){
     var el = document.getElementById(id);
-    if(el) el.textContent = val;
+    if(!el) return;
+    var sp = el.querySelector('.btn-lbl');
+    if(sp) sp.textContent = val;
+    else el.textContent = val;
   }
   function setHtml(id, val){
     var el = document.getElementById(id);
@@ -686,6 +718,7 @@ a{color:var(--accent-dark)}
     setText('pillFree', T.pillFree);
     setText('pillDiag', T.pillDiag);
     setText('heroTitle', T.heroTitle);
+    setText('heroEnSub', T.heroEnSub);
     setText('heroDesc', T.heroDesc);
     setText('btnPrint', T.btnPrint);
     setText('btnRefresh', T.btnRefresh);
@@ -703,6 +736,7 @@ a{color:var(--accent-dark)}
     setText('lblShowDetail', T.chkDetail);
     setText('qrTitle', T.qrTitle);
     setText('qrSub', T.qrSub);
+    setText('ctaEyebrow', T.ctaEyebrow);
     setText('ctaTitle', T.ctaTitle);
     setHtml('ctaDesc', T.ctaDesc);
     setText('ctaAppBtn', T.ctaApp);
@@ -722,7 +756,7 @@ a{color:var(--accent-dark)}
       setText('pagerPrev', T.prevPfx + META.prev.code + ' ' + (isEn ? META.prev.titleEn : (isSc ? META.prev.titleSc : META.prev.title)));
     }
     if(META.next){
-      setText('pagerNext', T.nextPfx + META.next.code + ' ' + (isEn ? META.next.titleEn : (isSc ? META.next.titleSc : META.next.title)) + ' →');
+      setText('pagerNext', T.nextPfx + META.next.code + ' ' + (isEn ? META.next.titleEn : (isSc ? META.next.titleSc : META.next.title)));
     } else {
       setText('pagerNext', T.backAll);
     }

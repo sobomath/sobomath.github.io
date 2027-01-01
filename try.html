@@ -50,6 +50,7 @@ window.UnitCommon = {
 <script src="visuals/balance-scale.js"></script>
 <script src="visuals/percent-grid-lab.js"></script>
 <script src="visuals/ten-frame-lab.js"></script>
+<script src="visuals/geo-board.js"></script>
 <link rel="stylesheet" href="site-theme.css">
 <style>
 .try-wrap{--sb-container:940px}
@@ -370,9 +371,21 @@ window.UnitCommon = {
       <span class="lt-grade" data-zh="小二" data-en="P2">小二</span>
       <span class="lt-name" data-zh="雙環時鐘" data-en="Dual-Ring Clock">雙環時鐘</span>
     </button>
-    <button type="button" class="lab-tab" data-lab="bakery">
-      <span class="lt-grade" data-zh="小五" data-en="P5">小五</span>
-      <span class="lt-name" data-zh="異分母通分工坊" data-en="Full LCD Workshop">異分母通分工坊</span>
+    <button type="button" class="lab-tab" data-lab="borrow" data-testid="try-tab-borrow">
+      <span class="lt-grade" data-zh="小二 2N5" data-en="P2 · 2N5">小二 2N5</span>
+      <span class="lt-name" data-zh="隔零退位算柱" data-en="Borrow Across 0">隔零退位算柱</span>
+    </button>
+    <button type="button" class="lab-tab" data-lab="brackets" data-testid="try-tab-brackets">
+      <span class="lt-grade" data-zh="小三 3N4" data-en="P3 · 3N4">小三 3N4</span>
+      <span class="lt-name" data-zh="括號步進機" data-en="Brackets Stepper">括號步進機</span>
+    </button>
+    <button type="button" class="lab-tab" data-lab="geoboard" data-testid="try-tab-geoboard">
+      <span class="lt-grade" data-zh="小五 5M1" data-en="P5 · 5M1">小五 5M1</span>
+      <span class="lt-name" data-zh="多邊形面積板" data-en="Polygon Area">多邊形面積板</span>
+    </button>
+    <button type="button" class="lab-tab" data-lab="speed" data-testid="try-tab-speed">
+      <span class="lt-grade" data-zh="小六 6M4" data-en="P6 · 6M4">小六 6M4</span>
+      <span class="lt-name" data-zh="行程車仔速率" data-en="Speed & Trip Lab">行程車仔速率</span>
     </button>
   </div>
 
@@ -1301,12 +1314,33 @@ window.UnitCommon = {
       noteEn: '<b>For parents:</b> Stepping +15 mins shows the hour hand gliding smoothly between 7 and 8, eliminating 7:45 vs 8:45 mistakes.',
       wsHref: 'worksheets/unit-128.html', wsZh: '列印 2M2 時間免費工作紙 →', wsEn: 'Print P2 Time worksheet →'
     },
-    bakery: {
-      titleZh: '異分母通分完整工坊（小五 5N2）', titleEn: 'Full Common Denominator Workshop (P5)',
-      descZh: '使用 App 內完整多步通分引擎，親手切塊並輸入分子分母。', descEn: 'Try the full in-app multi-step common denominator engine.',
-      noteZh: '<b>家長小貼士：</b>透過保留原切線的細分與雙色合併長條，孩子一眼就看懂 1/2 = 3/6、1/3 = 2/6，拼起來自然是 5/6。',
-      noteEn: '<b>For parents:</b> Keeping original cut lines visible and merging both bars proves visually why 1/2 + 1/3 = 5/6.',
-      wsHref: 'worksheets/unit-16.html', wsZh: '列印 5N2 分數(三) 免費工作紙 →', wsEn: 'Print P5 Fractions worksheet →'
+    borrow: {
+      titleZh: '隔零退位算柱（小二 2N5）', titleEn: 'Borrow-Across-Zero Column Lab (P2 · 2N5)',
+      descZh: '一步步點擊「向百位借 1 → 十位 0 變 10 再留 9」，親眼解開 502 − 147 隔零借位痛點。', descEn: 'Step through 502 − 147 live to see why the tens 0 turns into 10, lends 1, and leaves 9.',
+      noteZh: '<b>家長小貼士：</b>小二最常在「502 − 147」把十位忘記減 1 或倒轉 7 − 2。每按一步都同時展示「加法驗算」，一次根治。',
+      noteEn: '<b>For parents:</b> Watching 5 hundreds split into 4 hundreds + 9 tens + 12 ones eliminates across-zero errors permanently.',
+      wsHref: 'worksheets/unit-125.html', wsZh: '列印 2N5 減法與加減混合 A4 紙 →', wsEn: 'Print P2 2N5 Subtraction worksheet →'
+    },
+    brackets: {
+      titleZh: '括號優先步進機（小三 3N4）', titleEn: 'Order of Operations & Brackets Stepper (P3 · 3N4)',
+      descZh: '一鍵開關括號，即時對比「48 − 12 + 6 × 2」與「48 − (12 + 6) × 2」為何結果差一截！', descEn: 'Toggle brackets on and off to compare 48 − 12 + 6 × 2 vs 48 − (12 + 6) × 2 step by step.',
+      noteZh: '<b>家長小貼士：</b>小三首次同時遇上「先乘後加減」與「括號優先」，讓孩子親手點出每步先算哪一塊，立即告別從左到右硬算。',
+      noteEn: '<b>For parents:</b> Letting your child toggle brackets and trace each evaluation step builds rock-solid order-of-operations instincts.',
+      wsHref: 'worksheets/unit-144.html', wsZh: '列印 3N4 四則運算 A4 紙 →', wsEn: 'Print P3 3N4 Order of Operations worksheet →'
+    },
+    geoboard: {
+      titleZh: '多邊形面積幾何畫板（小五 5M1）', titleEn: 'Polygon Area Geo-Board (P5 · 5M1)',
+      descZh: '使用 App 內真實幾何畫板引擎，親手辨別垂直高與斜邊、分割填補與面積守恆！', descEn: 'Powered by the real in-app Geo-Board engine — compare perpendicular height vs slant side & area conservation.',
+      noteZh: '<b>家長小貼士：</b>小五測考最常被「斜邊干擾數據」騙倒！讓孩子親手操作幾何畫板找出真正成直角的垂直高。',
+      noteEn: '<b>For parents:</b> Catching slant-side distractors and proving area conservation hands-on locks in 5M1 geometry.',
+      wsHref: 'worksheets/unit-22.html', wsZh: '列印 5M1 多邊形面積 A4 紙 →', wsEn: 'Print P5 5M1 Polygon Area worksheet →'
+    },
+    speed: {
+      titleZh: '行程車仔與平均速率（小六 6M4）', titleEn: 'Journey Car & Average Speed Lab (P6 · 6M4)',
+      descZh: '親手發車實測「去程 60 km/h、回程 40 km/h」為何全程平均速率是 48 km/h（絕非 50！），並對比 1 小時 15 分 = 1.25h。', descEn: 'Drive 120 km out at 60 km/h and back at 40 km/h to see why round-trip speed is 48 km/h (not 50!), plus 60-base time conversion.',
+      noteZh: '<b>家長小貼士：</b>這兩個正是香港小六呈分試速率題失分率最高的兩大陷阱：「平均速率≠速率平均」與「1 小時 15 分≠1.15 小時」。',
+      noteEn: '<b>For parents:</b> Tackles the two #1 HK P6 Pre-S1 speed traps: harmonic average speed (total distance ÷ total time) and 60-base minutes.',
+      wsHref: 'worksheets/unit-35.html', wsZh: '列印 6M4 速率與行程圖 A4 紙 →', wsEn: 'Print P6 6M4 Speed & Distance worksheet →'
     }
   };
 
@@ -1457,6 +1491,86 @@ window.UnitCommon = {
       if (activePreset >= CLOCK_PRESETS.length) activePreset = 0;
       renderPresets(CLOCK_PRESETS);
       renderClockLab(box, CLOCK_PRESETS[activePreset]);
+    } else if (activeLab === 'borrow') {
+      renderPresets(null);
+      var bStep = 0;
+      var bSteps = [
+        { h:'5', t:'0', o:'2', noteZh:'原式 502 − 147：個位 2 不夠減 7，十位卻是 0！點下方按鈕向百位借 1。', noteEn:'502 − 147: Ones 2 < 7, and Tens is 0! Tap Next to borrow 1 from Hundreds.' },
+        { h:'4', t:'10', o:'2', noteZh:'第 1 步：百位 5 借 1 變 4，十位 0 變成 10 個十！', noteEn:'Step 1: Hundreds 5 lends 1 → 4; Tens 0 becomes 10 tens!' },
+        { h:'4', t:'9', o:'12', noteZh:'第 2 步：十位 10 再借 1 給個位，十位留 9、個位變 12（4 百 + 9 十 + 12 個 = 502）！', noteEn:'Step 2: Tens 10 lends 1 → leaves 9; Ones becomes 12 (400 + 90 + 12 = 502)!' },
+        { h:'3', t:'5', o:'5', noteZh:'完成！12−7=5、9−4=5、4−1=3 → 答案 355（驗算：355 + 147 = 502 ✓）！', noteEn:'Done! 12−7=5, 9−4=5, 4−1=3 → 355 (Check: 355 + 147 = 502 ✓)!' }
+      ];
+      function paintBorrow(){
+        var s = bSteps[bStep];
+        box.innerHTML = '<div class="ks1-demo-box" data-testid="try-borrow-lab" style="text-align:center">' +
+          '<div style="font-size:1rem;font-weight:900;color:#0B1523;margin-bottom:8px">502 − 147 = ' + (bStep === 3 ? '<span style="color:#0D4A38">355</span>' : '?') + '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(3,82px);gap:8px;justify-content:center;margin:8px auto">' +
+          '<div style="background:#e3f2fd;border:2px solid #1565c0;border-radius:12px;padding:8px"><div style="font-size:.74rem;font-weight:800;color:#0d47a1">' + T('百位', 'Hundreds') + '</div><div style="font-size:1.5rem;font-weight:900">' + s.h + '</div><div style="font-size:.8rem;color:#546e7a">− 1</div></div>' +
+          '<div style="background:#fff3e0;border:2px solid #e65100;border-radius:12px;padding:8px"><div style="font-size:.74rem;font-weight:800;color:#bf360c">' + T('十位', 'Tens') + '</div><div style="font-size:1.5rem;font-weight:900">' + s.t + '</div><div style="font-size:.8rem;color:#546e7a">− 4</div></div>' +
+          '<div style="background:#e8f5e9;border:2px solid #2e7d32;border-radius:12px;padding:8px"><div style="font-size:.74rem;font-weight:800;color:#1b5e20">' + T('個位', 'Ones') + '</div><div style="font-size:1.5rem;font-weight:900">' + s.o + '</div><div style="font-size:.8rem;color:#546e7a">− 7</div></div></div>' +
+          '<div style="font-size:.88rem;font-weight:800;color:#143a57;background:#f8fafc;border-radius:10px;padding:8px 10px;margin:8px 0">' + T(s.noteZh, s.noteEn) + '</div>' +
+          '<div style="display:flex;justify-content:center;gap:8px">' +
+          '<button type="button" class="btn-primary" id="tryBorrowNext" style="min-height:44px">' + (bStep < 3 ? T('下一步借位 →', 'Next Borrow Step →') : T('重看一次', 'Replay')) + '</button></div></div>';
+        box.querySelector('#tryBorrowNext').onclick = function(){
+          bStep = (bStep + 1) % bSteps.length;
+          paintBorrow();
+          if (bStep === 3) window.__onDemoLabMastered();
+        };
+      }
+      paintBorrow();
+    } else if (activeLab === 'brackets') {
+      renderPresets(null);
+      var brOn = true;
+      function paintBr(){
+        var expr = brOn ? '48 − (12 + 6) × 2' : '48 − 12 + 6 × 2';
+        var step1 = brOn ? T('① 括號搶先算：12 + 6 = 18', '① Brackets first: 12 + 6 = 18') : T('① 先乘後加減：6 × 2 = 12', '① Multiply first: 6 × 2 = 12');
+        var step2 = brOn ? T('② 再算乘法：18 × 2 = 36', '② Then multiply: 18 × 2 = 36') : T('② 加減由左至右：48 − 12 = 36', '② Left to right: 48 − 12 = 36');
+        var step3 = brOn ? T('③ 最後減法：48 − 36 = 12', '③ Finally subtract: 48 − 36 = 12') : T('③ 最後加法：36 + 12 = 48', '③ Finally add: 36 + 12 = 48');
+        box.innerHTML = '<div class="ks1-demo-box" data-testid="try-brackets-lab" style="text-align:center">' +
+          '<div style="font-size:1.35rem;font-weight:900;color:#0B1523;margin-bottom:10px">' + expr + ' = <span style="color:#0D4A38">' + (brOn ? '12' : '48') + '</span></div>' +
+          '<div style="display:flex;justify-content:center;gap:8px;margin-bottom:10px">' +
+          '<button type="button" class="' + (brOn ? 'btn-primary' : 'btn-secondary') + '" id="tryBrOn" style="min-height:44px">' + T('加上括號 ( )', 'Brackets ON') + '</button>' +
+          '<button type="button" class="' + (!brOn ? 'btn-primary' : 'btn-secondary') + '" id="tryBrOff" style="min-height:44px">' + T('拿走括號', 'Brackets OFF') + '</button></div>' +
+          '<div style="text-align:left;max-width:340px;margin:0 auto;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.7;color:#143a57">' +
+          '<div>' + step1 + '</div><div>' + step2 + '</div><div style="color:#0D4A38">' + step3 + '</div></div></div>';
+        box.querySelector('#tryBrOn').onclick = function(){ brOn = true; paintBr(); window.__onDemoLabMastered(); };
+        box.querySelector('#tryBrOff').onclick = function(){ brOn = false; paintBr(); window.__onDemoLabMastered(); };
+      }
+      paintBr();
+    } else if (activeLab === 'geoboard') {
+      renderPresets(null);
+      box.addEventListener('web_demo_geoboard', function(ev){ if (ev && ev.detail && (ev.detail.type === 'correct' || ev.detail.type === 'complete')) window.__onDemoLabMastered(); });
+      if (window.MathGeoBoard && MathGeoBoard.mount) {
+        MathGeoBoard.mount({ root: box, mode: 'height_slant', eventKey: 'web_demo_geoboard', skillId: '5M1' });
+      }
+    } else if (activeLab === 'speed') {
+      renderPresets(null);
+      var spMode = 'round';
+      function paintSpeed(){
+        if (spMode === 'round') {
+          box.innerHTML = '<div class="ks1-demo-box" data-testid="try-speed-lab" style="text-align:center">' +
+            '<div style="display:flex;justify-content:center;gap:8px;margin-bottom:10px">' +
+            '<button type="button" class="btn-primary" id="trySpRound" style="min-height:44px">' + T('來回平均速率陷阱', 'Round-Trip Trap') + '</button>' +
+            '<button type="button" class="btn-secondary" id="trySpTime" style="min-height:44px">' + T('1 小時 15 分 = 1.25h', '1h 15m = 1.25h') + '</button></div>' +
+            '<div style="font-weight:900;color:#0B1523;font-size:1rem;margin-bottom:8px">' + T('去程 120 km（60 km/h）＋ 回程 120 km（40 km/h）', 'Out 120 km (60 km/h) + Back 120 km (40 km/h)') + '</div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:0 auto 10px">' +
+            '<div style="background:#e3f2fd;border-radius:10px;padding:8px;font-weight:800">' + T('去程：120 ÷ 60 = 2 小時', 'Out: 120 ÷ 60 = 2 h') + '</div>' +
+            '<div style="background:#fff3e0;border-radius:10px;padding:8px;font-weight:800">' + T('回程：120 ÷ 40 = 3 小時', 'Back: 120 ÷ 40 = 3 h') + '</div></div>' +
+            '<div style="background:#e8f5e9;border:2px solid #2e7d32;border-radius:12px;padding:10px;font-weight:900;color:#1b5e20">' +
+            T('全程平均速率 = 總距離 240 km ÷ 總時間 5 小時 = 48 km/h（絕非 (60+40)÷2 = 50！）', 'Average Speed = 240 km ÷ 5 h = 48 km/h (NOT (60+40)÷2 = 50!)') + '</div></div>';
+        } else {
+          box.innerHTML = '<div class="ks1-demo-box" data-testid="try-speed-lab" style="text-align:center">' +
+            '<div style="display:flex;justify-content:center;gap:8px;margin-bottom:10px">' +
+            '<button type="button" class="btn-secondary" id="trySpRound" style="min-height:44px">' + T('來回平均速率陷阱', 'Round-Trip Trap') + '</button>' +
+            '<button type="button" class="btn-primary" id="trySpTime" style="min-height:44px">' + T('1 小時 15 分 = 1.25h', '1h 15m = 1.25h') + '</button></div>' +
+            '<div style="font-weight:900;color:#0B1523;font-size:1rem;margin-bottom:8px">' + T('60 km/h 行駛 1 小時 15 分，距離是多少？', 'Driving 60 km/h for 1 h 15 min: Distance = ?') + '</div>' +
+            '<div style="background:#ffebee;border-radius:10px;padding:8px;font-weight:800;color:#b71c1c;margin-bottom:8px">' + T('✗ 常見錯誤：60 × 1.15 = 69 km（錯把 1 小時當 100 分！）', '✗ Common Trap: 60 × 1.15 = 69 km (treats 1 h as 100 min!)') + '</div>' +
+            '<div style="background:#e8f5e9;border:2px solid #2e7d32;border-radius:12px;padding:10px;font-weight:900;color:#1b5e20">' + T('✓ 正解：15 分 = 15/60 = 0.25 小時 → 60 × 1.25 = 75 km！', '✓ Right: 15 min = 15/60 = 0.25 h → 60 × 1.25 = 75 km!') + '</div></div>';
+        }
+        box.querySelector('#trySpRound').onclick = function(){ spMode = 'round'; paintSpeed(); window.__onDemoLabMastered(); };
+        box.querySelector('#trySpTime').onclick = function(){ spMode = 'time'; paintSpeed(); window.__onDemoLabMastered(); };
+      }
+      paintSpeed();
     }
   }
 
@@ -1496,6 +1610,13 @@ window.UnitCommon = {
     try {
       var sp = new URLSearchParams(location.search || '');
       var lab = (sp.get('lab') || '').toLowerCase();
+      if (lab === 'bakery') {
+        activeHero = 'u16';
+        renderHero();
+        var hSec = document.getElementById('heroTop5Showcase');
+        if (hSec && hSec.scrollIntoView) hSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       if (lab && LABS[lab]) {
         activeLab = lab;
         activePreset = 0;
